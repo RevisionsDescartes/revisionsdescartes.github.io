@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir maths &#xB7; Fractions et nombres premiers</title><style>
+@page{size:A4;margin:14mm}
+:root{--ink:#111;--muted:#555;--line:#999}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:11.5pt/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+.page{max-width:182mm;margin:0 auto;padding:8px 12px}
+h1{font-size:16pt;margin:0 0 2px}
+h2{font-size:12.5pt;margin:16px 0 6px;border-bottom:1.5px solid #111;padding-bottom:2px;display:flex;justify-content:space-between}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1.5px solid #111;padding:8px 10px;border-radius:4px}
+.consignes{font-size:10.5pt;margin:8px 0;padding:6px 10px;border-left:3px solid #111;background:#f3f3f3}
+.q{margin:8px 0 2px;line-height:2.1}
+.pts-q{float:right;color:var(--muted);font-size:10pt}
+.lines div{border-bottom:1px dotted var(--line);height:8.5mm}
+.models{font-size:10pt;border:1px dashed #111;padding:4px 8px;margin:6px 0;border-radius:4px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
+.fr>span:last-child{padding:0 2px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.break{break-before:page}.avoid{break-inside:avoid}
+.small{font-size:9.5pt;color:var(--muted)}
+@media screen{body{background:#e9e9e9}.page{background:#fff;margin:12px auto;padding:14mm;box-shadow:0 1px 6px rgba(0,0,0,.15)}}
+@media screen and (max-width:600px){.page{padding:14px}.calc{grid-template-columns:1fr}}
+</style></head><body><div class="page">
+<h1>Devoir de math&#xE9;matiques &#xB7; 4e</h1>
+<div><strong>Nombres rationnels et nombres premiers</strong> &#xB7; rattrapage du contr&#xF4;le 3</div>
+<div class="top" style="margin-top:8px"><div>Nom : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Date : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Heure de d&#xE9;but : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div><div>Heure de fin : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div></div>
+<div class="consignes"><strong>Dur&#xE9;e conseill&#xE9;e : 35 minutes &#xB7; Not&#xE9; sur 20.</strong> Sans cahier, sans calculatrice. Fais appara&#xEE;tre <strong>toutes les &#xE9;tapes</strong> et <strong>justifie</strong> : une r&#xE9;ponse seule ne rapporte pas tous les points. Les r&#xE9;sultats sont des fractions <strong>simplifi&#xE9;es</strong>, &#xE9;crites avec des nombres entiers (jamais de virgule). Quand tu as fini, photographie chaque page.</div>
+<style>
+.sans-imp{margin:10px 0 14px;border:2px solid #2453c9;border-radius:10px;overflow:hidden}
+.sans-imp summary{cursor:pointer;list-style:none;padding:9px 12px;background:#e8eefc;color:#1a3a99;font-weight:700}
+.sans-imp summary::-webkit-details-marker{display:none}
+.sans-imp summary::after{content:" (toucher pour ouvrir)";font-weight:400;font-size:.9em}
+.sans-imp[open] summary::after{content:""}
+.sans-imp .b{padding:8px 14px 10px}
+.sans-imp ol{margin:4px 0;padding-left:20px}
+.sans-imp li{margin:4px 0}
+.sans-imp .ex{font-family:ui-monospace,Consolas,monospace;background:#f3f5f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+@media print{.sans-imp{display:none}}
+</style>
+<details class="sans-imp">
+  <summary>Pas d'imprimante ? Fais le contr&#xF4;le sur une feuille</summary>
+  <div class="b">
+    <ol>
+      <li><b>Concentr&#xE9;</b> : autres onglets et cahier ferm&#xE9;s. Note l'heure de d&#xE9;but et de fin.</li>
+      <li><b>Num&#xE9;rote</b> chaque r&#xE9;ponse (ex. <span class="ex">2.1</span>) et saute une ligne.</li>
+      <li><b>Sch&#xE9;ma ou tableau</b> : ne recopie rien. &#xC9;cris <span class="ex">l&#xE9;gende 1 : &#x2026;</span> ou une ligne par case. Ici, pas de sch&#xE9;ma : &#xE9;cris chaque calcul en ligne, une &#xE9;tape par ligne (ex. <span class="ex">A = &#x2026; = &#x2026;</span>), avec des barres de fraction bien horizontales.</li>
+      <li><b>Photos</b> : une par page, droite et nette, pages num&#xE9;rot&#xE9;es. Envoie-les &#xE0; tes parents.</li>
+    </ol>
+  </div>
+</details>
+
+<div class="models"><strong>Phrases utiles :</strong> &#xAB; Je d&#xE9;compose : &#x2026; = &#x2026; &#xD7; &#x2026; &#xBB; &#xB7; &#xAB; Je r&#xE9;duis au m&#xEA;me d&#xE9;nominateur : &#x2026; &#xBB; &#xB7; &#xAB; Or &#x2026; &lt; &#x2026;, donc &#x2026; &#xBB; &#xB7; &#xAB; Conclusion : &#x2026; &#xBB;</div>
+
+<h2>Exercice 1 &#xB7; Je r&#xE9;cite mon cours <span>/ 3</span></h2>
+<div class="q"><b>1.1</b> Qu&#x2019;est-ce qu&#x2019;un nombre premier ? <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div>
+<div class="q"><b>1.2</b> &#xC9;cris la liste des nombres premiers inf&#xE9;rieurs &#xE0; 30. <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div>
+<div class="q"><b>1.3</b> &#xC0; l&#x2019;aide d&#x2019;un crit&#xE8;re de divisibilit&#xE9;, explique pourquoi 117 n&#x2019;est pas un nombre premier. <span class="pts-q">0,5 pt</span></div><div class="lines"><div></div><div></div></div>
+<div class="q"><b>1.4</b> 91 est-il un nombre premier ? Justifie. <span class="pts-q">0,5 pt</span></div><div class="lines"><div></div><div></div></div>
+
+<h2>Exercice 2 &#xB7; D&#xE9;composer pour simplifier <span>/ 4</span></h2>
+<div class="q"><b>2.1</b> D&#xE9;compose en produit de facteurs premiers : 168 ; 252 ; 660. <span class="pts-q">1,5 pt</span></div><div class="lines"><div></div><div></div><div></div><div></div></div>
+<div class="q"><b>2.2</b> En utilisant ces d&#xE9;compositions, simplifie au maximum <span class="fr"><span>168</span><span>252</span></span> puis <span class="fr"><span>252</span><span>660</span></span>. <span class="pts-q">1,5 pt</span></div><div class="lines"><div></div><div></div><div></div><div></div></div>
+<div class="q"><b>2.3</b> Un &#xE9;l&#xE8;ve &#xE9;crit : <span class="fr"><span>168</span><span>252</span></span> = <span class="fr"><span>16,8</span><span>25,2</span></span>. Explique pourquoi ce n&#x2019;est pas une bonne simplification. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div>
+
+<h2>Exercice 3 &#xB7; Ranger <span>/ 3</span></h2>
+<div class="q"><b>3.1</b> Range dans l&#x2019;ordre croissant les nombres suivants. Justifie. <span class="pts-q">3 pts</span><br>
+&#x2212;<span class="fr"><span>5</span><span>6</span></span> &nbsp; ; &nbsp; <span class="fr"><span>3</span><span>4</span></span> &nbsp; ; &nbsp; &#x2212;<span class="fr"><span>7</span><span>12</span></span> &nbsp; ; &nbsp; <span class="fr"><span>1</span><span>3</span></span> &nbsp; ; &nbsp; &#x2212;<span class="fr"><span>2</span><span>3</span></span></div><div class="lines"><div></div><div></div><div></div><div></div></div>
+
+<h2 class="break">Exercice 4 &#xB7; Calculer <span>/ 5</span></h2>
+<div class="q">Effectue les calculs en faisant appara&#xEE;tre les &#xE9;tapes. Chaque r&#xE9;sultat est une fraction simplifi&#xE9;e. <span class="pts-q">1 pt par calcul</span></div>
+<div class="calc">
+<div class="q"><b>4.1</b> A = &#x2212;<span class="fr"><span>5</span><span>18</span></span> + <span class="fr"><span>7</span><span>9</span></span></div><div class="q"><b>4.2</b> B = <span class="fr"><span>5</span><span>6</span></span> &#x2212; <span class="fr"><span>7</span><span>4</span></span></div>
+<div class="q"><b>4.3</b> C = <span class="fr"><span>3</span><span>10</span></span> &#x2212; (&#x2212;<span class="fr"><span>8</span><span>15</span></span>)</div><div class="q"><b>4.4</b> D = &#x2212;<span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>5</span><span>12</span></span> &#x2212; <span class="fr"><span>1</span><span>6</span></span></div>
+<div class="q"><b>4.5</b> E = 2 &#x2212; (<span class="fr"><span>3</span><span>4</span></span> + <span class="fr"><span>5</span><span>8</span></span>)</div></div><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+<h2>Exercice 5 &#xB7; Comparer des proportions <span>/ 2,5</span></h2>
+<div class="q"><b>5.1</b> Au club de th&#xE9;&#xE2;tre, il y a 9 filles sur 20 &#xE9;l&#xE8;ves. Au club de chant, il y a 7 filles sur 15 &#xE9;l&#xE8;ves. Quel club a la plus grande proportion de filles ? Justifie en comparant deux fractions. <span class="pts-q">1,25 pt</span></div><div class="lines"><div></div><div></div><div></div><div></div></div>
+<div class="q"><b>5.2</b> En 4e A, 40 % des &#xE9;l&#xE8;ves ont choisi l&#x2019;option sport. En 4e B, ce sont les deux cinqui&#xE8;mes des &#xE9;l&#xE8;ves. Quelle classe a la plus grande proportion d&#x2019;&#xE9;l&#xE8;ves en option sport ? Justifie. <span class="pts-q">1,25 pt</span></div><div class="lines"><div></div><div></div><div></div><div></div></div>
+
+<h2>Exercice 6 &#xB7; Probl&#xE8;mes <span>/ 2,5</span></h2>
+<div class="q"><b>6.1</b> Dans un jardin, les <span class="fr"><span>3</span><span>8</span></span> de la surface sont plant&#xE9;s de l&#xE9;gumes et <span class="fr"><span>1</span><span>6</span></span> de fleurs. Le reste est de la pelouse. Quelle fraction de la surface est occup&#xE9;e par la pelouse ? <span class="pts-q">1,5 pt</span></div><div class="lines"><div></div><div></div><div></div><div></div></div>
+<div class="q"><b>6.2</b> Sami affirme qu&#x2019;il a plant&#xE9; des tomates sur les <span class="fr"><span>2</span><span>3</span></span> de son potager et des salades sur les <span class="fr"><span>5</span><span>12</span></span> du m&#xEA;me potager. Est-ce possible ? Justifie par un calcul. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div><div></div></div>
+<p class="small">Les situations et les nombres sont invent&#xE9;s pour l&#x2019;exercice.</p>
+</div></body></html>
