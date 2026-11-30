@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Espace de r&#xE9;vision</title>
+<style>
+:root{
+  --bg:#f4f6f9; --paper:#ffffff; --ink:#152033; --muted:#5b6679; --line:#dfe4ec;
+  --accent:#2453c9; --accent-soft:#e8eefc; --c6:#0f7f74; --c6-soft:#e2f3f1; --c4:#5a46c8; --c4-soft:#ece9fb;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f141c; --paper:#171e29; --ink:#e8edf4; --muted:#9ba7b9; --line:#283243;
+  --accent:#86a6ff; --accent-soft:#1d2942; --c6:#45c6b6; --c6-soft:#14302d; --c4:#a596ff; --c4-soft:#251f45;
+  --shadow:none;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+header.hero{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.logo{flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
+.logo svg{width:28px;height:28px}
+h1{font-size:1.65rem;line-height:1.2;margin:0;letter-spacing:-.01em}
+.tagline{margin:2px 0 0;color:var(--muted)}
+.intro{margin:22px 0 8px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.intro p{margin:0}
+h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:30px 0 12px;font-weight:650}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.level{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c)}
+.level.l6{--c:var(--c6);--cs:var(--c6-soft)} .level.l4{--c:var(--c4);--cs:var(--c4-soft)}
+.level h3{margin:0 0 4px;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.badge{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--cs);color:var(--c);letter-spacing:.02em}
+.level .sub{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.quiz{display:flex;flex-direction:column;gap:10px}
+a.item{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;transition:border-color .15s,background .15s}
+a.item:hover{border-color:var(--c);background:var(--cs)}
+a.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--cs);color:var(--c);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.txt{min-width:0;flex:1}
+.txt strong{display:block;font-size:.98rem}
+.txt span{display:block;color:var(--muted);font-size:.86rem}
+.go{flex:none;color:var(--c);font-weight:650;font-size:.9rem;white-space:nowrap}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative;box-shadow:var(--shadow)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.steps strong{display:block;margin-bottom:2px}
+.steps span{color:var(--muted);font-size:.9rem}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media (max-width:420px){h1{font-size:1.4rem}.go{display:none}}
+@media (prefers-reduced-motion:reduce){a.item{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg></div>
+    <div>
+      <h1>Espace de r&#xE9;vision</h1>
+      <p class="tagline">Quiz courts pour v&#xE9;rifier ce qui est acquis, le&#xE7;on par le&#xE7;on.</p>
+    </div>
+  </header>
+
+  <div class="intro"><p>Choisis le quiz indiqu&#xE9; par tes parents. Fais-le seul, sans cahier, puis attends le message <strong>&#xAB;&nbsp;Bilan envoy&eacute;&nbsp;&#xBB;</strong> &agrave; la fin&nbsp;: c&rsquo;est lui qui permet de suivre tes progr&egrave;s.</p></div>
+
+  <h2>Quiz disponibles</h2>
+  <div class="grid">
+    <section class="level l6" aria-labelledby="n6">
+      <h3 id="n6"><span class="badge">6e</span> Sixi&egrave;me</h3>
+      <p class="sub">Coll&egrave;ge, cycle 3</p>
+      <div class="quiz">
+        <a class="item" href="omar-maths-a8-e1.html">
+          <span class="ico" aria-hidden="true">Ma</span>
+          <span class="txt"><strong>Ordres de grandeur</strong><span>Math&eacute;matiques &middot; environ 30&nbsp;min &middot; lecture &agrave; voix haute</span></span>
+          <span class="go">Commencer &rarr;</span>
+        </a>
+      </div>
+    </section>
+    <section class="level l4" aria-labelledby="n4">
+      <h3 id="n4"><span class="badge">4e</span> Quatri&egrave;me</h3>
+      <p class="sub">Coll&egrave;ge, cycle 4</p>
+      <div class="quiz">
+        <a class="item" href="ali-svt-ch3-e1-qcm.html">
+          <span class="ico" aria-hidden="true">SVT</span>
+          <span class="txt"><strong>Syst&egrave;me nerveux et commande du mouvement</strong><span>SVT &middot; QCM de vocabulaire &middot; environ 5&nbsp;min</span></span>
+          <span class="go">Commencer &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <h2>Comment &ccedil;a marche</h2>
+  <ol class="steps">
+    <li><strong>Ouvre le quiz</strong><span>Depuis le lien re&ccedil;u sur WhatsApp ou depuis cette page.</span></li>
+    <li><strong>R&eacute;ponds seul</strong><span>Sans cahier. Les corrections s&rsquo;affichent apr&egrave;s chaque question.</span></li>
+    <li><strong>Attends le bilan</strong><span>&laquo;&nbsp;Bilan envoy&eacute;&nbsp;&raquo; s&rsquo;affiche. Sinon, copie le bilan et envoie-le sur WhatsApp.</span></li>
+  </ol>
+
+  <footer>Les r&eacute;sultats ne sont jamais affich&eacute;s sur ce site&nbsp;: ils sont transmis aux parents uniquement.</footer>
+</div>
+</body>
+</html>
