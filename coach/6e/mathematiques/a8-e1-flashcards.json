@@ -1,0 +1,147 @@
+{
+"id": "6e-maths-a8-e1",
+"titre": "Les ordres de grandeur",
+"controle": "omar-maths-a8-e1",
+"couleur": "#2f6fe4",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"methode": "La m\u00e9thode",
+"arrondir": "Arrondir",
+"verifier": "V\u00e9rifier un r\u00e9sultat"
+},
+"cartes": [
+{
+"id": "def",
+"r": "C'est quoi, un ordre de grandeur ?",
+"v": "Une valeur proche du r\u00e9sultat, facile \u00e0 calculer de t\u00eate.",
+"terme": "Ordre de grandeur",
+"tags": [
+"methode"
+]
+},
+{
+"id": "etapes",
+"r": "Quelles sont les 3 \u00e9tapes de la m\u00e9thode ?",
+"v": "1. J'arrondis chaque nombre. 2. Je calcule de t\u00eate. 3. Je compare avec le r\u00e9sultat.",
+"ex": "Astuce : A-C-C, Arrondis, Calcule, Compare.",
+"tags": [
+"methode"
+]
+},
+{
+"id": "a587",
+"r": "Arrondis 587 \u00e0 la centaine.",
+"v": "600",
+"ex": "587 est plus pr\u00e8s de 600 que de 500.",
+"svg_v": "<svg viewBox=\"0 0 320 96\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\" text-anchor=\"middle\"><line x1=\"12\" y1=\"50\" x2=\"308\" y2=\"50\" stroke=\"#495057\" stroke-width=\"2.5\"/><line x1=\"20.0\" y1=\"44\" x2=\"20.0\" y2=\"56\" stroke=\"#495057\" stroke-width=\"2\"/><text x=\"20.0\" y=\"74\" font-size=\"13\" fill=\"#495057\">500</text><line x1=\"48.0\" y1=\"46\" x2=\"48.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"76.0\" y1=\"46\" x2=\"76.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"104.0\" y1=\"46\" x2=\"104.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"132.0\" y1=\"46\" x2=\"132.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"160.0\" y1=\"44\" x2=\"160.0\" y2=\"56\" stroke=\"#495057\" stroke-width=\"2\"/><text x=\"160.0\" y=\"74\" font-size=\"13\" fill=\"#495057\">550</text><line x1=\"188.0\" y1=\"46\" x2=\"188.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"216.0\" y1=\"46\" x2=\"216.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"244.0\" y1=\"46\" x2=\"244.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"272.0\" y1=\"46\" x2=\"272.0\" y2=\"54\" stroke=\"#495057\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"44\" x2=\"300.0\" y2=\"56\" stroke=\"#495057\" stroke-width=\"2\"/><text x=\"300.0\" y=\"74\" font-size=\"13\" fill=\"#495057\">600</text><circle cx=\"263.6\" cy=\"50\" r=\"6\" fill=\"#e03131\"/><text x=\"263.6\" y=\"26\" font-size=\"13\" font-weight=\"700\" fill=\"#e03131\">587</text><circle cx=\"300.0\" cy=\"50\" r=\"6\" fill=\"#2f9e44\"/><text x=\"300.0\" y=\"90\" font-size=\"13\" font-weight=\"700\" fill=\"#2f9e44\">600</text></svg>",
+"tags": [
+"arrondir"
+]
+},
+{
+"id": "a198",
+"r": "Arrondis 19,8 \u00e0 l'unit\u00e9.",
+"v": "20",
+"tags": [
+"arrondir"
+]
+},
+{
+"id": "a1209",
+"r": "Arrondis 1 209 \u00e0 la centaine.",
+"v": "1 200",
+"court": "1200",
+"tags": [
+"arrondir"
+]
+},
+{
+"id": "a230",
+"r": "Arrondis 230,28 \u00e0 la centaine.",
+"v": "200",
+"tags": [
+"arrondir"
+]
+},
+{
+"id": "c312",
+"r": "Ordre de grandeur de 312 + 489 ?",
+"v": "300 + 500 = 800",
+"court": "800",
+"tags": [
+"methode"
+]
+},
+{
+"id": "c4102",
+"r": "Ordre de grandeur de 4 102 \u2212 1 896 ?",
+"v": "4 000 \u2212 2 000 = 2 000",
+"court": "2000",
+"tags": [
+"methode"
+]
+},
+{
+"id": "c298",
+"r": "Ordre de grandeur de 298 + 403 ?",
+"v": "300 + 400 = 700",
+"court": "700",
+"tags": [
+"methode"
+]
+},
+{
+"id": "v702",
+"r": "702,5 + 298,1 = 1 300,6. Est-ce possible ?",
+"v": "Non : 700 + 300 = 1 000, pas 1 300.",
+"court": "non",
+"tags": [
+"verifier"
+]
+},
+{
+"id": "calc",
+"r": "La calculatrice affiche 270,2 pour 81,2 + 18,9. Est-ce juste ?",
+"v": "Non : 80 + 20 = 100. Une touche (la virgule) a sans doute \u00e9t\u00e9 oubli\u00e9e.",
+"court": "non",
+"tags": [
+"verifier"
+]
+},
+{
+"id": "courses",
+"r": "J'ai 100 dirhams. Articles : 3,95 ; 9,90 ; 39,50 ; 19,99 ; 10,20. Ai-je assez ?",
+"v": "Oui : 4 + 10 + 40 + 20 + 10 = 84, c'est moins que 100.",
+"court": "oui",
+"tags": [
+"verifier"
+]
+},
+{
+"id": "virgule",
+"r": "On trouve 39,735 au lieu de 397,35. Quelle erreur ?",
+"v": "La virgule est mal plac\u00e9e : le r\u00e9sultat est 10 fois trop petit.",
+"tags": [
+"verifier"
+]
+},
+{
+"id": "preuve",
+"r": "Un ordre de grandeur prouve-t-il qu'un r\u00e9sultat est juste ?",
+"v": "Non. Il montre seulement si le r\u00e9sultat est possible ou impossible.",
+"court": "non",
+"tags": [
+"verifier"
+]
+},
+{
+"id": "utile",
+"r": "\u00c0 quoi sert un ordre de grandeur ? (2 exemples)",
+"v": "Rep\u00e9rer une erreur de calcul, v\u00e9rifier la calculatrice, savoir si on a assez d'argent.",
+"tags": [
+"verifier"
+]
+}
+]
+}

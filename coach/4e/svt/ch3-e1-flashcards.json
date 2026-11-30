@@ -1,0 +1,256 @@
+{
+"id": "4e-svt-ch3-e1",
+"titre": "Syst\u00e8me nerveux et mouvement",
+"controle": "ali-svt-ch3-e1",
+"couleur": "#2f9e44",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"trajet": "Trajet du message",
+"cortex": "Cerveau et aires",
+"vocab": "Vocabulaire"
+},
+"cartes": [
+{
+"id": "stimulus",
+"r": "Qu'est-ce qu'un stimulus ?",
+"v": "Une information de l'environnement qui agit sur un organe des sens.",
+"terme": "Stimulus",
+"ex": "La lumi\u00e8re du ballon qui arrive, un son, une odeur, la chaleur.",
+"tags": [
+"vocab",
+"trajet"
+]
+},
+{
+"id": "recepteur",
+"r": "Quel est le r\u00f4le d'un organe r\u00e9cepteur sensoriel ?",
+"v": "Il re\u00e7oit le stimulus et le transforme en message nerveux.",
+"terme": "Organe r\u00e9cepteur sensoriel",
+"alt_terme": [
+"r\u00e9cepteur sensoriel",
+"organe r\u00e9cepteur",
+"r\u00e9cepteur",
+"organe sensoriel"
+],
+"ex": "L'\u0153il, l'oreille, la peau, le nez.",
+"tags": [
+"trajet"
+]
+},
+{
+"id": "centres",
+"r": "Quels sont les centres nerveux ?",
+"v": "Le cerveau et la moelle \u00e9pini\u00e8re.",
+"court": "le cerveau et la moelle \u00e9pini\u00e8re",
+"alt": [
+"cerveau et moelle \u00e9pini\u00e8re",
+"la moelle \u00e9pini\u00e8re et le cerveau",
+"moelle \u00e9pini\u00e8re et cerveau",
+"cerveau moelle \u00e9pini\u00e8re"
+],
+"terme": "Centres nerveux",
+"alt_terme": [
+"les centres nerveux"
+],
+"tags": [
+"trajet",
+"vocab"
+]
+},
+{
+"id": "sensitif",
+"r": "Dans quel sens circule le message nerveux sensitif ?",
+"v": "De l'organe des sens vers les centres nerveux.",
+"terme": "Message nerveux sensitif",
+"alt_terme": [
+"message sensitif",
+"sensitif"
+],
+"svg_v": "<svg viewBox=\"0 0 300 96\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><defs><marker id=\"m1c7ed6\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#1c7ed6\"/></marker></defs>\n<rect x=\"4\" y=\"22\" width=\"124\" height=\"48\" rx=\"14\" fill=\"#f1f3f5\"/><text x=\"66\" y=\"51\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#1d2433\">organe des sens</text>\n<rect x=\"198\" y=\"22\" width=\"98\" height=\"48\" rx=\"14\" fill=\"#f1f3f5\"/><text x=\"247\" y=\"51\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#1d2433\">centres</text>\n<path d=\"M134 46H190\" stroke=\"#1c7ed6\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#m1c7ed6)\"/><text x=\"150\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1c7ed6\" font-weight=\"700\">message sensitif</text></svg>",
+"tags": [
+"trajet"
+]
+},
+{
+"id": "moteur",
+"r": "Dans quel sens circule le message nerveux moteur ?",
+"v": "Des centres nerveux vers les muscles.",
+"terme": "Message nerveux moteur",
+"alt_terme": [
+"message moteur",
+"moteur"
+],
+"svg_v": "<svg viewBox=\"0 0 300 96\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><defs><marker id=\"me03131\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#e03131\"/></marker></defs>\n<rect x=\"4\" y=\"22\" width=\"124\" height=\"48\" rx=\"14\" fill=\"#f1f3f5\"/><text x=\"66\" y=\"51\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#1d2433\">centres</text>\n<rect x=\"198\" y=\"22\" width=\"98\" height=\"48\" rx=\"14\" fill=\"#f1f3f5\"/><text x=\"247\" y=\"51\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#1d2433\">muscle</text>\n<path d=\"M134 46H190\" stroke=\"#e03131\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#me03131)\"/><text x=\"150\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#e03131\" font-weight=\"700\">message moteur</text></svg>",
+"tags": [
+"trajet"
+]
+},
+{
+"id": "effecteur",
+"r": "Qu'est-ce qu'un organe effecteur moteur ?",
+"v": "L'organe qui r\u00e9alise le mouvement : un muscle.",
+"court": "un muscle",
+"alt": [
+"muscle",
+"les muscles",
+"le muscle"
+],
+"terme": "Organe effecteur moteur",
+"alt_terme": [
+"organe effecteur",
+"effecteur"
+],
+"tags": [
+"trajet",
+"vocab"
+]
+},
+{
+"id": "nerf",
+"r": "Qu'est-ce qui transporte les messages nerveux dans le corps ?",
+"v": "Les nerfs : des \u00ab c\u00e2bles \u00bb qui relient les organes aux centres nerveux.",
+"court": "les nerfs",
+"alt": [
+"nerfs",
+"un nerf",
+"nerf",
+"des nerfs"
+],
+"terme": "Nerf",
+"alt_terme": [
+"les nerfs",
+"nerfs"
+],
+"tags": [
+"vocab"
+]
+},
+{
+"id": "trajet",
+"r": "Donne le trajet complet, du stimulus au mouvement.",
+"v": "Stimulus \u2192 r\u00e9cepteur sensoriel \u2192 message sensitif (nerf) \u2192 centres nerveux \u2192 message moteur (nerf) \u2192 muscle \u2192 mouvement.",
+"svg_v": "<svg viewBox=\"0 0 320 120\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\" font-size=\"11\" font-weight=\"600\">\n<g text-anchor=\"middle\"><circle cx=\"30\" cy=\"40\" r=\"22\" fill=\"#ffe8cc\"/><circle cx=\"30\" cy=\"40\" r=\"12\" fill=\"#f76707\"/><text x=\"30\" y=\"80\" fill=\"#1d2433\">stimulus</text>\n<circle cx=\"110\" cy=\"40\" r=\"22\" fill=\"#d0ebff\"/><ellipse cx=\"110\" cy=\"40\" rx=\"13\" ry=\"8\" fill=\"#fff\" stroke=\"#1c7ed6\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"40\" r=\"4\" fill=\"#1c7ed6\"/><text x=\"110\" y=\"80\" fill=\"#1d2433\">r&#233;cepteur</text>\n<circle cx=\"190\" cy=\"40\" r=\"22\" fill=\"#e5dbff\"/><path d=\"M178 44c-4-10 4-18 12-16 8-6 18 2 14 10 4 8-6 14-12 10-6 4-14 2-14-4z\" fill=\"#be4bdb\"/><text x=\"190\" y=\"80\" fill=\"#1d2433\">centres</text><text x=\"190\" y=\"93\" fill=\"#1d2433\">nerveux</text>\n<circle cx=\"270\" cy=\"40\" r=\"22\" fill=\"#ffe3e3\"/><ellipse cx=\"270\" cy=\"40\" rx=\"14\" ry=\"8\" fill=\"#fa5252\"/><text x=\"270\" y=\"80\" fill=\"#1d2433\">muscle</text></g>\n<g stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M55 40h28\" stroke=\"#fab005\" stroke-dasharray=\"4 4\"/><path d=\"M135 40h28\" stroke=\"#1c7ed6\"/><path d=\"M215 40h28\" stroke=\"#e03131\"/></g>\n<g font-size=\"9.5\" text-anchor=\"middle\"><text x=\"150\" y=\"112\" fill=\"#1c7ed6\">bleu : message sensitif</text><text x=\"250\" y=\"112\" fill=\"#e03131\">rouge : moteur</text></g></svg>",
+"tags": [
+"trajet"
+]
+},
+{
+"id": "ordre",
+"r": "Remets dans l'ordre : muscle, stimulus, centres nerveux, r\u00e9cepteur.",
+"v": "Stimulus \u2192 r\u00e9cepteur \u2192 centres nerveux \u2192 muscle.",
+"tags": [
+"trajet"
+]
+},
+{
+"id": "plaque",
+"r": "Je touche une plaque chaude et je retire la main. Quel est le stimulus ? Quel est l'organe effecteur ?",
+"v": "Stimulus : la chaleur. Organe effecteur : les muscles du bras.",
+"tags": [
+"trajet"
+]
+},
+{
+"id": "cortex",
+"r": "Qu'est-ce que le cortex c\u00e9r\u00e9bral ?",
+"v": "La couche externe du cerveau, o\u00f9 arrivent les messages sensitifs.",
+"terme": "Cortex c\u00e9r\u00e9bral",
+"alt_terme": [
+"cortex",
+"le cortex"
+],
+"tags": [
+"cortex",
+"vocab"
+]
+},
+{
+"id": "aires",
+"r": "Comment le cortex est-il organis\u00e9 ?",
+"v": "En aires c\u00e9r\u00e9brales : chaque aire re\u00e7oit ou traite un type d'information.",
+"court": "en aires c\u00e9r\u00e9brales",
+"alt": [
+"aires c\u00e9r\u00e9brales",
+"en aires",
+"des aires",
+"en zones"
+],
+"terme": "Aire c\u00e9r\u00e9brale",
+"alt_terme": [
+"aire",
+"aires c\u00e9r\u00e9brales",
+"une aire c\u00e9r\u00e9brale"
+],
+"svg_v": "<svg viewBox=\"40 20 290 210\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cbNone\"><path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\"/></clipPath></defs>\n<ellipse cx=\"258\" cy=\"203\" rx=\"34\" ry=\"17\" fill=\"#ced4da\"/><rect x=\"205\" y=\"195\" width=\"20\" height=\"34\" rx=\"8\" fill=\"#ced4da\"/>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"#ffe0ea\"/>\n<g clip-path=\"url(#cbNone)\"><g fill=\"#f76707\" opacity=\"1\"><polygon points=\"150,10 182,10 166,230 136,230\"/></g><g fill=\"#1c7ed6\" opacity=\"1\"><circle cx=\"300\" cy=\"135\" r=\"58\"/></g><g fill=\"#0ca678\" opacity=\"1\"><ellipse cx=\"185\" cy=\"160\" rx=\"48\" ry=\"19\" transform=\"rotate(-12 185 160)\"/></g></g>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"none\" stroke=\"#c2255c\" stroke-width=\"3\"/></svg>",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "visuelle",
+"r": "O\u00f9 se trouve l'aire visuelle ?",
+"v": "\u00c0 l'arri\u00e8re du cerveau.",
+"court": "\u00e0 l'arri\u00e8re du cerveau",
+"alt": [
+"\u00e0 l'arri\u00e8re",
+"arri\u00e8re",
+"derri\u00e8re",
+"derri\u00e8re le cerveau",
+"l'arri\u00e8re du cerveau"
+],
+"svg_v": "<svg viewBox=\"40 20 290 210\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cbvisuelle\"><path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\"/></clipPath></defs>\n<ellipse cx=\"258\" cy=\"203\" rx=\"34\" ry=\"17\" fill=\"#ced4da\"/><rect x=\"205\" y=\"195\" width=\"20\" height=\"34\" rx=\"8\" fill=\"#ced4da\"/>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"#ffe0ea\"/>\n<g clip-path=\"url(#cbvisuelle)\"><g fill=\"#f76707\" opacity=\".18\"><polygon points=\"150,10 182,10 166,230 136,230\"/></g><g fill=\"#1c7ed6\" opacity=\"1\"><circle cx=\"300\" cy=\"135\" r=\"58\"/></g><g fill=\"#0ca678\" opacity=\".18\"><ellipse cx=\"185\" cy=\"160\" rx=\"48\" ry=\"19\" transform=\"rotate(-12 185 160)\"/></g></g>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"none\" stroke=\"#c2255c\" stroke-width=\"3\"/></svg>",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "motrice",
+"r": "Quel est le r\u00f4le de l'aire motrice ?",
+"v": "Elle envoie les ordres (messages moteurs) vers les muscles.",
+"terme": "Aire motrice",
+"svg_v": "<svg viewBox=\"40 20 290 210\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cbmotrice\"><path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\"/></clipPath></defs>\n<ellipse cx=\"258\" cy=\"203\" rx=\"34\" ry=\"17\" fill=\"#ced4da\"/><rect x=\"205\" y=\"195\" width=\"20\" height=\"34\" rx=\"8\" fill=\"#ced4da\"/>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"#ffe0ea\"/>\n<g clip-path=\"url(#cbmotrice)\"><g fill=\"#f76707\" opacity=\"1\"><polygon points=\"150,10 182,10 166,230 136,230\"/></g><g fill=\"#1c7ed6\" opacity=\".18\"><circle cx=\"300\" cy=\"135\" r=\"58\"/></g><g fill=\"#0ca678\" opacity=\".18\"><ellipse cx=\"185\" cy=\"160\" rx=\"48\" ry=\"19\" transform=\"rotate(-12 185 160)\"/></g></g>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"none\" stroke=\"#c2255c\" stroke-width=\"3\"/></svg>",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "lesion",
+"r": "Que se passe-t-il si une aire c\u00e9r\u00e9brale est ab\u00eem\u00e9e (l\u00e9sion) ?",
+"v": "La fonction qu'elle traite est perturb\u00e9e, m\u00eame si l'organe des sens est normal.",
+"ex": "Yeux normaux mais l\u00e9sion de l'aire visuelle : troubles de la vision.",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "integration",
+"r": "Que veut dire \u00ab int\u00e9gration des messages nerveux \u00bb ?",
+"v": "Les centres nerveux traitent en m\u00eame temps plusieurs messages re\u00e7us.",
+"terme": "Int\u00e9gration",
+"ex": "Regarder un clip : l'aire visuelle et l'aire auditive travaillent ensemble.",
+"tags": [
+"cortex",
+"vocab"
+]
+},
+{
+"id": "oeil-voit",
+"r": "Est-ce l'\u0153il qui \u00ab voit \u00bb ?",
+"v": "Non : l'\u0153il capte la lumi\u00e8re et envoie un message ; c'est le cerveau (aire visuelle) qui fabrique l'image.",
+"court": "non",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "moelle-colonne",
+"r": "La moelle \u00e9pini\u00e8re, est-ce la colonne vert\u00e9brale ?",
+"v": "Non : la moelle \u00e9pini\u00e8re est un centre nerveux, prot\u00e9g\u00e9 \u00e0 l'int\u00e9rieur de la colonne vert\u00e9brale (les os du dos).",
+"court": "non",
+"tags": [
+"vocab"
+]
+}
+]
+}
