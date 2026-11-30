@@ -19,7 +19,9 @@
 }}
 *{box-sizing:border-box}
 html,body{margin:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
 .wrap{max-width:880px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
 header.hero{display:flex;gap:16px;align-items:center;margin-bottom:8px}
 .logo{flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
@@ -28,32 +30,58 @@ h1{font-size:1.65rem;line-height:1.2;margin:0;letter-spacing:-.01em}
 .tagline{margin:2px 0 0;color:var(--muted)}
 .intro{margin:22px 0 8px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .intro p{margin:0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chip{text-decoration:none;font-weight:650;font-size:.9rem;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper)}
+.chip.l6{color:var(--c6)} .chip.l4{color:var(--c4)}
 h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:30px 0 12px;font-weight:650}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.level{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c)}
+.level{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c);margin-bottom:16px;scroll-margin-top:12px}
 .level.l6{--c:var(--c6);--cs:var(--c6-soft)} .level.l4{--c:var(--c4);--cs:var(--c4-soft)}
-.level h3{margin:0 0 4px;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.level h3{margin:0 0 2px;font-size:1.2rem;display:flex;align-items:center;gap:10px}
 .badge{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--cs);color:var(--c);letter-spacing:.02em}
-.level .sub{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.level .sub{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+details.mat{border-top:1px solid var(--line)}
+details.mat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 2px}
+details.mat summary::-webkit-details-marker{display:none}
+details.mat summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 4px}
+details.mat[open] summary::before{transform:rotate(45deg)}
+.mat-n{font-weight:650;flex:1;min-width:0}
+details.is-empty .mat-n{color:var(--muted);font-weight:500}
+.cnt{font-size:.78rem;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--cs);color:var(--c)}
+.cnt.vide{background:transparent;color:var(--muted);font-weight:500}
+.mat-b{padding:0 0 14px 22px}
+.empty{margin:0;color:var(--muted);font-size:.9rem}
+.lecon h4{margin:2px 0 0;font-size:1.02rem}
+.lecon .meta{margin:0 0 8px;color:var(--muted);font-size:.88rem}
+.lecon+.lecon{margin-top:16px}
+.ed+.ed{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.ed-h{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.ed-tag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--c)}
+.ed-d{font-size:.85rem;color:var(--muted)}
 .quiz{display:flex;flex-direction:column;gap:10px}
 a.item{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;transition:border-color .15s,background .15s}
 a.item:hover{border-color:var(--c);background:var(--cs)}
-a.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--cs);color:var(--c);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--cs);color:var(--c);display:grid;place-items:center}
 .txt{min-width:0;flex:1}
 .txt strong{display:block;font-size:.98rem}
 .txt span{display:block;color:var(--muted);font-size:.86rem}
 .go{flex:none;color:var(--c);font-weight:650;font-size:.9rem;white-space:nowrap}
+.note{margin:-2px 2px 0;font-size:.85rem;color:var(--muted)}
+.note a{color:var(--c)}
+.sup{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.88rem}
+.sup-t{display:block;font-weight:650;margin-bottom:4px}
+.sup ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.sup a{display:inline-flex;gap:6px;align-items:center;color:var(--c);text-decoration:none}
+.sup a:hover span{text-decoration:underline}
+.sup-n{display:block;margin-top:6px;color:var(--muted);font-size:.8rem}
 .steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s;padding:0;margin:0;list-style:none}
 .steps li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative;box-shadow:var(--shadow)}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.9rem}
 .steps strong{display:block;margin-bottom:2px}
 .steps span{color:var(--muted);font-size:.9rem}
-.note{margin:2px 2px 0;font-size:.85rem;color:var(--muted)}
-.note a{color:var(--c)}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-@media (max-width:420px){h1{font-size:1.4rem}.go{display:none}}
-@media (prefers-reduced-motion:reduce){a.item{transition:none}}
+@media (max-width:420px){h1{font-size:1.4rem}.go{display:none}.mat-b{padding-left:4px}}
+@media (prefers-reduced-motion:reduce){a.item,details.mat summary::before{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -62,52 +90,24 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
     <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg></div>
     <div>
       <h1>Espace de r&#xE9;vision</h1>
-      <p class="tagline">Quiz courts pour v&#xE9;rifier ce qui est acquis, le&#xE7;on par le&#xE7;on.</p>
+      <p class="tagline">Quiz et contr&#xF4;les courts pour v&#xE9;rifier ce qui est acquis, le&#xE7;on par le&#xE7;on.</p>
     </div>
   </header>
 
-  <div class="intro"><p>Choisis le quiz indiqu&#xE9; par tes parents. Fais-le seul, sans cahier, puis attends le message <strong>&#xAB;&nbsp;Bilan envoy&eacute;&nbsp;&#xBB;</strong> &agrave; la fin&nbsp;: c&rsquo;est lui qui permet de suivre tes progr&egrave;s.</p></div>
+  <div class="intro"><p>Choisis ton niveau, puis la mati&#xE8;re et la s&#xE9;ance indiqu&#xE9;es par tes parents. Fais-la seul, sans cahier. &#xC0; la fin d&#x2019;un quiz, attends le message <strong>&#xAB; Bilan envoy&#xE9; &#xBB;</strong> : c&#x2019;est lui qui permet de suivre tes progr&#xE8;s.</p>
+  <nav class="nav" aria-label="Niveaux"><a href="#6e" class="chip l6">Sixi&#xE8;me</a><a href="#4e" class="chip l4">Quatri&#xE8;me</a></nav></div>
 
-  <h2>Quiz disponibles</h2>
-  <div class="grid">
-    <section class="level l6" aria-labelledby="n6">
-      <h3 id="n6"><span class="badge">6e</span> Sixi&egrave;me</h3>
-      <p class="sub">Coll&egrave;ge, cycle 3</p>
-      <div class="quiz">
-        <a class="item" href="omar-maths-a8-e1.html">
-          <span class="ico" aria-hidden="true">Ma</span>
-          <span class="txt"><strong>Ordres de grandeur</strong><span>Math&eacute;matiques &middot; environ 30&nbsp;min &middot; lecture &agrave; voix haute</span></span>
-          <span class="go">Commencer &rarr;</span>
-        </a>
-      </div>
-    </section>
-    <section class="level l4" aria-labelledby="n4">
-      <h3 id="n4"><span class="badge">4e</span> Quatri&egrave;me</h3>
-      <p class="sub">Coll&egrave;ge, cycle 4</p>
-      <div class="quiz">
-        <a class="item" href="ali-svt-ch3-e1-qcm.html">
-          <span class="ico" aria-hidden="true">SVT</span>
-          <span class="txt"><strong>Syst&egrave;me nerveux et commande du mouvement</strong><span>SVT &middot; QCM de vocabulaire &middot; environ 5&nbsp;min</span></span>
-          <span class="go">Commencer &rarr;</span>
-        </a>
-        <a class="item" href="ali-svt-ch3-e1-sujet.html">
-          <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
-          <span class="txt"><strong>Contr&ocirc;le &eacute;crit &middot; Syst&egrave;me nerveux</strong><span>SVT &middot; sur papier, /20 &middot; 30&nbsp;min &middot; &agrave; faire apr&egrave;s le QCM</span></span>
-          <span class="go">Imprimer &rarr;</span>
-        </a>
-        <p class="note">Version PDF&nbsp;: <a href="ali-svt-ch3-e1-sujet.pdf">t&eacute;l&eacute;charger le sujet</a>. Une fois fini, photographie chaque page et envoie les photos &agrave; tes parents.</p>
-      </div>
-    </section>
-  </div>
+  <h2>S&#xE9;ances par niveau et par mati&#xE8;re</h2>
+  <section class="level l6" id="6e" aria-labelledby="t6e"><h3 id="t6e"><span class="badge">6e</span> Sixi&#xE8;me</h3><p class="sub">Coll&#xE8;ge, cycle 3</p><details class="mat" id="6e-mathematiques" open><summary><span class="mat-n">Math&#xE9;matiques</span><span class="cnt">1 activit&#xE9;</span></summary><div class="mat-b"><div class="lecon"><h4>A8 &#xB7; Ordres de grandeur</h4><p class="meta">Nombres d&#xE9;cimaux</p><div class="ed"><div class="ed-h"><span class="ed-tag">&#xC9;dition 1</span><span class="ed-d">28 novembre 2026</span></div><div class="quiz"><a class="item" href="6e/mathematiques/a8-e1-quiz.html"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="txt"><strong>Quiz interactif</strong><span>environ 30 min &#xB7; lecture &#xE0; voix haute</span></span><span class="go">Commencer &rarr;</span></a></div><div class="sup"><span class="sup-t">Support de cours utilis&#xE9;</span><ul><li><a href="https://docs.google.com/document/d/1g6IYmzWVcIpzoW4ZZ4-gAMbaGTSzs2fkvfKDz781F1s/edit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Activit&#xE9; du professeur (A8)</span></a></li><li><a href="https://docs.google.com/document/d/1ip48MZ5-qD7ifOtn97ZKvwjvG48fFJSDB2q7tYCSkXw/edit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Exercices du professeur (A8)</span></a></li></ul><span class="sup-n">Acc&#xE8;s priv&#xE9; : connexion au compte Google de la famille demand&#xE9;e.</span></div></div></div></div></details><details class="mat is-empty" id="6e-francais"><summary><span class="mat-n">Fran&#xE7;ais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-anglais"><summary><span class="mat-n">Anglais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-arabe"><summary><span class="mat-n">Arabe</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-histoire-geo"><summary><span class="mat-n">Histoire-g&#xE9;ographie et EMC</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-sciences-technologie"><summary><span class="mat-n">Sciences et technologie</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-arts-plastiques"><summary><span class="mat-n">Arts plastiques</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-musique"><summary><span class="mat-n">&#xC9;ducation musicale</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details></section><section class="level l4" id="4e" aria-labelledby="t4e"><h3 id="t4e"><span class="badge">4e</span> Quatri&#xE8;me</h3><p class="sub">Coll&#xE8;ge, cycle 4</p><details class="mat" id="4e-svt" open><summary><span class="mat-n">SVT</span><span class="cnt">2 activit&#xE9;s</span></summary><div class="mat-b"><div class="lecon"><h4>Ch. 3 &#xB7; Syst&#xE8;me nerveux et commande du mouvement</h4><p class="meta">Activit&#xE9;s 1 et 2</p><div class="ed"><div class="ed-h"><span class="ed-tag">&#xC9;dition 1</span><span class="ed-d">29 novembre 2026</span></div><div class="quiz"><a class="item" href="4e/svt/ch3-e1-qcm.html"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="txt"><strong>QCM de vocabulaire</strong><span>8 questions &#xB7; environ 5 min &#xB7; &#xE0; faire en premier</span></span><span class="go">Commencer &rarr;</span></a><a class="item" href="4e/svt/ch3-e1-sujet.html"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span><span class="txt"><strong>Contr&#xF4;le &#xE9;crit /20</strong><span>sur papier &#xB7; 30 min &#xB7; photographier la copie</span></span><span class="go">Imprimer &rarr;</span></a><p class="note">Version PDF : <a href="4e/svt/ch3-e1-sujet.pdf">t&#xE9;l&#xE9;charger le sujet</a>.</p></div><div class="sup"><span class="sup-t">Support de cours utilis&#xE9;</span><ul><li><a href="https://drive.google.com/drive/folders/1cTaNrmzOWzxnUZTt8-WybuUDo2x_imOX" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Photos de la le&#xE7;on</span></a></li></ul><span class="sup-n">Acc&#xE8;s priv&#xE9; : connexion au compte Google de la famille demand&#xE9;e.</span></div></div></div></div></details><details class="mat is-empty" id="4e-francais"><summary><span class="mat-n">Fran&#xE7;ais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-mathematiques"><summary><span class="mat-n">Math&#xE9;matiques</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-anglais"><summary><span class="mat-n">Anglais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-arabe"><summary><span class="mat-n">Arabe</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-histoire-geo"><summary><span class="mat-n">Histoire-g&#xE9;ographie et EMC</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-physique-chimie"><summary><span class="mat-n">Physique-chimie</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-technologie"><summary><span class="mat-n">Technologie</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-arts-plastiques"><summary><span class="mat-n">Arts plastiques</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-musique"><summary><span class="mat-n">&#xC9;ducation musicale</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details></section>
 
-  <h2>Comment &ccedil;a marche</h2>
+  <h2>Comment &#xE7;a marche</h2>
   <ol class="steps">
-    <li><strong>Ouvre le quiz</strong><span>Depuis le lien re&ccedil;u sur WhatsApp ou depuis cette page.</span></li>
-    <li><strong>R&eacute;ponds seul</strong><span>Sans cahier. Les corrections s&rsquo;affichent apr&egrave;s chaque question.</span></li>
-    <li><strong>Attends le bilan</strong><span>&laquo;&nbsp;Bilan envoy&eacute;&nbsp;&raquo; s&rsquo;affiche. Sinon, copie le bilan et envoie-le sur WhatsApp.</span></li>
+    <li><strong>Ouvre la s&#xE9;ance</strong><span>Depuis le lien re&#xE7;u sur WhatsApp ou depuis cette page.</span></li>
+    <li><strong>Travaille seul</strong><span>Sans cahier. Pour un contr&#xF4;le &#xE9;crit, imprime le sujet et chronom&#xE8;tre-toi.</span></li>
+    <li><strong>Transmets le r&#xE9;sultat</strong><span>Quiz : attends &#xAB; Bilan envoy&#xE9; &#xBB;. Contr&#xF4;le &#xE9;crit : photographie ta copie et envoie les photos &#xE0; tes parents.</span></li>
   </ol>
 
-  <footer>Les r&eacute;sultats ne sont jamais affich&eacute;s sur ce site&nbsp;: ils sont transmis aux parents uniquement.</footer>
+  <footer>Les r&#xE9;sultats ne sont jamais affich&#xE9;s sur ce site : ils sont transmis aux parents uniquement. Les supports de cours restent dans un espace priv&#xE9;.</footer>
 </div>
 </body>
 </html>

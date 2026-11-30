@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulaire syst&#xE8;me nerveux</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2433;--muted:#5b6578;--line:#dde3ec;--accent:#2f6fde;--ok:#1f8a4c;--ok-soft:#e5f5eb;--ko:#c0392b;--ko-soft:#fbeaea}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0 4px}
+.lead{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.count{font-size:14px;color:var(--muted)}
+.bar{height:6px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.q{font-weight:600;margin:4px 0 12px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;margin:8px 0;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);color:#11502c}
+.fb.ko{display:block;background:var(--ko-soft);color:#7a1f16}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer;margin-top:12px}
+.score{font-size:30px;font-weight:700;border-radius:12px;padding:10px 14px;display:inline-block;color:#fff}
+ul.rev{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>&#x1F9E0; &#xC9;chauffement &#xB7; vocabulaire</h1>
+  <p class="lead">8 questions sur la le&#xE7;on &#xAB; Syst&#xE8;me nerveux et commande du mouvement &#xBB;. <strong>Une seule r&#xE9;ponse par question</strong>, sans cahier. Ensuite, passe au contr&#xF4;le sur papier.</p>
+  <div class="card" id="quiz">
+    <div class="count" id="count"></div>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="q" id="q"></div>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="btn" id="next" style="display:none">Question suivante &#x2192;</button>
+  </div>
+  <div class="card" id="end" style="display:none">
+    <div class="score" id="score"></div>
+    <p id="msg"></p>
+    <div id="revbox"></div>
+    <div id="envoi"></div>
+    <button class="btn" id="again">&#x21BA; Recommencer</button>
+  </div>
+</main>
+<script src="../../bilan.js"></script>
+<script>
+(function(){
+"use strict";
+const Q=[
+ {q:'Une information de l\'environnement (lumi\u00e8re, son\u2026) qui agit sur l\'organisme s\'appelle\u2026',o:['un stimulus','un message nerveux','une aire c\u00e9r\u00e9brale','un organe effecteur'],a:0,e:'C\'est un stimulus. Il est re\u00e7u par un organe r\u00e9cepteur sensoriel.'},
+ {q:'L\'organe qui re\u00e7oit le stimulus et le convertit en message nerveux est\u2026',o:['l\'organe r\u00e9cepteur sensoriel','l\'organe effecteur moteur','la moelle \u00e9pini\u00e8re','le cortex c\u00e9r\u00e9bral'],a:0,e:'L\'organe r\u00e9cepteur sensoriel (\u0153il, oreille\u2026) convertit le stimulus en message nerveux sensitif.'},
+ {q:'Les centres nerveux sont\u2026',o:['le cerveau et la moelle \u00e9pini\u00e8re','les nerfs et les muscles','les yeux et les oreilles','le cerveau et les nerfs'],a:0,e:'Les centres nerveux sont le cerveau et la moelle \u00e9pini\u00e8re. Les nerfs transportent les messages.'},
+ {q:'Le message nerveux sensitif va\u2026',o:['de l\'organe r\u00e9cepteur sensoriel vers les centres nerveux','des centres nerveux vers les muscles','du muscle vers l\'\u0153il','de la moelle \u00e9pini\u00e8re vers l\'\u0153il'],a:0,e:'Sensitif = ce qui fait sentir : il part de l\'organe des sens et va vers les centres nerveux.'},
+ {q:'L\'organe qui r\u00e9alise le mouvement s\'appelle\u2026',o:['l\'organe effecteur moteur','l\'organe r\u00e9cepteur sensoriel','le centre nerveux','le stimulus'],a:0,e:'L\'organe effecteur moteur (un muscle) r\u00e9alise le mouvement quand il re\u00e7oit un message nerveux moteur.'},
+ {q:'Dans le cerveau, les messages nerveux sensitifs arrivent au niveau\u2026',o:['du cortex c\u00e9r\u00e9bral','de la moelle \u00e9pini\u00e8re','du nerf moteur','du muscle'],a:0,e:'Ils arrivent au cortex c\u00e9r\u00e9bral.'},
+ {q:'Le cortex c\u00e9r\u00e9bral est divis\u00e9 en\u2026',o:['aires c\u00e9r\u00e9brales, chacune recevant un type d\'information','deux moiti\u00e9s qui re\u00e7oivent les m\u00eames informations','nerfs sensitifs et nerfs moteurs','organes r\u00e9cepteurs sensoriels'],a:0,e:'Le cortex est divis\u00e9 en aires c\u00e9r\u00e9brales ; chaque aire re\u00e7oit un type d\'information (visuelle, auditive\u2026).'},
+ {q:'\u00ab Int\u00e9gration des messages nerveux \u00bb signifie que\u2026',o:['les centres nerveux traitent simultan\u00e9ment les messages re\u00e7us','l\'\u0153il convertit la lumi\u00e8re en message','le message circule le long d\'un nerf','le muscle se contracte'],a:0,e:'L\'int\u00e9gration, c\'est le traitement simultan\u00e9 des messages re\u00e7us par les centres nerveux.'}
+];
+const $=id=>document.getElementById(id);
+let order,i,score,missed,missedQ;
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+function start(){order=shuffle(Q.map((_,k)=>k));i=0;score=0;missed=[];missedQ=[];$('end').style.display='none';$('quiz').style.display='block';show();}
+function show(){
+  const q=Q[order[i]];
+  $('count').textContent='Question '+(i+1)+' / '+Q.length;
+  $('bar').style.width=(100*i/Q.length)+'%';
+  $('q').innerHTML=q.q; $('fb').className='fb'; $('next').style.display='none';
+  const box=$('opts'); box.innerHTML='';
+  shuffle(q.o.map((_,k)=>k)).forEach(k=>{
+    const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=q.o[k]; b.dataset.k=k;
+    b.onclick=()=>{
+      box.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(+x.dataset.k===q.a) x.classList.add('right');});
+      if(k===q.a){score++; $('fb').className='fb ok'; $('fb').innerHTML='\u2705 Juste. '+q.e;}
+      else{b.classList.add('wrong'); missed.push(q.e); missedQ.push(q.q); $('fb').className='fb ko'; $('fb').innerHTML='\u274c Non. '+q.e;}
+      $('next').textContent = i<Q.length-1 ? 'Question suivante \u2192' : 'Voir mon score';
+      $('next').style.display='inline-block';
+    };
+    box.append(b);
+  });
+}
+$('next').onclick=()=>{ i++; if(i<Q.length) show(); else end(); };
+function end(){
+  $('quiz').style.display='none'; $('end').style.display='block';
+  const colors=['#c0392b','#e67e22','#f1c40f','#7cb342','#1f8a4c'];
+  const lvl = score===8?4: score>=6?3: score>=4?2: score>=2?1:0;
+  $('score').textContent=score+' / 8'; $('score').style.background=colors[lvl]; if(lvl===2) $('score').style.color='#1d2433';
+  $('msg').innerHTML = score>=7 ? 'Vocabulaire en place. Tu peux faire le contr\u00f4le sur papier.' : 'Relis les d\u00e9finitions ci-dessous dans ton cahier, puis fais le contr\u00f4le sur papier.';
+  $('revbox').innerHTML = missed.length ? '<strong>\u00c0 revoir :</strong><ul class="rev">'+missed.map(m=>'<li>'+m+'</li>').join('')+'</ul>' : '';
+  const env=document.getElementById('envoi'); env.innerHTML='';
+  if(window.envoyerBilan){
+    const texte='SVT \u00b7 Ch. 3 Syst\u00e8me nerveux \u00b7 \u00e9dition 1 \u00b7 QCM vocabulaire : '+score+'/8. '+(missedQ.length?'Questions rat\u00e9es : '+missedQ.join(' | '):'Aucune erreur.');
+    window.envoyerBilan({controle:'ali-svt-ch3-e1',piece:'qcm',score:score,total:8,a_revoir:missedQ,texte:texte},env);
+  }
+}
+$('again').onclick=start;
+start();
+})();
+</script>
+</body>
+</html>
