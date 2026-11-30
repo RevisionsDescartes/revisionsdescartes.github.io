@@ -5,109 +5,283 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3048d8">
 <title>Espace de r&#xE9;vision</title>
 <style>
 :root{
-  --bg:#f4f6f9; --paper:#ffffff; --ink:#152033; --muted:#5b6679; --line:#dfe4ec;
-  --accent:#2453c9; --accent-soft:#e8eefc; --c6:#0f7f74; --c6-soft:#e2f3f1; --c4:#5a46c8; --c4-soft:#ece9fb;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06);
+  --bg:#f3f5fb; --paper:#fff; --ink:#111a2e; --ink2:#3a4560; --muted:#67728a; --line:#e3e7f0; --line2:#eef1f7;
+  --brand:#3048d8; --brand2:#7b4ff2; --brand-soft:#eceffd;
+  --l6:#0e9384; --l4:#6d4ae0;
+  --r:16px; --shadow:0 1px 2px rgba(17,26,46,.04),0 8px 24px -12px rgba(17,26,46,.18);
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0f141c; --paper:#171e29; --ink:#e8edf4; --muted:#9ba7b9; --line:#283243;
-  --accent:#86a6ff; --accent-soft:#1d2942; --c6:#45c6b6; --c6-soft:#14302d; --c4:#a596ff; --c4-soft:#251f45;
-  --shadow:none;
+  --bg:#0b1020; --paper:#141a2c; --ink:#eef2fa; --ink2:#c4cbe0; --muted:#8d97b0; --line:#252d45; --line2:#1b2238;
+  --brand:#7d8cff; --brand2:#a98bff; --brand-soft:#1e2647; --l6:#3fd0bf; --l4:#a993ff; --shadow:none;
 }}
 *{box-sizing:border-box}
 html,body{margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
 a{color:inherit}
-.wrap{max-width:880px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
-header.hero{display:flex;gap:16px;align-items:center;margin-bottom:8px}
-.logo{flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
-.logo svg{width:28px;height:28px}
-h1{font-size:1.65rem;line-height:1.2;margin:0;letter-spacing:-.01em}
-.tagline{margin:2px 0 0;color:var(--muted)}
-.intro{margin:22px 0 8px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.intro p{margin:0}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
-.chip{text-decoration:none;font-weight:650;font-size:.9rem;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper)}
-.chip.l6{color:var(--c6)} .chip.l4{color:var(--c4)}
-h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:30px 0 12px;font-weight:650}
-.level{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--c);margin-bottom:16px;scroll-margin-top:12px}
-.level.l6{--c:var(--c6);--cs:var(--c6-soft)} .level.l4{--c:var(--c4);--cs:var(--c4-soft)}
-.level h3{margin:0 0 2px;font-size:1.2rem;display:flex;align-items:center;gap:10px}
-.badge{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--cs);color:var(--c);letter-spacing:.02em}
-.level .sub{margin:0 0 12px;color:var(--muted);font-size:.93rem}
-details.mat{border-top:1px solid var(--line)}
-details.mat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 2px}
-details.mat summary::-webkit-details-marker{display:none}
-details.mat summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 4px}
-details.mat[open] summary::before{transform:rotate(45deg)}
-.mat-n{font-weight:650;flex:1;min-width:0}
-details.is-empty .mat-n{color:var(--muted);font-weight:500}
-.cnt{font-size:.78rem;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--cs);color:var(--c)}
-.cnt.vide{background:transparent;color:var(--muted);font-weight:500}
-.mat-b{padding:0 0 14px 22px}
-.empty{margin:0;color:var(--muted);font-size:.9rem}
-.lecon h4{margin:2px 0 0;font-size:1.02rem}
-.lecon .meta{margin:0 0 8px;color:var(--muted);font-size:.88rem}
-.lecon+.lecon{margin-top:16px}
-.ed+.ed{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
-.ed-h{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
-.ed-tag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--c)}
-.ed-d{font-size:.85rem;color:var(--muted)}
-.quiz{display:flex;flex-direction:column;gap:10px}
-a.item{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;transition:border-color .15s,background .15s}
-a.item:hover{border-color:var(--c);background:var(--cs)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--cs);color:var(--c);display:grid;place-items:center}
-.txt{min-width:0;flex:1}
-.txt strong{display:block;font-size:.98rem}
-.txt span{display:block;color:var(--muted);font-size:.86rem}
-.go{flex:none;color:var(--c);font-weight:650;font-size:.9rem;white-space:nowrap}
-.note{margin:-2px 2px 0;font-size:.85rem;color:var(--muted)}
-.note a{color:var(--c)}
-.sup{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.88rem}
-.sup-t{display:block;font-weight:650;margin-bottom:4px}
-.sup ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
-.sup a{display:inline-flex;gap:6px;align-items:center;color:var(--c);text-decoration:none}
-.sup a:hover span{text-decoration:underline}
-.sup-n{display:block;margin-top:6px;color:var(--muted);font-size:.8rem}
-.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s;padding:0;margin:0;list-style:none}
-.steps li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative;box-shadow:var(--shadow)}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.9rem}
-.steps strong{display:block;margin-bottom:2px}
-.steps span{color:var(--muted);font-size:.9rem}
-footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-@media (max-width:420px){h1{font-size:1.4rem}.go{display:none}.mat-b{padding-left:4px}}
-@media (prefers-reduced-motion:reduce){a.item,details.mat summary::before{transition:none}html{scroll-behavior:auto}}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.in{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.logo svg{width:26px;height:26px}
+.brand h1{margin:0;font-size:1.35rem;letter-spacing:-.01em;line-height:1.2}
+.brand p{margin:0;opacity:.85;font-size:.9rem}
+.search{margin-top:18px;position:relative}
+.search input{width:100%;border:0;border-radius:14px;padding:14px 44px 14px 46px;font-size:1rem;background:#fff;color:#111a2e;box-shadow:0 10px 30px -10px rgba(10,20,60,.45)}
+.search input::placeholder{color:#7a849b}
+.search input:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:2px}
+.search .si{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#7a849b;width:20px;height:20px}
+.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#eef1f7;color:#3a4560;width:30px;height:30px;border-radius:50%;cursor:pointer;display:none}
+.search.has .clear{display:block}
+main.in{margin-top:-44px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.seg{display:flex;gap:6px;background:var(--line2);padding:4px;border-radius:12px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:9px;font-weight:650;font-size:.92rem;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(17,26,46,.12)}
+.seg .dot{width:8px;height:8px;border-radius:50%}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 10px}
+.sec-h h2{margin:0;font-size:1.05rem}
+.sec-h .aside{font-size:.85rem;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--brand);font-weight:600;cursor:pointer;padding:4px;font-size:.88rem}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.subj{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 12px;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.subj .tile{grid-row:1/3}
+.subj:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:var(--shadow)}
+.subj[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--paper))}
+.subj.empty{opacity:.6}.subj.empty .tile{box-shadow:none}
+.subj .nm{font-weight:650;font-size:.95rem;line-height:1.25}
+.subj .ct{font-size:.78rem;color:var(--muted)}
+.subj .nm{align-self:end}.subj .ct{align-self:start}
+.tile{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none;box-shadow:0 6px 14px -8px var(--c)}
+.tile svg{width:24px;height:24px}
+.tile.sm{width:36px;height:36px;border-radius:10px}.tile.sm svg{width:20px;height:20px}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.card-h{display:flex;gap:12px;align-items:flex-start;padding:14px 16px 10px}
+.card-h .t{min-width:0;flex:1}
+.card-h h3{margin:0;font-size:1.02rem;line-height:1.3}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.pill{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;background:var(--lc)}
+.ed{padding:4px 16px 14px}
+.ed+.ed{border-top:1px dashed var(--line);padding-top:12px}
+.ed-h{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.ed-h b{color:var(--ink2);font-weight:650}
+.new{font-size:.7rem;font-weight:700;color:#fff;background:#e2513b;padding:1px 7px;border-radius:999px}
+.acts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+a.act{display:flex;gap:10px;align-items:center;text-decoration:none;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);transition:border-color .12s,background .12s}
+a.act:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--paper))}
+a.act .ai{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);flex:none}
+a.act .ai svg{width:19px;height:19px}
+a.act .at{min-width:0;flex:1}
+a.act strong{display:block;font-size:.93rem}
+a.act span.d{display:block;font-size:.8rem;color:var(--muted)}
+a.act .go{color:var(--c);flex:none}
+.extra{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.84rem}
+.extra a{display:inline-flex;gap:6px;align-items:center;color:var(--brand);text-decoration:none;font-weight:550}
+.extra a:hover{text-decoration:underline}
+.extra svg{width:15px;height:15px}
+.priv{font-size:.76rem;color:var(--muted)}
+.none{text-align:center;padding:30px 16px;color:var(--muted)}
+.none strong{display:block;color:var(--ink);margin-bottom:4px}
+details.how{margin-top:22px}
+details.how summary{cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;gap:8px}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:"+";margin-left:auto;font-size:1.2rem;color:var(--muted)}
+details.how[open] summary::after{content:"\2212"}
+.steps{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{padding-left:40px;position:relative;font-size:.92rem;color:var(--ink2)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.steps b{color:var(--ink)}
+footer{margin:26px 0 40px;font-size:.82rem;color:var(--muted);text-align:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (min-width:760px){.hero{padding:30px 0 70px}.brand h1{font-size:1.6rem}}
+@media (max-width:520px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.subj{column-gap:9px;padding:9px 10px}.subj .tile{width:34px;height:34px;border-radius:10px}.subj .tile svg{width:19px;height:19px}.subj .nm{font-size:.86rem}.subj .ct{font-size:.74rem}.lvl-long{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg></div>
-    <div>
-      <h1>Espace de r&#xE9;vision</h1>
-      <p class="tagline">Quiz et contr&#xF4;les courts pour v&#xE9;rifier ce qui est acquis, le&#xE7;on par le&#xE7;on.</p>
+<header class="hero">
+  <div class="in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8v6"/></svg></div>
+      <div><h1>Espace de r&#xE9;vision</h1><p>Quiz et contr&#xF4;les, le&#xE7;on par le&#xE7;on</p></div>
     </div>
-  </header>
+    <div class="search" id="searchBox">
+      <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="vh" for="q">Rechercher une le&#xE7;on</label>
+      <input id="q" type="search" placeholder="Rechercher une le&#xE7;on, un chapitre, un mot&#x2026;" autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="clear" type="button" aria-label="Effacer la recherche">&times;</button>
+    </div>
+  </div>
+</header>
 
-  <div class="intro"><p>Choisis ton niveau, puis la mati&#xE8;re et la s&#xE9;ance indiqu&#xE9;es par tes parents. Fais-la seul, sans cahier. &#xC0; la fin d&#x2019;un quiz, attends le message <strong>&#xAB; Bilan envoy&#xE9; &#xBB;</strong> : c&#x2019;est lui qui permet de suivre tes progr&#xE8;s.</p>
-  <nav class="nav" aria-label="Niveaux"><a href="#6e" class="chip l6">Sixi&#xE8;me</a><a href="#4e" class="chip l4">Quatri&#xE8;me</a></nav></div>
+<main class="in">
+  <div class="panel">
+    <div class="seg" role="group" aria-label="Niveau" id="levels"></div>
+  </div>
 
-  <h2>S&#xE9;ances par niveau et par mati&#xE8;re</h2>
-  <section class="level l6" id="6e" aria-labelledby="t6e"><h3 id="t6e"><span class="badge">6e</span> Sixi&#xE8;me</h3><p class="sub">Coll&#xE8;ge, cycle 3</p><details class="mat" id="6e-mathematiques" open><summary><span class="mat-n">Math&#xE9;matiques</span><span class="cnt">1 activit&#xE9;</span></summary><div class="mat-b"><div class="lecon"><h4>A8 &#xB7; Ordres de grandeur</h4><p class="meta">Nombres d&#xE9;cimaux</p><div class="ed"><div class="ed-h"><span class="ed-tag">&#xC9;dition 1</span><span class="ed-d">28 novembre 2026</span></div><div class="quiz"><a class="item" href="6e/mathematiques/a8-e1-quiz.html"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="txt"><strong>Quiz interactif</strong><span>environ 30 min &#xB7; lecture &#xE0; voix haute</span></span><span class="go">Commencer &rarr;</span></a></div><div class="sup"><span class="sup-t">Support de cours utilis&#xE9;</span><ul><li><a href="https://docs.google.com/document/d/1g6IYmzWVcIpzoW4ZZ4-gAMbaGTSzs2fkvfKDz781F1s/edit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Activit&#xE9; du professeur (A8)</span></a></li><li><a href="https://docs.google.com/document/d/1ip48MZ5-qD7ifOtn97ZKvwjvG48fFJSDB2q7tYCSkXw/edit" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Exercices du professeur (A8)</span></a></li></ul><span class="sup-n">Acc&#xE8;s priv&#xE9; : connexion au compte Google de la famille demand&#xE9;e.</span></div></div></div></div></details><details class="mat is-empty" id="6e-francais"><summary><span class="mat-n">Fran&#xE7;ais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-anglais"><summary><span class="mat-n">Anglais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-arabe"><summary><span class="mat-n">Arabe</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-histoire-geo"><summary><span class="mat-n">Histoire-g&#xE9;ographie et EMC</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-sciences-technologie"><summary><span class="mat-n">Sciences et technologie</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-arts-plastiques"><summary><span class="mat-n">Arts plastiques</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="6e-musique"><summary><span class="mat-n">&#xC9;ducation musicale</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details></section><section class="level l4" id="4e" aria-labelledby="t4e"><h3 id="t4e"><span class="badge">4e</span> Quatri&#xE8;me</h3><p class="sub">Coll&#xE8;ge, cycle 4</p><details class="mat" id="4e-svt" open><summary><span class="mat-n">SVT</span><span class="cnt">2 activit&#xE9;s</span></summary><div class="mat-b"><div class="lecon"><h4>Ch. 3 &#xB7; Syst&#xE8;me nerveux et commande du mouvement</h4><p class="meta">Activit&#xE9;s 1 et 2</p><div class="ed"><div class="ed-h"><span class="ed-tag">&#xC9;dition 1</span><span class="ed-d">29 novembre 2026</span></div><div class="quiz"><a class="item" href="4e/svt/ch3-e1-qcm.html"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="txt"><strong>QCM de vocabulaire</strong><span>8 questions &#xB7; environ 5 min &#xB7; &#xE0; faire en premier</span></span><span class="go">Commencer &rarr;</span></a><a class="item" href="4e/svt/ch3-e1-sujet.html"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span><span class="txt"><strong>Contr&#xF4;le &#xE9;crit /20</strong><span>sur papier &#xB7; 30 min &#xB7; photographier la copie</span></span><span class="go">Imprimer &rarr;</span></a><p class="note">Version PDF : <a href="4e/svt/ch3-e1-sujet.pdf">t&#xE9;l&#xE9;charger le sujet</a>.</p></div><div class="sup"><span class="sup-t">Support de cours utilis&#xE9;</span><ul><li><a href="https://drive.google.com/drive/folders/1cTaNrmzOWzxnUZTt8-WybuUDo2x_imOX" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Photos de la le&#xE7;on</span></a></li></ul><span class="sup-n">Acc&#xE8;s priv&#xE9; : connexion au compte Google de la famille demand&#xE9;e.</span></div></div></div></div></details><details class="mat is-empty" id="4e-francais"><summary><span class="mat-n">Fran&#xE7;ais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-mathematiques"><summary><span class="mat-n">Math&#xE9;matiques</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-anglais"><summary><span class="mat-n">Anglais</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-arabe"><summary><span class="mat-n">Arabe</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-histoire-geo"><summary><span class="mat-n">Histoire-g&#xE9;ographie et EMC</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-physique-chimie"><summary><span class="mat-n">Physique-chimie</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-technologie"><summary><span class="mat-n">Technologie</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-arts-plastiques"><summary><span class="mat-n">Arts plastiques</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details><details class="mat is-empty" id="4e-musique"><summary><span class="mat-n">&#xC9;ducation musicale</span><span class="cnt vide">bient&#xF4;t</span></summary><div class="mat-b"><p class="empty">Aucune s&#xE9;ance pour l&#x2019;instant.</p></div></details></section>
+  <div class="sec-h"><h2>Mati&#xE8;res</h2><button class="linkbtn" id="allSubj" type="button" hidden>Toutes les mati&#xE8;res</button></div>
+  <div class="subjects" id="subjects"></div>
 
-  <h2>Comment &#xE7;a marche</h2>
-  <ol class="steps">
-    <li><strong>Ouvre la s&#xE9;ance</strong><span>Depuis le lien re&#xE7;u sur WhatsApp ou depuis cette page.</span></li>
-    <li><strong>Travaille seul</strong><span>Sans cahier. Pour un contr&#xF4;le &#xE9;crit, imprime le sujet et chronom&#xE8;tre-toi.</span></li>
-    <li><strong>Transmets le r&#xE9;sultat</strong><span>Quiz : attends &#xAB; Bilan envoy&#xE9; &#xBB;. Contr&#xF4;le &#xE9;crit : photographie ta copie et envoie les photos &#xE0; tes parents.</span></li>
-  </ol>
+  <div class="sec-h"><h2 id="listTitle">S&#xE9;ances</h2><span class="aside" id="listCount"></span></div>
+  <div class="list" id="list" aria-live="polite"></div>
 
-  <footer>Les r&#xE9;sultats ne sont jamais affich&#xE9;s sur ce site : ils sont transmis aux parents uniquement. Les supports de cours restent dans un espace priv&#xE9;.</footer>
-</div>
+  <details class="how panel">
+    <summary>Comment &#xE7;a marche</summary>
+    <ol class="steps">
+      <li><b>Ouvre la s&#xE9;ance</b> depuis le lien re&#xE7;u sur WhatsApp ou depuis cette page.</li>
+      <li><b>Travaille seul</b>, sans cahier. Pour un contr&#xF4;le &#xE9;crit, imprime le sujet et chronom&#xE8;tre-toi.</li>
+      <li><b>Transmets le r&#xE9;sultat</b> : &#xE0; la fin d&#x2019;un quiz, attends &#xAB; Bilan envoy&#xE9; &#xBB;. Pour un contr&#xF4;le &#xE9;crit, photographie ta copie et envoie les photos &#xE0; tes parents.</li>
+    </ol>
+  </details>
+  <noscript><p class="panel">Active JavaScript pour afficher les s&#xE9;ances.</p></noscript>
+  <footer>Les r&#xE9;sultats ne sont jamais affich&#xE9;s sur ce site. Les supports de cours restent dans un espace priv&#xE9;.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CATALOGUE = {"niveaux":[{"code":"6e","titre":"Sixi\u00e8me","sous":"Coll\u00e8ge, cycle 3","classe":"l6","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques","lecons":[{"titre":"A8 \u00b7 Ordres de grandeur","meta":"Nombres d\u00e9cimaux","editions":[{"n":1,"pieces":[{"type":"quiz","href":"6e/mathematiques/a8-e1-quiz.html","titre":"Quiz interactif","detail":"environ 30 min \u00b7 lecture \u00e0 voix haute"}],"supports":[{"titre":"Activit\u00e9 du professeur (A8)","url":"https://docs.google.com/document/d/1g6IYmzWVcIpzoW4ZZ4-gAMbaGTSzs2fkvfKDz781F1s/edit"},{"titre":"Exercices du professeur (A8)","url":"https://docs.google.com/document/d/1ip48MZ5-qD7ifOtn97ZKvwjvG48fFJSDB2q7tYCSkXw/edit"}],"iso":"2026-11-28"}]}]},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC"},{"code":"sciences-technologie","nom":"Sciences et technologie"},{"code":"arts-plastiques","nom":"Arts plastiques"},{"code":"musique","nom":"\u00c9ducation musicale"}]},{"code":"4e","titre":"Quatri\u00e8me","sous":"Coll\u00e8ge, cycle 4","classe":"l4","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques"},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC"},{"code":"physique-chimie","nom":"Physique-chimie"},{"code":"svt","nom":"SVT","lecons":[{"titre":"Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement","meta":"Activit\u00e9s 1 et 2","editions":[{"n":1,"pieces":[{"type":"quiz","href":"4e/svt/ch3-e1-qcm.html","titre":"QCM de vocabulaire","detail":"8 questions \u00b7 environ 5 min \u00b7 \u00e0 faire en premier"},{"type":"papier","href":"4e/svt/ch3-e1-sujet.html","pdf":"4e/svt/ch3-e1-sujet.pdf","titre":"Contr\u00f4le \u00e9crit /20","detail":"sur papier \u00b7 30 min \u00b7 photographier la copie"}],"supports":[{"titre":"Photos de la le\u00e7on","url":"https://drive.google.com/drive/folders/1cTaNrmzOWzxnUZTt8-WybuUDo2x_imOX"}],"iso":"2026-11-29"}]}]},{"code":"technologie","nom":"Technologie"},{"code":"arts-plastiques","nom":"Arts plastiques"},{"code":"musique","nom":"\u00c9ducation musicale"}]}]};
+
+var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+var ICONS = {
+  francais:'<svg '+S+'><path d="M4 20c4-1 7-4 9-8l5-8"/><path d="M18 4c1 3 0 6-3 8"/><path d="M13 12c-2 0-4 1-5 3"/><path d="M4 20h9"/></svg>',
+  mathematiques:'<svg '+S+'><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 8.5h3M9 7v3"/><path d="M13.5 8.5h3"/><path d="M7.5 14.5l3 3M10.5 14.5l-3 3"/><path d="M13.5 15h3M13.5 17.5h3"/></svg>',
+  anglais:'<svg '+S+'><path d="M4 4.5h16v11.5H9l-5 4z"/><text x="12" y="12.6" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">EN</text></svg>',
+  arabe:'<svg '+S+'><path d="M4 4.5h16v11.5H9l-5 4z"/><text x="12" y="13.4" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">\u0639</text></svg>',
+  "histoire-geo":'<svg '+S+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+  "sciences-technologie":'<svg '+S+'><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+  "physique-chimie":'<svg '+S+'><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg>',
+  svt:'<svg '+S+'><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
+  technologie:'<svg '+S+'><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg>',
+  "arts-plastiques":'<svg '+S+'><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 1.6-2.1-.5-1.3.4-2.4 1.8-2.4H17a4 4 0 0 0 4-4c0-5.3-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>',
+  musique:'<svg '+S+'><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M9 9l11-2"/></svg>'
+};
+var COLORS = {francais:"#e2513b",mathematiques:"#2f6fe4","anglais":"#d6336c",arabe:"#0f9b6e","histoire-geo":"#b7791f","sciences-technologie":"#0e9384","physique-chimie":"#7048e8",svt:"#2f9e44",technologie:"#5c677d","arts-plastiques":"#e8590c",musique:"#c2255c"};
+var I = {
+  quiz:'<svg '+S+'><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>',
+  papier:'<svg '+S+'><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  go:'<svg width="18" height="18" '+S+'><path d="M9 6l6 6-6 6"/></svg>',
+  lock:'<svg '+S+'><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  pdf:'<svg '+S+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6M9.5 15.5L12 18l2.5-2.5"/></svg>'
+};
+var TYPE = {quiz:"Quiz", papier:"Contr\u00f4le \u00e9crit"};
+
+/* ---------- Donnees aplaties ---------- */
+var LEVELS = CATALOGUE.niveaux, LESSONS = [];
+LEVELS.forEach(function(n){ n.matieres.forEach(function(m){ (m.lecons||[]).forEach(function(l){
+  var last = l.editions.map(function(e){return e.iso;}).sort().pop();
+  var txt = [n.code, n.titre, m.nom, l.titre, l.meta||""].concat(l.editions.reduce(function(a,e){return a.concat(e.pieces.map(function(p){return p.titre+" "+(TYPE[p.type]||"");}));},[])).join(" ");
+  LESSONS.push({n:n, m:m, l:l, last:last, key:norm(txt)});
+});});});
+
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," "); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmt(iso){ try{ return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return iso; } }
+function isNew(iso){ return (Date.now() - new Date(iso+"T12:00:00").getTime()) < 7*864e5; }
+function count(n){ return n+" s\u00e9ance"+(n>1?"s":""); }
+
+/* ---------- Etat (dans l'adresse, pour partager un lien filtre) ---------- */
+var st = {n:"", m:"", q:""};
+function readHash(){
+  var h = location.hash.replace(/^#/,""), p = {};
+  h.split("&").forEach(function(kv){ var i=kv.indexOf("="); if(i>0) p[kv.slice(0,i)] = decodeURIComponent(kv.slice(i+1)); });
+  if(/^(6e|4e)$/.test(h)) p.n = h;
+  st.n = LEVELS.some(function(x){return x.code===p.n;}) ? p.n : "";
+  st.m = p.m || ""; st.q = p.q || "";
+}
+function writeHash(){
+  var parts=[]; if(st.n) parts.push("n="+st.n); if(st.m) parts.push("m="+encodeURIComponent(st.m)); if(st.q) parts.push("q="+encodeURIComponent(st.q));
+  history.replaceState(null,"",parts.length?"#"+parts.join("&"):location.pathname+location.search);
+}
+
+/* ---------- Rendu ---------- */
+var $ = function(id){ return document.getElementById(id); };
+function levelColor(code){ return code==="6e" ? "var(--l6)" : "var(--l4)"; }
+
+function renderLevels(){
+  var opts = [{code:"", titre:"Tous"}].concat(LEVELS);
+  $("levels").innerHTML = opts.map(function(o){
+    var dot = o.code ? '<span class="dot" style="background:'+levelColor(o.code)+'"></span>' : "";
+    return '<button type="button" data-n="'+o.code+'" aria-pressed="'+(st.n===o.code)+'">'+dot+(o.code ? esc(o.code)+'<span class="lvl-long"> \u00b7 '+esc(o.titre)+'</span>' : esc(o.titre))+'</button>';
+  }).join("");
+}
+
+function subjectsFor(){
+  var map = {}, order = [];
+  LEVELS.forEach(function(n){ if(st.n && n.code!==st.n) return; n.matieres.forEach(function(m){
+    if(!map[m.code]){ map[m.code] = {code:m.code, nom:m.nom, n:0}; order.push(m.code); }
+    (m.lecons||[]).forEach(function(l){ map[m.code].n += l.editions.length; });
+  });});
+  return order.map(function(c){return map[c];}).sort(function(a,b){ return (b.n>0)-(a.n>0); });
+}
+
+function renderSubjects(){
+  var list = subjectsFor();
+  if(st.m && !list.some(function(s){return s.code===st.m;})) st.m = "";
+  $("subjects").innerHTML = list.map(function(s){
+    return '<button type="button" class="subj'+(s.n?"":" empty")+'" data-m="'+esc(s.code)+'" aria-pressed="'+(st.m===s.code)+'" style="--c:'+(COLORS[s.code]||"#5c677d")+'">'+
+      '<span class="tile">'+(ICONS[s.code]||I.quiz)+'</span><span class="nm">'+esc(s.nom)+'</span><span class="ct">'+(s.n?count(s.n):"Bient\u00f4t")+'</span></button>';
+  }).join("");
+  $("allSubj").hidden = !st.m;
+}
+
+function renderList(){
+  var q = norm(st.q).trim(), words = q ? q.split(" ") : [];
+  var rows = LESSONS.filter(function(x){
+    if(st.n && x.n.code!==st.n) return false;
+    if(st.m && x.m.code!==st.m) return false;
+    return words.every(function(w){ return x.key.indexOf(w) >= 0; });
+  }).sort(function(a,b){ return b.last.localeCompare(a.last); });
+  var title = "S\u00e9ances r\u00e9centes";
+  if(st.m){ var mm = subjectsFor().filter(function(s){return s.code===st.m;})[0]; title = mm ? mm.nom : title; }
+  if(st.q) title = "R\u00e9sultats pour \u00ab "+st.q+" \u00bb";
+  $("listTitle").textContent = title + (st.n && !st.q ? " \u00b7 "+st.n : "");
+  var nEd = rows.reduce(function(a,x){return a+x.l.editions.length;},0);
+  $("listCount").textContent = rows.length ? count(nEd) : "";
+  if(!rows.length){
+    $("list").innerHTML = '<div class="card none"><strong>'+(st.q?"Aucune s\u00e9ance ne correspond.":"Pas encore de s\u00e9ance ici.")+'</strong>'+(st.q?"Essaie un autre mot ou retire un filtre.":"Les prochaines s\u00e9ances appara\u00eetront dans cette mati\u00e8re.")+'</div>';
+    return;
+  }
+  $("list").innerHTML = rows.map(card).join("");
+}
+
+function card(x){
+  var c = COLORS[x.m.code]||"#5c677d";
+  var eds = x.l.editions.slice().sort(function(a,b){return b.n-a.n;}).map(function(e){
+    var acts = e.pieces.map(function(p){
+      return '<a class="act" href="'+esc(p.href)+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong>'+esc(p.titre)+'</strong><span class="d">'+esc(TYPE[p.type]||"")+(p.detail?" \u00b7 "+esc(p.detail):"")+'</span></span><span class="go">'+I.go+'</span></a>';
+    }).join("");
+    var extra = [];
+    e.pieces.forEach(function(p){ if(p.pdf) extra.push('<a href="'+esc(p.pdf)+'">'+I.pdf+'Sujet en PDF</a>'); });
+    (e.supports||[]).forEach(function(s){ extra.push('<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+I.lock+'Support de cours : '+esc(s.titre)+'</a>'); });
+    var priv = (e.supports||[]).length ? '<div class="priv">Supports de cours priv\u00e9s : connexion au compte Google de la famille demand\u00e9e.</div>' : "";
+    return '<div class="ed"><div class="ed-h"><b>\u00c9dition '+e.n+'</b><span>'+fmt(e.iso)+'</span>'+(isNew(e.iso)?'<span class="new">Nouveau</span>':"")+'</div>'+
+      '<div class="acts">'+acts+'</div>'+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
+  }).join("");
+  return '<article class="card" style="--c:'+c+';--lc:'+levelColor(x.n.code)+'"><div class="card-h"><span class="tile sm">'+(ICONS[x.m.code]||I.quiz)+'</span><div class="t">'+
+    '<h3>'+esc(x.l.titre)+'</h3><div class="crumbs"><span class="pill">'+esc(x.n.code)+'</span><span>'+esc(x.m.nom)+'</span>'+(x.l.meta?'<span>\u00b7 '+esc(x.l.meta)+'</span>':"")+'</div></div></div>'+eds+'</article>';
+}
+
+function render(){ renderLevels(); renderSubjects(); renderList(); $("searchBox").classList.toggle("has", !!st.q); writeHash(); }
+
+/* ---------- Interactions ---------- */
+$("levels").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; st.n=b.getAttribute("data-n"); render(); });
+$("subjects").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; var m=b.getAttribute("data-m"); st.m = st.m===m ? "" : m; render();
+  if(st.m) $("listTitle").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
+$("allSubj").addEventListener("click", function(){ st.m=""; render(); });
+var t; $("q").addEventListener("input", function(e){ clearTimeout(t); t=setTimeout(function(){ st.q=e.target.value.trim(); renderList(); $("searchBox").classList.toggle("has",!!st.q); writeHash(); },120); });
+$("clear").addEventListener("click", function(){ $("q").value=""; st.q=""; render(); $("q").focus(); });
+
+readHash(); $("q").value = st.q; render();
+})();
+</script>
 </body>
 </html>
