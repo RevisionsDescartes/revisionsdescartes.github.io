@@ -163,7 +163,7 @@ sup{font-size:.7em}
 .fx-star{width:36px;height:36px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
 .fx-star svg{width:22px;height:22px;fill:none;stroke:#adb5bd;stroke-width:2;stroke-linejoin:round}
 .fx-star.on svg{fill:#fab005;stroke:#f59f00}
-.fx-card{position:relative;min-height:340px;perspective:1400px;cursor:pointer;outline:none;touch-action:pan-y;transition:transform .2s;user-select:none;-webkit-user-select:none}
+.fx-card{position:relative;min-height:380px;perspective:1400px;cursor:pointer;outline:none;touch-action:pan-y;transition:transform .2s;user-select:none;-webkit-user-select:none}
 .fx-card:focus-visible .fx-face{box-shadow:0 0 0 3px var(--c)}
 .fx-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
 .fx-card.flip .fx-inner{transform:rotateY(180deg)}
@@ -177,6 +177,7 @@ sup{font-size:.7em}
 .fx-face.back .fx-txt{font-size:1.2em;font-weight:500}
 .fx-ex{font-size:.92em;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;max-width:36ch}
 .fx-svg{background:#fff;border-radius:14px;padding:6px;width:min(100%,320px)}
+.fx-face .fx-svg{width:min(100%,300px)}.fx-face .fx-svg svg{width:100%;max-height:130px}
 .fx-svg svg{display:block;width:100%;height:auto}
 .fx-svg.sm{width:min(100%,260px)}
 .fx-card[data-sw="l"] .fx-face{box-shadow:0 0 0 4px #e5484d}
