@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<title>Contr&#xF4;le &#xB7; Rationnels, premiers, proportionnalit&#xE9;</title>
+<style>
+@page{size:A4;margin:14mm}
+:root{--ink:#111;--muted:#555;--line:#999}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:11.5pt/1.45 "Segoe UI",Roboto,Arial,sans-serif}
+.page{max-width:182mm;margin:0 auto;padding:8px 12px}
+h1{font-size:16pt;margin:0 0 2px}
+h2{font-size:12.5pt;margin:16px 0 6px;border-bottom:1.5px solid #111;padding-bottom:2px;display:flex;justify-content:space-between}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1.5px solid #111;padding:8px 10px;border-radius:4px}
+.top div{min-width:150px}
+.consignes{font-size:10.5pt;margin:8px 0;padding:6px 10px;border-left:3px solid #111;background:#f3f3f3}
+.q{margin:8px 0 2px}
+.pts-q{float:right;color:var(--muted);font-size:10pt}
+.lines{margin:2px 0 6px}
+.lines div{border-bottom:1px dotted var(--line);height:8.2mm}
+.doc{border:1px solid #111;border-radius:4px;padding:6px 10px;margin:8px 0;break-inside:avoid}
+.doc .t{font-weight:700;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:4px 0}
+th,td{border:1px solid #111;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#eee}
+td.blank{height:15mm}
+svg{display:block;width:100%;height:auto}
+.small{font-size:9.5pt;color:var(--muted)}
+.models{font-size:10pt;border:1px dashed #111;padding:4px 8px;margin:6px 0;border-radius:4px}
+.break{break-before:page}
+.avoid{break-inside:avoid}
+.rep{color:#0b5d1e;font-weight:600}
+.bar{color:#7a3e00;font-size:10pt}
+@media screen{body{background:#e9e9e9}.page{background:#fff;margin:12px auto;padding:14mm;box-shadow:0 1px 6px rgba(0,0,0,.15)}}
+@media screen and (max-width:600px){.page{padding:14px}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px}.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}.fr>span:last-child{padding:0 2px}
+.calc{line-height:2.4}
+.mod{font-size:9.5pt;color:#555;font-style:italic}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Contr&#xF4;le de math&#xE9;matiques &#xB7; 4e</h1>
+<div><strong>Nombres rationnels, nombres premiers, proportionnalit&#xE9;</strong></div>
+<div class="top" style="margin-top:8px"><div>Nom : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Date : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Heure de d&#xE9;but : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div><div>Heure de fin : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div></div>
+<div class="consignes"><strong>Dur&#xE9;e conseill&#xE9;e : 50 minutes &#xB7; Not&#xE9; sur 20.</strong> Sans cahier ni livre, <strong>sans calculatrice</strong>. &#xC9;cris tous tes calculs : ils rapportent des points. Les fractions doivent &#xEA;tre <strong>simplifi&#xE9;es au maximum</strong>. Termine chaque probl&#xE8;me par une phrase r&#xE9;ponse. Quand tu as fini, photographie chaque page.</div>
+<style>
+.sans-imp{margin:10px 0 14px;border:2px solid #2453c9;border-radius:10px;overflow:hidden}
+.sans-imp summary{cursor:pointer;list-style:none;padding:9px 12px;background:#e8eefc;color:#1a3a99;font-weight:700}
+.sans-imp summary::-webkit-details-marker{display:none}
+.sans-imp summary::after{content:" (toucher pour ouvrir)";font-weight:400;font-size:.9em}
+.sans-imp[open] summary::after{content:""}
+.sans-imp .b{padding:8px 14px 10px}
+.sans-imp ol{margin:4px 0;padding-left:20px}
+.sans-imp li{margin:4px 0}
+.sans-imp .ex{font-family:ui-monospace,Consolas,monospace;background:#f3f5f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+@media print{.sans-imp{display:none}}
+</style>
+<details class="sans-imp">
+  <summary>Pas d'imprimante ? Fais le contr&#xF4;le sur une feuille</summary>
+  <div class="b">
+    <ol>
+      <li><b>Concentr&#xE9;</b> : autres onglets et cahier ferm&#xE9;s. Note l'heure de d&#xE9;but et de fin.</li>
+      <li><b>Num&#xE9;rote</b> chaque r&#xE9;ponse (ex. <span class="ex">2.1</span>) et saute une ligne.</li>
+      <li><b>Sch&#xE9;ma ou tableau</b> : ne recopie rien. &#xC9;cris <span class="ex">l&#xE9;gende 1 : &#x2026;</span> ou une ligne par case. Tableaux (ex. 5) : &#xE9;cris seulement les valeurs trouv&#xE9;es avec le calcul, ex. <span class="ex">5.2 a) &#x2026; s</span>. Graphique (ex. 6) : r&#xE9;ponds par lecture, sans le recopier.</li>
+      <li><b>Photos</b> : une par page, droite et nette, pages num&#xE9;rot&#xE9;es. Envoie-les &#xE0; tes parents.</li>
+    </ol>
+  </div>
+</details>
+
+<h2>Exercice 1 &#xB7; Nombres premiers <span>/ 3,5</span></h2>
+<div class="q"><b>1.1</b> Je suis un nombre premier compris entre 30 et 50. La somme de mes chiffres est divisible par 7. Qui suis-je ? Explique. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>1.2</b> D&#xE9;compose en produit de facteurs premiers : a) 90 &nbsp; b) 75 &nbsp; c) 182 <span class="pts-q">1,5 pt</span></div><div class="lines"><div></div><div></div><div></div></div><div class="q"><b>1.3</b> Sami tire au hasard un nombre entier entre 51 et 70 (compris). L&#xE9;na tire au hasard un nombre entier entre 71 et 90 (compris). Qui a le plus de chances d'obtenir un nombre premier ? Justifie avec des probabilit&#xE9;s. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div><div></div></div><h2>Exercice 2 &#xB7; D&#xE9;composer pour simplifier et partager <span>/ 3,5</span></h2>
+<div class="q"><b>2.1</b> D&#xE9;compose 126 et 210 en produits de facteurs premiers, puis rends la fraction <span class="fr"><span>126</span><span>210</span></span> irr&#xE9;ductible. <span class="pts-q">1,5 pt</span></div><div class="lines"><div></div><div></div><div></div></div><div class="q"><b>2.2</b> Un chocolatier a 126 chocolats noirs et 210 chocolats au lait. Il veut faire des ballotins tous identiques (m&#xEA;me nombre de noirs, m&#xEA;me nombre au lait) en utilisant tous les chocolats. Combien de ballotins peut-il faire au maximum ? Que contient chacun ? <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div><div></div></div><div class="q"><b>2.3</b> Pour une sortie, 348 &#xE9;l&#xE8;ves et 23 accompagnateurs prennent des cars. Tous les cars ont le m&#xEA;me nombre de places, entre 40 et 60, et ils sont tous complets. Combien de places a chaque car, et combien y a-t-il de cars ? <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div><div></div></div><h2>Exercice 3 &#xB7; Comparer et calculer avec des fractions <span>/ 4</span></h2>
+<div class="q"><b>3.1</b> Range dans l'ordre croissant : &nbsp; <span style="white-space:nowrap">&#x2212;<span class="fr"><span>3</span><span>4</span></span></span> ; <span class="fr"><span>5</span><span>8</span></span> ; <span style="white-space:nowrap">&#x2212;<span class="fr"><span>7</span><span>12</span></span></span> ; <span class="fr"><span>2</span><span>3</span></span> ; <span style="white-space:nowrap">&#x2212;<span class="fr"><span>5</span><span>6</span></span></span> <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div><div></div></div><div class="q calc"><b>3.2</b> Compl&#xE8;te : &nbsp; a) <span class="fr"><span>3</span><span>7</span></span> = <span class="fr"><span>&#x2026;</span><span>35</span></span> &nbsp;&nbsp; b) <span class="fr"><span>5</span><span>&#x2026;</span></span> = <span class="fr"><span>45</span><span>72</span></span> <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div><div class="q calc"><b>3.3</b> Calcule et donne le r&#xE9;sultat sous forme de fraction irr&#xE9;ductible :<br>A = <span class="fr"><span>5</span><span>6</span></span> &#x2212; <span class="fr"><span>3</span><span>4</span></span> &nbsp;&nbsp; B = &#x2212;2 + <span class="fr"><span>7</span><span>5</span></span> &nbsp;&nbsp; C = <span class="fr"><span>4</span><span>9</span></span> &#x2212; (<span style="white-space:nowrap">&#x2212;<span class="fr"><span>5</span><span>6</span></span></span>) &nbsp;&nbsp; D = &#x2212;1 + x &#x2212; y avec x = <span class="fr"><span>5</span><span>6</span></span> et y = <span style="white-space:nowrap">&#x2212;<span class="fr"><span>2</span><span>3</span></span></span> <span class="pts-q">2 pts</span></div><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div><h2>Exercice 4 &#xB7; &#xC9;lection des d&#xE9;l&#xE9;gu&#xE9;s <span>/ 2</span></h2>
+<p class="q" style="margin-top:0">Dans une classe, trois &#xE9;l&#xE8;ves se pr&#xE9;sentent. Yasmine obtient <span class="fr"><span>3</span><span>8</span></span> des voix, Karim <span class="fr"><span>1</span><span>3</span></span> des voix et Nora le reste. Il n'y a ni vote blanc ni vote nul.</p><div class="q"><b>4.1</b> Quelle fraction des voix Nora a-t-elle obtenue ? <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>4.2</b> Qui est &#xE9;lu ? Justifie. <span class="pts-q">0,5 pt</span></div><div class="lines"><div></div></div><div class="q"><b>4.3</b> 24 &#xE9;l&#xE8;ves ont vot&#xE9;. Combien de voix chacun a-t-il obtenues ? <span class="pts-q">0,5 pt</span></div><div class="lines"><div></div></div><h2>Exercice 5 &#xB7; Proportionnalit&#xE9; <span>/ 3,5</span></h2>
+<div class="q"><b>5.1</b> Le prix d'envoi d'un colis d&#xE9;pend de sa masse. Ce prix est-il proportionnel &#xE0; la masse ? Justifie. <span class="pts-q">1 pt</span></div><table style="width:auto"><tr><th>Masse du colis (kg)</th><td style="min-width:16mm;text-align:center">2</td><td style="min-width:16mm;text-align:center">5</td><td style="min-width:16mm;text-align:center">8</td></tr><tr><th>Prix d'envoi (dh)</th><td style="min-width:16mm;text-align:center">30</td><td style="min-width:16mm;text-align:center">60</td><td style="min-width:16mm;text-align:center">90</td></tr></table><div class="lines"><div></div><div></div></div><div class="q"><b>5.2</b> Un fichier de 45 Mo se t&#xE9;l&#xE9;charge en 18 s. La vitesse de t&#xE9;l&#xE9;chargement ne change pas. <span class="pts-q">1,5 pt</span></div><div>a) Combien de temps faut-il pour t&#xE9;l&#xE9;charger 30 Mo ?<br>b) Quelle quantit&#xE9; de donn&#xE9;es est t&#xE9;l&#xE9;charg&#xE9;e en 1 minute ?<br>c) Quelle quantit&#xE9; de donn&#xE9;es est t&#xE9;l&#xE9;charg&#xE9;e en 4 min 30 s ?</div><div class="lines"><div></div><div></div><div></div><div></div></div><div class="q"><b>5.3</b> Un yaourt de 125 g contient 150 mg de calcium. Quelle masse de ce yaourt faut-il manger pour avoir 420 mg de calcium ? Utilise les produits en croix. <span class="pts-q">1 pt</span></div><table style="width:auto"><tr><th>Masse de yaourt (g)</th><td style="min-width:16mm;text-align:center">125</td><td style="min-width:16mm;text-align:center">&#x2026;</td></tr><tr><th>Calcium (mg)</th><td style="min-width:16mm;text-align:center">150</td><td style="min-width:16mm;text-align:center">420</td></tr></table><div class="lines"><div></div><div></div></div><div class="avoid"><h2>Exercice 6 &#xB7; Lire un graphique <span>/ 3,5</span></h2>
+<p class="q" style="margin-top:0">On remplit deux cuves avec un robinet. Le graphique donne le volume d'eau dans chaque cuve en fonction du temps.</p><div class="doc"><svg viewBox="0 0 680 340" aria-label="Volume d'eau dans deux cuves en fonction du temps"><g stroke="#bbb" stroke-width="0.8"><path d="M60.0 300V30"/><path d="M89.0 300V30"/><path d="M118.0 300V30"/><path d="M147.0 300V30"/><path d="M176.0 300V30"/><path d="M205.0 300V30"/><path d="M234.0 300V30"/><path d="M263.0 300V30"/><path d="M292.0 300V30"/><path d="M321.0 300V30"/><path d="M350.0 300V30"/><path d="M379.0 300V30"/><path d="M408.0 300V30"/><path d="M437.0 300V30"/><path d="M466.0 300V30"/><path d="M495.0 300V30"/><path d="M524.0 300V30"/><path d="M553.0 300V30"/><path d="M582.0 300V30"/><path d="M611.0 300V30"/><path d="M640.0 300V30"/><path d="M60 300.0H640"/><path d="M60 286.5H640"/><path d="M60 273.0H640"/><path d="M60 259.5H640"/><path d="M60 246.0H640"/><path d="M60 232.5H640"/><path d="M60 219.0H640"/><path d="M60 205.5H640"/><path d="M60 192.0H640"/><path d="M60 178.5H640"/><path d="M60 165.0H640"/><path d="M60 151.5H640"/><path d="M60 138.0H640"/><path d="M60 124.5H640"/><path d="M60 111.0H640"/><path d="M60 97.5H640"/><path d="M60 84.0H640"/><path d="M60 70.5H640"/><path d="M60 57.0H640"/><path d="M60 43.5H640"/><path d="M60 30.0H640"/></g><path d="M60 300H654M60 300V18" stroke="#111" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="#111"><text x="60.0" y="318">0</text><text x="118.0" y="318">1</text><text x="176.0" y="318">2</text><text x="234.0" y="318">3</text><text x="292.0" y="318">4</text><text x="350.0" y="318">5</text><text x="408.0" y="318">6</text><text x="466.0" y="318">7</text><text x="524.0" y="318">8</text><text x="582.0" y="318">9</text><text x="640.0" y="318">10</text></g><g font-size="13" text-anchor="end" fill="#111"><text x="54" y="304.0">0</text><text x="54" y="277.0">10</text><text x="54" y="250.0">20</text><text x="54" y="223.0">30</text><text x="54" y="196.0">40</text><text x="54" y="169.0">50</text><text x="54" y="142.0">60</text><text x="54" y="115.0">70</text><text x="54" y="88.0">80</text><text x="54" y="61.0">90</text><text x="54" y="34.0">100</text></g><text x="650" y="334" font-size="13" text-anchor="end">temps (min)</text><text x="66" y="16" font-size="13">volume d'eau (L)</text><path d="M60.0 300.0L640.0 84.0" stroke="#111" stroke-width="3"/><text x="632.0" y="106.0" font-size="15" font-weight="700" text-anchor="end">cuve A</text><path d="M60.0 246.0L640.0 57.0" stroke="#111" stroke-width="3" stroke-dasharray="10 6"/><text x="616.8" y="47.0" font-size="15" font-weight="700" text-anchor="end">cuve B</text></svg></div></div><div class="q"><b>6.1</b> Pour la cuve A, le volume d'eau est-il proportionnel au temps ? Justifie. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>6.2</b> Cuve A : lis le volume d'eau apr&#xE8;s 5 min, puis le temps n&#xE9;cessaire pour avoir 64 L. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>6.3</b> Une grande cuve se remplit au m&#xEA;me rythme que la cuve A. Combien de temps faut-il pour y verser 300 L ? <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>6.4</b> Pour la cuve B, le volume d'eau est-il proportionnel au temps ? Pourquoi ? <span class="pts-q">0,5 pt</span></div><div class="lines"><div></div></div>
+</div>
+</body>
+</html>

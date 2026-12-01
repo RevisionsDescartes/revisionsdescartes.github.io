@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<title>Rationnels, premiers, proportionnalit&#xE9; &#xB7; entra&#xEE;nement</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2433;--muted:#5b6578;--line:#dde3ec;--accent:#2f6fde;--ok:#1f8a4c;--ok-soft:#e5f5eb;--ko:#c0392b;--ko-soft:#fbeaea;--hint:#fff4e0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0 4px}
+.lead{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.count{font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.bar{height:6px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{font-size:13px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.q{font-weight:600;margin:4px 0 12px;line-height:2}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px;font-weight:600}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;margin:8px 0;font-size:16px;cursor:pointer;color:var(--ink);line-height:1.9}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.ans{flex:1;min-width:150px;font-size:19px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit}
+input.ans:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.keys{display:flex;gap:6px;margin:8px 0 0;flex-wrap:wrap}
+.key{border:1.5px solid var(--line);background:#f3f5f9;border-radius:8px;min-width:44px;padding:6px 10px;font-size:18px;cursor:pointer;color:var(--ink)}
+.ord{display:flex;gap:8px;margin:6px 0}
+.ord .key{min-width:64px;font-weight:700}
+.ord .key:disabled{opacity:.35}
+.picked{font-size:20px;font-weight:700;min-height:30px;margin:6px 0}
+.ex{font-size:14px;color:var(--muted);margin-top:6px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px;display:none;line-height:1.9}
+.fb.ok{display:block;background:var(--ok-soft);color:#11502c}
+.fb.ko{display:block;background:var(--ko-soft);color:#7a1f16}
+.fb.hint{display:block;background:var(--hint);color:#5a3b00}
+.sol{margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:#f3f6fd;font-size:15.5px;line-height:2}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer;margin-top:12px}
+.btn.sec{background:#e9edf3;color:var(--ink)}
+.score{font-size:30px;font-weight:700;border-radius:12px;padding:10px 14px;display:inline-block;color:#fff}
+ul.rev{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>&#x1F522; Rationnels, premiers, proportionnalit&#xE9;</h1>
+  <p class="lead">Pr&#xE9;paration du prochain contr&#xF4;le. <strong>18 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
+  <div class="card" id="quiz">
+    <div class="count"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="tag" id="tag"></div>
+    <div class="q" id="q"></div>
+    <div id="zone"></div>
+    <div class="fb" id="fb"></div>
+    <div id="solbox"></div>
+    <button class="btn" id="next" style="display:none">Question suivante &#x2192;</button>
+  </div>
+  <div class="card" id="end" style="display:none">
+    <div class="score" id="score"></div>
+    <p id="niv" style="margin:10px 0 0"></p>
+    <p id="msg"></p>
+    <div id="revbox"></div>
+    <div id="envoi"></div>
+    <button class="btn" id="again">&#x21BA; Nouveau tirage</button>
+  </div>
+</main>
+<script src="../../bilan.js"></script>
+<script>
+(function(){
+"use strict";
+/* ================= Outils numeriques ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+function isPrime(n){if(n<2)return false;for(let p=2;p*p<=n;p++)if(n%p===0)return false;return true;}
+function spf(n){for(let p=2;p*p<=n;p++)if(n%p===0)return p;return n;}
+function factors(n){const f=[];let p=2;while(n>1){while(n%p===0){f.push(p);n/=p;}p++;}return f;}
+function red(n,d){if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return [n/g,d/g];}
+const M='\u2212'; /* signe moins */
+function num(n){return n<0?M+(-n):String(n);}
+/* fraction affichee (n/d), d>0 ; d===1 -> entier */
+function F(n,d){if(d<0){n=-n;d=-d;}if(d===1)return num(n);const s=n<0?M:'';return s+'<span class="fr"><span>'+Math.abs(n)+'</span><span>'+d+'</span></span>';}
+function Fp(n,d){return n<0?'('+F(n,d)+')':F(n,d);} /* entre parentheses si negatif */
+function pw(f){/* tableau de facteurs -> 2\u00b2 \u00d7 3 \u00d7 7 */const c={};f.forEach(p=>c[p]=(c[p]||0)+1);const sup={2:'\u00b2',3:'\u00b3',4:'\u2074',5:'\u2075',6:'\u2076',7:'\u2077'};return Object.keys(c).map(Number).sort((a,b)=>a-b).map(p=>p+(c[p]>1?sup[c[p]]:'')).join(' \u00d7 ');}
+const PRIMES=[];for(let n=2;n<=211;n++)if(isPrime(n))PRIMES.push(n);
+
+/* lecture d'une reponse fraction ou entier */
+function norm(s){return String(s).replace(/[\u2212\u2013\u2014]/g,'-').replace(/\s+/g,'');}
+function readFrac(s){
+  s=norm(s);
+  if(/[,.]/.test(s)) return {err:'Pas de nombre \u00e0 virgule dans une fraction : \u00e9cris des nombres entiers (ton professeur l\u2019a not\u00e9 au test 2).'};
+  const m=s.match(/^(-?\d+)(?:\/(-?\d+))?$/);
+  if(!m) return {err:'\u00c9cris un entier ou une fraction, par exemple 3/4 ou -5/8.'};
+  const n=+m[1], d=m[2]===undefined?1:+m[2];
+  if(d===0) return {err:'Le d\u00e9nominateur ne peut pas \u00eatre 0.'};
+  return {n:d<0?-n:n,d:Math.abs(d)};
+}
+/* verifie une fraction attendue sous forme irreductible */
+function checkIrr(s,en,ed){
+  const r=readFrac(s); if(r.err) return {fmt:r.err};
+  if(r.n*ed!==en*r.d) return {ok:false};
+  if(gcd(r.n,r.d)!==1) return {ok:false,msg:'C\u2019est bien \u00e9gal, mais ce n\u2019est pas simplifi\u00e9 au maximum : '+F(r.n,r.d)+' se simplifie encore par '+gcd(r.n,r.d)+'.'};
+  return {ok:true};
+}
+
+/* ================= Generateurs de questions ================= */
+/* A. Plus petit diviseur premier */
+function genA(){
+  let n;
+  for(;;){n=R(16,105)*2+1; if(n%5===0) continue; if(n%3===0&&Math.random()<0.55) continue; break;}
+  const p=spf(n), prime=(p===n);
+  const tested=PRIMES.filter(q=>q*q<=n);
+  const nxt=PRIMES.find(q=>q*q>n);
+  return {t:{n},cat:'Nombres premiers',label:'Plus petit diviseur premier de '+n,kind:'input',
+    q:'Quel est le <u>plus petit diviseur premier</u> de '+n+' ?<br><span class="ex">Si '+n+' est premier, \u00e9cris '+n+'.</span>',
+    check(s){const r=readFrac(s);if(r.err||r.d!==1)return {fmt:'\u00c9cris un nombre entier.'};const x=r.n;
+      if(x===p) return {ok:true};
+      if(x===n) return {ok:false,msg:n+' n\u2019est pas premier : il a un autre diviseur que 1 et lui-m\u00eame. Teste 3, 7, 11\u2026 dans l\u2019ordre.'};
+      if(x<2||n%x!==0) return {ok:false,msg:x+' ne divise pas '+n+' (la division ne tombe pas juste). Teste les nombres premiers dans l\u2019ordre : 2, 3, 5, 7, 11, 13\u2026'};
+      if(!isPrime(x)) return {ok:false,msg:x+' divise bien '+n+', mais '+x+' n\u2019est pas un nombre premier.'};
+      return {ok:false,msg:x+' divise bien '+n+', mais il existe un diviseur premier plus petit. Teste dans l\u2019ordre.'};},
+    sol:prime?(n+' est impair, ne finit ni par 0 ni par 5, et la somme de ses chiffres n\u2019est pas un multiple de 3.'+(tested.some(q=>q>5)?' On teste aussi '+tested.filter(q=>q>5).join(', ')+' : aucun ne divise '+n+'.':'')+' Le nombre premier suivant est '+nxt+', et '+nxt+' \u00d7 '+nxt+' = '+(nxt*nxt)+' &gt; '+n+' : inutile d\u2019aller plus loin. <b>'+n+' est premier</b>.')
+      :(p===3?('Somme des chiffres : '+String(n).split('').join(' + ')+' = '+String(n).split('').reduce((a,c)=>a+ +c,0)+', multiple de 3. Donc '+n+' = 3 \u00d7 '+(n/3)+'. R\u00e9ponse : <b>3</b>.')
+      :(n+' n\u2019est divisible ni par 2, ni par 3, ni par 5'+(p>7?', ni par 7':'')+(p>11?', ni par 11':'')+'. Mais '+n+' = '+p+' \u00d7 '+(n/p)+'. R\u00e9ponse : <b>'+p+'</b>.'))};
+}
+/* B. Decomposition en produit de facteurs premiers */
+function genB(){
+  let f,n;
+  for(;;){const k=R(3,5);f=[];for(let i=0;i<k;i++)f.push(pick([2,2,2,2,3,3,3,5,5,7,7,11,13]));n=f.reduce((a,b)=>a*b,1);
+    if(n>=40&&n<=1000&&new Set(f).size>=2)break;}
+  f.sort((a,b)=>a-b);
+  const lad=[];let m=n;f.forEach(p=>{lad.push(m+' \u00f7 '+p+' = '+(m/p));m/=p;});
+  return {t:{n},cat:'D\u00e9composition',label:'D\u00e9composer '+n,kind:'input',keys:['\u00d7','^'],
+    q:'D\u00e9compose '+n+' en produit de facteurs premiers.<br><span class="ex">Exemple d\u2019\u00e9criture : 2^2\u00d73\u00d77 ou 2\u00d72\u00d73\u00d77</span>',
+    check(s){let t=norm(s).toLowerCase().replace(/[\u00d7*\u00b7.]/g,'x').replace(/\u00b2/g,'^2').replace(/\u00b3/g,'^3').replace(/\u2074/g,'^4');
+      if(t.indexOf(',')>=0) return {fmt:'Pas de virgule : \u00e9cris un produit de nombres entiers.'};
+      const toks=t.split('x');const got=[];
+      for(const tk of toks){const mm=tk.match(/^(\d+)(?:\^(\d+))?$/);if(!mm)return {fmt:'\u00c9cris un produit, par exemple 2^2\u00d73\u00d77 ou 2\u00d72\u00d73\u00d77.'};
+        for(let i=0;i<(mm[2]?+mm[2]:1);i++)got.push(+mm[1]);}
+      const prod=got.reduce((a,b)=>a*b,1);
+      const bad=got.find(x=>!isPrime(x));
+      if(prod!==n) return {ok:false,msg:'Ton produit vaut '+prod+', pas '+n+'. V\u00e9rifie tes divisions.'};
+      if(bad!==undefined) return {ok:false,msg:'Le produit vaut bien '+n+', mais '+bad+' n\u2019est pas un nombre premier : continue \u00e0 le d\u00e9composer ('+bad+' = '+factors(bad).join(' \u00d7 ')+').'};
+      return {ok:true};},
+    sol:'On divise par les nombres premiers dans l\u2019ordre :<br>'+lad.join('<br>')+'<br>Donc <b>'+n+' = '+pw(f)+'</b>'+(f.length>new Set(f).size?' (= '+f.join(' \u00d7 ')+')':'')+'.'};
+}
+/* C. Simplifier au maximum */
+function genC(){
+  let p,q,k,a,b;
+  for(;;){p=R(1,13);q=R(2,15);if(p===q||gcd(p,q)!==1)continue;if(p>q&&Math.random()<0.6)continue;
+    const nf=R(2,3);const kf=[];for(let i=0;i<nf;i++)kf.push(pick([2,2,3,3,5,7]));k=kf.reduce((x,y)=>x*y,1);
+    a=k*p;b=k*q;if(k>=6&&b<=990&&b>=20)break;}
+  const neg=Math.random()<0.2, sa=neg?-a:a, sp=neg?-p:p;
+  const fa=factors(a),fb=factors(b),fk=factors(k);
+  return {t:{a:sa,b},cat:'Simplifier',label:'Simplifier '+(neg?'-':'')+a+'/'+b,kind:'input',keys:['/','\u2212'],
+    q:'Simplifie au maximum : '+F(sa,b)+'<br><span class="ex">R\u00e9ponse sous forme de fraction, par exemple 3/4</span>',
+    check(s){const r=checkIrr(s,sp,q);if(r.ok===false&&!r.msg)r.msg='Ce n\u2019est pas \u00e9gal \u00e0 '+F(sa,b)+' : il faut diviser le num\u00e9rateur ET le d\u00e9nominateur par le m\u00eame nombre.';return r;},
+    sol:'On d\u00e9compose : '+a+' = '+fa.join(' \u00d7 ')+' et '+b+' = '+fb.join(' \u00d7 ')+'.<br>Facteurs communs : '+fk.join(' \u00d7 ')+' = '+k+'.<br>'+F(sa,b)+' = '+F(sp,q)+' (on a divis\u00e9 en haut et en bas par '+k+'). <b>'+F(sp,q)+'</b> est irr\u00e9ductible.'};
+}
+/* D1. Fraction egale */
+function genD1(){
+  const b=R(3,12);let a;do{a=R(-11,11);}while(a===0);const m=R(2,7);
+  if(Math.random()<0.6){
+    return {t:{q:`Fr(${a},${b})*${b*m}`},cat:'Fractions \u00e9gales',label:'Compl\u00e9ter '+a+'/'+b+' = ?/'+(b*m),kind:'input',keys:['\u2212'],
+      q:'Compl\u00e8te : '+F(a,b)+' = <span class="fr"><span>?</span><span>'+(b*m)+'</span></span>',
+      check(s){const r=readFrac(s);if(r.err||r.d!==1)return {fmt:'\u00c9cris seulement le num\u00e9rateur (un nombre entier).'};
+        return r.n===a*m?{ok:true}:{ok:false,msg:'Le d\u00e9nominateur a \u00e9t\u00e9 multipli\u00e9 par '+m+' ('+b+' \u00d7 '+m+' = '+(b*m)+'). Fais pareil au num\u00e9rateur.'};},
+      sol:F(a,b)+' = '+F(a*m,b*m)+' : on multiplie en haut et en bas par '+m+'. '+num(a)+' \u00d7 '+m+' = '+num(a*m)+'. R\u00e9ponse : <b>'+num(a*m)+'</b>.'};
+  }
+  return {t:{q:`Fr(${a*m},${b*m})*${b}`},cat:'Fractions \u00e9gales',label:'Compl\u00e9ter '+(a*m)+'/'+(b*m)+' = ?/'+b,kind:'input',keys:['\u2212'],
+    q:'Compl\u00e8te : '+F(a*m,b*m)+' = <span class="fr"><span>?</span><span>'+b+'</span></span>',
+    check(s){const r=readFrac(s);if(r.err||r.d!==1)return {fmt:'\u00c9cris seulement le num\u00e9rateur (un nombre entier).'};
+      return r.n===a?{ok:true}:{ok:false,msg:'Le d\u00e9nominateur a \u00e9t\u00e9 divis\u00e9 par '+m+' ('+(b*m)+' \u00f7 '+m+' = '+b+'). Fais pareil au num\u00e9rateur.'};},
+    sol:'On divise en haut et en bas par '+m+' : '+num(a*m)+' \u00f7 '+m+' = '+num(a)+'. R\u00e9ponse : <b>'+num(a)+'</b>.'};
+}
+/* D2. Ranger trois fractions */
+function genD2(){
+  let d,dens,fr,L;
+  for(;;){d=pick([3,4,5,6]);dens=shuffle(pick([[d,2*d,4*d],[d,2*d,3*d],[d,3*d,6*d]])).slice(0,3);
+    L=lcm(lcm(dens[0],dens[1]),dens[2]);
+    fr=dens.map(dd=>{let n;do{n=R(-2*dd,2*dd);}while(n===0||gcd(n,dd)!==1&&dd!==1);return {n,d:dd,v:n*(L/dd)};});
+    const vs=fr.map(x=>x.v);if(new Set(vs).size===3&&fr.some(x=>x.n<0))break;}
+  const lab=['A','B','C'];fr.forEach((x,i)=>x.l=lab[i]);
+  const ordre=fr.slice().sort((x,y)=>x.v-y.v);
+  return {t:{items:fr.map(x=>[x.l,x.n,x.d])},cat:'Comparer, ranger',label:'Ranger '+fr.map(x=>x.n+'/'+x.d).join(' ; '),kind:'order',items:fr,answer:ordre.map(x=>x.l).join(''),
+    q:'Range dans l\u2019<u>ordre croissant</u> (du plus petit au plus grand) :<br>'+fr.map(x=>x.l+' = '+F(x.n,x.d)).join(' &nbsp; '),
+    sol:'M\u00eame d\u00e9nominateur '+L+' : '+fr.map(x=>x.l+' = '+F(x.n,x.d)+(x.d===L?'':' = '+F(x.v,L))).join(' ; ')+'.<br>On compare les num\u00e9rateurs : '+ordre.map(x=>num(x.v)).join(' &lt; ')+'.<br>Donc <b>'+ordre.map(x=>x.l).join(' &lt; ')+'</b>.'};
+}
+/* E. Additionner, soustraire */
+function genE(){
+  const pairs=[[4,12],[6,18],[3,15],[8,24],[5,20],[4,6],[6,8],[9,12],[10,15],[6,10],[5,7],[3,4],[12,8],[14,21]];
+  const t=pick([0,0,1,1,2,3]);
+  const nz=(lo,hi)=>{let x;do{x=R(lo,hi);}while(x===0);return x;};
+  let en,ed,expr,steps,py;
+  for(;;){
+    if(t===0){const [b,d]=shuffle(pick(pairs));const a=nz(-9,9),c=nz(1,9),op=pick(['+',M]);
+      if(gcd(a,b)!==1||gcd(c,d)!==1)continue;const L=lcm(b,d);const A=a*L/b,C=c*L/d;const N=op==='+'?A+C:A-C;[en,ed]=red(N,L);
+      expr=F(a,b)+' '+op+' '+F(c,d);py=`Fr(${a},${b})${op==='+'?'+':'-'}Fr(${c},${d})`;
+      steps=expr+' = '+F(A,L)+' '+op+' '+F(C,L)+' = '+F(N,L)+(gcd(N,L)>1&&N!==0?' = <b>'+F(en,ed)+'</b>':'');
+    }else if(t===1){const n=nz(-3,3),b=pick([3,4,5,6,7,8]),a=nz(1,b*2),op=pick(['+',M]);if(gcd(a,b)!==1)continue;
+      const A=n*b,N=op==='+'?A+a:A-a;[en,ed]=red(N,b);expr=num(n)+' '+op+' '+F(a,b);py=`Fr(${n})${op==='+'?'+':'-'}Fr(${a},${b})`;
+      steps=expr+' = '+F(A,b)+' '+op+' '+F(a,b)+' = '+F(N,b)+(gcd(N,b)>1?' = <b>'+F(en,ed)+'</b>':'');
+    }else if(t===2){const [b,d]=shuffle(pick(pairs));const a=nz(-9,9),c=nz(1,9);
+      if(gcd(a,b)!==1||gcd(c,d)!==1)continue;const L=lcm(b,d);const A=a*L/b,C=c*L/d,N=A+C;[en,ed]=red(N,L);
+      expr=F(a,b)+' '+M+' ('+F(-c,d)+')';py=`Fr(${a},${b})-Fr(${-c},${d})`;
+      steps=expr+' = '+F(a,b)+' + '+F(c,d)+' (soustraire un n\u00e9gatif, c\u2019est ajouter son oppos\u00e9) = '+F(A,L)+' + '+F(C,L)+' = '+F(N,L)+(gcd(N,L)>1&&N!==0?' = <b>'+F(en,ed)+'</b>':'');
+    }else{const [b,d]=pick([[3,10],[4,6],[5,4],[6,8],[3,8],[4,10],[5,3]]);const a=R(1,b-1),c=R(1,d-1);
+      if(gcd(a,b)!==1||gcd(c,d)!==1)continue;const L=lcm(b,d),A=a*L/b,C=c*L/d,S=A+C;if(S>=L)continue;const N=L-S;[en,ed]=red(N,L);
+      expr='1 '+M+' ('+F(a,b)+' + '+F(c,d)+')';py=`1-(Fr(${a},${b})+Fr(${c},${d}))`;
+      steps='Parenth\u00e8se d\u2019abord : '+F(a,b)+' + '+F(c,d)+' = '+F(A,L)+' + '+F(C,L)+' = '+F(S,L)+'.<br>Puis 1 '+M+' '+F(S,L)+' = '+F(L,L)+' '+M+' '+F(S,L)+' = '+F(N,L)+(gcd(N,L)>1?' = <b>'+F(en,ed)+'</b>':'');
+    }
+    if(en!==0&&Math.abs(en)<=200)break;
+  }
+  return {t:{py},cat:'Calculer',label:'Calculer '+expr.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),kind:'input',keys:['/','\u2212'],
+    q:'Calcule et donne le r\u00e9sultat sous forme de fraction <u>simplifi\u00e9e</u> :<br>'+expr,
+    check(s){const r=checkIrr(s,en,ed);if(r.ok===false&&!r.msg)r.msg='Ce n\u2019est pas le bon r\u00e9sultat. R\u00e9duis d\u2019abord au m\u00eame d\u00e9nominateur (cherche un multiple commun), puis ajoute ou soustrais les num\u00e9rateurs seulement.';return r;},
+    sol:steps+'<br>R\u00e9sultat : <b>'+F(en,ed)+'</b>'};
+}
+/* G. Cours (QCM, une tentative) */
+const G=[
+ {q:'Un nombre premier est un nombre entier qui\u2026',o:['a exactement deux diviseurs : 1 et lui-m\u00eame','est impair','n\u2019a aucun diviseur','se termine par 1, 3, 7 ou 9'],e:'D\u00e9finition : un nombre premier a exactement deux diviseurs, 1 et lui-m\u00eame. 9 est impair mais pas premier (9 = 3 \u00d7 3).'},
+ {q:'Le nombre 1 est-il premier ?',o:['Non, car il n\u2019a qu\u2019un seul diviseur','Oui, car il n\u2019est divisible que par 1 et par lui-m\u00eame','Oui, c\u2019est le plus petit nombre premier','Non, car il est impair'],e:'1 n\u2019a qu\u2019un seul diviseur (lui-m\u00eame) : il lui en manque un pour \u00eatre premier. Le plus petit nombre premier est 2.'},
+ {q:'Quel est le seul nombre premier pair ?',o:['2','0','4','Il n\u2019y en a pas'],e:'2 a exactement deux diviseurs (1 et 2). Tout autre nombre pair est divisible par 2, donc pas premier.'},
+ {q:'Un nombre rationnel est\u2026',o:['un quotient d\u2019un entier relatif par un entier relatif non nul','un nombre d\u00e9cimal','un nombre entier positif','une fraction comprise entre 0 et 1'],e:'D\u00e9finition du cours : quotient d\u2019un entier relatif par un entier relatif non nul. Les entiers et les d\u00e9cimaux sont aussi des rationnels.'},
+ {q:'Pour simplifier '+F(210,280)+', laquelle de ces \u00e9critures est <u>refus\u00e9e</u> ?',h:['<span class="fr"><span>21</span><span>28</span></span>','<span class="fr"><span>3</span><span>4</span></span>','<span class="fr"><span>2,1</span><span>2,8</span></span>','<span class="fr"><span>6</span><span>8</span></span>'],a:2,e:'Une fraction s\u2019\u00e9crit avec des nombres entiers : jamais de virgule. On simplifie en divisant par un m\u00eame entier (210 \u00f7 70 = 3 et 280 \u00f7 70 = 4).'},
+ {q:'Pour comparer deux fractions de d\u00e9nominateurs diff\u00e9rents, on\u2026',o:['les \u00e9crit avec le m\u00eame d\u00e9nominateur, puis on compare les num\u00e9rateurs','compare les d\u00e9nominateurs','compare directement les num\u00e9rateurs','les additionne'],e:'On r\u00e9duit au m\u00eame d\u00e9nominateur (un multiple commun), puis on compare les num\u00e9rateurs.'},
+ {q:'De deux nombres n\u00e9gatifs, le plus petit est celui\u2026',o:['qui a la plus grande distance \u00e0 z\u00e9ro','qui a la plus petite distance \u00e0 z\u00e9ro','qui a le plus petit num\u00e9rateur \u00e9crit','qui a le plus grand d\u00e9nominateur'],e:'Exemple : '+M+'5 &lt; '+M+'2, car '+M+'5 est plus loin de z\u00e9ro.'},
+ {q:'Un \u00e9l\u00e8ve \u00e9crit : '+F(2,3)+' + '+F(1,4)+' = '+F(3,7)+'. Quelle est son erreur ?',o:['Il a additionn\u00e9 les d\u00e9nominateurs','Il a oubli\u00e9 de simplifier','Il a multipli\u00e9 les num\u00e9rateurs','Il n\u2019y a pas d\u2019erreur'],e:'On n\u2019additionne jamais les d\u00e9nominateurs. '+F(2,3)+' + '+F(1,4)+' = '+F(8,12)+' + '+F(3,12)+' = '+F(11,12)+'.'},
+ {q:'Une fraction est irr\u00e9ductible quand\u2026',o:['son num\u00e9rateur et son d\u00e9nominateur n\u2019ont pas d\u2019autre diviseur commun que 1','son d\u00e9nominateur est premier','son num\u00e9rateur est plus petit que son d\u00e9nominateur','elle est inf\u00e9rieure \u00e0 1'],e:'Irr\u00e9ductible = on ne peut plus simplifier : le seul diviseur commun est 1.'},
+ {q:'Dans l\u2019\u00e9criture 2\u00b2 \u00d7 3 \u00d7 7, que veut dire 2\u00b2 ?',o:['2 \u00d7 2','2 + 2','22','2 \u00d7 2 \u00d7 2'],e:'2\u00b2 = 2 \u00d7 2 = 4. Donc 2\u00b2 \u00d7 3 \u00d7 7 = 2 \u00d7 2 \u00d7 3 \u00d7 7 = 84.'},
+ {q:'Le produit de deux nombres premiers est\u2026',o:['jamais premier','toujours premier','parfois premier','toujours pair'],e:'Par exemple 3 \u00d7 5 = 15 a au moins quatre diviseurs : 1, 3, 5, 15. Il n\u2019est donc jamais premier.'},
+ {q:'Un nombre est divisible par 3 quand\u2026',o:['la somme de ses chiffres est divisible par 3','il se termine par 3','son chiffre des unit\u00e9s est 0, 3, 6 ou 9','il est impair'],e:'Crit\u00e8re de divisibilit\u00e9 par 3 : la somme des chiffres est un multiple de 3. Exemple : 126 \u2192 1 + 2 + 6 = 9.'},
+ {q:'Un nombre est divisible par 9 quand\u2026',o:['la somme de ses chiffres est divisible par 9','il se termine par 9','il est divisible par 3','son chiffre des dizaines est 9'],e:'Crit\u00e8re de divisibilit\u00e9 par 9 : la somme des chiffres est un multiple de 9. Exemple : 540 \u2192 5 + 4 + 0 = 9.'},
+ {q:'Elsa dit : \u00ab Une fraction dont le d\u00e9nominateur est premier ne se simplifie jamais. \u00bb Quel exemple montre qu\u2019elle a tort ?',h:[F(14,7),F(3,7),F(5,11),F(4,13)],a:0,e:F(14,7)+' = 2 : on a simplifi\u00e9 par 7, alors que 7 est premier. \u00c7a marche quand le num\u00e9rateur est un multiple du d\u00e9nominateur.'},
+ {q:'Pour calculer 1 '+M+' ('+F(1,3)+' + '+F(3,10)+'), on commence par\u2026',o:['calculer la parenth\u00e8se','calculer 1 '+M+' '+F(1,3),'additionner les d\u00e9nominateurs','simplifier '+F(3,10)],e:'On calcule toujours la parenth\u00e8se en premier : '+F(1,3)+' + '+F(3,10)+' = '+F(19,30)+', puis 1 '+M+' '+F(19,30)+' = '+F(11,30)+'.'},
+ {q:'Quel nombre est premier ?',o:['97','91','87','57'],e:'91 = 7 \u00d7 13 ; 87 = 3 \u00d7 29 ; 57 = 3 \u00d7 19. 97 n\u2019est divisible ni par 2, 3, 5, ni par 7 : il est premier.'}
+];
+function genG(used){
+  let k;do{k=R(0,G.length-1);}while(used.has(k));used.add(k);
+  const g=G[k];const opts=g.h||g.o;const a=g.a===undefined?0:g.a;
+  return {cat:'Je r\u00e9cite mon cours',label:g.q.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,90),kind:'choice',opts,a,q:g.q,sol:g.e};
+}
+
+/* ================= Proportionnalite, partage, probabilite ================= */
+function dec(x){x=Math.round(x*1000)/1000;return String(x).replace('.',',');}
+function readDec(s){s=norm(s).replace(/[a-zA-Z\u00e9\u20ac%]+\.?$/,'').replace(',','.');
+  if(!/^-?\d+(\.\d+)?$/.test(s)) return {err:'\u00c9cris un nombre, par exemple 12 ou 12,5 (l\u2019unit\u00e9 n\u2019est pas obligatoire).'};
+  return {x:+s};}
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+/* H. Quatrieme proportionnelle (tableau) */
+const CTX=[
+ {A:'nombre de cahiers',B:'prix (dh)',ua:' cahiers',ub:' dh',a:[4,5,6,8],c:[3,7,9,10,12,14,15],k:[150,250,350,450,120,180]},
+ {A:'masse d\u2019olives (kg)',B:'huile obtenue (L)',ua:' kg',ub:' L',a:[5,8,10,12,20],c:[3,6,15,25,30,35],k:[20,25,15]},
+ {A:'dur\u00e9e (s)',B:'donn\u00e9es t\u00e9l\u00e9charg\u00e9es (Mo)',ua:' s',ub:' Mo',a:[6,8,12,15],c:[5,9,20,24,45,60],k:[150,200,250,400,120]},
+ {A:'volume de lait (mL)',B:'calcium (mg)',ua:' mL',ub:' mg',a:[100,200,250],c:[150,300,400,500,750],k:[120,110]},
+ {A:'distance (km)',B:'essence (L)',ua:' km',ub:' L',a:[100,150,200],c:[50,250,300,350,450],k:[6,8,5]}
+];
+function genH(){
+  let C,a,c,k,b,y,rev;
+  for(;;){C=pick(CTX);a=pick(C.a);c=pick(C.c);k=pick(C.k);if(c===a)continue;
+    b=a*k/100;y=c*k/100;if(Math.round(b*100)!==a*k||Math.round(y*100)!==c*k)continue;break;}
+  rev=Math.random()<0.4;
+  const T=(x1,y1,x2,y2)=>'<table style="border-collapse:collapse;margin:6px 0;font-size:16px;line-height:1.4"><tr><th style="border:1px solid #9aa5b5;padding:6px 8px;text-align:left;background:#eef2f8">'+C.A+'</th><td style="border:1px solid #9aa5b5;padding:6px 12px">'+x1+'</td><td style="border:1px solid #9aa5b5;padding:6px 12px">'+x2+'</td></tr><tr><th style="border:1px solid #9aa5b5;padding:6px 8px;text-align:left;background:#eef2f8">'+C.B+'</th><td style="border:1px solid #9aa5b5;padding:6px 12px">'+y1+'</td><td style="border:1px solid #9aa5b5;padding:6px 12px">'+y2+'</td></tr></table>';
+  const ans=rev?c:y;
+  const q=(rev?'Ce tableau est un tableau de proportionnalit\u00e9. Trouve la valeur manquante.':'Ce tableau est un tableau de proportionnalit\u00e9. Calcule la valeur manquante.')+T(dec(a),dec(b),rev?'<b>?</b>':dec(c),rev?dec(y):'<b>?</b>')+'<span class="ex">Les nombres \u00e0 virgule sont accept\u00e9s (12,5).</span>';
+  const kk=dec(k/100);
+  const sol=rev?('Coefficient : '+dec(b)+' \u00f7 '+dec(a)+' = '+kk+'. On fait l\u2019inverse (on divise) : '+dec(y)+' \u00f7 '+kk+' = <b>'+dec(c)+'</b>.<br>Produits en croix : ? = '+dec(a)+' \u00d7 '+dec(y)+' \u00f7 '+dec(b)+' = '+dec(c)+'.')
+    :('Produits en croix : ? = '+dec(b)+' \u00d7 '+dec(c)+' \u00f7 '+dec(a)+' = <b>'+dec(y)+'</b>.<br>Ou avec le coefficient : '+dec(b)+' \u00f7 '+dec(a)+' = '+kk+', puis '+dec(c)+' \u00d7 '+kk+' = '+dec(y)+'.');
+  return {t:{a,b,c,y,rev,ans},cat:'Proportionnalit\u00e9',label:'Quatri\u00e8me proportionnelle ('+C.B+')',kind:'input',keys:[','],q,
+    check(s){const r=readDec(s);if(r.err)return {fmt:r.err};if(near(r.x,ans))return {ok:true};
+      return {ok:false,msg:'Ce n\u2019est pas \u00e7a. Utilise les produits en croix : multiplie les deux nombres en diagonale, puis divise par le troisi\u00e8me.'};},sol};
+}
+/* I. Proportionnel ou pas ? */
+function genI(){
+  let xs,ys,prop,k;
+  for(;;){k=pick([1.5,2,2.5,3,4,0.5,1.2]);const x0=R(2,6);xs=[x0,x0+R(1,4),x0+R(6,10)];
+    prop=Math.random()<0.5;ys=xs.map(x=>Math.round(x*k*100)/100);
+    if(!prop){const t=R(0,1);if(t===0){const j=R(1,2);ys[j]=Math.round((ys[j]+pick([1,2,-1,3]))*100)/100;}else{const b=pick([1,2,3,5]);ys=xs.map(x=>Math.round((x*k+b)*100)/100);}}
+    if(ys.every(y=>y>0))break;}
+  const qs=xs.map((x,i)=>ys[i]/x);const isP=qs.every(v=>near(v,qs[0]));
+  const row=(h,v)=>'<tr><th style="border:1px solid #9aa5b5;padding:6px 8px;background:#eef2f8">'+h+'</th>'+v.map(z=>'<td style="border:1px solid #9aa5b5;padding:6px 12px">'+dec(z)+'</td>').join('')+'</tr>';
+  return {t:{xs,ys,isP},cat:'Proportionnalit\u00e9',label:'Tableau proportionnel ? '+xs.join(' ; ')+' / '+ys.map(dec).join(' ; '),kind:'choice',opts:['Oui','Non'],a:isP?0:1,
+    q:'Ce tableau est-il un tableau de proportionnalit\u00e9 ?<table style="border-collapse:collapse;margin:6px 0;font-size:16px;line-height:1.4">'+row('x',xs)+row('y',ys)+'</table>',
+    sol:'On calcule y \u00f7 x pour chaque colonne : '+xs.map((x,i)=>dec(ys[i])+' \u00f7 '+x+(near(qs[i],Math.round(qs[i]*1000)/1000)?' = ':' \u2248 ')+dec(qs[i])).join(' ; ')+'.<br>'+(isP?'Tous les quotients sont \u00e9gaux : <b>oui</b>, c\u2019est proportionnel (coefficient '+dec(qs[0])+').':'Les quotients ne sont pas tous \u00e9gaux : <b>non</b>, ce n\u2019est pas proportionnel.')};
+}
+/* graphique SVG : f(x) pour x de 0 a 10 graduations */
+const GCTX=[{X:'volume (L)',Y:'prix (dh)',sx:[10,20],sy:[2,5,10]},{X:'dur\u00e9e (min)',Y:'distance (km)',sx:[1,2,5],sy:[1,2,5]},{X:'masse (kg)',Y:'prix (dh)',sx:[1,2],sy:[5,10]}];
+function svgGraph(C,sx,sy,f,pts){
+  const W=330,H=240,x0=46,y0=200,x1=318,y1=16,gx=i=>x0+i*(x1-x0)/10,gy=j=>y0-j*(y0-y1)/10;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:420px;display:block;margin:6px 0;background:#fff;border:1px solid #dde3ec;border-radius:10px" font-family="system-ui,sans-serif"><g stroke="#e3e8ef">';
+  for(let i=0;i<=10;i++)s+='<path d="M'+gx(i)+' '+y0+'V'+y1+'"/>';
+  for(let j=0;j<=10;j++)s+='<path d="M'+x0+' '+gy(j)+'H'+x1+'"/>';
+  s+='</g><path d="M'+x0+' '+y0+'H'+(x1+8)+'M'+x0+' '+y0+'V'+(y1-6)+'" stroke="#333" stroke-width="1.8"/><g font-size="10.5" fill="#555" text-anchor="middle">';
+  for(let i=0;i<=10;i+=2)s+='<text x="'+gx(i)+'" y="'+(y0+14)+'">'+i*sx+'</text>';
+  s+='</g><g font-size="10.5" fill="#555" text-anchor="end">';
+  for(let j=0;j<=10;j+=2)s+='<text x="'+(x0-5)+'" y="'+(gy(j)+4)+'">'+j*sy+'</text>';
+  s+='</g><text x="'+x1+'" y="'+(y0-6)+'" font-size="11" text-anchor="end" fill="#333">'+C.X+'</text><text x="'+(x0+6)+'" y="'+(y1+6)+'" font-size="11" fill="#333">'+C.Y+'</text>';
+  const P=pts.map(([a,b])=>gx(a).toFixed(1)+' '+gy(b).toFixed(1));
+  s+='<path d="M'+P.join(' L')+'" stroke="#2f6fde" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+  return s+'</svg>';
+}
+/* J. Lire un graphique de proportionnalite */
+function genJ(){
+  const C=pick(GCTX),sx=pick(C.sx),sy=pick(C.sy);
+  let i,j;do{i=pick([2,4,5]);j=R(1,9);}while(10*j/i>10||10*j%i!==0);
+  const yAt=xg=>xg*j/i; /* en graduations */
+  const svg=svgGraph(C,sx,sy,yAt,[[0,0],[10,yAt(10)]]);
+  const mode=pick(['lire','lire','inverse','hors']);
+  const unitX=C.X.match(/\((.*)\)/)[1],unitY=C.Y.match(/\((.*)\)/)[1];
+  let q,ans,sol,k;
+  if(mode==='lire'){const ks=[];for(let x=1;x<=10;x++)if(x*j%i===0)ks.push(x);k=pick(ks);ans=yAt(k)*sy;
+    q='Ce graphique repr\u00e9sente une situation de proportionnalit\u00e9.'+svg+'Lis la valeur de <u>'+C.Y.split(' (')[0]+'</u> pour <b>'+k*sx+' '+unitX+'</b>.';
+    sol='On part de '+k*sx+' sur l\u2019axe horizontal, on monte jusqu\u2019\u00e0 la droite, puis on lit sur l\u2019axe vertical : <b>'+ans+' '+unitY+'</b>.';}
+  else if(mode==='inverse'){const ks=[];for(let x=1;x<=10;x++)if(x*j%i===0)ks.push(x);k=pick(ks);const yv=yAt(k)*sy;ans=k*sx;
+    q='Ce graphique repr\u00e9sente une situation de proportionnalit\u00e9.'+svg+'Pour quelle valeur de <u>'+C.X.split(' (')[0]+'</u> obtient-on <b>'+yv+' '+unitY+'</b> ?';
+    sol='On part de '+yv+' sur l\u2019axe vertical, on va horizontalement jusqu\u2019\u00e0 la droite, puis on descend lire sur l\u2019axe horizontal : <b>'+ans+' '+unitX+'</b>.';}
+  else{const m=pick([3,4,5]);const yv=yAt(10)*sy;ans=m*yv;k=10*m;
+    q='Ce graphique repr\u00e9sente une situation de proportionnalit\u00e9.'+svg+'Le graphique s\u2019arr\u00eate \u00e0 '+10*sx+' '+unitX+'. Utilise-le pour trouver la valeur de <u>'+C.Y.split(' (')[0]+'</u> pour <b>'+m*10*sx+' '+unitX+'</b>.';
+    sol='On lit : '+10*sx+' '+unitX+' \u2192 '+yv+' '+unitY+'. Or '+m*10*sx+' = '+m+' \u00d7 '+10*sx+', et c\u2019est proportionnel, donc '+m+' \u00d7 '+yv+' = <b>'+ans+' '+unitY+'</b>.';}
+  return {t:{i,j,sx,sy,mode,k,ans},cat:'Graphique',label:'Lecture graphique ('+mode+')',kind:'input',keys:[','],q,
+    check(s){const r=readDec(s);if(r.err)return {fmt:r.err};if(near(r.x,ans))return {ok:true};
+      return {ok:false,msg:mode==='hors'?'Lis d\u2019abord la valeur au bout du graphique, puis multiplie : c\u2019est proportionnel.':'Suis bien le quadrillage : chaque petit carreau vaut '+(mode==='inverse'?sx+' '+unitX:sy+' '+unitY)+'.'};},sol};
+}
+/* J2. Le graphique montre-t-il une proportionnalite ? */
+function genJ2(){
+  const C=pick(GCTX),sx=pick(C.sx),sy=pick(C.sy);const t=pick(['prop','prop','aff','courbe']);
+  let pts,why;
+  if(t==='prop'){const s=pick([0.4,0.5,0.6,0.8,0.9]);pts=[[0,0],[10,10*s]];why='C\u2019est une droite qui passe par l\u2019origine : <b>oui</b>, c\u2019est une situation de proportionnalit\u00e9.';}
+  else if(t==='aff'){const b=R(1,3);pts=[[0,b],[10,b+R(4,6)]];why='C\u2019est une droite, mais elle ne passe pas par l\u2019origine (elle part de '+b*sy+') : <b>non</b>.';}
+  else{pts=[[0,0],[1,2.6],[2,4.4],[3,5.7],[4,6.7],[6,7.9],[8,8.6],[10,9]];why='Les points ne sont pas align\u00e9s (c\u2019est une courbe) : <b>non</b>.';}
+  return {t:{t},cat:'Graphique',label:'Graphique proportionnel ? ('+t+')',kind:'choice',opts:['Oui','Non'],a:t==='prop'?0:1,
+    q:'Ce graphique repr\u00e9sente-t-il une situation de proportionnalit\u00e9 ?'+svgGraph(C,sx,sy,null,pts),sol:why+'<br>Rappel : proportionnalit\u00e9 = droite passant par l\u2019origine.'};
+}
+/* K. Partage equitable (diviseur commun) ou bus */
+function genK(){
+  if(Math.random()<0.7){
+    let g,p,q;do{g=pick([6,8,9,10,12,14,15,18,21,24]);p=R(2,9);q=R(2,9);}while(p===q||gcd(p,q)!==1||g*p>200||g*q>200);
+    const it=pick([['roses','tulipes','bouquets'],['chocolats noirs','chocolats au lait','ballotins'],['billes rouges','billes bleues','sachets'],['gar\u00e7ons','filles','\u00e9quipes']]);
+    const A=g*p,B=g*q;
+    return {t:{A,B,g},cat:'Partager',label:'Partage de '+A+' et '+B,kind:'input',
+      q:'On veut r\u00e9partir '+A+' '+it[0]+' et '+B+' '+it[1]+' en '+it[2]+' identiques (m\u00eame contenu), <u>sans reste</u>. Combien de '+it[2]+' peut-on faire <u>au maximum</u> ?',
+      check(s){const r=readFrac(s);if(r.err||r.d!==1)return {fmt:'\u00c9cris un nombre entier.'};const x=r.n;if(x===g)return {ok:true};
+        if(x>0&&A%x===0&&B%x===0)return {ok:false,msg:x+' marche (pas de reste), mais on peut faire plus. Cherche le plus grand diviseur commun.'};
+        return {ok:false,msg:'Avec '+x+' '+it[2]+', il resterait des '+it[0]+' ou des '+it[1]+'. Le nombre doit diviser '+A+' ET '+B+'.'};},
+      sol:A+' = '+pw(factors(A))+' et '+B+' = '+pw(factors(B))+'.<br>Facteurs communs : '+pw(factors(g))+' = <b>'+g+'</b>.<br>'+g+' '+it[2]+', avec chacun '+p+' '+it[0]+' et '+q+' '+it[1]+'.'};
+  }
+  let c,n,acc;do{c=pick([31,37,41,43,47,53,59]);n=R(3,8);acc=R(12,30);}while(c*n-acc<100);
+  const N=c*n;
+  return {t:{N,c,n},cat:'Partager',label:'Probl\u00e8me des cars ('+N+')',kind:'input',
+    q:'Pour une sortie, '+(N-acc)+' \u00e9l\u00e8ves et '+acc+' accompagnateurs prennent des cars identiques, <u>tous complets</u>. Chaque car a plus de 30 places et moins de 60. Combien de places a chaque car ?',
+    check(s){const r=readFrac(s);if(r.err||r.d!==1)return {fmt:'\u00c9cris un nombre entier.'};return r.n===c?{ok:true}:{ok:false,msg:'Commence par calculer le nombre total de personnes, puis d\u00e9compose-le en facteurs premiers.'};},
+    sol:'Total : '+(N-acc)+' + '+acc+' = '+N+' personnes. '+N+' = '+pw(factors(N))+'.<br>Le seul diviseur de '+N+' entre 30 et 60 est '+c+' : chaque car a <b>'+c+' places</b>, et il y a '+n+' cars.'};
+}
+/* L. Probabilite d'obtenir un nombre premier */
+function genL(){
+  let lo,hi,ps;do{lo=pick([11,21,31,41,51,61,71,81,1]);hi=lo+pick([9,19]);ps=[];for(let x=lo;x<=hi;x++)if(isPrime(x))ps.push(x);}while(!ps.length);
+  const tot=hi-lo+1;const [en,ed]=red(ps.length,tot);
+  return {t:{lo,hi,en,ed},cat:'Probabilit\u00e9',label:'Probabilit\u00e9 premier entre '+lo+' et '+hi,kind:'input',keys:['/'],
+    q:'On tire au hasard un nombre entier entre '+lo+' et '+hi+' (compris). Quelle est la probabilit\u00e9 d\u2019obtenir un nombre premier ?<br><span class="ex">R\u00e9ponse sous forme de fraction simplifi\u00e9e.</span>',
+    check(s){const r=checkIrr(s,en,ed);if(r.ok===false&&!r.msg)r.msg='Compte bien : il y a '+tot+' nombres possibles. Combien sont premiers ?';return r;},
+    sol:'Nombres possibles : '+tot+'. Nombres premiers : '+ps.join(', ')+' ('+ps.length+').<br>P = '+F(ps.length,tot)+(gcd(ps.length,tot)>1?' = <b>'+F(en,ed)+'</b>':' (irr\u00e9ductible)')+'.'};
+}
+/* GP. Cours de proportionnalite (QCM) */
+const GP=[
+ {q:'Deux grandeurs sont proportionnelles quand\u2026',o:['on passe de l\u2019une \u00e0 l\u2019autre en multipliant toujours par le m\u00eame nombre','elles augmentent en m\u00eame temps','on passe de l\u2019une \u00e0 l\u2019autre en ajoutant toujours le m\u00eame nombre','elles sont \u00e9gales'],e:'C\u2019est la d\u00e9finition : le nombre par lequel on multiplie est le coefficient de proportionnalit\u00e9.'},
+ {q:'Une situation est proportionnelle si sa repr\u00e9sentation graphique est\u2026',o:['une droite qui passe par l\u2019origine','une droite','une courbe qui monte','une droite horizontale'],e:'Il faut les deux : une droite ET elle passe par l\u2019origine (0 ; 0).'},
+ {q:'L\u2019\u00e2ge et la taille d\u2019un enfant sont-ils proportionnels ?',o:['Non, m\u00eame s\u2019ils augmentent ensemble','Oui, car ils augmentent ensemble','Oui, jusqu\u2019\u00e0 18 ans','On ne peut pas savoir'],e:'Un b\u00e9b\u00e9 de 1 an mesure environ 75 cm : \u00e0 10 ans, il ne mesure pas 750 cm ! Augmenter ensemble ne suffit pas.'},
+ {q:'Dans un tableau de proportionnalit\u00e9, 4 \u2192 10 et 6 \u2192 x. Quel calcul donne x ?',o:['10 \u00d7 6 \u00f7 4','4 \u00d7 6 \u00f7 10','10 + 2','4 \u00d7 10 \u00f7 6'],e:'Produits en croix : x = 10 \u00d7 6 \u00f7 4 = 15.'},
+ {q:'Combien de secondes y a-t-il dans 3 min 20 s ?',o:['200 s','320 s','3,20 s','230 s'],e:'3 \u00d7 60 + 20 = 180 + 20 = 200 s. Attention, 3 min 20 s n\u2019est pas 3,20 min.'},
+ {q:'6 croissants co\u00fbtent 12 dh. Combien co\u00fbtent 18 croissants ?',o:['36 dh','24 dh','30 dh','18 dh'],e:'18 = 3 \u00d7 6, donc le prix est 3 \u00d7 12 = 36 dh.'},
+ {q:'5 kg co\u00fbtent 20 dh et 3 kg co\u00fbtent 12 dh. Combien co\u00fbtent 8 kg ?',o:['32 dh','28 dh','40 dh','24 dh'],e:'8 = 5 + 3, donc on additionne les prix : 20 + 12 = 32 dh.'},
+ {q:'Un tableau donne : 2 \u2192 7 ; 4 \u2192 14 ; 10 \u2192 30. Est-il proportionnel ?',o:['Non, car 30 \u00f7 10 = 3 alors que 7 \u00f7 2 = 3,5','Oui, car tout augmente','Oui, car 4 = 2 \u00d7 2 et 14 = 7 \u00d7 2','On ne peut pas savoir'],e:'Il suffit d\u2019un seul quotient diff\u00e9rent pour dire non.'}
+];
+function genGP(used){
+  let k;do{k=R(0,GP.length-1);}while(used.has('p'+k));used.add('p'+k);
+  const g=GP[k];return {cat:'Je r\u00e9cite mon cours',label:g.q.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,90),kind:'choice',opts:g.o,a:0,q:g.q,sol:g.e};
+}
+
+/* ================= Tirage ================= */
+function tirage(){
+  const used=new Set();
+  return [genG(used),genA(),genB(),genC(),genK(),genL(),genD1(),genD2(),genE(),genE(),genGP(used),genI(),genH(),genH(),genJ2(),genJ(),genJ(),genGP(used)];
+}
+
+/* ================= Deroulement ================= */
+const $=id=>document.getElementById(id);
+let QS,i,score,tries,rev,details;
+function start(){QS=tirage();i=0;score=0;rev=[];details=[];$('end').style.display='none';$('quiz').style.display='block';show();}
+function done(ok,first){
+  const q=QS[i];
+  if(ok){score++;}
+  if(!ok||!first) rev.push(q.label);
+  details.push({c:q.cat,ok:ok?1:0,essais:tries});
+  $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';
+  $('next').textContent=i<QS.length-1?'Question suivante \u2192':'Voir mon score';
+  $('next').style.display='inline-block';
+  $('pts').textContent=score+' pt'+(score>1?'s':'');
+  $('next').focus();
+}
+function show(){
+  const q=QS[i];tries=0;
+  $('count').textContent='Question '+(i+1)+' / '+QS.length;
+  $('pts').textContent=score+' pt'+(score>1?'s':'');
+  $('bar').style.width=(100*i/QS.length)+'%';
+  $('tag').textContent=q.cat;
+  $('q').innerHTML=q.q;$('fb').className='fb';$('fb').innerHTML='';$('solbox').innerHTML='';$('next').style.display='none';
+  const z=$('zone');z.innerHTML='';
+  if(q.kind==='choice'){
+    shuffle(q.opts.map((_,k)=>k)).forEach(k=>{
+      const b=document.createElement('button');b.className='opt';b.type='button';b.innerHTML=q.opts[k];b.dataset.k=k;
+      b.onclick=()=>{tries=1;z.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('right');});
+        if(k===q.a){$('fb').className='fb ok';$('fb').innerHTML='\u2705 Juste.';done(true,true);}
+        else{b.classList.add('wrong');$('fb').className='fb ko';$('fb').innerHTML='\u274c Non.';done(false,true);}};
+      z.append(b);});
+  }else if(q.kind==='order'){
+    let seq=[];
+    const pk=document.createElement('div');pk.className='picked';pk.textContent='\u2026';
+    const row=document.createElement('div');row.className='ord';
+    const btns={};
+    q.items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=it.l;btns[it.l]=b;
+      b.onclick=()=>{seq.push(it.l);b.disabled=true;pk.textContent=seq.join(' < ');val.disabled=seq.length<3;};row.append(b);});
+    const ctl=document.createElement('div');ctl.className='row';
+    const clr=document.createElement('button');clr.type='button';clr.className='btn sec';clr.textContent='Effacer';
+    const val=document.createElement('button');val.type='button';val.className='btn';val.textContent='Valider';val.disabled=true;
+    clr.onclick=()=>{seq=[];pk.textContent='\u2026';Object.values(btns).forEach(b=>b.disabled=false);val.disabled=true;};
+    val.onclick=()=>{tries=1;clr.disabled=val.disabled=true;Object.values(btns).forEach(b=>b.disabled=true);
+      const ok=seq.join('')===q.answer;
+      $('fb').className='fb '+(ok?'ok':'ko');$('fb').innerHTML=ok?'\u2705 Juste.':'\u274c Non. Le bon ordre est '+q.answer.split('').join(' &lt; ')+'.';done(ok,true);};
+    const ex=document.createElement('div');ex.className='ex';ex.textContent='Touche les lettres du plus petit au plus grand, puis Valider (un seul essai).';
+    ctl.append(clr,val);z.append(row,pk,ctl,ex);
+  }else{
+    const row=document.createElement('div');row.className='row';
+    const inp=document.createElement('input');inp.className='ans';inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label','Ta r\u00e9ponse');
+    const ok=document.createElement('button');ok.type='button';ok.className='btn';ok.style.marginTop='0';ok.textContent='V\u00e9rifier';
+    row.append(inp,ok);z.append(row);
+    if(q.keys){const kk=document.createElement('div');kk.className='keys';
+      q.keys.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=c;
+        b.onclick=()=>{const ins=c==='\u2212'?'-':(c==='\u00d7'?'\u00d7':c);const s=inp.selectionStart==null?inp.value.length:inp.selectionStart;
+          inp.value=inp.value.slice(0,s)+ins+inp.value.slice(inp.selectionEnd==null?s:inp.selectionEnd);inp.focus();inp.setSelectionRange(s+ins.length,s+ins.length);};kk.append(b);});
+      z.append(kk);}
+    const go=()=>{if(!inp.value.trim())return;const r=q.check(inp.value);
+      if(r.fmt){$('fb').className='fb hint';$('fb').innerHTML='\u270f\ufe0f '+r.fmt;return;}
+      tries++;
+      if(r.ok){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ok';$('fb').innerHTML='\u2705 Juste'+(tries>1?' (au '+tries+'<sup>e</sup> essai).':' du premier coup.');done(true,tries===1);return;}
+      if(tries>=3){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ko';$('fb').innerHTML='\u274c Trois essais. '+(r.msg||'')+' Lis bien la correction.';done(false,false);return;}
+      $('fb').className='fb ko';$('fb').innerHTML='\u274c Essai '+tries+'/3. '+(r.msg||'Ce n\u2019est pas \u00e7a.')+' R\u00e9essaie.';inp.select();};
+    ok.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+    setTimeout(()=>inp.focus(),50);
+  }
+}
+$('next').onclick=()=>{i++;if(i<QS.length)show();else end();};
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
+function end(){
+  $('quiz').style.display='none';$('end').style.display='block';
+  const T=QS.length;
+  const r=score/T;const E=echelle(r);
+  $('score').textContent=score+' / '+T;$('score').style.background=E[1];$('score').style.color=E[2];
+  $('niv').innerHTML='<span style="background:'+E[1]+';color:'+E[2]+';border-radius:999px;padding:3px 12px;font-weight:700">'+E[3]+'</span> '+E[4]+' \u00b7 '+sur20(r)+'/20';
+  $('msg').innerHTML=r>=0.85?'Solide. Passe au contr\u00f4le \u00e9crit : c\u2019est lui qui compte, avec la r\u00e9daction.':'Relis les corrections ci-dessous, puis refais un nouveau tirage avant le contr\u00f4le \u00e9crit.';
+  $('revbox').innerHTML=rev.length?'<strong>\u00c0 revoir (rat\u00e9 ou r\u00e9ussi apr\u00e8s plusieurs essais) :</strong><ul class="rev">'+rev.map(m=>'<li>'+m+'</li>').join('')+'</ul>':'';
+  const env=$('envoi');env.innerHTML='';
+  if(window.envoyerBilan){
+    const parCat={};details.forEach(d=>{parCat[d.c]=parCat[d.c]||[0,0];parCat[d.c][0]+=d.ok;parCat[d.c][1]++;});
+    const texte='Maths 4e \u00b7 Rationnels, premiers, proportionnalit\u00e9 \u00b7 \u00e9dition 1 \u00b7 entra\u00eenement \u00e9cran : '+score+'/'+T+'. Par th\u00e8me : '+Object.keys(parCat).map(c=>c+' '+parCat[c][0]+'/'+parCat[c][1]).join(' ; ')+'.';
+    window.envoyerBilan({controle:'ali-maths-ratpremprop-e1',piece:'quiz',score:score,total:T,a_revoir:rev,details:details,texte:texte},env);
+  }
+}
+$('again').onclick=start;
+window.__test={tirage,genA,genB,genC,genD1,genD2,genE,genH,genI,genJ,genJ2,genK,genL,G,GP,readFrac,readDec,checkIrr};
+start();
+})();
+</script>
+</body>
+</html>
