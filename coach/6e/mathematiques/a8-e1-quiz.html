@@ -363,6 +363,7 @@ function renderEnd(){
 
   let h = `<div class="card"><h2 style="margin-top:0">Bilan de l'enqu\u00eate</h2>
     <p class="big">${got} / ${scored.length} questions trouv\u00e9es</p>
+    <p>${(()=>{const r=scored.length?got/scored.length:0,E=echelle(r);return '<span style="background:'+E[1]+';color:'+E[2]+';border-radius:999px;padding:3px 12px;font-weight:700">'+E[3]+'</span> '+E[4]+' \u00b7 '+sur20(r)+'/20';})()}</p>
     <p>dont <b>${first}</b> du premier coup.${unanswered?` ${unanswered} question(s) non faite(s).`:""}</p>
     <table><tr><th>\u00c9tape</th><th>Trouv\u00e9es</th></tr>
     ${perStep.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.ok} / ${r.n}</td></tr>`).join("")}
@@ -388,6 +389,9 @@ function renderEnd(){
     document.getElementById('envoi').innerHTML='<p class="small">Bilan de cette tentative d\u00e9j\u00e0 envoy\u00e9. \u00ab Recommencer \u00bb lance une nouvelle tentative.</p>';
   }
 }
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
 let bilanEnvoye = false;
 function restart(){ bilanEnvoye = false; state = Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null})); i=0; render(); }
 

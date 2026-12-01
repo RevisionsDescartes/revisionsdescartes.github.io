@@ -107,11 +107,18 @@ details.how[open] summary::after{content:"\2212"}
 footer{margin:26px 0 40px;font-size:.82rem;color:var(--muted);text-align:center}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.score{flex:none;font-size:.8rem;font-weight:750;padding:3px 9px;border-radius:999px;color:#fff;background:var(--sc);white-space:nowrap}
-.sc-g{--sc:#2b8a3e}.sc-o{--sc:#e8590c}.sc-r{--sc:#c92a2a}
+.score{flex:none;font-size:.8rem;font-weight:750;padding:3px 9px;border-radius:999px;color:var(--sf,#fff);background:var(--sc);white-space:nowrap}
+.sc-vp{--sc:#1e7b3a}.sc-v{--sc:#7cb342;--sf:#16210a}.sc-j{--sc:#f5c518;--sf:#2b2300}.sc-o{--sc:#e8590c}.sc-r{--sc:#c92a2a}
+.legend{margin-top:18px}
+.legend h2{margin:0 0 8px;font-size:1rem}
+.lg{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.lg div{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--ink2)}
+.lg .score{min-width:62px;text-align:center}
+.legend p{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
 .act.nts{--c:#7048e8;cursor:default}
 .nts .nl{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
-.nts .ni{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--muted)}
+.nts .ni{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:.78rem;color:var(--muted)}
+.nts .ni em{font-style:normal;font-size:.74rem}
 .nts .ni .score{font-size:.74rem;padding:1px 7px}
 .nts .d{font-size:.8rem;color:var(--muted)}
 @media (min-width:640px){
@@ -155,6 +162,8 @@ a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
   <div class="sec-h"><h2 id="listTitle">S&#xE9;ances</h2><span class="aside" id="listCount"></span></div>
   <div class="list" id="list" aria-live="polite"></div>
 
+  <section class="legend panel" aria-labelledby="lgT"><h2 id="lgT">&#xC9;chelle des notes</h2><div class="lg" id="legend"></div><p>Chaque note est ramen&#xE9;e sur 20 ; la couleur d&#xE9;pend de la part de bonnes r&#xE9;ponses.</p></section>
+
   <details class="how panel">
     <summary>Comment &#xE7;a marche</summary>
     <ol class="steps">
@@ -171,7 +180,7 @@ a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
 <script>
 (function(){
 "use strict";
-var CATALOGUE = {"niveaux":[{"code":"6e","titre":"Sixi\u00e8me","sous":"Coll\u00e8ge, cycle 3","classe":"l6","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques","lecons":[{"titre":"A8 \u00b7 Ordres de grandeur","meta":"Nombres d\u00e9cimaux","editions":[{"n":1,"pieces":[{"type":"infographie","href":"6e/mathematiques/a8-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"6e/mathematiques/a8-e1-flashcards.html","titre":"Flashcards","detail":"15 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"6e/mathematiques/a8-e1-quiz.html","titre":"Quiz interactif","detail":"environ 30 min \u00b7 lecture \u00e0 voix haute"}],"supports":[{"titre":"Activit\u00e9 du professeur (A8)","url":"https://docs.google.com/document/d/1g6IYmzWVcIpzoW4ZZ4-gAMbaGTSzs2fkvfKDz781F1s/edit"},{"titre":"Exercices du professeur (A8)","url":"https://docs.google.com/document/d/1ip48MZ5-qD7ifOtn97ZKvwjvG48fFJSDB2q7tYCSkXw/edit"}],"iso":"2026-11-28"}]}]},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC"},{"code":"sciences-technologie","nom":"Sciences et technologie"},{"code":"arts-plastiques","nom":"Arts plastiques"},{"code":"musique","nom":"\u00c9ducation musicale"}]},{"code":"4e","titre":"Quatri\u00e8me","sous":"Coll\u00e8ge, cycle 4","classe":"l4","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques","lecons":[{"titre":"Nombres rationnels et nombres premiers","meta":"Rattrapage du contr\u00f4le 3 : simplifier, d\u00e9composer, ranger, calculer","editions":[{"n":1,"iso":"2026-11-30","pieces":[{"type":"infographie","href":"4e/mathematiques/rationnels-premiers-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"4e/mathematiques/rationnels-premiers-e1-flashcards.html","titre":"Flashcards","detail":"22 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"4e/mathematiques/rationnels-premiers-e1-quiz.html","titre":"Entra\u00eenement \u00e0 l'\u00e9cran","detail":"14 questions tir\u00e9es au hasard \u00b7 environ 10 min \u00b7 \u00e0 refaire autant que voulu"},{"type":"papier","href":"4e/mathematiques/rationnels-premiers-e1-sujet.html","pdf":"4e/mathematiques/rationnels-premiers-e1-sujet.pdf","titre":"Devoir \u00e9crit /20","detail":"sur papier \u00b7 35 min \u00b7 photographier la copie"}],"supports":[{"titre":"Le\u00e7on (manuel, ch. 3 et ch. 6)","url":"https://drive.google.com/file/d/1l4w-5H6XsSTDDr_DCZTP5fQwOZiiV70y/view"},{"titre":"Exercices de classe du 15/11","url":"https://drive.google.com/file/d/1UsVyjnP3fZ1WOqTLRNYd4dOp9JMyg9ga/view"},{"titre":"Contr\u00f4le 3 et corrig\u00e9 du professeur","url":"https://drive.google.com/file/d/1wkJs6n5XBIOH_k9DVN8lmYIWUXqUF0pC/view"}]}]}]},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC"},{"code":"physique-chimie","nom":"Physique-chimie"},{"code":"svt","nom":"SVT","lecons":[{"titre":"Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement","meta":"Activit\u00e9s 1 et 2","editions":[{"n":1,"pieces":[{"type":"infographie","href":"4e/svt/ch3-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"4e/svt/ch3-e1-flashcards.html","titre":"Flashcards","detail":"18 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"4e/svt/ch3-e1-qcm.html","titre":"QCM de vocabulaire","detail":"8 questions \u00b7 environ 5 min \u00b7 \u00e0 faire en premier"},{"type":"papier","href":"4e/svt/ch3-e1-sujet.html","pdf":"4e/svt/ch3-e1-sujet.pdf","titre":"Contr\u00f4le \u00e9crit /20","detail":"sur papier \u00b7 30 min \u00b7 photographier la copie"}],"supports":[{"titre":"Photos de la le\u00e7on","url":"https://drive.google.com/drive/folders/1cTaNrmzOWzxnUZTt8-WybuUDo2x_imOX"}],"iso":"2026-11-29"}]}]},{"code":"technologie","nom":"Technologie"},{"code":"arts-plastiques","nom":"Arts plastiques"},{"code":"musique","nom":"\u00c9ducation musicale"}]}]};
+var CATALOGUE = {"niveaux":[{"code":"6e","titre":"Sixi\u00e8me","sous":"Coll\u00e8ge, cycle 3","classe":"l6","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques","lecons":[{"titre":"A8 \u00b7 Ordres de grandeur","meta":"Nombres d\u00e9cimaux","editions":[{"n":1,"pieces":[{"type":"infographie","href":"6e/mathematiques/a8-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"6e/mathematiques/a8-e1-flashcards.html","titre":"Flashcards","detail":"15 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"6e/mathematiques/a8-e1-quiz.html","titre":"Quiz interactif","detail":"environ 30 min \u00b7 lecture \u00e0 voix haute"}],"supports":[{"titre":"Activit\u00e9 du professeur (A8)","url":"https://docs.google.com/document/d/1g6IYmzWVcIpzoW4ZZ4-gAMbaGTSzs2fkvfKDz781F1s/edit"},{"titre":"Exercices du professeur (A8)","url":"https://docs.google.com/document/d/1ip48MZ5-qD7ifOtn97ZKvwjvG48fFJSDB2q7tYCSkXw/edit"}],"iso":"2026-11-28"}]}]},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC"},{"code":"sciences-technologie","nom":"Sciences et technologie"}]},{"code":"4e","titre":"Quatri\u00e8me","sous":"Coll\u00e8ge, cycle 4","classe":"l4","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques","lecons":[{"titre":"Nombres rationnels et nombres premiers","meta":"Rattrapage du contr\u00f4le 3 : simplifier, d\u00e9composer, ranger, calculer","editions":[{"n":1,"iso":"2026-11-30","pieces":[{"type":"infographie","href":"4e/mathematiques/rationnels-premiers-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"4e/mathematiques/rationnels-premiers-e1-flashcards.html","titre":"Flashcards","detail":"22 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"4e/mathematiques/rationnels-premiers-e1-quiz.html","titre":"Entra\u00eenement \u00e0 l'\u00e9cran","detail":"14 questions tir\u00e9es au hasard \u00b7 environ 10 min \u00b7 \u00e0 refaire autant que voulu"},{"type":"papier","href":"4e/mathematiques/rationnels-premiers-e1-sujet.html","pdf":"4e/mathematiques/rationnels-premiers-e1-sujet.pdf","titre":"Devoir \u00e9crit /20","detail":"sur papier \u00b7 35 min \u00b7 photographier la copie"}],"supports":[{"titre":"Le\u00e7on (manuel, ch. 3 et ch. 6)","url":"https://drive.google.com/file/d/1l4w-5H6XsSTDDr_DCZTP5fQwOZiiV70y/view"},{"titre":"Exercices de classe du 15/11","url":"https://drive.google.com/file/d/1UsVyjnP3fZ1WOqTLRNYd4dOp9JMyg9ga/view"},{"titre":"Contr\u00f4le 3 et corrig\u00e9 du professeur","url":"https://drive.google.com/file/d/1wkJs6n5XBIOH_k9DVN8lmYIWUXqUF0pC/view"}]}]}]},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC"},{"code":"physique-chimie","nom":"Physique-chimie"},{"code":"svt","nom":"SVT","lecons":[{"titre":"Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement","meta":"Activit\u00e9s 1 et 2","editions":[{"n":1,"pieces":[{"type":"infographie","href":"4e/svt/ch3-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"4e/svt/ch3-e1-flashcards.html","titre":"Flashcards","detail":"18 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"4e/svt/ch3-e1-qcm.html","titre":"QCM de vocabulaire","detail":"8 questions \u00b7 environ 5 min \u00b7 \u00e0 faire en premier"},{"type":"papier","href":"4e/svt/ch3-e1-sujet.html","pdf":"4e/svt/ch3-e1-sujet.pdf","titre":"Contr\u00f4le \u00e9crit /20","detail":"sur papier \u00b7 30 min \u00b7 photographier la copie"}],"supports":[{"titre":"Photos de la le\u00e7on","url":"https://drive.google.com/drive/folders/1cTaNrmzOWzxnUZTt8-WybuUDo2x_imOX"}],"iso":"2026-11-29"}]}]},{"code":"technologie","nom":"Technologie"}]}]};
 
 var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
 var ICONS = {
@@ -184,10 +193,8 @@ var ICONS = {
   "physique-chimie":'<svg '+S+'><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg>',
   svt:'<svg '+S+'><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
   technologie:'<svg '+S+'><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg>',
-  "arts-plastiques":'<svg '+S+'><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 1.6-2.1-.5-1.3.4-2.4 1.8-2.4H17a4 4 0 0 0 4-4c0-5.3-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>',
-  musique:'<svg '+S+'><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M9 9l11-2"/></svg>'
 };
-var COLORS = {francais:"#e2513b",mathematiques:"#2f6fe4","anglais":"#d6336c",arabe:"#0f9b6e","histoire-geo":"#b7791f","sciences-technologie":"#0e9384","physique-chimie":"#7048e8",svt:"#2f9e44",technologie:"#5c677d","arts-plastiques":"#e8590c",musique:"#c2255c"};
+var COLORS = {francais:"#e2513b",mathematiques:"#2f6fe4","anglais":"#d6336c",arabe:"#0f9b6e","histoire-geo":"#b7791f","sciences-technologie":"#0e9384","physique-chimie":"#7048e8",svt:"#2f9e44",technologie:"#5c677d"};
 var I = {
   quiz:'<svg '+S+'><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>',
   papier:'<svg '+S+'><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
@@ -218,7 +225,14 @@ function count(n){ return n+" s\u00e9ance"+(n>1?"s":""); }
 var st = {n:"", m:"", q:""};
 var NOTES, BYHREF = {};
 function pct(x){ return x.s / x.n; }
-function scls(x){ var r = pct(x); return r >= .75 ? "sc-g" : r >= .5 ? "sc-o" : "sc-r"; }
+var ECHELLE = [
+  {min:.9,  cls:"sc-vp", nom:"Vert +", sens:"tr\u00e8s bonne ma\u00eetrise"},
+  {min:.75, cls:"sc-v",  nom:"Vert",   sens:"ma\u00eetrise satisfaisante"},
+  {min:.5,  cls:"sc-j",  nom:"Jaune",  sens:"ma\u00eetrise fragile"},
+  {min:.35, cls:"sc-o",  nom:"Orange", sens:"ma\u00eetrise insuffisante"},
+  {min:0,   cls:"sc-r",  nom:"Rouge",  sens:"\u00e0 retravailler"}];
+function niv(x){ var r = pct(x) + 1e-9; for(var i=0;i<ECHELLE.length;i++) if(r >= ECHELLE[i].min) return ECHELLE[i]; return ECHELLE[ECHELLE.length-1]; }
+function scls(x){ return niv(x).cls; }
 function sfmt(v){ return String(Math.round(v*100)/100).replace(".", ","); }
 function sur20(x){ return sfmt(Math.round(pct(x)*200)/10); }
 function fmtc(iso){ try{ return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}); }catch(e){ return iso; } }
@@ -310,7 +324,8 @@ function notesTile(e){
     var x = ns[0], best = ns.reduce(function(a,b){ return pct(b)>pct(a)?b:a; });
     var tip = "Derni\u00e8re note le "+fmtc(x.d)+(ns.length>1 ? " \u00b7 "+ns.length+" essais, meilleure "+sfmt(best.s)+"/"+sfmt(best.n) : "");
     var lab = p.type==="papier" ? "Contr\u00f4le" : (TYPE[p.type]||"Quiz");
-    items.push('<span class="ni" title="'+esc(tip)+'">'+esc(lab)+' <span class="score '+scls(x)+'">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span>');
+    var nv = niv(x);
+    items.push('<span class="ni" title="'+esc(tip)+'">'+esc(lab)+' \u00b7 '+sfmt(x.s)+'/'+sfmt(x.n)+'<span class="score '+nv.cls+'">'+sur20(x)+'/20 \u00b7 '+esc(nv.nom)+'</span><em>'+esc(nv.sens)+'</em></span>');
   });
   var body = NOTES===undefined ? '<span class="d">Chargement\u2026</span>' : NOTES===null ? '<span class="d">Notes indisponibles</span>' :
     items.length ? '<span class="nl">'+items.join("")+'</span>' : '<span class="d">Pas encore de note</span>';
@@ -331,6 +346,7 @@ $("allSubj").addEventListener("click", function(){ st.m=""; render(); });
 var t; $("q").addEventListener("input", function(e){ clearTimeout(t); t=setTimeout(function(){ st.q=e.target.value.trim(); renderList(); $("searchBox").classList.toggle("has",!!st.q); writeHash(); },120); });
 $("clear").addEventListener("click", function(){ $("q").value=""; st.q=""; render(); $("q").focus(); });
 
+$("legend").innerHTML = ECHELLE.map(function(e,i){ return '<div><span class="score '+e.cls+'">'+esc(e.nom)+'</span><span>'+(i<ECHELLE.length-1 ? "\u2265 "+Math.round(e.min*100)+" %" : "&lt; 35 %")+' \u00b7 '+esc(e.sens)+'</span></div>'; }).join("");
 readHash(); $("q").value = st.q; render();
 fetch("notes.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
   NOTES = d && d.format==="coach-notes" ? d : {enfants:{}, notes:[]}; BYHREF = {};
