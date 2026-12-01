@@ -1,0 +1,455 @@
+{
+"id": "6e-hist-neolithique-e1",
+"titre": "La r\u00e9volution n\u00e9olithique",
+"controle": "omar-hist-neolithique-e1",
+"couleur": "#2f9e44",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"vie": "Modes de vie",
+"temps": "Quand et o\u00f9",
+"domest": "Domestiquer",
+"conseq": "Cons\u00e9quences",
+"mega": "M\u00e9galithes"
+},
+"cartes": [
+{
+"id": "def",
+"r": "Qu'est-ce que la r\u00e9volution n\u00e9olithique ?",
+"v": "La p\u00e9riode de grands changements dans la vie de l'humanit\u00e9 qui commence vers \u221210 000.",
+"terme": "R\u00e9volution n\u00e9olithique",
+"tags": [
+"temps"
+]
+},
+{
+"id": "debut",
+"r": "Vers quelle date commence la r\u00e9volution n\u00e9olithique ?",
+"v": "Vers \u221210 000 (10 000 ans avant J.-C.).",
+"court": "-10000",
+"alt": [
+"\u221210 000",
+"-10 000",
+"10000",
+"10 000",
+"moins 10000",
+"10000 avant JC",
+"10 000 avant J.-C."
+],
+"svg_v": "<svg viewBox=\"0 0 288 90\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"90\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M12 46H276\" stroke=\"#1d2433\" stroke-width=\"2\"/><path d=\"M31.4 41v10\" stroke=\"#1d2433\"/><text x=\"31.4\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u221210 000</text><path d=\"M76.8 41v10\" stroke=\"#1d2433\"/><text x=\"76.8\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22128 000</text><path d=\"M122.3 41v10\" stroke=\"#1d2433\"/><text x=\"122.3\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22126 000</text><path d=\"M167.7 41v10\" stroke=\"#1d2433\"/><text x=\"167.7\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22124 000</text><path d=\"M213.2 41v10\" stroke=\"#1d2433\"/><text x=\"213.2\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22122 000</text><path d=\"M258.6 41v10\" stroke=\"#1d2433\"/><text x=\"258.6\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">0</text><circle cx=\"31.4\" cy=\"46\" r=\"5\" fill=\"#e03131\"/><text x=\"31.4\" y=\"30\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"#e03131\">Proche-Orient \u221210 000</text><circle cx=\"76.8\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"133.6\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"145.0\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/></svg>",
+"tags": [
+"temps"
+]
+},
+{
+"id": "ou",
+"r": "Dans quelle r\u00e9gion a commenc\u00e9 la r\u00e9volution n\u00e9olithique ?",
+"v": "Au Proche-Orient.",
+"court": "le Proche-Orient",
+"alt": [
+"proche orient",
+"au proche-orient",
+"proche-orient"
+],
+"tags": [
+"temps"
+]
+},
+{
+"id": "lente",
+"r": "La r\u00e9volution n\u00e9olithique a-t-elle \u00e9t\u00e9 rapide ?",
+"v": "Non, elle a \u00e9t\u00e9 tr\u00e8s lente : elle a dur\u00e9 des milliers d'ann\u00e9es (jusque vers \u22123 500).",
+"court": "non",
+"tags": [
+"temps"
+]
+},
+{
+"id": "foyers",
+"r": "Dans combien de foyers diff\u00e9rents la r\u00e9volution n\u00e9olithique s'est-elle produite ?",
+"v": "Dans 7 foyers.",
+"court": "7",
+"alt": [
+"sept",
+"7 foyers",
+"sept foyers"
+],
+"tags": [
+"temps"
+]
+},
+{
+"id": "liste",
+"r": "Cite les 7 foyers de la r\u00e9volution n\u00e9olithique.",
+"v": "Proche-Orient, Chine, Afrique centrale, Nouvelle-Guin\u00e9e, Europe, Mexique, Andes.",
+"tags": [
+"temps"
+]
+},
+{
+"id": "ble",
+"r": "Quelle plante est cultiv\u00e9e au Proche-Orient ?",
+"v": "Le bl\u00e9.",
+"court": "le bl\u00e9",
+"alt": [
+"bl\u00e9",
+"ble",
+"du bl\u00e9"
+],
+"tags": [
+"temps",
+"domest"
+]
+},
+{
+"id": "riz",
+"r": "Quelle plante est cultiv\u00e9e en Chine ?",
+"v": "Le riz (vers \u22128 000 / \u22127 000).",
+"court": "le riz",
+"alt": [
+"riz",
+"du riz"
+],
+"svg_v": "<svg viewBox=\"0 0 288 90\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"90\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M12 46H276\" stroke=\"#1d2433\" stroke-width=\"2\"/><path d=\"M31.4 41v10\" stroke=\"#1d2433\"/><text x=\"31.4\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u221210 000</text><path d=\"M76.8 41v10\" stroke=\"#1d2433\"/><text x=\"76.8\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22128 000</text><path d=\"M122.3 41v10\" stroke=\"#1d2433\"/><text x=\"122.3\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22126 000</text><path d=\"M167.7 41v10\" stroke=\"#1d2433\"/><text x=\"167.7\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22124 000</text><path d=\"M213.2 41v10\" stroke=\"#1d2433\"/><text x=\"213.2\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22122 000</text><path d=\"M258.6 41v10\" stroke=\"#1d2433\"/><text x=\"258.6\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">0</text><circle cx=\"31.4\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"76.8\" cy=\"46\" r=\"5\" fill=\"#e03131\"/><text x=\"76.8\" y=\"30\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#e03131\">Chine \u22128 000</text><circle cx=\"133.6\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"145.0\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/></svg>",
+"tags": [
+"temps",
+"domest"
+]
+},
+{
+"id": "mais",
+"r": "Quelle plante est cultiv\u00e9e au Mexique et dans les Andes ?",
+"v": "Le ma\u00efs (\u00e0 partir de \u22125 000).",
+"court": "le ma\u00efs",
+"alt": [
+"ma\u00efs",
+"mais",
+"du ma\u00efs"
+],
+"svg_v": "<svg viewBox=\"0 0 288 90\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"90\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M12 46H276\" stroke=\"#1d2433\" stroke-width=\"2\"/><path d=\"M31.4 41v10\" stroke=\"#1d2433\"/><text x=\"31.4\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u221210 000</text><path d=\"M76.8 41v10\" stroke=\"#1d2433\"/><text x=\"76.8\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22128 000</text><path d=\"M122.3 41v10\" stroke=\"#1d2433\"/><text x=\"122.3\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22126 000</text><path d=\"M167.7 41v10\" stroke=\"#1d2433\"/><text x=\"167.7\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22124 000</text><path d=\"M213.2 41v10\" stroke=\"#1d2433\"/><text x=\"213.2\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22122 000</text><path d=\"M258.6 41v10\" stroke=\"#1d2433\"/><text x=\"258.6\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">0</text><circle cx=\"31.4\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"76.8\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"133.6\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"145.0\" cy=\"46\" r=\"5\" fill=\"#e03131\"/><text x=\"145.0\" y=\"30\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#e03131\">Am\u00e9rique \u22125 000</text></svg>",
+"tags": [
+"temps",
+"domest"
+]
+},
+{
+"id": "banane",
+"r": "Quelle plante est cultiv\u00e9e en Nouvelle-Guin\u00e9e ?",
+"v": "La banane.",
+"court": "la banane",
+"alt": [
+"banane",
+"des bananes",
+"bananes"
+],
+"tags": [
+"temps",
+"domest"
+]
+},
+{
+"id": "lama",
+"r": "Quel animal est domestiqu\u00e9 dans les Andes ?",
+"v": "Le lama.",
+"court": "le lama",
+"alt": [
+"lama",
+"lamas",
+"les lamas"
+],
+"tags": [
+"temps",
+"domest"
+]
+},
+{
+"id": "europe",
+"r": "Quand la r\u00e9volution n\u00e9olithique arrive-t-elle en Europe ?",
+"v": "Vers \u22125 500 (bl\u00e9 ; mouton, ch\u00e8vre, b\u0153uf, porc).",
+"court": "-5500",
+"alt": [
+"\u22125 500",
+"-5 500",
+"5500",
+"5 500"
+],
+"svg_v": "<svg viewBox=\"0 0 288 90\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"90\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M12 46H276\" stroke=\"#1d2433\" stroke-width=\"2\"/><path d=\"M31.4 41v10\" stroke=\"#1d2433\"/><text x=\"31.4\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u221210 000</text><path d=\"M76.8 41v10\" stroke=\"#1d2433\"/><text x=\"76.8\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22128 000</text><path d=\"M122.3 41v10\" stroke=\"#1d2433\"/><text x=\"122.3\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22126 000</text><path d=\"M167.7 41v10\" stroke=\"#1d2433\"/><text x=\"167.7\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22124 000</text><path d=\"M213.2 41v10\" stroke=\"#1d2433\"/><text x=\"213.2\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22122 000</text><path d=\"M258.6 41v10\" stroke=\"#1d2433\"/><text x=\"258.6\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">0</text><circle cx=\"31.4\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"76.8\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"133.6\" cy=\"46\" r=\"5\" fill=\"#e03131\"/><text x=\"133.6\" y=\"30\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#e03131\">Europe \u22125 500</text><circle cx=\"145.0\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/></svg>",
+"tags": [
+"temps"
+]
+},
+{
+"id": "nomade",
+"r": "Que veut dire \u00ab nomade \u00bb ?",
+"v": "Qui se d\u00e9place sans cesse, sans habitation fixe. Les humains du Pal\u00e9olithique sont nomades.",
+"terme": "Nomade",
+"tags": [
+"vie"
+]
+},
+{
+"id": "sedentaire",
+"r": "Que veut dire \u00ab s\u00e9dentaire \u00bb ?",
+"v": "Qui vit toujours au m\u00eame endroit. Au N\u00e9olithique, les humains deviennent s\u00e9dentaires.",
+"terme": "S\u00e9dentaire",
+"alt_terme": [
+"sedentaire",
+"s\u00e9dentaires"
+],
+"tags": [
+"vie"
+]
+},
+{
+"id": "paleo-nourr",
+"r": "Comment les humains du Pal\u00e9olithique se nourrissent-ils ?",
+"v": "Par la chasse et la cueillette (et la p\u00eache).",
+"court": "la chasse et la cueillette",
+"alt": [
+"chasse et cueillette",
+"cueillette et chasse",
+"chasse cueillette",
+"la cueillette et la chasse"
+],
+"tags": [
+"vie"
+]
+},
+{
+"id": "neo-nourr",
+"r": "Quelles sont les deux activit\u00e9s de l'agriculture au N\u00e9olithique ?",
+"v": "Les cultures et l'\u00e9levage.",
+"court": "les cultures et l'\u00e9levage",
+"alt": [
+"cultures et \u00e9levage",
+"culture et \u00e9levage",
+"l'\u00e9levage et les cultures",
+"\u00e9levage et culture",
+"agriculture et \u00e9levage"
+],
+"tags": [
+"vie",
+"domest"
+]
+},
+{
+"id": "habitat",
+"r": "O\u00f9 vivent les humains du Pal\u00e9olithique ? Et ceux du N\u00e9olithique ?",
+"v": "Pal\u00e9olithique : tentes, huttes, grottes. N\u00e9olithique : maisons et premiers villages.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "habits",
+"r": "En quoi sont faits les habits au Pal\u00e9olithique ? Et au N\u00e9olithique ?",
+"v": "Pal\u00e9olithique : en peau d'animal. N\u00e9olithique : en tissu.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "continuent",
+"r": "Au N\u00e9olithique, les humains arr\u00eatent-ils de chasser et de cueillir ?",
+"v": "Non : ils continuent la chasse et la cueillette, et d\u00e9veloppent en plus l'agriculture.",
+"court": "non",
+"tags": [
+"vie"
+]
+},
+{
+"id": "cultures",
+"r": "Que font les agriculteurs pour les cultures ?",
+"v": "Ils s\u00e8ment des graines de c\u00e9r\u00e9ales, puis les r\u00e9coltent pour en faire de la farine.",
+"tags": [
+"domest"
+]
+},
+{
+"id": "selection",
+"r": "Comment les humains ont-ils obtenu des c\u00e9r\u00e9ales domestiques ?",
+"v": "\u00c0 chaque moisson, ils ont gard\u00e9 les \u00e9pis de bl\u00e9 les plus r\u00e9sistants pour les ressemer. Cela a pris environ 2 000 ans.",
+"tags": [
+"domest"
+]
+},
+{
+"id": "domestiquer",
+"r": "Que veut dire \u00ab domestiquer \u00bb un animal ?",
+"v": "Rendre un animal sauvage utile \u00e0 l'homme et le faire vivre pr\u00e8s de lui pour l'\u00e9lever.",
+"terme": "Domestiquer",
+"tags": [
+"domest"
+]
+},
+{
+"id": "etapes",
+"r": "Quelles sont les deux \u00e9tapes de la domestication des animaux ?",
+"v": "1. Capturer des animaux sauvages et les mettre dans des enclos. 2. Choisir des jeunes animaux et les apprivoiser.",
+"tags": [
+"domest"
+]
+},
+{
+"id": "aurochs",
+"r": "Quel animal sauvage est l'anc\u00eatre du b\u0153uf ?",
+"v": "L'aurochs.",
+"court": "l'aurochs",
+"alt": [
+"aurochs",
+"un aurochs",
+"auroch",
+"l'auroch"
+],
+"tags": [
+"domest"
+]
+},
+{
+"id": "boeuf",
+"r": "Quelles diff\u00e9rences entre l'aurochs sauvage et le b\u0153uf domestique ?",
+"v": "Le b\u0153uf est plus petit (environ 1,30 m contre 1,80 m), ses cornes sont plus petites et son pelage a une autre couleur.",
+"tags": [
+"domest"
+]
+},
+{
+"id": "artisan",
+"r": "Qu'est-ce qu'un artisan ? Donne des exemples de ce qu'il fabrique au N\u00e9olithique.",
+"v": "Une personne qui fabrique des objets \u00e0 la main : du tissu, des poteries, des paniers en osier.",
+"terme": "Artisan",
+"tags": [
+"vie"
+]
+},
+{
+"id": "meule",
+"r": "\u00c0 quoi sert une meule en pierre ?",
+"v": "\u00c0 \u00e9craser les grains pour faire de la farine.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "poterie",
+"r": "\u00c0 quoi sert un pot en terre (poterie) ?",
+"v": "\u00c0 stocker la nourriture et les r\u00e9coltes.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "panier",
+"r": "\u00c0 quoi sert un panier en osier ?",
+"v": "\u00c0 transporter et \u00e0 ranger.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "population",
+"r": "Comment \u00e9volue la population au N\u00e9olithique ? Pourquoi ?",
+"v": "Elle augmente, car gr\u00e2ce \u00e0 l'agriculture l'alimentation est plus abondante et plus r\u00e9guli\u00e8re.",
+"tags": [
+"conseq"
+]
+},
+{
+"id": "inegalites",
+"r": "Pourquoi des in\u00e9galit\u00e9s apparaissent-elles au N\u00e9olithique ?",
+"v": "Avec la s\u00e9dentarisation, les richesses augmentent (troupeaux, maisons, r\u00e9coltes) : certains, plus riches ou plus forts, dirigent les autres.",
+"tags": [
+"conseq"
+]
+},
+{
+"id": "varna",
+"r": "Que montre la tombe de Varna (Bulgarie, vers \u22124 600) ?",
+"v": "C'est la tombe d'un chef, riche et puissant : elle prouve les in\u00e9galit\u00e9s.",
+"tags": [
+"conseq"
+]
+},
+{
+"id": "violence",
+"r": "Que devient la violence au N\u00e9olithique ?",
+"v": "Elle existait d\u00e9j\u00e0 au Pal\u00e9olithique, mais elle augmente : massacres et villages fortifi\u00e9s.",
+"tags": [
+"conseq"
+]
+},
+{
+"id": "preuves",
+"r": "Quelles traces prouvent l'augmentation des violences ?",
+"v": "Des traces de massacres (Talheim, vers \u22123 000) et des fortifications des villages (foss\u00e9s, palissades, murs).",
+"tags": [
+"conseq"
+]
+},
+{
+"id": "megalithe",
+"r": "Qu'est-ce qu'un m\u00e9galithe ?",
+"v": "Un grand monument de pierre (m\u00e9ga = tr\u00e8s grand, lithos = pierre) : les premiers monuments construits par l'homme.",
+"terme": "M\u00e9galithe",
+"alt_terme": [
+"megalithe",
+"les m\u00e9galithes"
+],
+"tags": [
+"mega"
+]
+},
+{
+"id": "menhir",
+"r": "Comment s'appelle ce m\u00e9galithe ?",
+"svg_r": "<svg viewBox=\"0 0 288 120\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"120\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M0 96h288v12a12 12 0 0 1-12 12H12A12 12 0 0 1 0 108z\" fill=\"#d3f9d8\"/><path d=\"M134 96c-4-26 0-58 8-80 7 3 12 9 13 16 3 22 3 44 0 64z\" fill=\"#adb5bd\" stroke=\"#495057\" stroke-width=\"2.5\"/></svg>",
+"v": "Un menhir : une grande pierre dress\u00e9e.",
+"court": "un menhir",
+"alt": [
+"menhir",
+"le menhir"
+],
+"tags": [
+"mega"
+]
+},
+{
+"id": "dolmen",
+"r": "Comment s'appelle ce m\u00e9galithe ?",
+"svg_r": "<svg viewBox=\"0 0 288 120\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"120\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M0 96h288v12a12 12 0 0 1-12 12H12A12 12 0 0 1 0 108z\" fill=\"#d3f9d8\"/><path d=\"M112 96V62h12v34zM164 96V62h12v34z\" fill=\"#adb5bd\" stroke=\"#495057\" stroke-width=\"2.5\"/><path d=\"M100 64c10-10 64-12 88-3l-2 7c-28 4-58 4-86 2z\" fill=\"#ced4da\" stroke=\"#495057\" stroke-width=\"2.5\"/></svg>",
+"v": "Un dolmen : des pierres dress\u00e9es couvertes d'une dalle, comme une table.",
+"court": "un dolmen",
+"alt": [
+"dolmen",
+"le dolmen"
+],
+"tags": [
+"mega"
+]
+},
+{
+"id": "cromlech",
+"r": "Comment s'appelle ce m\u00e9galithe ?",
+"svg_r": "<svg viewBox=\"0 0 288 120\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"120\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M0 96h288v12a12 12 0 0 1-12 12H12A12 12 0 0 1 0 108z\" fill=\"#d3f9d8\"/><ellipse cx=\"144\" cy=\"88\" rx=\"56\" ry=\"13\" fill=\"none\" stroke=\"#b2f2bb\" stroke-width=\"2\"/><g fill=\"#adb5bd\" stroke=\"#495057\" stroke-width=\"2\"><rect x=\"86\" y=\"66\" width=\"10\" height=\"24\" rx=\"3\"/><rect x=\"106\" y=\"60\" width=\"10\" height=\"22\" rx=\"3\"/><rect x=\"134\" y=\"58\" width=\"10\" height=\"20\" rx=\"3\"/><rect x=\"162\" y=\"60\" width=\"10\" height=\"22\" rx=\"3\"/><rect x=\"186\" y=\"66\" width=\"10\" height=\"24\" rx=\"3\"/><rect x=\"116\" y=\"84\" width=\"11\" height=\"26\" rx=\"3\"/><rect x=\"156\" y=\"84\" width=\"11\" height=\"26\" rx=\"3\"/></g></svg>",
+"v": "Un cromlech : des pierres dress\u00e9es en cercle (ex. Stonehenge).",
+"court": "un cromlech",
+"alt": [
+"cromlech",
+"le cromlech",
+"cromlek",
+"cromleck"
+],
+"tags": [
+"mega"
+]
+},
+{
+"id": "ou-mega",
+"r": "O\u00f9 trouve-t-on des m\u00e9galithes ?",
+"v": "Sur tous les continents, sauf l'Antarctique.",
+"tags": [
+"mega"
+]
+}
+]
+}
