@@ -78,10 +78,10 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
 </header>
 
 <section class="card">
-  <h2><span class="num">1</span>Quel document ?</h2>
+  <h2><span class="num">1</span>Qu&#x2019;est-ce que tu scannes ?</h2>
   <div class="seg" id="genre" role="group" aria-label="Type de document">
-    <button type="button" data-g="copie" aria-pressed="true">Copie de contr&#xF4;le</button>
-    <button type="button" data-g="lecon" aria-pressed="false">Le&#xE7;on</button>
+    <button type="button" data-g="copie" aria-pressed="true">Ma copie</button>
+    <button type="button" data-g="lecon" aria-pressed="false">Une le&#xE7;on</button>
   </div>
   <label class="l">Niveau</label>
   <div class="seg" id="niv" role="group" aria-label="Niveau"></div>
@@ -110,12 +110,11 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   </div>
   <input class="vh" type="file" id="cam" accept="image/*" capture="environment">
   <input class="vh" type="file" id="gal" accept="image/*" multiple>
-  <label class="l">Rendu</label>
-  <div class="seg" id="mode" role="group" aria-label="Rendu">
+  <div hidden><div class="seg" id="mode" role="group" aria-label="Rendu">
     <button type="button" data-m="nb" aria-pressed="true">Noir et blanc</button>
     <button type="button" data-m="coul" aria-pressed="false">Couleur</button>
   </div>
-  <p class="hint" id="modeHint"></p>
+  <p class="hint" id="modeHint"></p></div>
   <ul class="pages" id="pages"></ul>
 </section>
 
