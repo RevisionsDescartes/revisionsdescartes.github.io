@@ -57,6 +57,11 @@ a{color:inherit}
 .search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#eef1f7;color:#3a4560;width:30px;height:30px;border-radius:50%;cursor:pointer;display:none}
 .search.has .clear{display:block}
 main.in{margin-top:-44px}
+.sendcopy{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);color:inherit;text-decoration:none}
+.sendcopy .sc-ic{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.sendcopy .sc-ic svg{width:22px;height:22px}
+.sendcopy b{display:block}
+.sendcopy small{color:var(--muted)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
 .seg{display:flex;gap:6px;background:var(--line2);padding:4px;border-radius:12px}
 .seg button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:9px;font-weight:650;font-size:.92rem;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -177,6 +182,7 @@ a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
   <div class="panel">
     <div class="seg" role="group" aria-label="Niveau" id="levels"></div>
   </div>
+  <a class="sendcopy" href="copie.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Envoyer ma copie</b><small>Photos de la copie &rarr; PDF l&eacute;ger, pr&ecirc;t &agrave; envoyer</small></span></a>
 
   <div class="sec-h"><h2>Mati&#xE8;res</h2><button class="linkbtn" id="allSubj" type="button" hidden>Toutes les mati&#xE8;res</button></div>
   <div class="subjects" id="subjects"></div>

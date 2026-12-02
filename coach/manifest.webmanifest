@@ -52,6 +52,17 @@
   ],
   "shortcuts": [
     {
+      "name": "Envoyer ma copie",
+      "short_name": "Ma copie",
+      "url": "/coach/copie.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "S\u00e9ances de 6e",
       "short_name": "6e",
       "url": "/coach/index.html#n=6e",
