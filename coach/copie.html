@@ -120,9 +120,15 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
 
 <section class="card">
   <h2><span class="num">3</span>Cr&#xE9;er et envoyer</h2>
-  <button class="big" id="make" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Cr&#xE9;er le PDF</button>
+  <label class="l" for="nom">Nom du fichier (tu peux le modifier)</label>
+  <input id="nom" type="text" maxlength="120" autocomplete="off" spellcheck="false">
+  <p class="hint" id="reglInfo" hidden></p>
+  <div style="height:10px"></div>
+  <button class="big" id="make" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span id="makeTxt">Cr&#xE9;er le PDF</span></button>
   <div id="out" hidden>
     <div class="res" id="resTxt"></div>
+    <div class="res" id="driveTxt" hidden></div>
+    <button class="big" id="retry" type="button" hidden style="margin-top:8px">R&#xE9;essayer l&#x2019;envoi dans Drive</button>
     <div class="row2">
       <button class="big" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Envoyer (Drive, WhatsApp&#x2026;)</button>
       <a class="big alt" id="dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>T&#xE9;l&#xE9;charger</a>
@@ -182,7 +188,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
     var voulu = params.get("s");
     if (voulu && sel.querySelector('option[value="' + voulu.replace(/"/g, "") + '"]')) sel.value = voulu;
     document.querySelectorAll("#niv button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.n === niv ? "true" : "false"); });
-    effacerPdf();
+    majNom(true); effacerPdf();
   }
   function construire(cat) {
     niveaux = (cat.niveaux || []).map(function (n) {
@@ -193,7 +199,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
             (e.pieces || []).forEach(function (p) {
               if (p.type !== "papier") return;
               var f = p.href.split("/").pop().replace(/-sujet\.html$/, "").replace(/\.html$/, "");
-              se.push({ id: n.code + "_" + m.code + "_" + f, nom: m.nom + " \u00b7 " + l.titre + (e.n > 1 ? " (s\u00e9ance " + e.n + ")" : ""), iso: e.iso || "" });
+              se.push({ id: n.code + "_" + m.code + "_" + f, mat: m.nom, titre: l.titre, nom: m.nom + " \u00b7 " + l.titre + (e.n > 1 ? " (s\u00e9ance " + e.n + ")" : ""), iso: e.iso || "" });
             });
           });
         });
@@ -231,6 +237,74 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
     pages.forEach(function (p) { traiter(p); }); effacerPdf();
   });
   majGenre();
+
+  /* ---------- Nom du fichier : prerempli, modifiable ---------- */
+  var nomTouche = false;
+  function prenom() { return (reglage && reglage.p && reglage.p[niv]) || niv || ""; }
+  function nomAuto() {
+    var dt = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }, jour = dt.getFullYear() + "-" + z(dt.getMonth() + 1) + "-" + z(dt.getDate()), parts;
+    if (genre === "lecon") {
+      var ms = $("matiere"), mat = ms.selectedIndex >= 0 ? ms.options[ms.selectedIndex].text : "";
+      parts = [prenom(), mat, $("lecon").value.trim() || "Le\u00e7on", jour];
+    } else {
+      var n = niveaux.filter(function (x) { return x.code === niv; })[0], sid = $("seance").value;
+      var se = n ? n.seances.filter(function (x) { return x.id === sid; })[0] : null;
+      parts = [prenom(), se ? se.mat : "Copie", se ? se.titre : "Travail", jour];
+    }
+    return parts.filter(Boolean).join(" - ").replace(/\s*\u00b7\s*/g, " ");
+  }
+  function majNom(force) { if (force) nomTouche = false; if (!nomTouche) $("nom").value = nomAuto(); }
+  $("nom").addEventListener("input", function () { nomTouche = this.value.trim() !== ""; effacerPdf(); });
+  ["seance", "matiere"].forEach(function (id) { $(id).addEventListener("change", function () { majNom(true); }); });
+  $("lecon").addEventListener("input", function () { majNom(false); });
+  $("genre").addEventListener("click", function () { majNom(true); });
+  $("niv").addEventListener("click", function () { majNom(true); });
+
+  /* ---------- Envoi automatique dans Drive (petit script Google du parent) ----------
+     Reglage fait une fois par telephone avec le lien prive du parent : copie.html#reglage=...
+     L'adresse du script, le code et les prenoms restent sur le telephone (rien dans le site public). */
+  var reglage = null;
+  (function () {
+    var m = location.hash.match(/reglage=([A-Za-z0-9_-]+)/);
+    if (m) {
+      try {
+        var b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+        var r = JSON.parse(decodeURIComponent(escape(atob(b))));
+        if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(r.u) && r.c) { lsSet("coach-scan-reglage", JSON.stringify(r)); $("reglInfo").dataset.nouveau = "1"; }
+      } catch (e) {}
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    if (location.hash === "#oublier") { try { localStorage.removeItem("coach-scan-reglage"); } catch (e) {} history.replaceState(null, "", location.pathname + location.search); }
+    try { reglage = JSON.parse(lsGet("coach-scan-reglage") || "null"); } catch (e) { reglage = null; }
+    if (reglage) {
+      $("makeTxt").textContent = "Cr\u00e9er et envoyer dans Drive";
+      if ($("reglInfo").dataset.nouveau) { $("reglInfo").textContent = "\u2713 Envoi automatique dans Drive activ\u00e9 sur ce t\u00e9l\u00e9phone."; $("reglInfo").hidden = false; }
+    }
+  })();
+  function enBase64(blob) {
+    return new Promise(function (ok, ko) {
+      var fr = new FileReader();
+      fr.onload = function () { ok(String(fr.result).split(",")[1]); }; fr.onerror = function () { ko(fr.error); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  function envoyerDrive() {
+    if (!reglage || !pdfFile) return;
+    var f = pdfFile, t = genre;
+    $("retry").hidden = true; $("driveTxt").hidden = false; $("driveTxt").textContent = "Envoi dans Drive\u2026";
+    enBase64(f).then(function (b64) {
+      return fetch(reglage.u, { method: "POST", body: JSON.stringify({ code: reglage.c, type: t, nom: f.name, pdf: b64 }) });
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (f !== pdfFile) return;
+      if (!r || !r.ok) throw new Error(r && r.erreur === "code" ? "code refus\u00e9" : (r && r.erreur) || "r\u00e9ponse inattendue");
+      $("driveTxt").innerHTML = "<b>\u2713 Rang\u00e9 dans Drive</b>, dossier " + esc(r.dossier || (t === "lecon" ? "des le\u00e7ons" : "des copies")) + ". C'est fini !";
+    }).catch(function (e) {
+      if (f !== pdfFile) return;
+      $("driveTxt").textContent = "L'envoi dans Drive n'a pas march\u00e9 (" + (e && e.message || "pas de r\u00e9seau ?") + "). R\u00e9essaie, ou utilise \u00ab Envoyer \u00bb ci-dessous.";
+      $("retry").hidden = false;
+    });
+  }
+  $("retry").addEventListener("click", envoyerDrive);
   fetch("index.html").then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var CATALOGUE = (\{[\s\S]*?\});\n/);
     construire(m ? JSON.parse(m[1]) : {});
@@ -583,11 +657,8 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   function nomFichier() {
     var dt = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
     var iso = dt.getFullYear() + "-" + z(dt.getMonth() + 1) + "-" + z(dt.getDate()) + "_" + z(dt.getHours()) + "h" + z(dt.getMinutes());
-    if (genre === "lecon") {
-      var t = ($("lecon").value || "lecon").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "lecon";
-      return "lecon_" + niv + "_" + ($("matiere").value || "autre").replace(/[^a-z0-9-]/gi, "") + "_" + t + "_" + iso + ".pdf";
-    }
-    return "copie_" + ($("seance").value || niv || "seance").replace(/[^a-z0-9_-]/gi, "") + "_" + iso + ".pdf";
+    var n = ($("nom").value || nomAuto()).replace(/[\\\/:*?"<>|\u0000-\u001f]+/g, "-").replace(/\s+/g, " ").trim().replace(/\.pdf$/i, "");
+    return (n || "scan") + " - " + iso.slice(11) + ".pdf";
   }
   function effacerPdf() {
     if (pdfUrl) URL.revokeObjectURL(pdfUrl);
@@ -610,7 +681,8 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
         " (photos d'origine : " + ko(avant) + ").<br><small>" + esc(nom) + "</small>";
       var peut = navigator.canShare && navigator.canShare({ files: [pdfFile] });
       $("share").hidden = !peut;
-      $("out").hidden = false; $("make").disabled = false;
+      $("out").hidden = false; $("make").disabled = false; $("driveTxt").hidden = true; $("retry").hidden = true;
+      if (reglage) envoyerDrive();
       $("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }).catch(function (e) { $("err").textContent = "Le PDF n'a pas pu \u00eatre cr\u00e9\u00e9 (" + e.message + ")."; $("err").hidden = false; $("make").disabled = false; });
   });
