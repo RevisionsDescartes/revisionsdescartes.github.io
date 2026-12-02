@@ -26,7 +26,7 @@ body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-syste
 .card h2{margin:0 0 10px;font-size:1.08rem;display:flex;align-items:center;gap:10px}
 .num{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.88rem;font-weight:700;flex:none}
 label.l{display:block;font-size:.9rem;color:var(--muted);margin:8px 0 4px}
-select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1 1 0;min-width:0;font:inherit;font-size:.92rem;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
@@ -73,15 +73,28 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
 <div class="wrap">
 <a class="back" href="index.html">&larr; Espace de r&#xE9;vision</a>
 <header class="head">
-  <h1>Envoyer ma copie</h1>
-  <p>Prends ta copie en photo, page par page : le t&#xE9;l&#xE9;phone en fait un PDF l&#xE9;ger et lisible, pr&#xEA;t &#xE0; envoyer.</p>
+  <h1 id="titre">Envoyer ma copie</h1>
+  <p id="sousTitre">Prends ta copie en photo, page par page : le t&#xE9;l&#xE9;phone en fait un PDF l&#xE9;ger et lisible, pr&#xEA;t &#xE0; envoyer.</p>
 </header>
 
 <section class="card">
-  <h2><span class="num">1</span>Quel travail ?</h2>
+  <h2><span class="num">1</span>Quel document ?</h2>
+  <div class="seg" id="genre" role="group" aria-label="Type de document">
+    <button type="button" data-g="copie" aria-pressed="true">Copie de contr&#xF4;le</button>
+    <button type="button" data-g="lecon" aria-pressed="false">Le&#xE7;on</button>
+  </div>
+  <label class="l">Niveau</label>
   <div class="seg" id="niv" role="group" aria-label="Niveau"></div>
-  <label class="l" for="seance">S&#xE9;ance</label>
-  <select id="seance"></select>
+  <div id="blocCopie">
+    <label class="l" for="seance">S&#xE9;ance</label>
+    <select id="seance"></select>
+  </div>
+  <div id="blocLecon" hidden>
+    <label class="l" for="matiere">Mati&#xE8;re</label>
+    <select id="matiere"></select>
+    <label class="l" for="lecon">Titre de la le&#xE7;on</label>
+    <input id="lecon" type="text" maxlength="60" placeholder="Ex. : Les fractions, chapitre 4" autocomplete="off">
+  </div>
 </section>
 
 <section class="card">
@@ -140,9 +153,16 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
 <script>
 (function () {
   "use strict";
-  var LONG = { nb: 1700, coul: 1500 };   /* plus grand cote en pixels (A4 a environ 145 ppp) */
-  var CIBLE = 280 * 1024;                /* poids vise par page */
-  var pages = [], mode = "nb", pdfUrl = null, pdfFile = null, seq = 0;
+  /* plus grand cote en pixels et poids vise par page. Copie : A4 a environ 145 ppp.
+     Lecon : texte imprime parfois petit et schemas en couleur, donc environ 170 ppp et un peu plus lourd. */
+  var REGL = {
+    copie: { long: { nb: 1700, coul: 1500 }, cible: 280 * 1024, q: { nb: 0.7, coul: 0.68 } },
+    lecon: { long: { nb: 2000, coul: 2000 }, cible: 450 * 1024, q: { nb: 0.72, coul: 0.72 } }
+  };
+  var params0 = new URLSearchParams(location.search);
+  var genre = params0.get("t") === "lecon" ? "lecon" : (params0.get("s") ? "copie" : (lsGet0("coach-scan-genre") === "lecon" ? "lecon" : "copie"));
+  function lsGet0(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var pages = [], mode = genre === "lecon" ? "coul" : "nb", pdfUrl = null, pdfFile = null, seq = 0;
   var $ = function (id) { return document.getElementById(id); };
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -153,6 +173,10 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
   var params = new URLSearchParams(location.search);
   function remplirSeances() {
     var sel = $("seance"), n = niveaux.filter(function (x) { return x.code === niv; })[0], h = "";
+    var mh = "", mm = lsGet("coach-scan-matiere-" + niv);
+    (n ? n.matieres : []).forEach(function (x) { mh += '<option value="' + esc(x.code) + '"' + (x.code === mm ? " selected" : "") + ">" + esc(x.nom) + "</option>"; });
+    mh += '<option value="autre"' + (mm === "autre" ? " selected" : "") + '>Autre mati\u00e8re</option>';
+    $("matiere").innerHTML = mh;
     (n ? n.seances : []).forEach(function (s) { h += '<option value="' + esc(s.id) + '">' + esc(s.nom) + "</option>"; });
     h += '<option value="' + esc(niv + "_autre") + '">Autre travail (devoir, exercice)</option>';
     sel.innerHTML = h;
@@ -176,9 +200,9 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
         });
       });
       se.sort(function (a, b) { return a.iso < b.iso ? 1 : -1; });
-      return { code: n.code, seances: se };
+      return { code: n.code, seances: se, matieres: (n.matieres || []).map(function (m) { return { code: m.code, nom: m.nom }; }) };
     });
-    if (!niveaux.length) niveaux = [{ code: "6e", seances: [] }, { code: "4e", seances: [] }];
+    if (!niveaux.length) niveaux = [{ code: "6e", seances: [], matieres: [] }, { code: "4e", seances: [], matieres: [] }];
     var voulu = params.get("s"), memo = lsGet("coach-copie-niveau");
     niv = (voulu && voulu.slice(0, 2)) || memo || niveaux[0].code;
     if (!niveaux.some(function (x) { return x.code === niv; })) niv = niveaux[0].code;
@@ -190,6 +214,24 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
     niv = b.dataset.n; lsSet("coach-copie-niveau", niv); params.delete("s"); remplirSeances();
   });
   $("seance").addEventListener("change", effacerPdf);
+  $("matiere").addEventListener("change", function () { lsSet("coach-scan-matiere-" + niv, this.value); effacerPdf(); });
+  $("lecon").addEventListener("input", effacerPdf);
+  function majGenre() {
+    var L = genre === "lecon";
+    document.querySelectorAll("#genre button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.g === genre ? "true" : "false"); });
+    $("blocCopie").hidden = L; $("blocLecon").hidden = !L;
+    $("titre").textContent = L ? "Scanner une le\u00e7on" : "Envoyer ma copie";
+    $("sousTitre").textContent = L ? "Prends la le\u00e7on en photo, page par page : le t\u00e9l\u00e9phone en fait un PDF lisible, pr\u00eat \u00e0 ranger dans Drive."
+      : "Prends ta copie en photo, page par page : le t\u00e9l\u00e9phone en fait un PDF l\u00e9ger et lisible, pr\u00eat \u00e0 envoyer.";
+    document.title = L ? "Scanner une le\u00e7on" : "Envoyer ma copie";
+  }
+  $("genre").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b || b.dataset.g === genre) return;
+    genre = b.dataset.g; lsSet("coach-scan-genre", genre); majGenre();
+    mode = genre === "lecon" ? "coul" : "nb"; majMode();
+    pages.forEach(function (p) { traiter(p); }); effacerPdf();
+  });
+  majGenre();
   fetch("index.html").then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var CATALOGUE = (\{[\s\S]*?\});\n/);
     construire(m ? JSON.parse(m[1]) : {});
@@ -199,8 +241,8 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
   function majMode() {
     document.querySelectorAll("#mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === mode ? "true" : "false"); });
     $("modeHint").textContent = mode === "nb"
-      ? "Pour une copie \u00e9crite au stylo : fond blanc, \u00e9criture renforc\u00e9e, fichier tr\u00e8s l\u00e9ger."
-      : "Si la copie contient des sch\u00e9mas en couleur ou du surligneur. Un peu plus lourd.";
+      ? (genre === "lecon" ? "Pour une le\u00e7on sans couleur importante : fond blanc, texte renforc\u00e9, fichier plus l\u00e9ger." : "Pour une copie \u00e9crite au stylo : fond blanc, \u00e9criture renforc\u00e9e, fichier tr\u00e8s l\u00e9ger.")
+      : (genre === "lecon" ? "Garde les sch\u00e9mas, les cartes et le surligneur en couleur." : "Si la copie contient des sch\u00e9mas en couleur ou du surligneur. Un peu plus lourd.");
   }
   $("mode").addEventListener("click", function (ev) {
     var b = ev.target.closest("button"); if (!b || b.dataset.m === mode) return;
@@ -235,7 +277,7 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
 
   /* Fond de la feuille estime par blocs (le plus clair de chaque bloc), lisse, puis divise :
      la feuille devient blanche meme avec un eclairage inegal, l'ecriture reste nette. */
-  function fondPapier(g, w, h) {
+  function fondPapier(g, w, h, etendue) {
     var B = 24, gw = Math.ceil(w / B), gh = Math.ceil(h / B), m = new Float32Array(gw * gh);
     for (var by = 0; by < gh; by++) for (var bx = 0; bx < gw; bx++) {
       var hist = new Uint16Array(256), n = 0;
@@ -245,7 +287,7 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
       m[by * gw + bx] = v;
     }
     /* les blocs tres sombres (rature, dessin plein) prennent la valeur de leurs voisins */
-    for (var it = 0; it < 3; it++) {
+    for (var it = 0; it < (etendue || 3); it++) {
       var t = new Float32Array(m);
       for (var yy = 0; yy < gh; yy++) for (var xx = 0; xx < gw; xx++) {
         var mx = m[yy * gw + xx];
@@ -278,7 +320,7 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
   function enJpeg(cv, q) { return new Promise(function (ok) { cv.toBlob(ok, "image/jpeg", q); }); }
 
   /* ---------- Recadrage : detection de la feuille + redressement ---------- */
-  var SRC_LONG = 2200;
+  var SRC_LONG = 2600;
   function chargerSource(p) {
     if (p.src) return Promise.resolve(p.src);
     return chargerImage(p.file).then(function (img) {
@@ -382,20 +424,20 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
   }
 
   function traiter(p, ouvrirApres) {
-    var ver = ++p.ver, m = mode;
+    var ver = ++p.ver, m = mode, rg = REGL[genre];
     p.blob = null; p.err = null; effacerPdf(); rendre();
     chargerSource(p).then(function (src) {
       if (ver !== p.ver) return;
       if (!p.quad) { var det = detecter(src); p.quad = det.quad; p.auto = det.sur; }
       if (ouvrirApres) { ouvrirEditeur(p); return; }
-      var dr = redresser(src, p.quad, LONG[m]), r = p.rot % 360, quart = r === 90 || r === 270;
+      var dr = redresser(src, p.quad, rg.long[m]), r = p.rot % 360, quart = r === 90 || r === 270;
       var cv = document.createElement("canvas"); cv.width = quart ? dr.height : dr.width; cv.height = quart ? dr.width : dr.height;
       var cx = cv.getContext("2d", { willReadFrequently: true });
       cx.translate(cv.width / 2, cv.height / 2); cx.rotate(r * Math.PI / 180); cx.drawImage(dr, -dr.width / 2, -dr.height / 2);
       cx.setTransform(1, 0, 0, 1, 0, 0);
       var W = cv.width, H = cv.height, id = cx.getImageData(0, 0, W, H), d = id.data, g = new Uint8Array(W * H), i, j;
       for (i = 0, j = 0; j < g.length; i += 4, j++) g[j] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
-      var fond = fondPapier(g, W, H);
+      var fond = fondPapier(g, W, H, genre === "lecon" ? 12 : 3); /* lecon : grandes zones de couleur (photos, cartes) a ne pas blanchir */
       for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
         j = y * W + x; i = j * 4;
         var bg = Math.max(40, fond(x, y));
@@ -409,10 +451,10 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
         }
       }
       cx.putImageData(id, 0, 0);
-      var q = m === "nb" ? 0.7 : 0.68;
+      var q = rg.q[m];
       function essai() {
         return enJpeg(cv, q).then(function (b) {
-          if (b.size > CIBLE && q > 0.42) { q -= 0.08; return essai(); }
+          if (b.size > rg.cible && q > 0.42) { q -= 0.08; return essai(); }
           return b;
         });
       }
@@ -542,6 +584,10 @@ select{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px s
   function nomFichier() {
     var dt = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
     var iso = dt.getFullYear() + "-" + z(dt.getMonth() + 1) + "-" + z(dt.getDate()) + "_" + z(dt.getHours()) + "h" + z(dt.getMinutes());
+    if (genre === "lecon") {
+      var t = ($("lecon").value || "lecon").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "lecon";
+      return "lecon_" + niv + "_" + ($("matiere").value || "autre").replace(/[^a-z0-9-]/gi, "") + "_" + t + "_" + iso + ".pdf";
+    }
     return "copie_" + ($("seance").value || niv || "seance").replace(/[^a-z0-9_-]/gi, "") + "_" + iso + ".pdf";
   }
   function effacerPdf() {

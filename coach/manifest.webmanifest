@@ -63,6 +63,17 @@
       ]
     },
     {
+      "name": "Scanner une le\u00e7on",
+      "short_name": "Le\u00e7on",
+      "url": "/coach/copie.html?t=lecon",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "S\u00e9ances de 6e",
       "short_name": "6e",
       "url": "/coach/index.html#n=6e",
