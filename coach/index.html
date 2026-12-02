@@ -119,6 +119,12 @@ a.act .go{color:var(--c);flex:none}
 .extra a:hover{text-decoration:underline}
 .extra svg{width:15px;height:15px}
 .priv{font-size:.76rem;color:var(--muted)}
+.docs{margin-top:10px;font-size:.84rem}
+.docs summary{cursor:pointer;color:var(--muted);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.docs summary::-webkit-details-marker{display:none}
+.docs summary::before{content:"\25B8";transition:transform .15s}
+.docs[open] summary::before{transform:rotate(90deg)}
+.docs .extra{margin-top:4px}
 .none{text-align:center;padding:30px 16px;color:var(--muted)}
 .none strong{display:block;color:var(--ink);margin-bottom:4px}
 details.how{margin-top:22px}
@@ -350,8 +356,8 @@ function card(x){
     }).join("") + notesTile(e);
     var extra = [];
     e.pieces.forEach(function(p){ if(p.pdf) extra.push('<a href="'+esc(p.pdf)+'">'+I.pdf+'Sujet en PDF</a>'); });
-    (e.supports||[]).forEach(function(s){ extra.push('<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+I.lock+'Support de cours : '+esc(s.titre)+'</a>'); });
-    var priv = (e.supports||[]).length ? '<div class="priv">Supports de cours priv\u00e9s : connexion au compte Google de la famille demand\u00e9e.</div>' : "";
+    var sup = (e.supports||[]).map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+I.lock+esc(s.titre)+'</a>'; });
+    var priv = sup.length ? '<details class="docs"><summary>Documents du cours ('+sup.length+')</summary><div class="extra">'+sup.join("")+'</div><div class="priv">Documents priv\u00e9s : connexion au compte Google de la famille demand\u00e9e.</div></details>' : "";
     return '<div class="ed"><div class="ed-h"><b>\u00c9dition '+e.n+'</b><span>'+fmt(e.iso)+'</span>'+(isNew(e.iso)?'<span class="new">Nouveau</span>':"")+'</div>'+
       '<div class="acts" style="--k:'+(e.pieces.length+1)+'">'+acts+'</div>'+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
   }).join("");
