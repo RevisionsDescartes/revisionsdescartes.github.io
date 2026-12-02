@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<title>Quiz &#xB7; Interactions et forces</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6675; --line:#d9dee7;
+  --accent:#7048e8; --accent-soft:#efeafe; --ok:#1d8a4b; --ok-soft:#e3f5ea;
+  --ko:#c2410c; --ko-soft:#fdeee5; --hint:#8a6d00; --hint-soft:#fff6d6; --sel:#1c7ed6; --sel-soft:#e7f1ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141821; --card:#1d2330; --ink:#e8ecf3; --muted:#a3adbd; --line:#323a4a;
+    --accent:#b197fc; --accent-soft:#2a2342; --ok:#5fd394; --ok-soft:#1b3326;
+    --ko:#ff9b6b; --ko-soft:#3a2418; --hint:#f2d266; --hint-soft:#3a3218; --sel:#74b4ff; --sel-soft:#1d2c44;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,sans-serif;font-size:19px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:1.2em;margin:0}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:.85em;margin-bottom:8px}
+.step-label{font-size:.85em;color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.q{font-size:1.05em;margin:0 0 14px}
+.data{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.data ul{margin:0;padding-left:1.2em}
+.doc{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-style:italic}
+.fig{background:#fff;border-radius:12px;padding:6px;margin:0 0 14px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.choices{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.choice{text-align:left;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.choice:hover{border-color:var(--accent)}
+.choice.on{border-color:var(--sel);background:var(--sel-soft)}
+.choice.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice:disabled{cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:22em}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 14px;align-items:center;margin-bottom:14px}
+.match b{font-size:.95em}
+.cls{display:grid;gap:8px;margin-bottom:14px}
+.cls .it{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px}
+.cls .it.bad{border-color:var(--ko);background:var(--ko-soft)}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.8em;min-height:40px}
+.seg button.on.p{background:#f76707;border-color:#f76707;color:#fff}
+.seg button.on.n{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:46px;text-align:left}
+.tag.used{opacity:.35}
+.seq{counter-reset:s;list-style:none;padding:0;margin:0 0 12px;min-height:40px;border:2px dashed var(--line);border-radius:10px;padding:6px}
+.seq li{counter-increment:s;padding:6px 8px 6px 40px;position:relative;margin:4px 0;border-radius:8px;background:var(--sel-soft)}
+.seq li::before{content:counter(s);position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--sel);color:#fff;text-align:center;font-size:.8em;line-height:24px}
+.seq:empty::after{content:"Touche les &#xE9;tiquettes dans le bon ordre";color:var(--muted);font-size:.85em;padding:4px}
+.primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;min-height:48px}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:10px 16px;min-height:48px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border-left:5px solid var(--ok)}
+.fb.ko{display:block;background:var(--ko-soft);border-left:5px solid var(--ko)}
+.fb.hint{display:block;background:var(--hint-soft);border-left:5px solid var(--hint)}
+.tries{font-size:.85em;color:var(--muted);margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.speak{white-space:nowrap;flex-shrink:0;background:transparent;border:2px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink)}
+.intro p{margin:.4em 0}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:bold}
+.crit label{display:block;margin:8px 0}
+.small{font-size:.85em;color:var(--muted)}
+.big{font-size:1.25em;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html#n=4e&m=physique-chimie">&larr; Retour aux s&#xE9;ances</a>
+  <header>
+    <h1>&#x1F9F2; Interactions et forces</h1>
+    <button class="speak" id="readBtn" title="Lire la question &#xE0; voix haute" aria-label="Lire &#xE0; voix haute">&#x1F50A; Lire</button>
+  </header>
+  <div class="step-label" id="stepLabel"></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <main id="app"></main>
+  <p class="small">D'apr&#xE8;s le chapitre 2 &#xAB; Interactions et forces &#xBB; (activit&#xE9; 1, TP 1, cours et vid&#xE9;o du professeur). Pour les mots, une petite faute d'orthographe est accept&#xE9;e ; pour les nombres, la r&#xE9;ponse doit &#xEA;tre exacte.</p>
+</div>
+
+<script src="../../bilan.js"></script>
+<script>
+// ---------- Dessins ----------
+const SVG_DOI_FAUX = '<svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="170" rx="10" fill="#f8f9fa"/><rect x="125" y="64" width="90" height="36" rx="8" fill="#7048e8"/><text x="170" y="87" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Ballon</text><ellipse cx="60" cy="40" rx="42" ry="17" fill="#fff" stroke="#1c7ed6" stroke-width="2.5"/><text x="60" y="45" text-anchor="middle" font-size="12" font-weight="bold">Sol</text><ellipse cx="280" cy="40" rx="42" ry="17" fill="#fff" stroke="#1c7ed6" stroke-width="2.5"/><text x="280" y="45" text-anchor="middle" font-size="12" font-weight="bold">Terre</text><ellipse cx="170" cy="145" rx="46" ry="17" fill="#fff" stroke="#1c7ed6" stroke-width="2.5"/><text x="170" y="150" text-anchor="middle" font-size="12" font-weight="bold">Gardien</text><path d="M96 50L128 68" stroke="#1c7ed6" stroke-width="3" stroke-dasharray="6 5"/><path d="M244 50L212 68" stroke="#1c7ed6" stroke-width="3"/><path d="M170 104V126" stroke="#1c7ed6" stroke-width="3"/><text x="170" y="20" text-anchor="middle" font-size="11" fill="#495057">Diagramme de Sami</text></svg>';
+function SVG_FL(cm, col){let s='<svg viewBox="0 0 340 90" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="90" rx="10" fill="#f8f9fa"/>';const px=40,x0=30;s+='<path d="M'+x0+' 38H'+(x0+cm*px)+'" stroke="'+col+'" stroke-width="5"/><path d="M'+(x0+cm*px)+' 29l14 9-14 9z" fill="'+col+'"/>';for(let k=0;k<=cm*2;k++){const x=x0+k*px/2;s+='<path d="M'+x+' 54v'+(k%2?6:11)+'" stroke="#495057" stroke-width="2"/>';if(k%2===0)s+='<text x="'+x+'" y="80" font-size="11" text-anchor="middle" fill="#495057">'+(k/2)+' cm</text>';}return s+'</svg>';}
+const SVG_TROUSSE = '<svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="200" rx="10" fill="#f8f9fa"/><path d="M40 190V14H170" stroke="#495057" stroke-width="6" stroke-linecap="round"/><path d="M20 190H100" stroke="#495057" stroke-width="6" stroke-linecap="round"/><path d="M160 14v10l-12 6 24 8-24 8 24 8-24 8 24 8-12 6v8" stroke="#1c7ed6" stroke-width="3" fill="none"/><circle cx="160" cy="104" r="4" fill="#f59f00"/><rect x="120" y="104" width="80" height="38" rx="12" fill="#d6336c"/><text x="160" y="128" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">trousse</text><path d="M240 60V140" stroke="#adb5bd" stroke-width="2" stroke-dasharray="4 4"/><text x="250" y="104" font-size="11" fill="#495057">immobile</text></svg>';
+
+// ---------- Donn\u00e9es ----------
+// types : intro | mcq | text | order | match | classify | multi | selfcheck
+const STEPS = ["Les interactions", "Le diagramme objet-interaction", "Les caract\u00e9ristiques d'une force", "L'\u00e9chelle", "Le poids", "Forces qui se compensent", "J'explique"];
+const Q = [
+  {type:"intro", step:0},
+
+  {type:"classify", step:0, labels:["Contact","Distance"],
+   q:"Range chaque interaction : de contact ou \u00e0 distance ?",
+   items:[["Le pied frappe le ballon",0],["La Terre attire la Lune",1],["L'aimant attire un trombone sans le toucher",1],["La main pousse une porte",0],["Le sol soutient une balle pos\u00e9e",0],["La Terre attire une pomme qui tombe",1],["Le ressort retient la trousse",0],["La Lune attire les oc\u00e9ans (mar\u00e9es)",1]],
+   hints:["Demande-toi seulement : est-ce que les deux objets se touchent ?","La Terre et la Lune agissent sur les objets sans les toucher."],
+   expl:"Contact : pied/ballon, main/porte, sol/balle, ressort/trousse. \u00c0 distance : Terre/Lune, aimant/trombone, Terre/pomme, Lune/oc\u00e9ans."},
+
+  {type:"mcq", step:0, q:"Qu'est-ce qu'une interaction ?",
+   choices:["Une action d'un objet sur un autre, dans un seul sens","Une action r\u00e9ciproque entre deux objets : chacun agit sur l'autre","Un mouvement d'un objet","Une force qui ne s'exerce qu'au contact"], answer:1,
+   expl:"Une interaction est une action r\u00e9ciproque : A agit sur B et B agit sur A."},
+
+  {type:"mcq", step:0, q:"Pourquoi la Lune reste-t-elle en orbite autour de la Terre au lieu de s'\u00e9chapper dans l'espace ?",
+   choices:["Parce qu'elle est accroch\u00e9e par un c\u00e2ble invisible","Parce que la Terre exerce sur elle une attraction","Parce que le Soleil la pousse","Parce qu'il n'y a pas d'air dans l'espace"], answer:1,
+   expl:"La Terre attire la Lune : cette attraction (gravitation) la maintient sur son orbite, comme l'athl\u00e8te qui retient le marteau par son filin."},
+
+  {type:"text", step:0, q:"Quel ph\u00e9nom\u00e8ne sur Terre montre que la Lune agit, elle aussi, sur la Terre ?",
+   ans:["les mar\u00e9es","mar\u00e9e","marees"], hints:["\u00c7a se voit au bord de la mer, deux fois par jour.","Le niveau de la mer monte et descend : ce sont les\u2026"],
+   expl:"Les mar\u00e9es : la Lune attire les oc\u00e9ans, leur niveau varie au cours de la journ\u00e9e."},
+
+  {type:"multi", step:0, q:"Coche TOUTES les phrases vraies sur l'interaction Terre-Lune.",
+   choices:["C'est une interaction \u00e0 distance","C'est une interaction de contact","La Terre attire la Lune","La Lune attire la Terre","Seule la Terre agit, la Lune ne fait rien"], good:[0,2,3], tries:2,
+   hints:["Il y a 3 bonnes r\u00e9ponses. Une interaction marche dans les deux sens."],
+   expl:"\u00c0 distance (elles ne se touchent pas), et r\u00e9ciproque : la Terre attire la Lune (orbite) et la Lune attire la Terre (mar\u00e9es)."},
+
+  {type:"mcq", step:1, q:"Dans un diagramme objet-interaction, comment repr\u00e9sente-t-on une interaction \u00e0 distance ?",
+   choices:["Par une double fl\u00e8che pleine","Par une double fl\u00e8che en pointill\u00e9s","Par une simple fl\u00e8che","On ne la repr\u00e9sente pas"], answer:1,
+   expl:"Double fl\u00e8che en pointill\u00e9s = \u00e0 distance ; double fl\u00e8che pleine = contact."},
+
+  {type:"text", step:1, q:"Quel objet ne faut-il JAMAIS oublier dans un diagramme objet-interaction, car il attire tous les objets ?",
+   ans:["la Terre","terre"], hints:["Il est sous tes pieds.","C'est lui qui fait tomber les objets."],
+   expl:"La Terre : elle attire tous les objets \u00e0 sa surface ou autour d'elle (interaction \u00e0 distance)."},
+
+  {type:"multi", step:1, q:"Une balle de golf est pos\u00e9e, immobile, sur le sol. Coche TOUS les objets en interaction avec elle.",
+   choices:["Le sol","La Terre","Le club","Le joueur","L'air (en le n\u00e9gligeant)"], good:[0,1], tries:2,
+   hints:["Il y a 2 bonnes r\u00e9ponses. Personne ne touche la balle pour l'instant."],
+   expl:"Le sol (contact : il la soutient) et la Terre (\u00e0 distance : elle l'attire)."},
+
+  {type:"multi", step:1, q:"Le joueur frappe maintenant la balle avec son club. Coche TOUS les objets en interaction avec la balle au moment du choc.",
+   choices:["Le club","Le sol","La Terre","Le joueur","Le trou"], good:[0,1,2], tries:2,
+   hints:["Il y a 3 bonnes r\u00e9ponses. Le joueur touche le club, pas la balle."],
+   expl:"Le club (contact), le sol (contact) et la Terre (\u00e0 distance). Le joueur agit sur le club, pas directement sur la balle."},
+
+  {type:"mcq", step:1, q:"La balle est en l'air, apr\u00e8s le coup. En n\u00e9gligeant l'air, avec quoi interagit-elle ?",
+   choices:["Le club et la Terre","Seulement la Terre","Le sol et la Terre","Avec rien du tout"], answer:1,
+   expl:"Seulement la Terre, \u00e0 distance : c'est pour \u00e7a qu'elle finit par retomber."},
+
+  {type:"multi", step:1, q:"Sami a fait le diagramme objet-interaction d'un ballon que le gardien tient dans ses mains, en l'air. Coche TOUTES ses erreurs.",
+   fig:SVG_DOI_FAUX,
+   choices:["Le sol ne devrait pas y \u00eatre : le ballon ne le touche pas","La Terre devrait \u00eatre reli\u00e9e en pointill\u00e9s (\u00e0 distance)","Le gardien devrait \u00eatre reli\u00e9 en pointill\u00e9s","Il a oubli\u00e9 la Terre"], good:[0,1], tries:2,
+   hints:["Il y a 2 erreurs. V\u00e9rifie chaque objet : touche-t-il vraiment le ballon ?"],
+   expl:"Le ballon est dans les mains du gardien, il ne touche pas le sol : le sol doit dispara\u00eetre. La Terre agit \u00e0 distance : double fl\u00e8che en pointill\u00e9s. Le gardien, lui, est bien reli\u00e9 par une fl\u00e8che pleine (contact)."},
+
+  {type:"order", step:1, q:"Remets dans l'ordre les \u00e9tapes pour construire un diagramme objet-interaction.",
+   items:["Rep\u00e9rer l'objet \u00e9tudi\u00e9 et l'\u00e9crire au centre","Lister tous les objets qui agissent sur lui, sans oublier la Terre","Relier chaque objet par une double fl\u00e8che","Choisir fl\u00e8che pleine (contact) ou pointill\u00e9s (distance)"], tries:2,
+   hints:["On commence par choisir l'objet qu'on \u00e9tudie."],
+   expl:"Objet \u00e9tudi\u00e9 au centre \u2192 liste des acteurs (dont la Terre) \u2192 doubles fl\u00e8ches \u2192 pleines ou pointill\u00e9s selon le type."},
+
+  {type:"order", step:2, q:"Range les 4 caract\u00e9ristiques d'une force dans l'ordre habituel du tableau.",
+   items:["Point d'application","Direction","Sens","Valeur"], tries:2,
+   hints:["Astuce du cours : \u00ab Pour Dessiner Sans Valser \u00bb."],
+   expl:"Point d'application, direction, sens, valeur (\u00ab Pour Dessiner Sans Valser \u00bb)."},
+
+  {type:"match", step:2, q:"Associe chaque caract\u00e9ristique \u00e0 un exemple.",
+   pairs:[["Point d'application","le point d'accroche de la trousse"],["Direction","verticale"],["Sens","vers le haut"],["Valeur","2 N"]],
+   options:["2 N","le point d'accroche de la trousse","verticale","vers le haut"], tries:2,
+   hints:["\u00ab Verticale \u00bb d\u00e9crit une droite ; \u00ab vers le haut \u00bb dit o\u00f9 va la fl\u00e8che."],
+   expl:"Point d'application : le point d'accroche ; direction : verticale ; sens : vers le haut ; valeur : 2 N."},
+
+  {type:"text", step:2, q:"En quelle unit\u00e9 s'exprime la valeur d'une force ? (\u00e9cris le nom de l'unit\u00e9)",
+   ans:["newton","newtons"], hints:["C'est le nom d'un savant anglais.","Son symbole est N."],
+   expl:"En newtons (symbole N)."},
+
+  {type:"text", step:2, q:"Avec quel appareil mesure-t-on la valeur d'une force ?",
+   ans:["dynamom\u00e8tre","un dynamom\u00e8tre"], no:["balance"], hints:["Ce n'est pas une balance : elle mesure une masse.","Il contient un ressort et commence par \u00ab dyna\u2026 \u00bb."],
+   expl:"Avec un dynamom\u00e8tre."},
+
+  {type:"mcq", step:2, q:"Que signifie la notation F ressort/trousse ?",
+   choices:["La force exerc\u00e9e par la trousse sur le ressort","La force exerc\u00e9e par le ressort sur la trousse","La force de la Terre sur la trousse","La masse de la trousse"], answer:1,
+   expl:"F acteur/receveur : la force exerc\u00e9e PAR le ressort SUR la trousse."},
+
+  {type:"classify", step:2, labels:["Direction","Sens"],
+   q:"Ces mots d\u00e9crivent-ils une direction ou un sens ?",
+   items:[["verticale",0],["vers le bas",1],["horizontale",0],["vers la droite",1],["oblique",0],["vers le haut",1]],
+   hints:["Une direction, c'est une droite. Un sens, c'est \u00ab vers\u2026 \u00bb."],
+   expl:"Direction : verticale, horizontale, oblique. Sens : vers le bas, vers le haut, vers la droite."},
+
+  {type:"mcq", step:2, q:"On suspend une trousse \u00e0 un ressort, elle reste immobile. Quelles sont la direction et le sens de F ressort/trousse ?",
+   fig:SVG_TROUSSE,
+   choices:["Verticale, vers le bas","Verticale, vers le haut","Horizontale, vers la droite","Oblique, vers le haut"], answer:1,
+   expl:"Le ressort retient la trousse : la force est verticale et dirig\u00e9e vers le haut. Son point d'application est le point d'accroche."},
+
+  {type:"text", step:3, q:"\u00c9chelle : 1 cm \u2194 0,5 N. Quelle longueur (en cm) faut-il donner \u00e0 la fl\u00e8che d'une force de 2 N ?",
+   ans:["4","4 cm"], exact:true, hints:["Produit en croix : x = 1 \u00d7 2 \u00f7 0,5.","Combien de fois 0,5 N dans 2 N ?"],
+   expl:"x = 1 \u00d7 2 \u00f7 0,5 = 4 cm."},
+
+  {type:"text", step:3, q:"Un segment de 1,5 cm repr\u00e9sente 0,5 N. Quelle longueur (en cm) pour le poids d'une pomme de 1,5 N ? (exemple de la vid\u00e9o)",
+   ans:["4,5","4,5 cm"], exact:true, hints:["Tableau : 1,5 cm au-dessus de x, 0,5 N au-dessus de 1,5 N.","x = 1,5 \u00d7 1,5 \u00f7 0,5."],
+   expl:"x = 1,5 \u00d7 1,5 \u00f7 0,5 = 2,25 \u00f7 0,5 = 4,5 cm."},
+
+  {type:"text", step:3, q:"\u00c9chelle : 1 cm \u2194 2 N. Cette fl\u00e8che repr\u00e9sente une force. Quelle est sa valeur (en N) ?",
+   fig:SVG_FL(3,'#1c7ed6'), ans:["6","6 N"], exact:true, hints:["Mesure la fl\u00e8che sur les graduations.","3 cm, et chaque cm vaut 2 N."],
+   expl:"La fl\u00e8che mesure 3 cm : 3 \u00d7 2 = 6 N."},
+
+  {type:"text", step:3, q:"\u00c9chelle : 1 cm \u2194 20 N. Quelle longueur (en cm) pour une force de 50 N ?",
+   ans:["2,5","2,5 cm"], exact:true, hints:["x = 1 \u00d7 50 \u00f7 20."],
+   expl:"x = 1 \u00d7 50 \u00f7 20 = 2,5 cm."},
+
+  {type:"mcq", step:3, q:"O\u00f9 place-t-on le z\u00e9ro de la r\u00e8gle pour tracer la fl\u00e8che ?",
+   choices:["Au bout de la fl\u00e8che","Sur le point d'application de la force","N'importe o\u00f9 sur la feuille","Au centre de la Terre"], answer:1,
+   expl:"Le segment fl\u00e9ch\u00e9 part toujours du point d'application ; la r\u00e8gle suit la direction de la force."},
+
+  {type:"mcq", step:4, q:"Qu'est-ce que le poids d'un objet ?",
+   choices:["Sa masse, en kilogrammes","La force d'attraction de la Terre sur cet objet","La force du sol sur l'objet","Sa taille"], answer:1,
+   expl:"Le poids est la force d'attraction exerc\u00e9e par la Terre sur l'objet. C'est une action \u00e0 distance, en newtons."},
+
+  {type:"match", step:4, q:"Compl\u00e8te les caract\u00e9ristiques du poids d'une pomme.",
+   pairs:[["Point d'application","le centre de la pomme"],["Direction","verticale"],["Sens","vers le bas"],["Valeur","P = m \u00d7 g"]],
+   options:["P = m \u00d7 g","le centre de la pomme","vers le bas","verticale"], tries:2,
+   hints:["Le poids fait tomber la pomme : pense au sens."],
+   expl:"Centre de gravit\u00e9 de la pomme ; verticale ; vers le bas ; valeur P = m \u00d7 g, en newtons."},
+
+  {type:"classify", step:4, labels:["Masse","Poids"],
+   q:"Masse ou poids ?",
+   items:[["se mesure en kilogrammes",0],["se mesure en newtons",1],["se mesure avec une balance",0],["se mesure avec un dynamom\u00e8tre",1],["c'est une force",1]],
+   hints:["Le poids est une force : il a les m\u00eames unit\u00e9 et appareil que toutes les forces."],
+   expl:"Masse : kg, balance. Poids : N, dynamom\u00e8tre, c'est une force."},
+
+  {type:"mcq", step:5, q:"Une trousse de poids 3 N est immobile, suspendue au ressort. Que vaut F ressort/trousse ?",
+   choices:["0 N","1,5 N","3 N","6 N"], answer:2,
+   expl:"La trousse est immobile : la force du ressort compense le poids, elle a donc la m\u00eame valeur, 3 N."},
+
+  {type:"mcq", step:5, q:"Deux forces agissent sur un objet. Elles se compensent si elles ont\u2026",
+   choices:["la m\u00eame direction, le m\u00eame sens et la m\u00eame valeur","la m\u00eame direction, des sens contraires et la m\u00eame valeur","des directions diff\u00e9rentes","seulement la m\u00eame valeur"], answer:1,
+   expl:"M\u00eame direction, sens contraires, m\u00eame valeur : elles se compensent et l'objet reste immobile."},
+
+  {type:"mcq", step:5, q:"Au tir \u00e0 la corde, l'\u00e9quipe de gauche tire plus fort que celle de droite. Que se passe-t-il ?",
+   choices:["Rien, la corde reste immobile","La corde se met en mouvement vers la gauche","La corde se met en mouvement vers la droite","La corde casse forc\u00e9ment"], answer:1,
+   expl:"Les forces ne se compensent plus : la corde se met en mouvement, du c\u00f4t\u00e9 de la force la plus grande (\u00e0 gauche)."},
+
+  {type:"selfcheck", step:6, q:"Explique \u00e0 voix haute pourquoi on dit qu'il existe une interaction entre la Terre et la Lune. Puis coche ce que tu as dit.",
+   criteria:["La Terre attire la Lune (elle reste sur son orbite).","La Lune attire la Terre (les mar\u00e9es).","C'est r\u00e9ciproque et \u00e0 distance."],
+   expl:"Exemple : \u00ab La Terre attire la Lune, ce qui la maintient sur son orbite. La Lune attire aussi la Terre : on le voit avec les mar\u00e9es. Les deux agissent l'une sur l'autre sans se toucher : c'est une interaction \u00e0 distance. \u00bb"},
+
+  {type:"selfcheck", step:6, q:"Explique \u00e0 voix haute comment repr\u00e9senter le poids d'une pomme de 1,5 N avec l'\u00e9chelle 1 cm \u2194 0,5 N. Puis coche ce que tu as dit.",
+   criteria:["Le produit en croix donne 3 cm.","La fl\u00e8che part du centre de la pomme, verticale, vers le bas.","J'\u00e9cris P pomme (avec la fl\u00e8che) \u00e0 c\u00f4t\u00e9."],
+   expl:"Exemple : \u00ab x = 1 \u00d7 1,5 \u00f7 0,5 = 3 cm. Je pose le z\u00e9ro de la r\u00e8gle au centre de la pomme, je trace une fl\u00e8che verticale de 3 cm vers le bas et j'\u00e9cris P pomme \u00e0 c\u00f4t\u00e9. \u00bb"}
+];
+
+// ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
+function norm(s){
+  return String(s).toLowerCase().replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9 ]+/g," ").replace(/\b(le|la|les|l|un|une|des|du|de|d|au|aux|c|est|ce|sont|ils|elle|il)\b/g," ").replace(/\s+/g," ").trim();
+}
+function phon(s){
+  return norm(s).split(" ").map(w=>w
+    .replace(/ph/g,"f").replace(/qu/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/g(?=[eiy])/g,"j").replace(/h/g,"").replace(/y/g,"i")
+    .replace(/eau|au/g,"o").replace(/ai|ei/g,"e")
+    .replace(/(an|am|en|em)(?![aeiou])/g,"A").replace(/(ain|ein|in|im|un)(?![aeiou])/g,"I")
+    .replace(/(.)\1+/g,"$1").replace(/[estxd]+$/g,"")).join(" ").trim();
+}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function tol(w){const L=w.length;return L<=3?0:L<=6?1:2;}
+function close(ans, exp){ // 0 = exact, 1 = proche (orthographe), -1 = non
+  const a=norm(ans), e=norm(exp);
+  if(!a) return -1;
+  if(a===e) return 0;
+  const pa=phon(ans), pe=phon(exp);
+  if(pa===pe || lev(pa,pe)<=tol(pe) || lev(a,e)<=tol(e)) return 1;
+  return -1;
+}
+function hasKw(ans, variants){ // un groupe de mots-cl\u00e9s est-il pr\u00e9sent dans la r\u00e9ponse ?
+  const words=norm(ans).split(" ");
+  for(const v of variants){
+    const nv=norm(v);
+    if((" "+norm(ans)+" ").includes(" "+nv+" ")) return 0;
+    const pv=phon(v);
+    if(nv.includes(" ")){ if(phon(ans).includes(pv)) return 1; continue; }
+    for(const w of words){ if(w && (phon(w)===pv || lev(phon(w),pv)<=tol(pv) || lev(w,nv)<=tol(nv))) return 1; }
+  }
+  return -1;
+}
+
+// ---------- \u00c9tat ----------
+let i = 0;
+const fresh = ()=>Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null, spell:""}));
+let state = fresh();
+const app = document.getElementById('app');
+const scored = Q.map((q,k)=>k).filter(k=>Q[k].type!=="intro" && Q[k].type!=="selfcheck");
+const maxTries = q => q.type==="mcq" ? 1 : (q.tries||3);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+const orderShown = Q.map(q=>q.type==="order"?shuffleNotSame(q.items):null);
+function shuffleNotSame(a){let s;do{s=shuffle(a);}while(s.join("|")===a.join("|"));return s;}
+
+function header(){
+  const q = Q[i];
+  document.getElementById('stepLabel').textContent =
+    i>=Q.length ? "Bilan" : `\u00c9tape ${q.step+1} sur ${STEPS.length} : ${STEPS[q.step]}  \u00b7  question ${i+1} sur ${Q.length}`;
+  document.getElementById('barFill').style.width = (Math.min(i,Q.length)/Q.length*100)+"%";
+}
+function extras(q){
+  let h="";
+  if(q.doc) h+=`<div class="doc">${esc(q.doc)}</div>`;
+  if(q.fig) h+=`<div class="fig">${q.fig}</div>`;
+  return h;
+}
+
+function render(){
+  header();
+  if(i>=Q.length) return renderEnd();
+  const q=Q[i], s=state[i];
+  let h=`<div class="card">`;
+  if(q.type==="intro"){
+    h+=`<div class="intro">
+      <p><b>Ta mission :</b> ma\u00eetriser le chapitre 2 de physique-chimie, des interactions jusqu'au trac\u00e9 d'une force \u00e0 l'\u00e9chelle.</p>
+      <p>Interactions de contact ou \u00e0 distance, diagramme objet-interaction, les 4 caract\u00e9ristiques d'une force, l'\u00e9chelle (comme dans la vid\u00e9o), le poids et les forces qui se compensent.</p>
+      <p class="small">Dur\u00e9e : environ 25 minutes. Garde une feuille de brouillon pour les calculs d'\u00e9chelle. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
+    </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
+    app.innerHTML=h+`</div>`; return;
+  }
+  h+=`<p class="q">${esc(q.q)}</p>`+extras(q);
+  const dis = s.done?"disabled":"";
+  if(q.type==="mcq"){
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"; if(s.done&&k===q.answer) cls+=" right"; if(s.done&&s.sel===k&&k!==q.answer) cls+=" wrong";
+      return `<button class="${cls}" ${dis} onclick="pick(${k})">${esc(c)}</button>`;}).join("")+`</div>`;
+  }
+  if(q.type==="text"||q.type==="date"){
+    h+=`<div class="row"><input type="text" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${esc(s.sel??"")}" aria-label="Ta r\u00e9ponse" onkeydown="if(event.key==='Enter')checkText()">
+      <button class="primary" ${dis} onclick="checkText()">Valider</button></div>`;
+  }
+  if(q.type==="multi"){
+    const on=s.sel||[];
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"+(on.includes(k)?" on":""); if(s.done){ if(q.good.includes(k)) cls="choice right"; else if(on.includes(k)) cls="choice wrong"; }
+      return `<button class="${cls}" ${dis} onclick="toggle(${k})">${on.includes(k)?"\u2611":"\u2610"} ${esc(c)}</button>`;}).join("")+`</div>
+      <div class="nav"><span></span><button class="primary" ${dis} onclick="checkMulti()">Valider</button></div>`;
+  }
+  if(q.type==="match"){
+    h+=`<div class="match">`+q.pairs.map((p,k)=>{const v=(s.sel||[])[k]||"";
+      return `<b>${esc(p[0])}</b><select id="m${k}" ${dis}><option value="">choisir\u2026</option>${q.options.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;}).join("")+
+      `</div><button class="primary" ${dis} onclick="checkMatch()">Valider</button>`;
+  }
+  if(q.type==="classify"){
+    const v=s.sel||[];
+    h+=`<div class="cls">`+q.items.map((it,k)=>`<div class="it${s.bad&&s.bad.includes(k)&&!s.done?" bad":""}"><span>${esc(it[0])}</span><span class="seg">
+      <button class="p${v[k]===0?" on":""}" ${dis} onclick="setCls(${k},0)">${esc(q.labels[0])}</button><button class="n${v[k]===1?" on":""}" ${dis} onclick="setCls(${k},1)">${esc(q.labels[1])}</button></span></div>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkCls()">Valider</button>`;
+  }
+  if(q.type==="order"){
+    const seq=s.sel||[];
+    h+=`<ol class="seq">${seq.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="tags">`+
+      orderShown[i].map((t,k)=>`<button class="tag${seq.includes(t)?" used":""}" ${dis||seq.includes(t)?"disabled":""} onclick="addSeq(${k})">${esc(t)}</button>`).join("")+
+      `</div><div class="row"><button class="ghost" ${dis} onclick="clearSeq()">Effacer</button><button class="primary" ${dis} onclick="checkOrder()">Valider</button></div>`;
+  }
+  if(q.type==="selfcheck"){
+    h+=`<div class="crit">`+q.criteria.map((c,k)=>`<label><input type="checkbox" id="c${k}" ${(s.sel||[])[k]?"checked":""} ${dis}> ${esc(c)}</label>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkSelf()">J'ai fini</button>`;
+  }
+  h+=`<div id="fb" class="fb"></div><div class="tries" id="tries"></div>`;
+  h+=`<div class="nav"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" id="nextBtn" onclick="go(1)" ${s.done?"":"disabled"}>Suivant \u2192</button></div>`;
+  app.innerHTML=h+`</div>`;
+  if(s.done) showFinal(); else if(s.tries>0) showHint();
+  const inp=document.getElementById('tIn'); if(inp&&!s.done) inp.focus({preventScroll:true});
+}
+function feedback(cls,html){const fb=document.getElementById('fb');fb.className="fb "+cls;fb.innerHTML=html;}
+function triesInfo(){const q=Q[i],s=state[i];document.getElementById('tries').textContent=(!s.done&&s.tries>0)?`Essais restants : ${maxTries(q)-s.tries}`:"";}
+function showHint(){const q=Q[i],s=state[i];const hs=q.hints||[];const hint=hs.length?hs[Math.min(s.tries-1,hs.length-1)]:"Relis bien la question.";
+  feedback("hint",`<b>Pas encore.</b> ${s.msg?esc(s.msg)+" ":""}Indice : ${esc(hint)}`);triesInfo();}
+function showFinal(){
+  const q=Q[i],s=state[i];
+  if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
+  else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
+  else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
+  triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
+}
+function result(ok,msg){
+  const q=Q[i],s=state[i]; if(s.done) return;
+  s.msg=msg||"";
+  if(ok){s.done=true;s.firstTry=(s.tries===0);}
+  else{s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;}}
+  render();
+}
+function pick(k){const q=Q[i],s=state[i];if(s.done)return;s.sel=k;result(k===q.answer);}
+function checkText(){
+  const q=Q[i],s=state[i]; const raw=document.getElementById('tIn').value; s.sel=raw;
+  if(!norm(raw)){feedback("hint","\u00c9cris ta r\u00e9ponse dans la case.");return;}
+  if(q.type==="date"){
+    const neg=/[-\u2212\u2013]|\bav/.test(raw.toLowerCase()); const n=parseInt(raw.replace(/[^0-9]/g,""),10);
+    if(n===q.value && !neg){ s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;} s.msg="Le nombre est bon, mais une date avant J.-C. s'\u00e9crit avec un signe \u2212 (ou \u00ab av. J.-C. \u00bb)."; render(); return; }
+    return result(n===q.value && neg);
+  }
+  if(q.exact){ return result(q.ans.some(a=>norm(a)===norm(raw))); }
+  if(q.kw){
+    const r=q.kw.map(g=>hasKw(raw,g)); const ok=r.every(x=>x>=0);
+    if(ok && r.some(x=>x===1)) s.spell=q.kw.map(g=>g[0]).join(", ");
+    const missing=r.filter(x=>x<0).length;
+    return result(ok, ok?"":(missing<q.kw.length?"Il te manque une partie de la r\u00e9ponse.":""));
+  }
+  if(q.no && q.no.some(x=>norm(x)===norm(raw))) return result(false, "Presque : ce n'est pas le bon mot.");
+  let best=-1; for(const a of q.ans){const c=close(raw,a); if(c===0){best=0;break;} if(c===1)best=1;}
+  if(best===1) s.spell=q.ans[0];
+  result(best>=0);
+}
+function toggle(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const p=s.sel.indexOf(k);if(p<0)s.sel.push(k);else s.sel.splice(p,1);render();}
+function checkMulti(){const q=Q[i],s=state[i];const on=(s.sel||[]).slice().sort();if(!on.length){feedback("hint","Coche au moins une r\u00e9ponse.");return;}
+  const ok=on.length===q.good.length&&q.good.every(g=>on.includes(g)); result(ok, ok?"":"Il y a une erreur ou un oubli.");}
+function checkMatch(){const q=Q[i],s=state[i];s.sel=q.pairs.map((p,k)=>document.getElementById('m'+k).value);
+  if(s.sel.some(v=>!v)){feedback("hint","Choisis une r\u00e9ponse pour chaque ligne.");return;}
+  const bad=q.pairs.filter((p,k)=>s.sel[k]!==p[1]).length; result(bad===0, bad?`${bad} association(s) fausse(s).`:"");}
+function setCls(k,v){const s=state[i];if(s.done)return;s.sel=s.sel||[];s.sel[k]=v;s.bad=null;render();}
+function checkCls(){const q=Q[i],s=state[i];const v=s.sel||[];if(q.items.some((it,k)=>v[k]===undefined)){feedback("hint","Choisis une r\u00e9ponse pour chaque \u00e9l\u00e9ment.");return;}
+  s.bad=q.items.map((it,k)=>v[k]===it[1]?-1:k).filter(k=>k>=0); result(s.bad.length===0, s.bad.length?`${s.bad.length} \u00e9l\u00e9ment(s) mal rang\u00e9(s), en rouge.`:"");}
+function addSeq(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const t=orderShown[i][k];if(!s.sel.includes(t))s.sel.push(t);render();}
+function clearSeq(){const s=state[i];if(s.done)return;s.sel=[];render();}
+function checkOrder(){const q=Q[i],s=state[i];const seq=s.sel||[];if(seq.length<q.items.length){feedback("hint","Place toutes les \u00e9tiquettes.");return;}
+  const ok=seq.join("|")===q.items.join("|"); if(!ok) s.sel=[]; result(ok, ok?"":"L'ordre n'est pas bon, recommence.");}
+function checkSelf(){const q=Q[i],s=state[i];s.sel=q.criteria.map((c,k)=>document.getElementById('c'+k).checked);s.done=true;render();}
+function go(d){window.speechSynthesis&&speechSynthesis.cancel();i=Math.max(0,Math.min(Q.length,i+d));render();window.scrollTo(0,0);}
+
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
+let bilanEnvoye=false;
+
+function renderEnd(){
+  const got=scored.filter(k=>state[k].done&&!state[k].revealed).length;
+  const first=scored.filter(k=>state[k].firstTry).length;
+  const unanswered=scored.filter(k=>!state[k].done).length;
+  const perStep=STEPS.map((name,st)=>{const ks=scored.filter(k=>Q[k].step===st);const ok=ks.filter(k=>state[k].done&&!state[k].revealed).length;return {name,ok,n:ks.length};}).filter(r=>r.n>0);
+  const toReview=perStep.filter(r=>r.ok<r.n).map(r=>r.name);
+  const selfs=Q.map((q,k)=>k).filter(k=>Q[k].type==="selfcheck");
+  const selfCount=selfs.reduce((a,k)=>a+(state[k].sel||[]).filter(Boolean).length,0);
+  const selfMax=selfs.reduce((a,k)=>a+Q[k].criteria.length,0);
+  const r=scored.length?got/scored.length:0, E=echelle(r);
+  let h=`<div class="card"><h2 style="margin-top:0">Bilan de la mission</h2>
+    <p class="big">${got} / ${scored.length} questions trouv\u00e9es</p>
+    <p><span style="background:${E[1]};color:${E[2]};border-radius:999px;padding:3px 12px;font-weight:700">${E[3]}</span> ${E[4]} \u00b7 ${sur20(r)}/20</p>
+    <p>dont <b>${first}</b> du premier coup.${unanswered?` ${unanswered} question(s) non faite(s).`:""}</p>
+    <table><tr><th>\u00c9tape</th><th>Trouv\u00e9es</th></tr>${perStep.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.ok} / ${x.n}</td></tr>`).join("")}
+    <tr><td>Explications \u00e0 l'oral (auto-\u00e9valuation)</td><td>${selfCount} / ${selfMax} points coch\u00e9s</td></tr></table>
+    <p style="margin-top:14px">${toReview.length?"\u00c0 revoir : <b>"+toReview.map(esc).join(", ")+"</b>. Relis ces parties de l'infographie, puis refais le quiz.":"Toutes les \u00e9tapes sont r\u00e9ussies. Refais les flashcards dans deux jours pour v\u00e9rifier que c'est bien retenu."}</p>
+    <details><summary>Voir le corrig\u00e9 complet</summary><ol>${Q.map((q,k)=>q.type==="intro"?"":`<li value="${k}"><b>${esc(q.q)}</b><br>${esc(q.expl)}</li>`).join("")}</ol></details>
+    <div class="nav" style="margin-top:16px"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" onclick="restart()">Recommencer</button></div>
+    <div id="envoi"></div></div>`;
+  app.innerHTML=h;
+  if(!bilanEnvoye&&window.envoyerBilan){
+    bilanEnvoye=true;
+    const texte=`Physique-chimie \u00b7 Interactions et forces \u00b7 \u00e9dition 1 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. Auto-\u00e9valuation orale : ${selfCount}/${selfMax}. `+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
+    window.envoyerBilan({controle:"ali-pc-ch2-e1",piece:"quiz",score:got,total:scored.length,a_revoir:toReview,
+      details:{premier_coup:first,non_faites:unanswered,auto_evaluation:selfCount+"/"+selfMax,par_etape:perStep},texte},document.getElementById('envoi'));
+  } else if(bilanEnvoye){document.getElementById('envoi').innerHTML='<p class="small">Bilan de cette tentative d\u00e9j\u00e0 envoy\u00e9. \u00ab Recommencer \u00bb lance une nouvelle tentative.</p>';}
+}
+function restart(){bilanEnvoye=false;state=fresh();i=0;render();}
+
+document.getElementById('readBtn').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){alert("La lecture \u00e0 voix haute n'est pas disponible sur cet appareil.");return;}
+  speechSynthesis.cancel(); let text;
+  if(i>=Q.length||Q[i].type==="intro") text=document.getElementById('app').innerText;
+  else{const q=Q[i]; text=q.q+". "+(q.doc?q.doc+". ":"");
+    if(q.choices) text+="R\u00e9ponses possibles : "+q.choices.join(". ");
+    if(q.items&&q.type==="classify") text+="\u00c9l\u00e9ments : "+q.items.map(x=>x[0]).join(". ");
+    if(q.type==="order") text+="\u00c9tiquettes : "+orderShown[i].join(". ");
+    if(q.pairs) text+=q.pairs.map(p=>p[0]).join(". ")+". R\u00e9ponses possibles : "+q.options.join(". ");
+    if(q.criteria) text+=q.criteria.join(". ");}
+  const u=new SpeechSynthesisUtterance(text.replace(/\u2212/g,"moins ")); u.lang="fr-FR"; u.rate=0.9; speechSynthesis.speak(u);
+});
+render();
+</script>
+</body>
+</html>

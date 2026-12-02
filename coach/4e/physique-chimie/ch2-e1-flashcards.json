@@ -1,0 +1,460 @@
+{
+"id": "4e-pc-ch2-e1",
+"titre": "Interactions et forces",
+"controle": "ali-pc-ch2-e1",
+"couleur": "#7048e8",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"inter": "Interactions",
+"doi": "Diagramme objet-interaction",
+"force": "Force et caract\u00e9ristiques",
+"echelle": "\u00c9chelle",
+"poids": "Poids",
+"effets": "Forces qui se compensent"
+},
+"cartes": [
+{
+"id": "inter-def",
+"r": "Qu'est-ce qu'une interaction ?",
+"v": "Une action r\u00e9ciproque entre deux objets : A agit sur B et B agit sur A.",
+"terme": "Interaction",
+"tags": [
+"inter"
+]
+},
+{
+"id": "contact",
+"r": "Qu'est-ce qu'une interaction de contact ?",
+"v": "Une interaction au cours de laquelle les deux objets se touchent.",
+"terme": "Interaction de contact",
+"ex": "Le pied frappe le ballon.",
+"tags": [
+"inter"
+]
+},
+{
+"id": "distance",
+"r": "Qu'est-ce qu'une interaction \u00e0 distance ?",
+"v": "Une interaction sans contact entre les deux objets.",
+"terme": "Interaction \u00e0 distance",
+"ex": "La Terre attire la Lune ; un aimant attire un trombone.",
+"tags": [
+"inter"
+]
+},
+{
+"id": "lune-orbite",
+"r": "Pourquoi la Lune ne s'\u00e9chappe-t-elle pas dans l'espace ?",
+"v": "Parce que la Terre l'attire : cette attraction la maintient sur son orbite.",
+"tags": [
+"inter"
+]
+},
+{
+"id": "marees",
+"r": "Quel ph\u00e9nom\u00e8ne montre que la Lune agit sur la Terre ?",
+"v": "Les mar\u00e9es (le niveau des mers monte et descend au cours de la journ\u00e9e).",
+"court": "les mar\u00e9es",
+"alt": [
+"mar\u00e9es",
+"marees",
+"la mar\u00e9e",
+"maree"
+],
+"tags": [
+"inter"
+]
+},
+{
+"id": "terre-lune",
+"r": "L'interaction Terre-Lune est-elle de contact ou \u00e0 distance ?",
+"v": "\u00c0 distance : la Terre et la Lune ne se touchent pas.",
+"court": "\u00e0 distance",
+"alt": [
+"a distance",
+"distance"
+],
+"tags": [
+"inter"
+]
+},
+{
+"id": "athlete",
+"r": "L'athl\u00e8te qui retient le marteau par son filin : contact ou distance ?",
+"v": "Contact : ses mains tiennent le filin.",
+"court": "contact",
+"alt": [
+"de contact"
+],
+"tags": [
+"inter"
+]
+},
+{
+"id": "aimant",
+"r": "Un aimant attire un clou sans le toucher : contact ou distance ?",
+"v": "\u00c0 distance.",
+"court": "\u00e0 distance",
+"alt": [
+"a distance",
+"distance"
+],
+"tags": [
+"inter"
+]
+},
+{
+"id": "doi-def",
+"r": "\u00c0 quoi sert un diagramme objet-interaction ?",
+"v": "\u00c0 repr\u00e9senter toutes les interactions entre l'objet \u00e9tudi\u00e9 et les objets qui agissent sur lui.",
+"terme": "Diagramme objet-interaction",
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-plein",
+"r": "Dans un diagramme objet-interaction, que signifie une double fl\u00e8che pleine ?",
+"v": "Une interaction de contact.",
+"court": "contact",
+"alt": [
+"de contact",
+"interaction de contact"
+],
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-pointille",
+"r": "Dans un diagramme objet-interaction, que signifie une double fl\u00e8che en pointill\u00e9s ?",
+"v": "Une interaction \u00e0 distance.",
+"court": "\u00e0 distance",
+"alt": [
+"a distance",
+"distance",
+"interaction \u00e0 distance"
+],
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-terre",
+"r": "Quel objet ne faut-il jamais oublier dans un diagramme objet-interaction ?",
+"v": "La Terre : elle attire tous les objets (interaction \u00e0 distance).",
+"court": "la Terre",
+"alt": [
+"terre"
+],
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-pose",
+"r": "Une balle est pos\u00e9e sur le sol, immobile. Avec quels objets interagit-elle ?",
+"v": "Le sol (contact) et la Terre (\u00e0 distance).",
+"svg_v": "<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"80\" y=\"58\" width=\"80\" height=\"34\" rx=\"8\" fill=\"#7048e8\"/><text x=\"120\" y=\"80\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">Balle</text><path d=\"M40 36L92 58\" stroke=\"#1c7ed6\" stroke-width=\"3\"/><ellipse cx=\"40\" cy=\"24\" rx=\"34\" ry=\"13\" fill=\"#fff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><text x=\"40\" y=\"28\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2433\">Sol</text><path d=\"M200 36L148 58\" stroke=\"#7048e8\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><ellipse cx=\"200\" cy=\"24\" rx=\"34\" ry=\"13\" fill=\"#fff\" stroke=\"#7048e8\" stroke-width=\"2.5\"/><text x=\"200\" y=\"28\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2433\">Terre</text></svg>",
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-frappe",
+"r": "Le club frappe la balle pos\u00e9e sur le sol. Avec quels objets interagit-elle ?",
+"v": "Le club (contact), le sol (contact) et la Terre (\u00e0 distance).",
+"svg_v": "<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"80\" y=\"58\" width=\"80\" height=\"34\" rx=\"8\" fill=\"#7048e8\"/><text x=\"120\" y=\"80\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">Balle</text><path d=\"M40 36L92 58\" stroke=\"#1c7ed6\" stroke-width=\"3\"/><ellipse cx=\"40\" cy=\"24\" rx=\"34\" ry=\"13\" fill=\"#fff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><text x=\"40\" y=\"28\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2433\">Club</text><path d=\"M200 36L148 58\" stroke=\"#1c7ed6\" stroke-width=\"3\"/><ellipse cx=\"200\" cy=\"24\" rx=\"34\" ry=\"13\" fill=\"#fff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><text x=\"200\" y=\"28\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2433\">Sol</text><path d=\"M120 118L120 92\" stroke=\"#7048e8\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><ellipse cx=\"120\" cy=\"132\" rx=\"34\" ry=\"13\" fill=\"#fff\" stroke=\"#7048e8\" stroke-width=\"2.5\"/><text x=\"120\" y=\"136\" font-size=\"11\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#1d2433\">Terre</text></svg>",
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-air",
+"r": "La balle est en l'air. Avec quel objet interagit-elle (on n\u00e9glige l'air) ?",
+"v": "Seulement la Terre, \u00e0 distance.",
+"court": "la Terre",
+"alt": [
+"terre"
+],
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-marees",
+"r": "Pourquoi ne faut-il pas \u00e9crire \u00ab Mar\u00e9es \u00bb dans le diagramme de la Lune ?",
+"v": "Les mar\u00e9es sont une cons\u00e9quence de l'interaction, pas un objet. L'objet qui interagit avec la Lune, c'est la Terre.",
+"tags": [
+"doi"
+]
+},
+{
+"id": "doi-direct",
+"r": "Tom et Bob tirent chacun sur un bout de la m\u00eame corde. Tom interagit-il avec Bob ?",
+"v": "Non, pas directement : Tom interagit avec la corde (et la Terre). On ne relie que les objets qui agissent directement.",
+"court": "non",
+"tags": [
+"doi"
+]
+},
+{
+"id": "force-def",
+"r": "Comment les scientifiques mod\u00e9lisent-ils une action ?",
+"v": "Par une force, not\u00e9e F acteur/receveur (avec une fl\u00e8che au-dessus du F).",
+"terme": "Force",
+"tags": [
+"force"
+]
+},
+{
+"id": "force-4",
+"r": "Quelles sont les 4 caract\u00e9ristiques d'une force ?",
+"v": "Le point d'application, la direction, le sens et la valeur.",
+"ex": "Astuce : \u00ab Pour Dessiner Sans Valser \u00bb.",
+"tags": [
+"force"
+]
+},
+{
+"id": "pa",
+"r": "Qu'est-ce que le point d'application d'une force ?",
+"v": "Le point o\u00f9 s'exerce la force.",
+"terme": "Point d'application",
+"tags": [
+"force"
+]
+},
+{
+"id": "dir-sens",
+"r": "\u00ab Verticale \u00bb : direction ou sens ?",
+"v": "Direction. Le sens, c'est \u00ab vers le haut \u00bb ou \u00ab vers le bas \u00bb.",
+"court": "direction",
+"alt": [
+"une direction",
+"la direction"
+],
+"tags": [
+"force"
+]
+},
+{
+"id": "unite",
+"r": "Quelle est l'unit\u00e9 de la valeur d'une force ?",
+"v": "Le newton (N).",
+"court": "newton",
+"alt": [
+"le newton",
+"newtons",
+"N"
+],
+"tags": [
+"force"
+]
+},
+{
+"id": "dyna",
+"r": "Avec quel appareil mesure-t-on la valeur d'une force ?",
+"v": "Un dynamom\u00e8tre.",
+"court": "dynamom\u00e8tre",
+"alt": [
+"dynamometre",
+"un dynamom\u00e8tre",
+"un dynamometre"
+],
+"tags": [
+"force"
+]
+},
+{
+"id": "notation",
+"r": "Que signifie F ressort/trousse ?",
+"v": "La force exerc\u00e9e PAR le ressort SUR la trousse (acteur / receveur).",
+"tags": [
+"force"
+]
+},
+{
+"id": "tp-ressort",
+"r": "On suspend une trousse \u00e0 un ressort. Que devient la longueur du ressort ?",
+"v": "Elle augmente : le ressort s'allonge.",
+"tags": [
+"force"
+]
+},
+{
+"id": "tp-carac",
+"r": "Caract\u00e9ristiques de F ressort/trousse (trousse immobile, suspendue) ?",
+"v": "Point d'accroche ; verticale ; vers le haut ; m\u00eame valeur que le poids de la trousse.",
+"tags": [
+"force"
+]
+},
+{
+"id": "longueur",
+"r": "Sur un sch\u00e9ma, \u00e0 quoi la longueur du segment fl\u00e9ch\u00e9 est-elle proportionnelle ?",
+"v": "\u00c0 la valeur de la force (gr\u00e2ce \u00e0 l'\u00e9chelle).",
+"tags": [
+"echelle"
+]
+},
+{
+"id": "ech1",
+"r": "\u00c9chelle 1 cm \u2194 0,5 N. Longueur de la fl\u00e8che pour 1,5 N ?",
+"v": "x = 1 \u00d7 1,5 \u00f7 0,5 = 3 cm.",
+"court": "3",
+"alt": [
+"3 cm",
+"3cm"
+],
+"svg_v": "<svg viewBox=\"0 0 240 80\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"80\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M20 40H74\" stroke=\"#e03131\" stroke-width=\"5\"/><path d=\"M74 32l12 8-12 8z\" fill=\"#e03131\"/><path d=\"M20 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><path d=\"M38 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><path d=\"M56 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><path d=\"M74 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><text x=\"20\" y=\"74\" font-size=\"10\" fill=\"#495057\">0</text><text x=\"74\" y=\"74\" font-size=\"10\" fill=\"#495057\" text-anchor=\"middle\">3 cm</text></svg>",
+"tags": [
+"echelle"
+]
+},
+{
+"id": "ech2",
+"r": "Un segment de 1,5 cm repr\u00e9sente 0,5 N. Longueur de la fl\u00e8che pour 1,5 N ?",
+"v": "x = 1,5 \u00d7 1,5 \u00f7 0,5 = 4,5 cm.",
+"court": "4,5",
+"alt": [
+"4,5 cm",
+"4.5",
+"4.5 cm",
+"4,5cm"
+],
+"tags": [
+"echelle"
+]
+},
+{
+"id": "ech3",
+"r": "\u00c9chelle 1 cm \u2194 2 N. Une fl\u00e8che mesure 4 cm. Valeur de la force ?",
+"v": "4 \u00d7 2 = 8 N.",
+"court": "8",
+"alt": [
+"8 N",
+"8N",
+"8 newtons"
+],
+"svg_r": "<svg viewBox=\"0 0 240 80\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"80\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M20 40H92\" stroke=\"#1c7ed6\" stroke-width=\"5\"/><path d=\"M92 32l12 8-12 8z\" fill=\"#1c7ed6\"/><path d=\"M20 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><path d=\"M38 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><path d=\"M56 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><path d=\"M74 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><path d=\"M92 52v8\" stroke=\"#495057\" stroke-width=\"2\"/><text x=\"20\" y=\"74\" font-size=\"10\" fill=\"#495057\">0</text><text x=\"92\" y=\"74\" font-size=\"10\" fill=\"#495057\" text-anchor=\"middle\">4 cm</text></svg>",
+"tags": [
+"echelle"
+]
+},
+{
+"id": "ech4",
+"r": "\u00c9chelle 1 cm \u2194 10 N. Longueur de la fl\u00e8che pour une force de 25 N ?",
+"v": "25 \u00f7 10 = 2,5 cm.",
+"court": "2,5",
+"alt": [
+"2,5 cm",
+"2.5",
+"2.5 cm"
+],
+"tags": [
+"echelle"
+]
+},
+{
+"id": "ech-methode",
+"r": "Comment placer les grandeurs dans le tableau du produit en croix ?",
+"v": "Les m\u00eames unit\u00e9s l'une au-dessus de l'autre (cm avec cm, N avec N) ; on multiplie en diagonale et on divise par le troisi\u00e8me nombre.",
+"tags": [
+"echelle"
+]
+},
+{
+"id": "trace",
+"r": "Comment tracer la fl\u00e8che une fois la longueur trouv\u00e9e ?",
+"v": "Z\u00e9ro de la r\u00e8gle sur le point d'application, r\u00e8gle dans la direction de la force, fl\u00e8che dans le bon sens, puis on \u00e9crit le nom de la force \u00e0 c\u00f4t\u00e9.",
+"tags": [
+"echelle"
+]
+},
+{
+"id": "poids-def",
+"r": "Qu'est-ce que le poids d'un objet ?",
+"v": "La force d'attraction exerc\u00e9e par la Terre sur cet objet (action \u00e0 distance).",
+"terme": "Poids",
+"tags": [
+"poids"
+]
+},
+{
+"id": "poids-carac",
+"r": "Caract\u00e9ristiques du poids ?",
+"v": "Centre de gravit\u00e9 de l'objet ; verticale ; vers le bas ; P = m \u00d7 g (en N).",
+"tags": [
+"poids"
+]
+},
+{
+"id": "poids-formule",
+"r": "Relation entre le poids et la masse ?",
+"v": "P = m \u00d7 g, avec P en newtons, m en kilogrammes et g en N/kg.",
+"court": "P = m \u00d7 g",
+"alt": [
+"P=mxg",
+"p = m x g",
+"P=m\u00d7g",
+"P = m*g",
+"P=m*g"
+],
+"tags": [
+"poids"
+]
+},
+{
+"id": "masse-poids",
+"r": "Masse ou poids : lequel se mesure avec une balance, en kg ?",
+"v": "La masse. Le poids se mesure avec un dynamom\u00e8tre, en N.",
+"court": "la masse",
+"alt": [
+"masse"
+],
+"tags": [
+"poids"
+]
+},
+{
+"id": "pomme-nom",
+"r": "Comment nommer la force qui repr\u00e9sente le poids d'une pomme ?",
+"v": "P pomme, ou F Terre/pomme (avec une fl\u00e8che au-dessus).",
+"tags": [
+"poids"
+]
+},
+{
+"id": "compense",
+"r": "Quand deux forces se compensent-elles ?",
+"v": "Quand elles ont la m\u00eame direction, des sens contraires et la m\u00eame valeur : l'objet reste immobile.",
+"tags": [
+"effets"
+]
+},
+{
+"id": "pas-compense",
+"r": "Que se passe-t-il si une force est plus grande que l'autre ?",
+"v": "Les forces ne se compensent plus : l'objet se met en mouvement ou son mouvement change.",
+"tags": [
+"effets"
+]
+},
+{
+"id": "valeur-ressort",
+"r": "Une trousse de poids 2 N est immobile, suspendue \u00e0 un ressort. Valeur de F ressort/trousse ?",
+"v": "2 N : elle compense le poids, donc elle a la m\u00eame valeur.",
+"court": "2",
+"alt": [
+"2 N",
+"2N",
+"2 newtons"
+],
+"tags": [
+"effets"
+]
+}
+]
+}
