@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<title>Quiz &#xB7; Syst&#xE8;me nerveux</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6675; --line:#d9dee7;
+  --accent:#2f9e44; --accent-soft:#e6f6ea; --ok:#1d8a4b; --ok-soft:#e3f5ea;
+  --ko:#c2410c; --ko-soft:#fdeee5; --hint:#8a6d00; --hint-soft:#fff6d6; --sel:#1c7ed6; --sel-soft:#e7f1ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141821; --card:#1d2330; --ink:#e8ecf3; --muted:#a3adbd; --line:#323a4a;
+    --accent:#5fd394; --accent-soft:#1b3326; --ok:#5fd394; --ok-soft:#1b3326;
+    --ko:#ff9b6b; --ko-soft:#3a2418; --hint:#f2d266; --hint-soft:#3a3218; --sel:#74b4ff; --sel-soft:#1d2c44;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,sans-serif;font-size:19px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:1.2em;margin:0}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:.85em;margin-bottom:8px}
+.step-label{font-size:.85em;color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.q{font-size:1.05em;margin:0 0 14px}
+.data{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.data ul{margin:0;padding-left:1.2em}
+.doc{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-style:italic}
+.fig{background:#fff;border-radius:12px;padding:6px;margin:0 0 14px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.choices{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.choice{text-align:left;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.choice:hover{border-color:var(--accent)}
+.choice.on{border-color:var(--sel);background:var(--sel-soft)}
+.choice.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice:disabled{cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:22em}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 14px;align-items:center;margin-bottom:14px}
+.match b{font-size:.95em}
+.cls{display:grid;gap:8px;margin-bottom:14px}
+.cls .it{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px}
+.cls .it.bad{border-color:var(--ko);background:var(--ko-soft)}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.8em;min-height:40px}
+.seg button.on.p{background:#f76707;border-color:#f76707;color:#fff}
+.seg button.on.n{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:46px;text-align:left}
+.tag.used{opacity:.35}
+.seq{counter-reset:s;list-style:none;padding:0;margin:0 0 12px;min-height:40px;border:2px dashed var(--line);border-radius:10px;padding:6px}
+.seq li{counter-increment:s;padding:6px 8px 6px 40px;position:relative;margin:4px 0;border-radius:8px;background:var(--sel-soft)}
+.seq li::before{content:counter(s);position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--sel);color:#fff;text-align:center;font-size:.8em;line-height:24px}
+.seq:empty::after{content:"Touche les &#xE9;tiquettes dans le bon ordre";color:var(--muted);font-size:.85em;padding:4px}
+.primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;min-height:48px}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:10px 16px;min-height:48px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border-left:5px solid var(--ok)}
+.fb.ko{display:block;background:var(--ko-soft);border-left:5px solid var(--ko)}
+.fb.hint{display:block;background:var(--hint-soft);border-left:5px solid var(--hint)}
+.tries{font-size:.85em;color:var(--muted);margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.speak{white-space:nowrap;flex-shrink:0;background:transparent;border:2px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink)}
+.intro p{margin:.4em 0}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:bold}
+.crit label{display:block;margin:8px 0}
+.small{font-size:.85em;color:var(--muted)}
+.big{font-size:1.25em;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html#n=4e&m=svt">&larr; Retour aux s&#xE9;ances</a>
+  <header>
+    <h1>&#x1F9E0; Syst&#xE8;me nerveux et mouvement</h1>
+    <button class="speak" id="readBtn" title="Lire la question &#xE0; voix haute" aria-label="Lire &#xE0; voix haute">&#x1F50A; Lire</button>
+  </header>
+  <div class="step-label" id="stepLabel"></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <main id="app"></main>
+  <p class="small">D'apr&#xE8;s le chapitre 3 &#xAB; Syst&#xE8;me nerveux et commande du mouvement &#xBB; (activit&#xE9;s 1, 2 et 3 et leurs corrections). Pour les mots, une petite faute d'orthographe est accept&#xE9;e ; pour les nombres, la r&#xE9;ponse doit &#xEA;tre exacte.</p>
+</div>
+
+<script src="../../bilan.js"></script>
+<script>
+// ---------- Dessins ----------
+const SVG_SYN = '<svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="190" rx="10" fill="#f8f9fa"/><path d="M60 10H140V40C140 58 190 60 190 92C190 112 172 118 158 118H44C30 118 14 112 14 92C14 60 60 58 60 40Z" fill="#fff3bf" stroke="#f59f00" stroke-width="3"/><rect x="10" y="136" width="190" height="46" rx="6" fill="#d0ebff" stroke="#1c7ed6" stroke-width="3"/><g fill="#fff" stroke="#d6336c" stroke-width="2.2"><circle cx="60" cy="84" r="12"/><circle cx="102" cy="74" r="12"/><circle cx="144" cy="86" r="12"/></g><g fill="#0ca678"><circle cx="57" cy="81" r="2.6"/><circle cx="64" cy="87" r="2.6"/><circle cx="99" cy="71" r="2.6"/><circle cx="106" cy="77" r="2.6"/><circle cx="141" cy="83" r="2.6"/><circle cx="148" cy="89" r="2.6"/></g><g font-size="13" font-weight="bold" fill="#fff"><circle cx="230" cy="30" r="13" fill="#495057"/><text x="230" y="35" text-anchor="middle">1</text><circle cx="230" cy="84" r="13" fill="#495057"/><text x="230" y="89" text-anchor="middle">2</text><circle cx="230" cy="127" r="13" fill="#495057"/><text x="230" y="132" text-anchor="middle">3</text><circle cx="230" cy="162" r="13" fill="#495057"/><text x="230" y="167" text-anchor="middle">4</text></g><g stroke="#495057" stroke-width="1.6" stroke-dasharray="3 3"><path d="M217 30H130"/><path d="M217 84H157"/><path d="M217 127H120"/><path d="M217 162H190"/></g></svg>';
+const SVG_NEUR = '<svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="170" rx="10" fill="#f8f9fa"/><rect x="10" y="10" width="170" height="66" rx="8" fill="#dee2e6"/><rect x="10" y="80" width="170" height="80" rx="8" fill="#fff" stroke="#dee2e6" stroke-width="2"/><g stroke="#7048e8" stroke-width="2.6" stroke-linecap="round"><path d="M86 44l-20-16M86 44l-22 10M92 38l0-22M98 44l20-14M96 50l18 10"/></g><circle cx="92" cy="46" r="14" fill="#e5dbff" stroke="#7048e8" stroke-width="3"/><circle cx="92" cy="46" r="6" fill="#7048e8"/><path d="M92 60C92 90 96 120 92 150" stroke="#7048e8" stroke-width="4.5" fill="none"/><g font-size="13" font-weight="bold" fill="#fff"><circle cx="236" cy="30" r="13" fill="#495057"/><text x="236" y="35" text-anchor="middle">A</text><circle cx="236" cy="62" r="13" fill="#495057"/><text x="236" y="67" text-anchor="middle">B</text><circle cx="236" cy="118" r="13" fill="#495057"/><text x="236" y="123" text-anchor="middle">C</text></g><g stroke="#495057" stroke-width="1.6" stroke-dasharray="3 3"><path d="M223 30H106"/><path d="M223 62H96"/><path d="M223 118H96"/></g></svg>';
+const SVG_ZONES = '<svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="120" rx="10" fill="#f8f9fa"/><path d="M40 90C20 50 60 14 150 12C230 10 300 40 300 80C300 100 280 108 260 108H70C56 108 46 102 40 90Z" fill="#ffe3ec" stroke="#c2255c" stroke-width="3"/><circle cx="262" cy="72" r="22" fill="#1c7ed6" opacity=".85"/><text x="262" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">V</text><text x="20" y="22" font-size="11" fill="#495057">avant</text><text x="300" y="22" font-size="11" fill="#495057">arri\u00e8re</text></svg>';
+
+const STEPS = ["Le trajet du message", "Le cortex et ses aires", "Vision et int\u00e9gration", "Le neurone", "Communication entre aires", "La synapse", "J'explique"];
+const Q = [
+  {type:"intro", step:0},
+
+  {type:"order", step:0, q:"Je vois un ballon arriver et je tends le bras. Remets le trajet dans l'ordre.",
+   items:["Stimulus (la lumi\u00e8re du ballon)","Organe r\u00e9cepteur : l'\u0153il","Message nerveux sensitif","Centres nerveux : cerveau et moelle \u00e9pini\u00e8re","Message nerveux moteur","Organe effecteur : le muscle du bras"], tries:2,
+   hints:["Le muscle est forc\u00e9ment \u00e0 la fin : c'est lui qui bouge.","Le message sensitif part des sens, le moteur va au muscle."],
+   expl:"Stimulus \u2192 \u0153il (r\u00e9cepteur) \u2192 message sensitif \u2192 centres nerveux \u2192 message moteur \u2192 muscle (effecteur) \u2192 mouvement."},
+
+  {type:"text", step:0, q:"Comment appelle-t-on ce qui agit sur un organe des sens (la lumi\u00e8re, un son, la chaleur\u2026) ?",
+   ans:["un stimulus","stimulus","le stimulus","des stimulus","stimuli"], hints:["Le mot commence par \u00ab sti\u2026 \u00bb."],
+   expl:"Un stimulus : une information de l'environnement capt\u00e9e par un organe r\u00e9cepteur sensoriel."},
+
+  {type:"classify", step:0, labels:["Sensitif","Moteur"],
+   q:"Range chaque message nerveux : sensitif ou moteur ?",
+   items:[["De l'\u0153il vers le cerveau",0],["De la moelle \u00e9pini\u00e8re vers le muscle du bras",1],["De l'oreille vers le cortex",0],["Du cerveau vers les muscles de la jambe",1],["De la peau de la main vers les centres nerveux",0],["Des centres nerveux vers le muscle de la main",1]],
+   hints:["Sensitif = part d'un organe des sens. Moteur = arrive \u00e0 un muscle."],
+   expl:"Sensitif : des organes des sens vers les centres nerveux. Moteur : des centres nerveux vers les muscles."},
+
+  {type:"multi", step:0, q:"Coche TOUS les centres nerveux.",
+   choices:["Le cerveau","La moelle \u00e9pini\u00e8re","Le nerf optique","La colonne vert\u00e9brale","Le muscle"], good:[0,1], tries:2,
+   hints:["Il y a 2 bonnes r\u00e9ponses. Attention : la colonne vert\u00e9brale, ce sont des os."],
+   expl:"Le cerveau et la moelle \u00e9pini\u00e8re. La colonne vert\u00e9brale est faite d'os qui prot\u00e8gent la moelle ; le nerf transporte les messages ; le muscle est l'organe effecteur."},
+
+  {type:"text", step:0, q:"Je touche une plaque chaude et je retire la main. Quel est l'organe effecteur ?",
+   kw:[["muscle","muscles"]], hints:["C'est l'organe qui fait bouger la main.","Il se contracte\u2026"],
+   expl:"Les muscles du bras : ce sont eux qui r\u00e9alisent le mouvement (le stimulus est la chaleur, le r\u00e9cepteur la peau)."},
+
+  {type:"mcq", step:1, q:"O\u00f9 arrivent les messages nerveux sensitifs dans le cerveau ?",
+   choices:["Dans la moelle \u00e9pini\u00e8re","Dans le cortex c\u00e9r\u00e9bral, dans des aires pr\u00e9cises","Dans les nerfs","Directement dans les muscles"], answer:1,
+   expl:"Ils arrivent dans le cortex c\u00e9r\u00e9bral, la couche externe du cerveau, d\u00e9coup\u00e9e en aires c\u00e9r\u00e9brales."},
+
+  {type:"match", step:1, q:"Associe chaque aire \u00e0 son r\u00f4le.",
+   pairs:[["Aire visuelle","traite ce que l'on voit"],["Aire auditive","traite les sons"],["Aire motrice","envoie les ordres aux muscles"]],
+   options:["envoie les ordres aux muscles","traite les sons","traite ce que l'on voit"], tries:2,
+   hints:["\u00ab Motrice \u00bb comme moteur : elle fait bouger."],
+   expl:"Visuelle : la vision ; auditive : les sons ; motrice : la commande des mouvements."},
+
+  {type:"text", step:1, q:"Sur ce cerveau vu de profil, la zone V est l'aire visuelle. Est-elle \u00e0 l'avant ou \u00e0 l'arri\u00e8re du cerveau ?",
+   fig:SVG_ZONES, ans:["\u00e0 l'arri\u00e8re","arri\u00e8re","l'arri\u00e8re","derri\u00e8re","\u00e0 l'arri\u00e8re du cerveau"], hints:["Regarde les mots \u00ab avant \u00bb et \u00ab arri\u00e8re \u00bb sur le sch\u00e9ma."],
+   expl:"\u00c0 l'arri\u00e8re du cerveau, loin des yeux : c'est le cerveau, pas l'\u0153il, qui fabrique l'image."},
+
+  {type:"mcq", step:1, q:"Un patient a les yeux normaux mais une l\u00e9sion de l'aire visuelle. Que se passe-t-il ?",
+   choices:["Il voit normalement, puisque ses yeux sont normaux","Sa vision est perturb\u00e9e","Il n'entend plus","Il ne peut plus bouger les bras"], answer:1,
+   expl:"La vision est perturb\u00e9e : l'\u0153il envoie bien les messages, mais l'aire qui doit les traiter est ab\u00eem\u00e9e."},
+
+  {type:"mcq", step:2, q:"Une fois arriv\u00e9es \u00e0 l'arri\u00e8re du cortex, que deviennent les informations visuelles ?",
+   choices:["Elles sont trait\u00e9es une par une, dans une seule zone","Elles sont r\u00e9parties dans diff\u00e9rentes zones qui les traitent en simultan\u00e9 et en parall\u00e8le","Elles repartent vers l'\u0153il","Elles vont directement aux muscles"], answer:1,
+   expl:"Elles sont r\u00e9parties dans diff\u00e9rentes zones du cortex, qui les traitent en m\u00eame temps (en simultan\u00e9) et en parall\u00e8le."},
+
+  {type:"text", step:2, q:"Compl\u00e8te : le cerveau traite en m\u00eame temps plusieurs informations ; on dit qu'il r\u00e9alise une \u2026",
+   ans:["int\u00e9gration","une int\u00e9gration","integration"], hints:["Le mot commence par \u00ab int\u2026 \u00bb."],
+   expl:"Une int\u00e9gration : le cerveau rassemble des informations trait\u00e9es en simultan\u00e9 par plusieurs zones."},
+
+  {type:"text", step:2, q:"Qu'obtient-on gr\u00e2ce \u00e0 l'int\u00e9gration des informations visuelles par le cerveau ? Une perception \u2026",
+   ans:["visuelle","perception visuelle","une perception visuelle"], hints:["Elle concerne la vue."],
+   expl:"Une perception visuelle : l'image que l'on \u00ab voit \u00bb."},
+
+  {type:"multi", step:2, q:"Je regarde un clip musical. Coche TOUTES les phrases vraies.",
+   choices:["L'aire visuelle et l'aire auditive travaillent en m\u00eame temps","Seule l'aire visuelle s'active","Le cerveau int\u00e8gre des messages venant des yeux et des oreilles","Ce sont les yeux qui entendent la musique"], good:[0,2], tries:2,
+   hints:["Il y a 2 bonnes r\u00e9ponses. Un clip, c'est des images ET du son."],
+   expl:"Les aires visuelle et auditive s'activent ensemble, et le cerveau int\u00e8gre les messages des yeux et des oreilles."},
+
+  {type:"text", step:3, q:"Comment appelle-t-on une cellule nerveuse ?",
+   ans:["un neurone","neurone","neurones","le neurone"], hints:["Le mot commence par \u00ab neu\u2026 \u00bb."],
+   expl:"Un neurone. Le cerveau humain en contient environ 100 milliards."},
+
+  {type:"match", step:3, q:"Le sch\u00e9ma montre un neurone du cerveau. Associe chaque lettre \u00e0 son nom.",
+   fig:SVG_NEUR,
+   pairs:[["A","corps cellulaire"],["B","noyau"],["C","prolongement cytoplasmique"]],
+   options:["noyau","prolongement cytoplasmique","corps cellulaire"], tries:2,
+   hints:["Le noyau est le petit rond fonc\u00e9 au centre."],
+   expl:"A : le corps cellulaire ; B : le noyau, dans le corps cellulaire ; C : le prolongement cytoplasmique."},
+
+  {type:"classify", step:3, labels:["Substance grise","Substance blanche"],
+   q:"Range chaque phrase : substance grise ou substance blanche ?",
+   items:[["Elle est \u00e0 l'ext\u00e9rieur du cerveau",0],["Elle est \u00e0 l'int\u00e9rieur du cerveau",1],["Elle contient les corps cellulaires des neurones",0],["Elle est faite surtout de prolongements cytoplasmiques",1],["C'est le cortex c\u00e9r\u00e9bral",0],["Les faisceaux qui relient les aires y passent",1]],
+   hints:["Grise = les corps cellulaires, dehors. Blanche = les prolongements, dedans."],
+   expl:"Grise : externe, le cortex, les corps cellulaires. Blanche : interne, les prolongements, donc les faisceaux."},
+
+  {type:"text", step:3, q:"Environ combien de neurones le cerveau humain contient-il ? (en milliards)",
+   exact:true, ans:["100","100 milliards","cent","cent milliards","environ 100 milliards","100 milliards de neurones"], hints:["C'est un nombre rond, \u00e0 trois chiffres."],
+   expl:"Environ 100 milliards de neurones."},
+
+  {type:"mcq", step:4, q:"Quelles cellules sont le support de la communication entre les aires du cortex ?",
+   choices:["Les cellules musculaires","Les neurones","Les globules rouges","Les cellules de l'\u0153il"], answer:1,
+   expl:"Les neurones : ils relient les aires entre elles."},
+
+  {type:"mcq", step:4, q:"Comment un neurone d'une aire est-il reli\u00e9 aux neurones d'une autre aire ?",
+   choices:["Par son noyau, qui se d\u00e9place","Par son prolongement cytoplasmique, qui va jusqu'aux corps cellulaires de l'autre aire","Par le sang","Il n'y a aucun lien entre les aires"], answer:1,
+   expl:"Le corps cellulaire d'un neurone d'une aire est reli\u00e9, par son prolongement cytoplasmique, aux corps cellulaires des neurones d'une autre aire."},
+
+  {type:"text", step:4, q:"Comment s'appelle un paquet de nombreux prolongements de neurones qui relie deux zones du cerveau ?",
+   ans:["un faisceau","faisceau","faisceaux","des faisceaux","le faisceau"], hints:["Le mot commence par \u00ab fai\u2026 \u00bb."],
+   expl:"Un faisceau : des milliers de prolongements regroup\u00e9s, qui passent dans la substance blanche."},
+
+  {type:"mcq", step:4, q:"Deux neurones voisins se touchent-ils ?",
+   choices:["Oui, ils sont coll\u00e9s","Non : au niveau d'une synapse, ils sont s\u00e9par\u00e9s par une fente","Oui, ils sont soud\u00e9s par leur noyau","Non, ils ne communiquent jamais"], answer:1,
+   expl:"Non : ils communiquent au niveau d'une synapse, o\u00f9 une fente d'environ 20 nm les s\u00e9pare."},
+
+  {type:"text", step:5, q:"Comment s'appelle la zone de jonction entre deux neurones ?",
+   ans:["une synapse","synapse","la synapse","synapses"], hints:["Le mot commence par \u00ab syn\u2026 \u00bb."],
+   expl:"Une synapse. Un neurone peut en avoir jusqu'\u00e0 10 000."},
+
+  {type:"match", step:5, q:"Voici une synapse. Associe chaque num\u00e9ro \u00e0 son nom.",
+   fig:SVG_SYN,
+   pairs:[["1","extr\u00e9mit\u00e9 du neurone A"],["2","poche remplie de substance chimique"],["3","fente synaptique"],["4","neurone B"]],
+   options:["fente synaptique","neurone B","extr\u00e9mit\u00e9 du neurone A","poche remplie de substance chimique"], tries:2,
+   hints:["La fente est l'espace blanc entre les deux neurones."],
+   expl:"1 : extr\u00e9mit\u00e9 du neurone A ; 2 : poche remplie de substance chimique ; 3 : fente synaptique ; 4 : neurone B."},
+
+  {type:"order", step:5, q:"Remets dans l'ordre le fonctionnement d'une synapse.",
+   items:["Un message nerveux arrive \u00e0 l'extr\u00e9mit\u00e9 du neurone A","La substance chimique est d\u00e9vers\u00e9e dans la fente","La substance chimique se fixe sur le neurone B","Un message nerveux na\u00eet dans le neurone B"], tries:2,
+   hints:["Astuce : Arrive, Lib\u00e8re, Fixe, Na\u00eet."],
+   expl:"Arriv\u00e9e du message en A \u2192 d\u00e9versement de la substance chimique dans la fente \u2192 fixation sur le neurone B \u2192 naissance d'un message dans le neurone B."},
+
+  {type:"text", step:5, q:"Qu'est-ce qui traverse la fente synaptique : le message nerveux ou une substance chimique ?",
+   kw:[["substance chimique","chimique"]], hints:["Le message nerveux ne \u00ab saute \u00bb pas la fente."],
+   expl:"Une substance chimique : elle est lib\u00e9r\u00e9e par le neurone A et se fixe sur le neurone B, o\u00f9 na\u00eet un nouveau message."},
+
+  {type:"text", step:5, q:"La fente synaptique mesure environ combien de nanom\u00e8tres (nm) ?",
+   exact:true, ans:["20","20 nm","vingt","environ 20","environ 20 nm","20nm"], hints:["C'est 20 millioni\u00e8mes de millim\u00e8tre."],
+   expl:"Environ 20 nm, soit 20 millioni\u00e8mes de millim\u00e8tre."},
+
+  {type:"mcq", step:5, q:"Une substance emp\u00eache la substance chimique de se fixer sur le neurone B. Que se passe-t-il ?",
+   choices:["Le message passe quand m\u00eame dans le neurone B","Aucun message ne na\u00eet dans le neurone B : l'information ne passe plus","Le neurone A n'est plus stimul\u00e9","La fente synaptique dispara\u00eet"], answer:1,
+   expl:"Sans fixation sur le neurone B, aucun message nerveux n'y na\u00eet : la synapse ne transmet plus l'information. C'est pour cela que les synapses sont indispensables."},
+
+  {type:"selfcheck", step:6, q:"Explique \u00e0 voix haute comment deux aires du cortex communiquent. Puis coche ce que tu as dit.",
+   criteria:["Les neurones relient les aires entre elles.","Le prolongement cytoplasmique d'un neurone va jusqu'aux neurones de l'autre aire.","Le message passe d'un neurone \u00e0 l'autre au niveau d'une synapse."],
+   expl:"Exemple : \u00ab Les neurones sont le support de la communication. Le corps cellulaire d'un neurone d'une aire est reli\u00e9, par son prolongement cytoplasmique, aux neurones d'une autre aire. Le message passe d'un neurone \u00e0 l'autre au niveau des synapses. \u00bb"},
+
+  {type:"selfcheck", step:6, q:"Explique \u00e0 voix haute le fonctionnement d'une synapse, en 4 \u00e9tapes. Puis coche ce que tu as dit.",
+   criteria:["Le message nerveux arrive \u00e0 l'extr\u00e9mit\u00e9 du neurone A.","La substance chimique est d\u00e9vers\u00e9e dans la fente, puis se fixe sur le neurone B.","Un nouveau message nerveux na\u00eet dans le neurone B."],
+   expl:"Exemple : \u00ab Un message arrive au bout du neurone A. Les poches d\u00e9versent une substance chimique dans la fente synaptique. Cette substance se fixe sur le neurone B, et un message nerveux na\u00eet dans le neurone B. \u00bb"}
+];
+
+// ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
+function norm(s){
+  return String(s).toLowerCase().replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9 ]+/g," ").replace(/\b(le|la|les|l|un|une|des|du|de|d|au|aux|c|est|ce|sont|ils|elle|il)\b/g," ").replace(/\s+/g," ").trim();
+}
+function phon(s){
+  return norm(s).split(" ").map(w=>w
+    .replace(/ph/g,"f").replace(/qu/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/g(?=[eiy])/g,"j").replace(/h/g,"").replace(/y/g,"i")
+    .replace(/eau|au/g,"o").replace(/ai|ei/g,"e")
+    .replace(/(an|am|en|em)(?![aeiou])/g,"A").replace(/(ain|ein|in|im|un)(?![aeiou])/g,"I")
+    .replace(/(.)\1+/g,"$1").replace(/[estxd]+$/g,"")).join(" ").trim();
+}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function tol(w){const L=w.length;return L<=3?0:L<=6?1:2;}
+function close(ans, exp){ // 0 = exact, 1 = proche (orthographe), -1 = non
+  const a=norm(ans), e=norm(exp);
+  if(!a) return -1;
+  if(a===e) return 0;
+  const pa=phon(ans), pe=phon(exp);
+  if(pa===pe || lev(pa,pe)<=tol(pe) || lev(a,e)<=tol(e)) return 1;
+  return -1;
+}
+function hasKw(ans, variants){ // un groupe de mots-cl\u00e9s est-il pr\u00e9sent dans la r\u00e9ponse ?
+  const words=norm(ans).split(" ");
+  for(const v of variants){
+    const nv=norm(v);
+    if((" "+norm(ans)+" ").includes(" "+nv+" ")) return 0;
+    const pv=phon(v);
+    if(nv.includes(" ")){ if(phon(ans).includes(pv)) return 1; continue; }
+    for(const w of words){ if(w && (phon(w)===pv || lev(phon(w),pv)<=tol(pv) || lev(w,nv)<=tol(nv))) return 1; }
+  }
+  return -1;
+}
+
+// ---------- \u00c9tat ----------
+let i = 0;
+const fresh = ()=>Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null, spell:""}));
+let state = fresh();
+const app = document.getElementById('app');
+const scored = Q.map((q,k)=>k).filter(k=>Q[k].type!=="intro" && Q[k].type!=="selfcheck");
+const maxTries = q => q.type==="mcq" ? 1 : (q.tries||3);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+const orderShown = Q.map(q=>q.type==="order"?shuffleNotSame(q.items):null);
+function shuffleNotSame(a){let s;do{s=shuffle(a);}while(s.join("|")===a.join("|"));return s;}
+
+function header(){
+  const q = Q[i];
+  document.getElementById('stepLabel').textContent =
+    i>=Q.length ? "Bilan" : `\u00c9tape ${q.step+1} sur ${STEPS.length} : ${STEPS[q.step]}  \u00b7  question ${i+1} sur ${Q.length}`;
+  document.getElementById('barFill').style.width = (Math.min(i,Q.length)/Q.length*100)+"%";
+}
+function extras(q){
+  let h="";
+  if(q.doc) h+=`<div class="doc">${esc(q.doc)}</div>`;
+  if(q.fig) h+=`<div class="fig">${q.fig}</div>`;
+  return h;
+}
+
+function render(){
+  header();
+  if(i>=Q.length) return renderEnd();
+  const q=Q[i], s=state[i];
+  let h=`<div class="card">`;
+  if(q.type==="intro"){
+    h+=`<div class="intro">
+      <p><b>Ta mission :</b> ma\u00eetriser tout le chapitre 3 de SVT avant le contr\u00f4le du 14 d\u00e9cembre, du ballon qui arrive jusqu'\u00e0 la synapse.</p>
+      <p>Trajet du message nerveux, aires du cortex, vision et int\u00e9gration, le neurone, la communication entre les aires et le fonctionnement d'une synapse.</p>
+      <p class="small">Dur\u00e9e : environ 20 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
+    </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
+    app.innerHTML=h+`</div>`; return;
+  }
+  h+=`<p class="q">${esc(q.q)}</p>`+extras(q);
+  const dis = s.done?"disabled":"";
+  if(q.type==="mcq"){
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"; if(s.done&&k===q.answer) cls+=" right"; if(s.done&&s.sel===k&&k!==q.answer) cls+=" wrong";
+      return `<button class="${cls}" ${dis} onclick="pick(${k})">${esc(c)}</button>`;}).join("")+`</div>`;
+  }
+  if(q.type==="text"||q.type==="date"){
+    h+=`<div class="row"><input type="text" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${esc(s.sel??"")}" aria-label="Ta r\u00e9ponse" onkeydown="if(event.key==='Enter')checkText()">
+      <button class="primary" ${dis} onclick="checkText()">Valider</button></div>`;
+  }
+  if(q.type==="multi"){
+    const on=s.sel||[];
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"+(on.includes(k)?" on":""); if(s.done){ if(q.good.includes(k)) cls="choice right"; else if(on.includes(k)) cls="choice wrong"; }
+      return `<button class="${cls}" ${dis} onclick="toggle(${k})">${on.includes(k)?"\u2611":"\u2610"} ${esc(c)}</button>`;}).join("")+`</div>
+      <div class="nav"><span></span><button class="primary" ${dis} onclick="checkMulti()">Valider</button></div>`;
+  }
+  if(q.type==="match"){
+    h+=`<div class="match">`+q.pairs.map((p,k)=>{const v=(s.sel||[])[k]||"";
+      return `<b>${esc(p[0])}</b><select id="m${k}" ${dis}><option value="">choisir\u2026</option>${q.options.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;}).join("")+
+      `</div><button class="primary" ${dis} onclick="checkMatch()">Valider</button>`;
+  }
+  if(q.type==="classify"){
+    const v=s.sel||[];
+    h+=`<div class="cls">`+q.items.map((it,k)=>`<div class="it${s.bad&&s.bad.includes(k)&&!s.done?" bad":""}"><span>${esc(it[0])}</span><span class="seg">
+      <button class="p${v[k]===0?" on":""}" ${dis} onclick="setCls(${k},0)">${esc(q.labels[0])}</button><button class="n${v[k]===1?" on":""}" ${dis} onclick="setCls(${k},1)">${esc(q.labels[1])}</button></span></div>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkCls()">Valider</button>`;
+  }
+  if(q.type==="order"){
+    const seq=s.sel||[];
+    h+=`<ol class="seq">${seq.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="tags">`+
+      orderShown[i].map((t,k)=>`<button class="tag${seq.includes(t)?" used":""}" ${dis||seq.includes(t)?"disabled":""} onclick="addSeq(${k})">${esc(t)}</button>`).join("")+
+      `</div><div class="row"><button class="ghost" ${dis} onclick="clearSeq()">Effacer</button><button class="primary" ${dis} onclick="checkOrder()">Valider</button></div>`;
+  }
+  if(q.type==="selfcheck"){
+    h+=`<div class="crit">`+q.criteria.map((c,k)=>`<label><input type="checkbox" id="c${k}" ${(s.sel||[])[k]?"checked":""} ${dis}> ${esc(c)}</label>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkSelf()">J'ai fini</button>`;
+  }
+  h+=`<div id="fb" class="fb"></div><div class="tries" id="tries"></div>`;
+  h+=`<div class="nav"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" id="nextBtn" onclick="go(1)" ${s.done?"":"disabled"}>Suivant \u2192</button></div>`;
+  app.innerHTML=h+`</div>`;
+  if(s.done) showFinal(); else if(s.tries>0) showHint();
+  const inp=document.getElementById('tIn'); if(inp&&!s.done) inp.focus({preventScroll:true});
+}
+function feedback(cls,html){const fb=document.getElementById('fb');fb.className="fb "+cls;fb.innerHTML=html;}
+function triesInfo(){const q=Q[i],s=state[i];document.getElementById('tries').textContent=(!s.done&&s.tries>0)?`Essais restants : ${maxTries(q)-s.tries}`:"";}
+function showHint(){const q=Q[i],s=state[i];const hs=q.hints||[];const hint=hs.length?hs[Math.min(s.tries-1,hs.length-1)]:"Relis bien la question.";
+  feedback("hint",`<b>Pas encore.</b> ${s.msg?esc(s.msg)+" ":""}Indice : ${esc(hint)}`);triesInfo();}
+function showFinal(){
+  const q=Q[i],s=state[i];
+  if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
+  else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
+  else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
+  triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
+}
+function result(ok,msg){
+  const q=Q[i],s=state[i]; if(s.done) return;
+  s.msg=msg||"";
+  if(ok){s.done=true;s.firstTry=(s.tries===0);}
+  else{s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;}}
+  render();
+}
+function pick(k){const q=Q[i],s=state[i];if(s.done)return;s.sel=k;result(k===q.answer);}
+function checkText(){
+  const q=Q[i],s=state[i]; const raw=document.getElementById('tIn').value; s.sel=raw;
+  if(!norm(raw)){feedback("hint","\u00c9cris ta r\u00e9ponse dans la case.");return;}
+  if(q.type==="date"){
+    const neg=/[-\u2212\u2013]|\bav/.test(raw.toLowerCase()); const n=parseInt(raw.replace(/[^0-9]/g,""),10);
+    if(n===q.value && !neg){ s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;} s.msg="Le nombre est bon, mais une date avant J.-C. s'\u00e9crit avec un signe \u2212 (ou \u00ab av. J.-C. \u00bb)."; render(); return; }
+    return result(n===q.value && neg);
+  }
+  if(q.exact){ return result(q.ans.some(a=>norm(a)===norm(raw))); }
+  if(q.kw){
+    const r=q.kw.map(g=>hasKw(raw,g)); const ok=r.every(x=>x>=0);
+    if(ok && r.some(x=>x===1)) s.spell=q.kw.map(g=>g[0]).join(", ");
+    const missing=r.filter(x=>x<0).length;
+    return result(ok, ok?"":(missing<q.kw.length?"Il te manque une partie de la r\u00e9ponse.":""));
+  }
+  if(q.no && q.no.some(x=>norm(x)===norm(raw))) return result(false, "Presque : ce n'est pas le bon mot.");
+  let best=-1; for(const a of q.ans){const c=close(raw,a); if(c===0){best=0;break;} if(c===1)best=1;}
+  if(best===1) s.spell=q.ans[0];
+  result(best>=0);
+}
+function toggle(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const p=s.sel.indexOf(k);if(p<0)s.sel.push(k);else s.sel.splice(p,1);render();}
+function checkMulti(){const q=Q[i],s=state[i];const on=(s.sel||[]).slice().sort();if(!on.length){feedback("hint","Coche au moins une r\u00e9ponse.");return;}
+  const ok=on.length===q.good.length&&q.good.every(g=>on.includes(g)); result(ok, ok?"":"Il y a une erreur ou un oubli.");}
+function checkMatch(){const q=Q[i],s=state[i];s.sel=q.pairs.map((p,k)=>document.getElementById('m'+k).value);
+  if(s.sel.some(v=>!v)){feedback("hint","Choisis une r\u00e9ponse pour chaque ligne.");return;}
+  const bad=q.pairs.filter((p,k)=>s.sel[k]!==p[1]).length; result(bad===0, bad?`${bad} association(s) fausse(s).`:"");}
+function setCls(k,v){const s=state[i];if(s.done)return;s.sel=s.sel||[];s.sel[k]=v;s.bad=null;render();}
+function checkCls(){const q=Q[i],s=state[i];const v=s.sel||[];if(q.items.some((it,k)=>v[k]===undefined)){feedback("hint","Choisis une r\u00e9ponse pour chaque \u00e9l\u00e9ment.");return;}
+  s.bad=q.items.map((it,k)=>v[k]===it[1]?-1:k).filter(k=>k>=0); result(s.bad.length===0, s.bad.length?`${s.bad.length} \u00e9l\u00e9ment(s) mal rang\u00e9(s), en rouge.`:"");}
+function addSeq(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const t=orderShown[i][k];if(!s.sel.includes(t))s.sel.push(t);render();}
+function clearSeq(){const s=state[i];if(s.done)return;s.sel=[];render();}
+function checkOrder(){const q=Q[i],s=state[i];const seq=s.sel||[];if(seq.length<q.items.length){feedback("hint","Place toutes les \u00e9tiquettes.");return;}
+  const ok=seq.join("|")===q.items.join("|"); if(!ok) s.sel=[]; result(ok, ok?"":"L'ordre n'est pas bon, recommence.");}
+function checkSelf(){const q=Q[i],s=state[i];s.sel=q.criteria.map((c,k)=>document.getElementById('c'+k).checked);s.done=true;render();}
+function go(d){window.speechSynthesis&&speechSynthesis.cancel();i=Math.max(0,Math.min(Q.length,i+d));render();window.scrollTo(0,0);}
+
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
+let bilanEnvoye=false;
+
+function renderEnd(){
+  const got=scored.filter(k=>state[k].done&&!state[k].revealed).length;
+  const first=scored.filter(k=>state[k].firstTry).length;
+  const unanswered=scored.filter(k=>!state[k].done).length;
+  const perStep=STEPS.map((name,st)=>{const ks=scored.filter(k=>Q[k].step===st);const ok=ks.filter(k=>state[k].done&&!state[k].revealed).length;return {name,ok,n:ks.length};}).filter(r=>r.n>0);
+  const toReview=perStep.filter(r=>r.ok<r.n).map(r=>r.name);
+  const selfs=Q.map((q,k)=>k).filter(k=>Q[k].type==="selfcheck");
+  const selfCount=selfs.reduce((a,k)=>a+(state[k].sel||[]).filter(Boolean).length,0);
+  const selfMax=selfs.reduce((a,k)=>a+Q[k].criteria.length,0);
+  const r=scored.length?got/scored.length:0, E=echelle(r);
+  let h=`<div class="card"><h2 style="margin-top:0">Bilan de la mission</h2>
+    <p class="big">${got} / ${scored.length} questions trouv\u00e9es</p>
+    <p><span style="background:${E[1]};color:${E[2]};border-radius:999px;padding:3px 12px;font-weight:700">${E[3]}</span> ${E[4]} \u00b7 ${sur20(r)}/20</p>
+    <p>dont <b>${first}</b> du premier coup.${unanswered?` ${unanswered} question(s) non faite(s).`:""}</p>
+    <table><tr><th>\u00c9tape</th><th>Trouv\u00e9es</th></tr>${perStep.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.ok} / ${x.n}</td></tr>`).join("")}
+    <tr><td>Explications \u00e0 l'oral (auto-\u00e9valuation)</td><td>${selfCount} / ${selfMax} points coch\u00e9s</td></tr></table>
+    <p style="margin-top:14px">${toReview.length?"\u00c0 revoir : <b>"+toReview.map(esc).join(", ")+"</b>. Relis ces parties de l'infographie, puis refais le quiz.":"Toutes les \u00e9tapes sont r\u00e9ussies. Refais les flashcards dans deux jours pour v\u00e9rifier que c'est bien retenu."}</p>
+    <details><summary>Voir le corrig\u00e9 complet</summary><ol>${Q.map((q,k)=>q.type==="intro"?"":`<li value="${k}"><b>${esc(q.q)}</b><br>${esc(q.expl)}</li>`).join("")}</ol></details>
+    <div class="nav" style="margin-top:16px"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" onclick="restart()">Recommencer</button></div>
+    <div id="envoi"></div></div>`;
+  app.innerHTML=h;
+  if(!bilanEnvoye&&window.envoyerBilan){
+    bilanEnvoye=true;
+    const texte=`SVT \u00b7 Syst\u00e8me nerveux \u00b7 \u00e9dition 1 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. Auto-\u00e9valuation orale : ${selfCount}/${selfMax}. `+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
+    window.envoyerBilan({controle:"ali-svt-ch3-e1",piece:"quiz",score:got,total:scored.length,a_revoir:toReview,
+      details:{premier_coup:first,non_faites:unanswered,auto_evaluation:selfCount+"/"+selfMax,par_etape:perStep},texte},document.getElementById('envoi'));
+  } else if(bilanEnvoye){document.getElementById('envoi').innerHTML='<p class="small">Bilan de cette tentative d\u00e9j\u00e0 envoy\u00e9. \u00ab Recommencer \u00bb lance une nouvelle tentative.</p>';}
+}
+function restart(){bilanEnvoye=false;state=fresh();i=0;render();}
+
+document.getElementById('readBtn').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){alert("La lecture \u00e0 voix haute n'est pas disponible sur cet appareil.");return;}
+  speechSynthesis.cancel(); let text;
+  if(i>=Q.length||Q[i].type==="intro") text=document.getElementById('app').innerText;
+  else{const q=Q[i]; text=q.q+". "+(q.doc?q.doc+". ":"");
+    if(q.choices) text+="R\u00e9ponses possibles : "+q.choices.join(". ");
+    if(q.items&&q.type==="classify") text+="\u00c9l\u00e9ments : "+q.items.map(x=>x[0]).join(". ");
+    if(q.type==="order") text+="\u00c9tiquettes : "+orderShown[i].join(". ");
+    if(q.pairs) text+=q.pairs.map(p=>p[0]).join(". ")+". R\u00e9ponses possibles : "+q.options.join(". ");
+    if(q.criteria) text+=q.criteria.join(". ");}
+  const u=new SpeechSynthesisUtterance(text.replace(/\u2212/g,"moins ")); u.lang="fr-FR"; u.rate=0.9; speechSynthesis.speak(u);
+});
+render();
+</script>
+</body>
+</html>

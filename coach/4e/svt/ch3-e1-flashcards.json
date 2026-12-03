@@ -1,6 +1,6 @@
 {
 "id": "4e-svt-ch3-e1",
-"titre": "Syst\u00e8me nerveux et mouvement",
+"titre": "Syst\u00e8me nerveux, neurones et synapses",
 "controle": "ali-svt-ch3-e1",
 "couleur": "#2f9e44",
 "lang": "fr-FR",
@@ -8,7 +8,8 @@
 "tags": {
 "trajet": "Trajet du message",
 "cortex": "Cerveau et aires",
-"vocab": "Vocabulaire"
+"vocab": "Vocabulaire",
+"neurone": "Neurones et synapses"
 },
 "cartes": [
 {
@@ -250,6 +251,330 @@
 "court": "non",
 "tags": [
 "vocab"
+]
+},
+{
+"id": "vision-arrivee",
+"r": "O\u00f9 arrivent les messages nerveux venus des yeux ?",
+"v": "Dans une aire pr\u00e9cise du cortex, \u00e0 l'arri\u00e8re du cerveau (aire visuelle).",
+"court": "\u00e0 l'arri\u00e8re du cerveau",
+"alt": [
+"arri\u00e8re du cerveau",
+"\u00e0 l'arri\u00e8re",
+"aire visuelle",
+"l'aire visuelle",
+"arri\u00e8re du cortex",
+"\u00e0 l'arri\u00e8re du cortex"
+],
+"svg_v": "<svg viewBox=\"40 20 290 210\" xmlns=\"http://www.w3.org/2000/svg\"><defs><clipPath id=\"cbvisuelle\"><path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\"/></clipPath></defs>\n<ellipse cx=\"258\" cy=\"203\" rx=\"34\" ry=\"17\" fill=\"#ced4da\"/><rect x=\"205\" y=\"195\" width=\"20\" height=\"34\" rx=\"8\" fill=\"#ced4da\"/>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"#ffe0ea\"/>\n<g clip-path=\"url(#cbvisuelle)\"><g fill=\"#f76707\" opacity=\".18\"><polygon points=\"150,10 182,10 166,230 136,230\"/></g><g fill=\"#1c7ed6\" opacity=\"1\"><circle cx=\"300\" cy=\"135\" r=\"58\"/></g><g fill=\"#0ca678\" opacity=\".18\"><ellipse cx=\"185\" cy=\"160\" rx=\"48\" ry=\"19\" transform=\"rotate(-12 185 160)\"/></g></g>\n<path d=\"M60 150C40 100 80 40 160 38C240 34 300 70 305 130C308 170 280 190 250 192L230 198C200 214 130 212 95 195C75 185 65 170 60 150Z\" fill=\"none\" stroke=\"#c2255c\" stroke-width=\"3\"/></svg>",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "vision-parallele",
+"r": "Comment les informations visuelles sont-elles trait\u00e9es dans le cortex ?",
+"v": "Elles sont r\u00e9parties dans diff\u00e9rentes zones, qui les traitent en simultan\u00e9 et en parall\u00e8le.",
+"ex": "Une zone pour les couleurs, une autre pour les formes\u2026",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "vision-integration",
+"r": "Justifie : \u00ab la vision correspond \u00e0 l'int\u00e9gration de multiples informations par diff\u00e9rentes zones c\u00e9r\u00e9brales \u00bb.",
+"v": "Les informations arriv\u00e9es \u00e0 l'arri\u00e8re du cortex sont r\u00e9parties dans diff\u00e9rentes zones qui les traitent en simultan\u00e9 : le cerveau r\u00e9alise donc une int\u00e9gration, qui donne la perception visuelle.",
+"tags": [
+"cortex"
+]
+},
+{
+"id": "perception",
+"r": "Que produit le cerveau en int\u00e9grant les informations visuelles ?",
+"v": "Une perception visuelle (l'image que l'on \u00ab voit \u00bb).",
+"court": "une perception visuelle",
+"alt": [
+"perception visuelle",
+"la perception visuelle",
+"une image",
+"l'image"
+],
+"tags": [
+"cortex",
+"vocab"
+]
+},
+{
+"id": "neurone",
+"r": "Qu'est-ce qu'un neurone ?",
+"v": "Une cellule nerveuse.",
+"court": "une cellule nerveuse",
+"alt": [
+"cellule nerveuse",
+"la cellule nerveuse"
+],
+"terme": "Neurone",
+"alt_terme": [
+"un neurone",
+"neurones"
+],
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"8\" y=\"8\" width=\"120\" height=\"58\" rx=\"8\" fill=\"#dee2e6\"/><text x=\"14\" y=\"22\" font-size=\"9.5\" fill=\"#495057\">substance grise</text><text x=\"14\" y=\"140\" font-size=\"9.5\" fill=\"#868e96\">substance blanche</text><g stroke=\"#7048e8\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M60 40l-16-14M60 40l-18 8M66 34l0-18M72 40l16-12M70 46l14 8\"/></g><circle cx=\"66\" cy=\"42\" r=\"12\" fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"3.5\"/><circle cx=\"66\" cy=\"42\" r=\"5\" fill=\"#7048e8\"/><path d=\"M66 54C66 80 70 104 66 128\" stroke=\"#1c7ed6\" stroke-width=\"4\" fill=\"none\"/><g font-size=\"10.5\" font-weight=\"700\"><text x=\"142\" y=\"30\" fill=\"#d6336c\">corps cellulaire</text><text x=\"142\" y=\"50\" fill=\"#7048e8\">noyau</text><text x=\"142\" y=\"98\" fill=\"#1c7ed6\">prolongement</text><text x=\"142\" y=\"112\" fill=\"#1c7ed6\">cytoplasmique</text></g></svg>",
+"tags": [
+"neurone",
+"vocab"
+]
+},
+{
+"id": "nb-neurones",
+"r": "Combien de neurones environ dans le cerveau humain ?",
+"v": "Environ 100 milliards.",
+"court": "100 milliards",
+"alt": [
+"cent milliards",
+"100000000000",
+"100 000 000 000",
+"environ 100 milliards"
+],
+"tags": [
+"neurone"
+]
+},
+{
+"id": "structure-neurone",
+"r": "D\u00e9cris la structure d'un neurone.",
+"v": "Un corps cellulaire qui contient le noyau, et des prolongements cytoplasmiques.",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"8\" y=\"8\" width=\"120\" height=\"58\" rx=\"8\" fill=\"#dee2e6\"/><text x=\"14\" y=\"22\" font-size=\"9.5\" fill=\"#495057\">substance grise</text><text x=\"14\" y=\"140\" font-size=\"9.5\" fill=\"#868e96\">substance blanche</text><g stroke=\"#7048e8\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M60 40l-16-14M60 40l-18 8M66 34l0-18M72 40l16-12M70 46l14 8\"/></g><circle cx=\"66\" cy=\"42\" r=\"12\" fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"3.5\"/><circle cx=\"66\" cy=\"42\" r=\"5\" fill=\"#7048e8\"/><path d=\"M66 54C66 80 70 104 66 128\" stroke=\"#1c7ed6\" stroke-width=\"4\" fill=\"none\"/><g font-size=\"10.5\" font-weight=\"700\"><text x=\"142\" y=\"30\" fill=\"#d6336c\">corps cellulaire</text><text x=\"142\" y=\"50\" fill=\"#7048e8\">noyau</text><text x=\"142\" y=\"98\" fill=\"#1c7ed6\">prolongement</text><text x=\"142\" y=\"112\" fill=\"#1c7ed6\">cytoplasmique</text></g></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "corps-cellulaire",
+"r": "Quelle partie du neurone contient le noyau ?",
+"v": "Le corps cellulaire.",
+"court": "le corps cellulaire",
+"alt": [
+"corps cellulaire"
+],
+"terme": "Corps cellulaire",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"8\" y=\"8\" width=\"120\" height=\"58\" rx=\"8\" fill=\"#dee2e6\"/><text x=\"14\" y=\"22\" font-size=\"9.5\" fill=\"#495057\">substance grise</text><text x=\"14\" y=\"140\" font-size=\"9.5\" fill=\"#868e96\">substance blanche</text><g stroke=\"#7048e8\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M60 40l-16-14M60 40l-18 8M66 34l0-18M72 40l16-12M70 46l14 8\"/></g><circle cx=\"66\" cy=\"42\" r=\"12\" fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"3.5\"/><circle cx=\"66\" cy=\"42\" r=\"5\" fill=\"#adb5bd\"/><path d=\"M66 54C66 80 70 104 66 128\" stroke=\"#adb5bd\" stroke-width=\"4\" fill=\"none\"/><g font-size=\"10.5\" font-weight=\"700\"><text x=\"142\" y=\"30\" fill=\"#d6336c\">corps cellulaire</text><text x=\"142\" y=\"50\" fill=\"#adb5bd\">noyau</text><text x=\"142\" y=\"98\" fill=\"#adb5bd\">prolongement</text><text x=\"142\" y=\"112\" fill=\"#adb5bd\">cytoplasmique</text></g></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "substance-grise",
+"r": "Que trouve-t-on dans la substance grise (le cortex) ?",
+"v": "Les corps cellulaires des neurones.",
+"court": "les corps cellulaires",
+"alt": [
+"corps cellulaires",
+"des corps cellulaires",
+"les corps cellulaires des neurones"
+],
+"terme": "Substance grise",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "substance-blanche",
+"r": "De quoi est surtout faite la substance blanche ?",
+"v": "Des prolongements cytoplasmiques des neurones.",
+"court": "des prolongements cytoplasmiques",
+"alt": [
+"prolongements cytoplasmiques",
+"les prolongements cytoplasmiques",
+"prolongements",
+"des prolongements"
+],
+"terme": "Substance blanche",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"8\" y=\"8\" width=\"120\" height=\"58\" rx=\"8\" fill=\"#dee2e6\"/><text x=\"14\" y=\"22\" font-size=\"9.5\" fill=\"#495057\">substance grise</text><text x=\"14\" y=\"140\" font-size=\"9.5\" fill=\"#868e96\">substance blanche</text><g stroke=\"#7048e8\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M60 40l-16-14M60 40l-18 8M66 34l0-18M72 40l16-12M70 46l14 8\"/></g><circle cx=\"66\" cy=\"42\" r=\"12\" fill=\"#fff\" stroke=\"#adb5bd\" stroke-width=\"3.5\"/><circle cx=\"66\" cy=\"42\" r=\"5\" fill=\"#adb5bd\"/><path d=\"M66 54C66 80 70 104 66 128\" stroke=\"#1c7ed6\" stroke-width=\"4\" fill=\"none\"/><g font-size=\"10.5\" font-weight=\"700\"><text x=\"142\" y=\"30\" fill=\"#adb5bd\">corps cellulaire</text><text x=\"142\" y=\"50\" fill=\"#adb5bd\">noyau</text><text x=\"142\" y=\"98\" fill=\"#1c7ed6\">prolongement</text><text x=\"142\" y=\"112\" fill=\"#1c7ed6\">cytoplasmique</text></g></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "grise-place",
+"r": "Dans le cerveau, la substance grise est-elle \u00e0 l'ext\u00e9rieur ou \u00e0 l'int\u00e9rieur ?",
+"v": "\u00c0 l'ext\u00e9rieur : c'est le cortex. La substance blanche est \u00e0 l'int\u00e9rieur.",
+"court": "\u00e0 l'ext\u00e9rieur",
+"alt": [
+"ext\u00e9rieur",
+"dehors",
+"a l'exterieur",
+"externe"
+],
+"tags": [
+"neurone"
+]
+},
+{
+"id": "support-comm",
+"r": "Quelles cellules permettent aux aires du cortex de communiquer ?",
+"v": "Les neurones.",
+"court": "les neurones",
+"alt": [
+"neurones",
+"des neurones"
+],
+"tags": [
+"neurone"
+]
+},
+{
+"id": "comm-aires",
+"r": "Comment les aires corticales communiquent-elles entre elles ?",
+"v": "Les corps cellulaires des neurones d'une aire sont reli\u00e9s, par leurs prolongements cytoplasmiques, aux corps cellulaires des neurones d'une autre aire.",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "faisceau",
+"r": "Qu'est-ce qu'un faisceau (dans le cerveau) ?",
+"v": "Un paquet de nombreux prolongements de neurones qui relie des zones c\u00e9r\u00e9brales.",
+"terme": "Faisceau",
+"tags": [
+"neurone",
+"vocab"
+]
+},
+{
+"id": "synapse",
+"r": "Qu'est-ce qu'une synapse ?",
+"v": "La zone de jonction entre deux neurones, o\u00f9 ils communiquent.",
+"terme": "Synapse",
+"alt_terme": [
+"une synapse",
+"synapses"
+],
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M40 8H100V30C100 44 140 46 140 70C140 86 128 90 118 90H34C24 90 12 86 12 70C12 46 40 44 40 30Z\" fill=\"#fff3bf\" stroke=\"#f59f00\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"104\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#d0ebff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><g fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"2\"><circle cx=\"46\" cy=\"64\" r=\"9\"/><circle cx=\"76\" cy=\"56\" r=\"9\"/><circle cx=\"106\" cy=\"66\" r=\"9\"/></g><g fill=\"#0ca678\"><circle cx=\"44\" cy=\"62\" r=\"2\"/><circle cx=\"49\" cy=\"66\" r=\"2\"/><circle cx=\"74\" cy=\"54\" r=\"2\"/><circle cx=\"79\" cy=\"58\" r=\"2\"/><circle cx=\"104\" cy=\"64\" r=\"2\"/><circle cx=\"109\" cy=\"68\" r=\"2\"/></g><g fill=\"#0ca678\"><circle cx=\"64\" cy=\"97\" r=\"2.4\"/><circle cx=\"80\" cy=\"99\" r=\"2.4\"/><circle cx=\"96\" cy=\"96\" r=\"2.4\"/></g><text x=\"152\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#b08900\">neurone A</text><text x=\"152\" y=\"62\" font-size=\"10\" font-weight=\"700\" fill=\"#d6336c\">poche (substance chimique)</text><text x=\"152\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#495057\">fente synaptique</text><text x=\"152\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#1c7ed6\">neurone B</text></svg>",
+"tags": [
+"neurone",
+"vocab"
+]
+},
+{
+"id": "fente",
+"r": "Comment s'appelle l'espace qui s\u00e9pare deux neurones au niveau d'une synapse ?",
+"v": "La fente synaptique (environ 20 nm).",
+"court": "la fente synaptique",
+"alt": [
+"fente synaptique",
+"fente",
+"la fente"
+],
+"terme": "Fente synaptique",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M40 8H100V30C100 44 140 46 140 70C140 86 128 90 118 90H34C24 90 12 86 12 70C12 46 40 44 40 30Z\" fill=\"#fff3bf\" stroke=\"#f59f00\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"104\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#d0ebff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><g fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"2\"><circle cx=\"46\" cy=\"64\" r=\"9\"/><circle cx=\"76\" cy=\"56\" r=\"9\"/><circle cx=\"106\" cy=\"66\" r=\"9\"/></g><g fill=\"#0ca678\"><circle cx=\"44\" cy=\"62\" r=\"2\"/><circle cx=\"49\" cy=\"66\" r=\"2\"/><circle cx=\"74\" cy=\"54\" r=\"2\"/><circle cx=\"79\" cy=\"58\" r=\"2\"/><circle cx=\"104\" cy=\"64\" r=\"2\"/><circle cx=\"109\" cy=\"68\" r=\"2\"/></g><g fill=\"#0ca678\"><circle cx=\"64\" cy=\"97\" r=\"2.4\"/><circle cx=\"80\" cy=\"99\" r=\"2.4\"/><circle cx=\"96\" cy=\"96\" r=\"2.4\"/></g><text x=\"152\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#b08900\">neurone A</text><text x=\"152\" y=\"62\" font-size=\"10\" font-weight=\"700\" fill=\"#d6336c\">poche (substance chimique)</text><text x=\"152\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#495057\">fente synaptique</text><text x=\"152\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#1c7ed6\">neurone B</text></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "structure-synapse",
+"r": "D\u00e9cris la structure d'une synapse.",
+"v": "L'extr\u00e9mit\u00e9 du neurone A, qui contient des poches remplies de substance chimique ; la fente synaptique ; le neurone B.",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M40 8H100V30C100 44 140 46 140 70C140 86 128 90 118 90H34C24 90 12 86 12 70C12 46 40 44 40 30Z\" fill=\"#fff3bf\" stroke=\"#f59f00\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"104\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#d0ebff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><g fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"2\"><circle cx=\"46\" cy=\"64\" r=\"9\"/><circle cx=\"76\" cy=\"56\" r=\"9\"/><circle cx=\"106\" cy=\"66\" r=\"9\"/></g><g fill=\"#0ca678\"><circle cx=\"44\" cy=\"62\" r=\"2\"/><circle cx=\"49\" cy=\"66\" r=\"2\"/><circle cx=\"74\" cy=\"54\" r=\"2\"/><circle cx=\"79\" cy=\"58\" r=\"2\"/><circle cx=\"104\" cy=\"64\" r=\"2\"/><circle cx=\"109\" cy=\"68\" r=\"2\"/></g><g fill=\"#0ca678\"><circle cx=\"64\" cy=\"97\" r=\"2.4\"/><circle cx=\"80\" cy=\"99\" r=\"2.4\"/><circle cx=\"96\" cy=\"96\" r=\"2.4\"/></g><text x=\"152\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#b08900\">neurone A</text><text x=\"152\" y=\"62\" font-size=\"10\" font-weight=\"700\" fill=\"#d6336c\">poche (substance chimique)</text><text x=\"152\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#495057\">fente synaptique</text><text x=\"152\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#1c7ed6\">neurone B</text></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "poches",
+"r": "Que contiennent les poches \u00e0 l'extr\u00e9mit\u00e9 du neurone A ?",
+"v": "Une substance chimique.",
+"court": "une substance chimique",
+"alt": [
+"substance chimique",
+"de la substance chimique",
+"la substance chimique"
+],
+"tags": [
+"neurone"
+]
+},
+{
+"id": "syn-etape1",
+"r": "Synapse, \u00e9tape 1 : qu'est-ce qui d\u00e9clenche tout ?",
+"v": "L'arriv\u00e9e d'un message nerveux \u00e0 l'extr\u00e9mit\u00e9 du neurone A.",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M40 8H100V30C100 44 140 46 140 70C140 86 128 90 118 90H34C24 90 12 86 12 70C12 46 40 44 40 30Z\" fill=\"#fff3bf\" stroke=\"#f59f00\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"104\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#d0ebff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><g fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"2\"><circle cx=\"46\" cy=\"64\" r=\"9\"/><circle cx=\"76\" cy=\"56\" r=\"9\"/><circle cx=\"106\" cy=\"66\" r=\"9\"/></g><g fill=\"#0ca678\"><circle cx=\"44\" cy=\"62\" r=\"2\"/><circle cx=\"49\" cy=\"66\" r=\"2\"/><circle cx=\"74\" cy=\"54\" r=\"2\"/><circle cx=\"79\" cy=\"58\" r=\"2\"/><circle cx=\"104\" cy=\"64\" r=\"2\"/><circle cx=\"109\" cy=\"68\" r=\"2\"/></g><g fill=\"#0ca678\"><circle cx=\"64\" cy=\"97\" r=\"2.4\"/><circle cx=\"80\" cy=\"99\" r=\"2.4\"/><circle cx=\"96\" cy=\"96\" r=\"2.4\"/></g><text x=\"152\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#b08900\">neurone A</text><text x=\"152\" y=\"62\" font-size=\"10\" font-weight=\"700\" fill=\"#d6336c\">poche (substance chimique)</text><text x=\"152\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#495057\">fente synaptique</text><text x=\"152\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#1c7ed6\">neurone B</text><circle cx=\"236\" cy=\"20\" r=\"13\" fill=\"#e03131\"/><text x=\"236\" y=\"25\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1</text></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "syn-etape2",
+"r": "Synapse, \u00e9tape 2 : que se passe-t-il quand le message arrive ?",
+"v": "La substance chimique est d\u00e9vers\u00e9e dans la fente synaptique.",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M40 8H100V30C100 44 140 46 140 70C140 86 128 90 118 90H34C24 90 12 86 12 70C12 46 40 44 40 30Z\" fill=\"#fff3bf\" stroke=\"#f59f00\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"104\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#d0ebff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><g fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"2\"><circle cx=\"46\" cy=\"64\" r=\"9\"/><circle cx=\"76\" cy=\"56\" r=\"9\"/><circle cx=\"106\" cy=\"66\" r=\"9\"/></g><g fill=\"#0ca678\"><circle cx=\"44\" cy=\"62\" r=\"2\"/><circle cx=\"49\" cy=\"66\" r=\"2\"/><circle cx=\"74\" cy=\"54\" r=\"2\"/><circle cx=\"79\" cy=\"58\" r=\"2\"/><circle cx=\"104\" cy=\"64\" r=\"2\"/><circle cx=\"109\" cy=\"68\" r=\"2\"/></g><g fill=\"#0ca678\"><circle cx=\"64\" cy=\"97\" r=\"2.4\"/><circle cx=\"80\" cy=\"99\" r=\"2.4\"/><circle cx=\"96\" cy=\"96\" r=\"2.4\"/></g><text x=\"152\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#b08900\">neurone A</text><text x=\"152\" y=\"62\" font-size=\"10\" font-weight=\"700\" fill=\"#d6336c\">poche (substance chimique)</text><text x=\"152\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#495057\">fente synaptique</text><text x=\"152\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#1c7ed6\">neurone B</text><circle cx=\"236\" cy=\"20\" r=\"13\" fill=\"#e03131\"/><text x=\"236\" y=\"25\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "syn-etape3",
+"r": "Synapse, \u00e9tape 3 : que fait la substance chimique ?",
+"v": "Elle se fixe sur le neurone B.",
+"court": "elle se fixe sur le neurone B",
+"alt": [
+"se fixe sur le neurone B",
+"elle se fixe sur le neurone b",
+"fixation sur le neurone B"
+],
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M40 8H100V30C100 44 140 46 140 70C140 86 128 90 118 90H34C24 90 12 86 12 70C12 46 40 44 40 30Z\" fill=\"#fff3bf\" stroke=\"#f59f00\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"104\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#d0ebff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><g fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"2\"><circle cx=\"46\" cy=\"64\" r=\"9\"/><circle cx=\"76\" cy=\"56\" r=\"9\"/><circle cx=\"106\" cy=\"66\" r=\"9\"/></g><g fill=\"#0ca678\"><circle cx=\"44\" cy=\"62\" r=\"2\"/><circle cx=\"49\" cy=\"66\" r=\"2\"/><circle cx=\"74\" cy=\"54\" r=\"2\"/><circle cx=\"79\" cy=\"58\" r=\"2\"/><circle cx=\"104\" cy=\"64\" r=\"2\"/><circle cx=\"109\" cy=\"68\" r=\"2\"/></g><g fill=\"#0ca678\"><circle cx=\"64\" cy=\"97\" r=\"2.4\"/><circle cx=\"80\" cy=\"99\" r=\"2.4\"/><circle cx=\"96\" cy=\"96\" r=\"2.4\"/></g><text x=\"152\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#b08900\">neurone A</text><text x=\"152\" y=\"62\" font-size=\"10\" font-weight=\"700\" fill=\"#d6336c\">poche (substance chimique)</text><text x=\"152\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#495057\">fente synaptique</text><text x=\"152\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#1c7ed6\">neurone B</text><circle cx=\"236\" cy=\"20\" r=\"13\" fill=\"#e03131\"/><text x=\"236\" y=\"25\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "syn-etape4",
+"r": "Synapse, \u00e9tape 4 : quelle est la cons\u00e9quence de la fixation ?",
+"v": "Un message nerveux na\u00eet dans le neurone B.",
+"svg_v": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"260\" height=\"150\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M40 8H100V30C100 44 140 46 140 70C140 86 128 90 118 90H34C24 90 12 86 12 70C12 46 40 44 40 30Z\" fill=\"#fff3bf\" stroke=\"#f59f00\" stroke-width=\"2.5\"/><rect x=\"8\" y=\"104\" width=\"140\" height=\"40\" rx=\"6\" fill=\"#d0ebff\" stroke=\"#1c7ed6\" stroke-width=\"2.5\"/><g fill=\"#fff\" stroke=\"#d6336c\" stroke-width=\"2\"><circle cx=\"46\" cy=\"64\" r=\"9\"/><circle cx=\"76\" cy=\"56\" r=\"9\"/><circle cx=\"106\" cy=\"66\" r=\"9\"/></g><g fill=\"#0ca678\"><circle cx=\"44\" cy=\"62\" r=\"2\"/><circle cx=\"49\" cy=\"66\" r=\"2\"/><circle cx=\"74\" cy=\"54\" r=\"2\"/><circle cx=\"79\" cy=\"58\" r=\"2\"/><circle cx=\"104\" cy=\"64\" r=\"2\"/><circle cx=\"109\" cy=\"68\" r=\"2\"/></g><g fill=\"#0ca678\"><circle cx=\"64\" cy=\"97\" r=\"2.4\"/><circle cx=\"80\" cy=\"99\" r=\"2.4\"/><circle cx=\"96\" cy=\"96\" r=\"2.4\"/></g><text x=\"152\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#b08900\">neurone A</text><text x=\"152\" y=\"62\" font-size=\"10\" font-weight=\"700\" fill=\"#d6336c\">poche (substance chimique)</text><text x=\"152\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#495057\">fente synaptique</text><text x=\"152\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#1c7ed6\">neurone B</text><circle cx=\"236\" cy=\"20\" r=\"13\" fill=\"#e03131\"/><text x=\"236\" y=\"25\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4</text></svg>",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "syn-ordre",
+"r": "Remets dans l'ordre : fixation sur B, naissance d'un message dans B, arriv\u00e9e du message en A, d\u00e9versement dans la fente.",
+"v": "Arriv\u00e9e du message en A \u2192 d\u00e9versement dans la fente \u2192 fixation sur B \u2192 naissance d'un message dans B.",
+"ex": "Astuce : Arrive, Lib\u00e8re, Fixe, Na\u00eet.",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "syn-saute",
+"r": "Le message nerveux \u00ab saute \u00bb-t-il par-dessus la fente synaptique ?",
+"v": "Non : c'est une substance chimique qui traverse la fente et fait na\u00eetre un nouveau message dans le neurone B.",
+"court": "non",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "nb-synapses",
+"r": "Combien de synapses peut avoir un seul neurone ?",
+"v": "Jusqu'\u00e0 10 000.",
+"court": "10 000",
+"alt": [
+"10000",
+"dix mille",
+"jusqu'\u00e0 10000",
+"jusqu'\u00e0 10 000"
+],
+"tags": [
+"neurone"
+]
+},
+{
+"id": "syn-importance",
+"r": "Pourquoi les synapses sont-elles indispensables \u00e0 la communication entre les aires ?",
+"v": "Le message passe d'une aire \u00e0 l'autre de neurone en neurone, au niveau des synapses : si une synapse ne fonctionne pas, le message ne passe plus.",
+"tags": [
+"neurone"
 ]
 }
 ]
