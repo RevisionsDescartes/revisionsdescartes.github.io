@@ -413,6 +413,7 @@
 
   /* ---------- Mode Reviser (repetition espacee) ---------- */
   function review(ahead) {
+    if (window.CoachUsage && window.CoachUsage.mode) window.CoachUsage.mode(0); /* journal d'usage : mode utilise */
     var list = filtered();
     var due = list.filter(isDue), fresh = list.filter(function (c) { return !cs(c).reps; });
     var queue = ahead ? ordered(list) : ordered(due).concat(ordered(fresh));
@@ -569,6 +570,7 @@
 
   /* ---------- Modes simples : QCM / Ecrire ---------- */
   function drill(kind) {
+    if (window.CoachUsage && window.CoachUsage.mode) window.CoachUsage.mode(kind === "write" ? 2 : 3); /* journal d'usage : mode utilise */
     var list = ordered(filtered());
     if (!list.length) return reviewEmpty([]);
     var i = 0, score = 0, wrong = [];
@@ -594,6 +596,7 @@
 
   /* ---------- Apprendre : chaque carte reussie 2 fois (QCM puis ecrire) ---------- */
   function learn() {
+    if (window.CoachUsage && window.CoachUsage.mode) window.CoachUsage.mode(1); /* journal d'usage : mode utilise */
     var list = ordered(filtered());
     if (!list.length) return reviewEmpty([]);
     var stage = {}, queue = [], pending = list.slice(), mastered = 0, ROUND = 7, inRound = 0, roundOk = 0;
@@ -636,6 +639,7 @@
 
   /* ---------- Association ---------- */
   function matchMode() {
+    if (window.CoachUsage && window.CoachUsage.mode) window.CoachUsage.mode(4); /* journal d'usage : mode utilise */
     var okm = function (c) { return !yesNo(c, "rv") && (c.terme || (c.court || c.v).length <= 70); };
     var pool = filtered().filter(okm); if (pool.length < 4) pool = DECK.cartes.filter(okm);
     var set = pick(pool, Math.min(6, pool.length)), t0 = Date.now(), penalty = 0, left = set.length, sel = null, timer;
@@ -682,6 +686,7 @@
 
   /* ---------- Test note (tout le paquet, sans filtre) ---------- */
   function testMode() {
+    if (window.CoachUsage && window.CoachUsage.mode) window.CoachUsage.mode(5); /* journal d'usage : mode utilise */
     clear();
     var N = Math.min(DECK.test_total || 10, DECK.cartes.length);
     var cards = pick(DECK.cartes, N), items = [];
@@ -744,6 +749,7 @@
 
   /* ---------- Parcourir ---------- */
   function browse() {
+    if (window.CoachUsage && window.CoachUsage.mode) window.CoachUsage.mode(6); /* journal d'usage : mode utilise */
     clear();
     var q = h("input", { class: "fx-input", type: "search", placeholder: "Chercher une carte\u2026", "aria-label": "Chercher", oninput: draw });
     var listEl = h("div", { class: "fx-list" });
