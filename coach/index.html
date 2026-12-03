@@ -148,6 +148,23 @@ footer{margin:26px 0 40px;font-size:.82rem;color:var(--muted);text-align:center}
 .lg .score{min-width:62px;text-align:center}
 .legend p{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
 .act.nts{--c:#7048e8;cursor:default}
+/* Analyse d'usage (03/12) : resume public dans la case Notes, detail chiffre (code parent) dans un bloc repliable */
+.nts .us{margin-top:4px}.uc{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;color:#fff;margin-right:4px;vertical-align:1px}
+.u-j{background:#b58900}.u-v{background:#5c9a2e}.u-vv{background:#1e7b3a}
+details.usage{margin-top:8px;border:1.5px solid color-mix(in srgb,#7048e8 35%,var(--line));border-radius:12px;background:color-mix(in srgb,#7048e8 4%,var(--paper))}
+details.usage>summary{cursor:pointer;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.88rem;color:#7048e8;font-weight:600;list-style:none}
+details.usage>summary::-webkit-details-marker{display:none}
+details.usage>summary::before{content:"\25B8";transition:transform .15s}details.usage[open]>summary::before{transform:rotate(90deg)}
+details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
+.ub{display:grid;gap:12px;padding:2px 12px 12px}@media(min-width:760px){.ub{grid-template-columns:1fr 1fr}.ub .ul,.ub .unote,.ub .ulock{grid-column:1/-1}}
+.ug h4{margin:0 0 5px;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.ug p{margin:0 0 4px;font-size:.88rem}
+.ur{list-style:none;margin:0;padding:0;font-size:.86rem}.ur li{padding:2px 0 2px 20px;text-indent:-20px}.ur li span{display:inline-block;width:20px;text-indent:0}.ur li.ok span{color:#1e7b3a}.ur li.mid span{color:#b58900}.ur li.no{color:var(--muted)}
+.ubar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}.ubar i{display:block}.uleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;margin-top:5px}.uleg b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.udur,.uhi{margin:0;padding-left:18px;font-size:.86rem}.udur{columns:2 220px}.uhi{list-style:none;padding:0}.uhi li{padding:1px 0}.uhi em{color:var(--muted);font-style:normal}
+.unx{background:color-mix(in srgb,#7048e8 10%,var(--paper));padding:6px 9px;border-radius:8px}
+.unote{font-size:.75rem;color:var(--muted);margin:0}
+.ulock{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem}.ulock input{font:inherit;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);color:inherit;width:9.5em;text-transform:uppercase;letter-spacing:.06em}
+.ulock button{font:inherit;font-weight:600;padding:7px 14px;border-radius:9px;border:0;background:#7048e8;color:#fff;cursor:pointer}.ulock .uerr{color:#c92a2a;width:100%}
 .nts .nl{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
 .nts .ni{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:.78rem;color:var(--muted)}
 .nts .ni em{font-style:normal;font-size:.74rem}
@@ -258,7 +275,7 @@ function count(n){ return n+" s\u00e9ance"+(n>1?"s":""); }
 
 /* ---------- Etat (dans l'adresse, pour partager un lien filtre) ---------- */
 var st = {n:"", m:"", q:""};
-var NOTES, BYHREF = {};
+var NOTES, BYHREF = {}, ACT = null, DET = null;
 function pct(x){ return x.s / x.n; }
 var ECHELLE = [
   {min:.9,  cls:"sc-vp", nom:"Vert +", sens:"tr\u00e8s bonne ma\u00eetrise"},
@@ -360,7 +377,7 @@ function card(x){
     var sup = (e.supports||[]).map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+I.lock+esc(s.titre)+'</a>'; });
     var priv = sup.length ? '<details class="docs"><summary>Documents du cours ('+sup.length+')</summary><div class="extra">'+sup.join("")+'</div><div class="priv">Documents priv\u00e9s : connexion au compte Google de la famille demand\u00e9e.</div></details>' : "";
     return '<div class="ed"><div class="ed-h"><b>\u00c9dition '+e.n+'</b><span>'+fmt(e.iso)+'</span>'+(isNew(e.iso)?'<span class="new">Nouveau</span>':"")+'</div>'+
-      '<div class="acts" style="--k:'+(e.pieces.length+1)+'">'+acts+'</div>'+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
+      '<div class="acts" style="--k:'+(e.pieces.length+1)+'">'+acts+'</div>'+usagePanel(e)+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
   }).join("");
   var op = estOuvert(x), id = "c"+(++CID);
   return '<article class="card'+(op?"":" shut")+'" data-id="'+esc(lid(x))+'" style="--c:'+c+';--lc:'+levelColor(x.n.code)+'"><div class="card-h" role="button" tabindex="0" aria-expanded="'+op+'" aria-controls="'+id+'"><span class="tile sm">'+(ICONS[x.m.code]||I.quiz)+'</span><div class="t">'+
@@ -385,6 +402,7 @@ function notesTile(e){
   });
   var body = NOTES===undefined ? '<span class="d">Chargement\u2026</span>' : NOTES===null ? '<span class="d">Notes indisponibles</span>' :
     items.length ? '<span class="nl">'+items.join("")+'</span>' : '<span class="d">Pas encore de note</span>';
+  var u = actPub(e); if(u) body += '<span class="d us"><span class="uc '+esc(u.c)+'">'+esc(u.b)+'</span>'+esc(u.r)+'</span>';
   return '<div class="act nts"><span class="ai">'+I.notes+'</span><span class="at"><strong>Notes</strong>'+body+'</span></div>';
 }
 
@@ -414,7 +432,7 @@ function actualiser(){
   setTimeout(go, 2500);
 }
 function signature(){
-  return Promise.all(["index.html","notes.json"].map(function(u){
+  return Promise.all(["index.html","notes.json","activite.json"].map(function(u){
     return fetch(u+"?v="+Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; });
   })).then(function(t){ var s=t.join("|").replace(/"maj":"[^"]*"/,""), h=5381; for(var i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return String(h); });
 }
@@ -434,6 +452,54 @@ fetch("notes.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json()
   NOTES.notes.forEach(function(x){ (BYHREF[x.href] = BYHREF[x.href] || []).push(x); });
   render();
 }).catch(function(){ NOTES = null; render(); });
+/* ---------- Analyse d'usage (activite.json, 03/12/2026) ----------
+   Resume public (badge, date, duree). Detail chiffre AES-GCM, cle PBKDF2 du code parent ; le code est garde sur l'appareil. */
+function edKey(e){ for(var i=0;i<e.pieces.length;i++){ var m=/^(.*-e\d+)-[a-z]+\.html$/.exec(e.pieces[i].href); if(m) return m[1]; } return null; }
+function actPub(e){ var k=edKey(e); return ACT && k && ACT.pub && ACT.pub[k] || null; }
+var UOPEN = {};
+function usagePanel(e){
+  var k = edKey(e), u = actPub(e); if(!u) return "";
+  var x = DET && DET[k], h = '';
+  if(!x){
+    h = '<div class="ulock"><span>D\u00e9tail r\u00e9serv\u00e9 aux parents.</span><input type="password" autocomplete="off" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';
+  } else {
+    var ic = {ok:"\u2714", mid:"\u25d0", no:"\u25cb"};
+    h += '<div class="ug"><h4>Ce qui a \u00e9t\u00e9 fait</h4><ul class="ur">'+x.rows.map(function(r){ return '<li class="'+esc(r[2])+'"><span>'+(ic[r[2]]||"")+'</span><b>'+esc(r[0])+'</b> '+esc(r[1])+'</li>'; }).join("")+'</ul></div>';
+    if(x.auto){
+      var lab = [["\u00c0 revoir","#c92a2a"],["Difficile","#e8590c"],["Bien","#7cb342"],["Facile","#1e7b3a"]], tot = x.auto.reduce(function(a,b){return a+b;},0);
+      h += '<div class="ug"><h4>Auto-\u00e9valuation des flashcards ('+tot+' cartes)</h4><div class="ubar">'+[3,2,1,0].map(function(i){ var n = x.auto[i]; return n ? '<i style="flex:'+n+';background:'+lab[i][1]+'" title="'+n+' '+lab[i][0]+'"></i>' : ""; }).join("")+'</div><div class="uleg">'+
+        [3,2,1,0].map(function(i){ return '<span><b style="background:'+lab[i][1]+'"></b>'+x.auto[i]+' '+lab[i][0]+'</span>'; }).join("")+'</div></div>';
+    }
+    if(x.nd) h += '<div class="ug"><h4>Cartes jug\u00e9es difficiles ('+x.nd+')</h4><ul class="udur">'+x.dures.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+(x.nd>x.dures.length?'<li>\u2026</li>':"")+'</ul></div>';
+    h += '<div class="ug"><h4>R\u00e9gularit\u00e9</h4><p>'+esc(x.reg)+'</p></div>';
+    if(x.hist && x.hist.length) h += '<div class="ug"><h4>Historique</h4><ul class="uhi">'+x.hist.map(function(s){ return '<li>'+esc(s[0])+' <em>\u00b7 '+(s[1]?s[1]+' min \u00b7 ':'')+esc(s[2])+'</em></li>'; }).join("")+'</ul></div>';
+    h += '<div class="ug ul"><h4>Lecture</h4><p>'+esc(x.lect)+'</p>'+(x.next?'<p class="unx"><b>Prochaine \u00e9tape :</b> '+esc(x.next)+'</p>':"")+'</div>';
+    h += '<p class="unote">Ouvertures des pages mesur\u00e9es depuis le '+esc(fmtc(ACT.mesure_depuis||""))+' ; auto-\u00e9valuation : dernier jugement de l\u2019enfant sur chaque carte. Mise \u00e0 jour chaque nuit.</p>';
+  }
+  return '<details class="usage" data-uk="'+esc(k)+'"'+(UOPEN[k]?" open":"")+'><summary><span class="ut">Activit\u00e9 d\u00e9taill\u00e9e</span><span class="uc '+esc(u.c)+'">'+esc(u.b)+'</span><span class="ud">'+esc(u.r)+'</span></summary><div class="ub">'+h+'</div></details>';
+}
+function b64(s){ var b = atob(s), a = new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
+function dechiffrer(code){
+  var d = ACT && ACT.detail; if(!d || !window.crypto || !crypto.subtle) return Promise.reject(new Error("indisponible"));
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]).then(function(base){
+    return crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(d.sel), iterations:d.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  }).then(function(k){ return crypto.subtle.decrypt({name:"AES-GCM", iv:b64(d.iv)}, k, b64(d.ct)); })
+    .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+}
+function codeNorm(c){ c = String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,""); return c.length===8 ? c.slice(0,4)+"-"+c.slice(4) : c; }
+function essayerCode(code, err){
+  dechiffrer(codeNorm(code)).then(function(x){ DET = x; try{ localStorage.setItem("coach-code", codeNorm(code)); }catch(e){} renderList(); })
+    .catch(function(){ if(err){ err.hidden = false; err.textContent = "Code incorrect."; } else { try{ localStorage.removeItem("coach-code"); }catch(e){} } });
+}
+$("list").addEventListener("toggle", function(e){ var d = e.target; if(d.matches && d.matches("details.usage")) UOPEN[d.getAttribute("data-uk")] = d.open; }, true);
+$("list").addEventListener("click", function(e){ var b = e.target.closest("[data-uopen]"); if(!b) return; var w = b.closest(".ulock"); essayerCode(w.querySelector("[data-ucode]").value, w.querySelector(".uerr")); });
+$("list").addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target.matches && e.target.matches("[data-ucode]")){ e.preventDefault(); var w = e.target.closest(".ulock"); essayerCode(e.target.value, w.querySelector(".uerr")); } });
+fetch("activite.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  ACT = d && d.format==="coach-activite" ? d : null; if(!ACT) return;
+  renderList(); var c = null; try{ c = localStorage.getItem("coach-code"); }catch(e){} if(c) essayerCode(c, null);
+}).catch(function(){});
+
 })();
 </script>
 </body>

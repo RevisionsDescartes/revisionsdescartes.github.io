@@ -105,6 +105,7 @@
     if (g === 1 && c.reps > 0 && c.ivl > 0) c.lapses++;
     c.ivl = p.ivl; c.ease = Math.round(p.ease * 100) / 100; c.reps++; c.last = g;
     c.due = today() + p.ivl; c.u = Date.now(); studied(); save(); dirty();
+    if (window.CoachUsage) window.CoachUsage.add(g); /* journal d'usage (usage.js) */
   }
   function miss(card, wrong) { var c = cs(card); if (wrong) c.miss = (c.miss || 0) + 1; else if (c.miss > 0 && Math.random() < 0.5) c.miss--; c.u = Date.now(); studied(); save(); dirty(); }
 
