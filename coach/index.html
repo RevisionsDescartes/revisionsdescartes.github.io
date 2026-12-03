@@ -464,6 +464,7 @@ function usagePanel(e){
     h = '<div class="ulock"><span>D\u00e9tail r\u00e9serv\u00e9 aux parents.</span><input type="password" autocomplete="off" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';
   } else {
     var ic = {ok:"\u2714", mid:"\u25d0", no:"\u25cb"};
+    if(x.pq) h += '<div class="ug ul upq"><h4>Pourquoi ce badge</h4><p>'+esc(x.pq)+'</p>'+(x.suite?'<p class="unx"><b>Niveau suivant :</b> '+esc(x.suite)+'</p>':"")+'</div>';
     h += '<div class="ug"><h4>Ce qui a \u00e9t\u00e9 fait</h4><ul class="ur">'+x.rows.map(function(r){ return '<li class="'+esc(r[2])+'"><span>'+(ic[r[2]]||"")+'</span><b>'+esc(r[0])+'</b> '+esc(r[1])+'</li>'; }).join("")+'</ul></div>';
     if(x.auto){
       var lab = [["\u00c0 revoir","#c92a2a"],["Difficile","#e8590c"],["Bien","#7cb342"],["Facile","#1e7b3a"]], tot = x.auto.reduce(function(a,b){return a+b;},0);
