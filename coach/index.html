@@ -163,7 +163,7 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .udur,.uhi{margin:0;padding-left:18px;font-size:.86rem}.udur{columns:2 220px}.uhi{list-style:none;padding:0}.uhi li{padding:1px 0}.uhi em{color:var(--muted);font-style:normal}
 .unx{background:color-mix(in srgb,#7048e8 10%,var(--paper));padding:6px 9px;border-radius:8px}
 .unote{font-size:.75rem;color:var(--muted);margin:0}
-.ulock{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem}.ulock input{font:inherit;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);color:inherit;width:9.5em;text-transform:uppercase;letter-spacing:.06em}
+.ulock{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem}.ulock input{-webkit-text-security:disc;text-security:disc;font:inherit;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);color:inherit;width:9.5em;text-transform:uppercase;letter-spacing:.06em}
 .prof{margin:0 0 18px;border:1.5px solid color-mix(in srgb,#7048e8 40%,var(--line));border-radius:16px;background:color-mix(in srgb,#7048e8 4%,var(--paper))}
 .prof>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .prof>summary::-webkit-details-marker{display:none}
@@ -214,7 +214,7 @@ a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
     <div class="search" id="searchBox">
       <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <label class="vh" for="q">Rechercher une le&#xE7;on</label>
-      <input id="q" type="search" placeholder="Rechercher une le&#xE7;on, un chapitre, un mot&#x2026;" autocomplete="off" enterkeyhint="search">
+      <input id="q" name="coach-recherche-lecon" type="search" placeholder="Rechercher une le&#xE7;on, un chapitre, un mot&#x2026;" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" enterkeyhint="search">
       <button class="clear" id="clear" type="button" aria-label="Effacer la recherche">&times;</button>
     </div>
   </div>
@@ -441,11 +441,16 @@ $("subjects").addEventListener("click", function(e){ var b=e.target.closest("but
 $("allSubj").addEventListener("click", function(){ st.m=""; render(); });
 $("list").addEventListener("click", function(e){ var h = e.target.closest(".card-h"); if(h) basculer(h); });
 $("list").addEventListener("keydown", function(e){ var h = e.target.closest(".card-h"); if(h && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); basculer(h); } });
-var t; $("q").addEventListener("input", function(e){ clearTimeout(t); t=setTimeout(function(){ st.q=e.target.value.trim(); renderList(); $("searchBox").classList.toggle("has",!!st.q); writeHash(); },120); });
+/* Remplissage auto du navigateur (identifiant enregistre colle dans la recherche) : on l'ignore et on vide le champ. */
+function autoRempli(el){ try{ return el.matches(":autofill"); }catch(e){ try{ return el.matches(":-webkit-autofill"); }catch(e2){ return false; } } }
+function viderAuto(){ var q=$("q"); if(autoRempli(q) || (q.value && !st.q && document.activeElement!==q)){ q.value=""; if(st.q){ st.q=""; } render(); } }
+var t; $("q").addEventListener("input", function(e){ clearTimeout(t); if(autoRempli(e.target) || (typeof InputEvent!=="undefined" && !(e instanceof InputEvent))){ e.target.value=""; st.q=""; render(); return; } t=setTimeout(function(){ st.q=e.target.value.trim(); renderList(); $("searchBox").classList.toggle("has",!!st.q); writeHash(); },120); });
 $("clear").addEventListener("click", function(){ $("q").value=""; st.q=""; render(); $("q").focus(); });
 
 $("legend").innerHTML = ECHELLE.map(function(e,i){ return '<div><span class="score '+e.cls+'">'+esc(e.nom)+'</span><span>'+(i<ECHELLE.length-1 ? "\u2265 "+Math.round(e.min*100)+" %" : "&lt; 35 %")+' \u00b7 '+esc(e.sens)+'</span></div>'; }).join("");
-readHash(); $("q").value = st.q; render();
+readHash(); st.q = ""; $("q").value = ""; render();
+[300, 1000, 2500].forEach(function(ms){ setTimeout(viderAuto, ms); });
+window.addEventListener("pageshow", function(){ setTimeout(viderAuto, 50); });
 /* Mise a jour : bouton Actualiser (en haut a gauche) + bandeau quand le site a change (accueil seulement, jamais dans les quiz). */
 function actualiser(){
   $("refresh").classList.add("spin");
@@ -483,7 +488,7 @@ function usagePanel(e){
   var k = edKey(e), u = actPub(e); if(!u) return "";
   var x = DET && DET[k], h = '';
   if(!x){
-    h = '<div class="ulock"><span>D\u00e9tail r\u00e9serv\u00e9 aux parents.</span><input type="password" autocomplete="off" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';
+    h = '<div class="ulock"><span>D\u00e9tail r\u00e9serv\u00e9 aux parents.</span><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';
   } else {
     var ic = {ok:"\u2714", mid:"\u25d0", no:"\u25cb"};
     if(x.pq) h += '<div class="ug ul upq"><h4>Pourquoi ce badge</h4><p>'+esc(x.pq)+'</p>'+(x.suite?'<p class="unx"><b>Niveau suivant :</b> '+esc(x.suite)+'</p>':"")+'</div>';
@@ -515,7 +520,7 @@ function renderProfil(){
   var pr = (x && x.prenom) || (NOTES && NOTES.enfants ? Object.keys(NOTES.enfants).map(function(k){ return NOTES.enfants[k]; }).filter(function(e){ return e.niveau===st.n; }).map(function(e){ return e.prenom; })[0] : "") || "l\u2019enfant";
   var h = '<details class="prof"'+(POPEN?" open":"")+'><summary><span class="uc" style="font-size:.75rem;background:#7048e8">Profil</span><h2>Comment '+esc(pr)+' r\u00e9vise</h2><span class="pt">14 derniers jours \u00b7 mis \u00e0 jour chaque nuit \u00b7 r\u00e9serv\u00e9 aux parents</span></summary><div class="pb">';
   if(!x){
-    h += '<div class="full ulock"><span>Profil r\u00e9serv\u00e9 aux parents.</span><input type="password" autocomplete="off" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';
+    h += '<div class="full ulock"><span>Profil r\u00e9serv\u00e9 aux parents.</span><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';
   } else {
     var syn = x.syn;
     h += '<div class="full syn"><h4>En bref'+(syn && syn.date ? ' \u00b7 synth\u00e8se du '+esc(fmtc(syn.date)) : '')+'</h4>'+
