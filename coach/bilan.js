@@ -10,7 +10,7 @@
   var CLE_ENVOI = "259de897-beba-4c71-95c8-dcde527b79c1"; /* cle publique par conception (formulaire Web3Forms) */
   var URL_ENVOI = "https://api.web3forms.com/submit";
   var DEBUT = Date.now();
-  var ESSAI = /[?&]test=1\b/.test(location.search);
+  var ESSAI = /[?&]test=1\b/.test(location.search) || (function () { try { return localStorage.getItem("coach-parent") === "1"; } catch (e) { return false; } })();  /* appareil parent (04/12) : bilan envoye en [TEST] */
 
   var OK = "background:#e5f5eb;color:#11502c";
   var INFO = "background:#eef3fb;color:#1d2433";

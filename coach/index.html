@@ -202,6 +202,7 @@ a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
 @media (min-width:760px){.hero{padding:30px 0 70px}.brand h1{font-size:1.6rem}}
 @media (max-width:520px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.subj{column-gap:9px;padding:9px 10px}.subj .tile{width:34px;height:34px;border-radius:10px}.subj .tile svg{width:19px;height:19px}.subj .nm{font-size:.86rem}.subj .ct{font-size:.74rem}.lvl-long{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.apar{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.apar input{margin-top:3px;width:18px;height:18px;flex:none}.apar small{display:block;color:#6c757d;margin-top:2px}
 </style>
 </head>
 <body>
@@ -518,7 +519,7 @@ function renderProfil(){
   var a = Object.keys(ACT.pub||{}).some(function(k){ return k.indexOf(st.n+"/")===0; });
   if(!x && !a){ el.innerHTML = ""; return; }
   var pr = (x && x.prenom) || (NOTES && NOTES.enfants ? Object.keys(NOTES.enfants).map(function(k){ return NOTES.enfants[k]; }).filter(function(e){ return e.niveau===st.n; }).map(function(e){ return e.prenom; })[0] : "") || "l\u2019enfant";
-  var h = '<details class="prof"'+(POPEN?" open":"")+'><summary><span class="uc" style="font-size:.75rem;background:#7048e8">Profil</span><h2>Comment '+esc(pr)+' r\u00e9vise</h2><span class="pt">14 derniers jours \u00b7 mis \u00e0 jour chaque nuit \u00b7 r\u00e9serv\u00e9 aux parents</span></summary><div class="pb">';
+  var h = '<details class="prof"'+(POPEN?" open":"")+'><summary><span class="uc" style="font-size:.75rem;background:#7048e8">Profil</span><h2>Comment '+esc(pr)+' r\u00e9vise</h2><span class="pt">14 derniers jours \u00b7 mis \u00e0 jour chaque nuit \u00b7 r\u00e9serv\u00e9 aux parents'+(estParent()?' \u00b7 <b>appareil parent, non compt\u00e9</b>':'')+'</span></summary><div class="pb">';
   if(!x){
     h += '<div class="full ulock"><span>Profil r\u00e9serv\u00e9 aux parents.</span><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';
   } else {
@@ -541,10 +542,14 @@ function renderProfil(){
     h += '<div><h4>\u00c9volution</h4><table class="evo"><tr><th></th><th>Sem. pr\u00e9c\u00e9dente</th><th>7 derniers jours</th></tr>'+
       [["Jours travaill\u00e9s",0],["Minutes",1],["\u00c9preuves not\u00e9es",2],["Note moyenne /20",3]].map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+e[0][r[1]]+'</td><td>'+e[1][r[1]]+arr(e[0][r[1]],e[1][r[1]])+'</td></tr>'; }).join("")+'</table></div>';
     h += '<div><h4>Par s\u00e9ance</h4><ul class="hab">'+x.seances.map(function(sn){ return '<li><span class="d '+esc(sn[2])+'"></span><b>'+esc(sn[0])+'</b><small>'+esc(sn[1])+' \u00b7 '+esc(sn[3])+'</small></li>'; }).join("")+'</ul></div>';
+    h += '<div class="full"><h4>Cet appareil</h4><label class="apar"><input type="checkbox" data-parent'+(estParent()?" checked":"")+'> <span><b>Appareil d\u2019un parent : ne rien compter</b><small>Coch\u00e9, rien n\u2019est mesur\u00e9 depuis cet appareil : ouvertures des pages, flashcards (ni envoy\u00e9es ni r\u00e9cup\u00e9r\u00e9es) et bilans de quiz (envoy\u00e9s en essai). \u00c0 cocher sur le t\u00e9l\u00e9phone d\u2019un parent, jamais sur un appareil que les enfants utilisent.</small></span></label></div>';
   }
   el.innerHTML = h + '</div></details>';
   var dt = el.querySelector("details.prof"); dt.addEventListener("toggle", function(){ POPEN = dt.open; });
 }
+/* Appareil parent (04/12/2026, choix de Mamoun : son telephone n'est pas compte, PC et tablette le sont) : lu par usage.js, flashcards.js et bilan.js. */
+function estParent(){ try{ return localStorage.getItem("coach-parent")==="1"; }catch(e){ return false; } }
+document.addEventListener("change", function(e){ if(!e.target.matches || !e.target.matches("[data-parent]")) return; try{ if(e.target.checked) localStorage.setItem("coach-parent","1"); else localStorage.removeItem("coach-parent"); }catch(err){} POPEN = true; renderProfil(); });
 function b64(s){ var b = atob(s), a = new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
 function dechiffrer(code){
   var d = ACT && ACT.detail; if(!d || !window.crypto || !crypto.subtle) return Promise.reject(new Error("indisponible"));

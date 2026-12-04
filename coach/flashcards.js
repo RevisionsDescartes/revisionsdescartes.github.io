@@ -302,7 +302,7 @@
        coach/progression/<paquet>.json (identifiants de cartes, intervalles, dates : ni prenom ni note).
      Descendant : la page lit ce JSON au chargement et garde, carte par carte, l'etat le plus recent.
      Immediat : code de transfert a copier-coller (meme contenu, encode). */
-  var WEB3 = "259de897-beba-4c71-95c8-dcde527b79c1", ESSAI = /[?&]test=1\b/.test(location.search);
+  var WEB3 = "259de897-beba-4c71-95c8-dcde527b79c1", ESSAI = /[?&]test=1\b/.test(location.search) || (function () { try { return localStorage.getItem("coach-parent") === "1"; } catch (e) { return false; } })();  /* appareil parent (04/12) = mode essai */
   function dirty() { ST.dirty = Date.now(); save(); }
   function snapshot() {
     var cartes = {};
@@ -367,7 +367,7 @@
     return h("details", { class: "fx-opts fx-sync" },
       h("summary", null, "Continuer sur un autre appareil"),
       h("p", null, "Apr\u00e8s chaque s\u00e9ance, la progression part vers le site. Elle y est enregistr\u00e9e chaque soir : le lendemain, tous les appareils la retrouvent seuls. Pour continuer tout de suite, utilise le code de transfert."),
-      h("p", { class: "fx-muted" }, last + (ESSAI ? " Mode essai : rien n\u2019est envoy\u00e9 ni r\u00e9cup\u00e9r\u00e9." : "")),
+      h("p", { class: "fx-muted" }, last + (ESSAI ? " Mode essai (ou appareil parent) : rien n\u2019est envoy\u00e9 ni r\u00e9cup\u00e9r\u00e9." : "")),
       h("div", { class: "fx-row" },
         h("button", { type: "button", class: "fx-btn", onclick: function (e) {
           var b = e.currentTarget; b.disabled = true; b.textContent = "Envoi\u2026";

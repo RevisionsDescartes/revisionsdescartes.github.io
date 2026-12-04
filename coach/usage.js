@@ -7,7 +7,8 @@
    ?test=1 = rien n'est note ni envoye. */
 (function () {
   "use strict";
-  if (/[?&]test=1\b/.test(location.search)) { window.CoachUsage = { add: function () {}, mode: function () {} }; return; }
+  /* 04/12/2026 : appareil parent (reglage de l'accueil, choix de Mamoun : son telephone) = rien n'est note ni envoye. */
+  if (/[?&]test=1\b/.test(location.search) || (function () { try { return localStorage.getItem("coach-parent") === "1"; } catch (e) { return false; } })()) { window.CoachUsage = { add: function () {}, mode: function () {} }; return; }
   var KEY = "coach-usage", WEB3 = "259de897-beba-4c71-95c8-dcde527b79c1", IDLE = 300000, PAUSE = 2 * 3600000;
   var m = location.pathname.match(/\/coach\/((?:[3456]e)\/[a-z0-9-]+\/[a-z0-9-]+\.html)$/);
   if (!m) { window.CoachUsage = { add: function () {}, mode: function () {} }; return; }
