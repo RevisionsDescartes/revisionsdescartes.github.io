@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3048d8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<title>R&#xE9;sultats</title>
+<style>
+/* Page R&#xE9;sultats de l'application Coach (04/12/2026). G&#xE9;n&#xE9;r&#xE9;e par build_resultats.py depuis catalogue.json.
+   Tout est lisible sans code (choix de Mamoun 04/12) : pr&#xE9;nom, niveau, notes, sujets.
+   Corrig&#xE9; d'un contr&#xF4;le &#xE9;crit : publi&#xE9; SEULEMENT apr&#xE8;s le contr&#xF4;le, quand la note papier est inscrite
+   (champ "corrige" ajout&#xE9; au catalogue &#xE0; ce moment-l&#xE0; ; la page exige en plus une note papier dans notes.json). */
+:root{
+  --bg:#f3f5fb; --paper:#fff; --ink:#111a2e; --ink2:#3a4560; --muted:#67728a; --line:#e3e7f0; --line2:#eef1f7;
+  --brand:#3048d8; --brand2:#7b4ff2; --brand-soft:#eceffd; --l6:#0e9384; --l4:#6d4ae0; --par:#b45309; --par-soft:#fdf3e3;
+  --r:16px; --shadow:0 1px 2px rgba(17,26,46,.04),0 8px 24px -12px rgba(17,26,46,.18);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1020; --paper:#141a2c; --ink:#eef2fa; --ink2:#c4cbe0; --muted:#8d97b0; --line:#252d45; --line2:#1b2238;
+  --brand:#7d8cff; --brand2:#a98bff; --brand-soft:#1e2647; --l6:#3fd0bf; --l4:#a993ff; --par:#f0a44b; --par-soft:#2e2312; --shadow:none;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:20px 0 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.in{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.back{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;flex:none}
+.back svg{width:22px;height:22px}
+.brand h1{margin:0;font-size:1.35rem;letter-spacing:-.01em;line-height:1.2}
+.brand p{margin:0;opacity:.85;font-size:.9rem}
+main.in{margin-top:-40px;padding-bottom:40px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.seg{display:flex;gap:6px;background:var(--line2);padding:4px;border-radius:12px}
+.seg button{flex:1;border:0;background:transparent;padding:10px 8px;border-radius:9px;font-weight:650;font-size:.95rem;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(17,26,46,.12)}
+.seg .dot{width:9px;height:9px;border-radius:50%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.stat b{display:block;font-size:1.25rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted)}
+.stat .score{font-size:.95rem;margin-top:2px;display:inline-block}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat.wide{grid-column:1/-1}}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 2px 10px}
+.sec-h h2{margin:0;font-size:1.05rem}
+.sec-h .aside{font-size:.85rem;color:var(--muted)}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 14px;box-shadow:var(--shadow);text-decoration:none}
+.row .t{min-width:0;flex:1}
+.row strong{display:block;font-size:.95rem;line-height:1.3}
+.row small{display:block;font-size:.8rem;color:var(--muted)}
+.tile{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.tile svg{width:21px;height:21px}
+.jj{flex:none;text-align:center;font-weight:750;font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.jj.soon{background:#e2513b;color:#fff}
+.empty{color:var(--muted);font-size:.9rem;margin:0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px}
+.score{flex:none;font-size:.8rem;font-weight:750;padding:3px 9px;border-radius:999px;color:var(--sf,#fff);background:var(--sc);white-space:nowrap}
+.sc-vp{--sc:#1e7b3a}.sc-v{--sc:#7cb342;--sf:#16210a}.sc-j{--sc:#f5c518;--sf:#2b2300}.sc-o{--sc:#e8590c}.sc-r{--sc:#c92a2a}
+.sc-none{--sc:var(--line2);--sf:var(--muted)}
+.nb{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right}
+.nb .raw{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.subj{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px}
+.subj-h{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.subj-h h3{margin:0;font-size:1.02rem;flex:1;min-width:0}
+.subj-h .avg{font-size:.8rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+.lec{padding:12px 16px 14px}
+.lec+.lec{border-top:1px dashed var(--line)}
+.lec-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px}
+.lec-h b{font-size:.95rem}
+.lec-h span{font-size:.8rem;color:var(--muted)}
+.ep{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line2)}
+.ep:first-of-type{border-top:0}
+.ep .ai{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);flex:none}
+.ep .ai svg{width:18px;height:18px}
+.ep .t{min-width:0;flex:1}
+.ep .t strong{display:block;font-size:.9rem}
+.ep .t small{display:block;font-size:.78rem;color:var(--muted)}
+details.hist{margin:2px 0 6px 42px;font-size:.82rem}
+details.hist summary{cursor:pointer;color:var(--brand);font-weight:600;list-style:none}
+details.hist summary::-webkit-details-marker{display:none}
+details.hist ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+details.hist li{display:flex;gap:10px;align-items:center;color:var(--ink2)}
+details.hist li .score{font-size:.72rem;padding:1px 7px}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0 42px;font-size:.84rem}
+.links a,.links button{display:inline-flex;gap:6px;align-items:center;color:var(--brand);text-decoration:none;font-weight:600;background:none;border:0;padding:2px 0;cursor:pointer}
+.links a:hover,.links button:hover{text-decoration:underline}
+.links .wait{color:var(--muted);font-weight:500}
+.links svg{width:15px;height:15px}
+.legend{margin-top:22px}
+.legend h2{margin:0 0 8px;font-size:1rem}
+.lg{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.lg div{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--ink2)}
+.lg .score{min-width:62px;text-align:center}
+.legend p{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
+details.share{margin:6px 0 0 42px;font-size:.84rem}
+details.share summary{cursor:pointer;color:var(--muted);font-weight:600}
+details.share .links{margin-left:0;margin-top:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));background:#1d2433;color:#fff;border-radius:12px;padding:10px 16px;font-size:.9rem;z-index:60}
+.toast[hidden]{display:none}
+.maj{margin:18px 2px 0;font-size:.78rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="brand">
+      <a class="back" href="index.html" aria-label="Retour &#xE0; l&#x2019;accueil" title="Retour &#xE0; l&#x2019;accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <div><h1>R&#xE9;sultats</h1><p>Notes des quiz et des contr&#xF4;les, mati&#xE8;re par mati&#xE8;re</p></div>
+    </div>
+  </div>
+</header>
+<main class="in">
+  <div class="panel">
+    <div class="seg" id="kids" role="group" aria-label="Choisir l&#x2019;enfant"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="sec-h"><h2>Contr&#xF4;les &#xE0; venir</h2><span class="aside" id="venirN"></span></div>
+  <div class="rows" id="venir"></div>
+  <div class="sec-h"><h2>Derniers r&#xE9;sultats</h2><span class="aside" id="derniersN"></span></div>
+  <div class="rows" id="derniers"></div>
+  <div class="sec-h"><h2>Par mati&#xE8;re</h2></div>
+  <div id="matieres"></div>
+  <section class="legend panel" aria-labelledby="lgT"><h2 id="lgT">&#xC9;chelle des notes</h2><div class="lg" id="legend"></div><p>Chaque note est ramen&#xE9;e sur 20 ; la couleur d&#xE9;pend de la part de bonnes r&#xE9;ponses. Moyenne : derni&#xE8;re note de chaque &#xE9;preuve not&#xE9;e (quiz, QCM, contr&#xF4;le &#xE9;crit).</p></section>
+  <p class="maj" id="maj"></p>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+var CAT = {"niveaux":[{"code":"6e","titre":"Sixi\u00e8me","sous":"Coll\u00e8ge, cycle 3","classe":"l6","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques","lecons":[{"titre":"A8 \u00b7 Ordres de grandeur","meta":"Nombres d\u00e9cimaux","editions":[{"n":1,"pieces":[{"type":"infographie","href":"6e/mathematiques/a8-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"6e/mathematiques/a8-e1-flashcards.html","titre":"Flashcards","detail":"15 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"6e/mathematiques/a8-e1-quiz.html","titre":"Quiz interactif","detail":"environ 30 min \u00b7 lecture \u00e0 voix haute"}],"supports":[{"titre":"Activit\u00e9 du professeur (A8)","url":"https://docs.google.com/document/d/1g6IYmzWVcIpzoW4ZZ4-gAMbaGTSzs2fkvfKDz781F1s/edit"},{"titre":"Exercices du professeur (A8)","url":"https://docs.google.com/document/d/1ip48MZ5-qD7ifOtn97ZKvwjvG48fFJSDB2q7tYCSkXw/edit"}],"iso":"2026-11-28"}]}]},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC","lecons":[{"titre":"La r\u00e9volution n\u00e9olithique","meta":"Test du lundi 7 d\u00e9cembre","editions":[{"n":1,"iso":"2026-12-01","pieces":[{"type":"infographie","href":"6e/histoire-geo/neolithique-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 sch\u00e9mas en couleur \u00b7 imprimable"},{"type":"flashcards","href":"6e/histoire-geo/neolithique-e1-flashcards.html","titre":"Flashcards","detail":"39 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"6e/histoire-geo/neolithique-e1-quiz.html","titre":"Quiz interactif","detail":"29 questions \u00b7 environ 30 min \u00b7 orthographe non not\u00e9e \u00b7 lecture \u00e0 voix haute"},{"type":"papier","href":"6e/histoire-geo/neolithique-e1-sujet.html","pdf":"6e/histoire-geo/neolithique-e1-sujet.pdf","titre":"Contr\u00f4le \u00e9crit /20","detail":"sur papier \u00b7 30 min \u00b7 photographier la copie"}],"supports":[{"titre":"Cahier : le\u00e7on et activit\u00e9s (scan)","url":"https://drive.google.com/file/d/19PvYxZvDHWiewNozA7aEJ43usbLTlNaE/view"},{"titre":"Livre : pages du manuel (scan)","url":"https://drive.google.com/file/d/1IUAEEgICX2Slkke-4RWLkKkGV0GIrFI4/view"}]}],"controle_le":"2026-12-07"}]},{"code":"sciences-technologie","nom":"Sciences et technologie"}]},{"code":"4e","titre":"Quatri\u00e8me","sous":"Coll\u00e8ge, cycle 4","classe":"l4","matieres":[{"code":"francais","nom":"Fran\u00e7ais"},{"code":"mathematiques","nom":"Math\u00e9matiques","lecons":[{"titre":"Rationnels, premiers et proportionnalit\u00e9","meta":"Pr\u00e9paration du prochain contr\u00f4le : fractions, nombres premiers, proportionnalit\u00e9 et graphiques","editions":[{"n":1,"iso":"2026-12-01","pieces":[{"type":"infographie","href":"4e/mathematiques/rat-prem-prop-e1-infographie.html","titre":"Infographie","detail":"7 volets illustr\u00e9s \u00b7 4 m\u00e9thodes de proportionnalit\u00e9 \u00b7 imprimable"},{"type":"flashcards","href":"4e/mathematiques/rat-prem-prop-e1-flashcards.html","titre":"Flashcards","detail":"33 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"4e/mathematiques/rat-prem-prop-e1-quiz.html","titre":"Entra\u00eenement \u00e0 l'\u00e9cran","detail":"18 questions tir\u00e9es au hasard \u00b7 environ 20 min \u00b7 \u00e0 refaire autant que voulu"},{"type":"papier","href":"4e/mathematiques/rat-prem-prop-e1-sujet.html","pdf":"4e/mathematiques/rat-prem-prop-e1-sujet.pdf","titre":"Contr\u00f4le \u00e9crit /20","detail":"sur papier \u00b7 50 min \u00b7 sans calculatrice \u00b7 photographier la copie"}],"supports":[{"titre":"Le\u00e7on : nombres rationnels (manuel p. 53-61)","url":"https://drive.google.com/file/d/1indzueP4wT6cNHN_CsQVSTSauraFe1t2/view"},{"titre":"Le\u00e7on : nombres premiers (manuel p. 98-105)","url":"https://drive.google.com/file/d/1Mg5Dhf-8vQPe6AfECBRmSfrZ2OhZdE1O/view"},{"titre":"Le\u00e7on : proportionnalit\u00e9 (manuel ch. 10, p. 156-163)","url":"https://drive.google.com/file/d/14czHVoS54QZWQI3TRPWFiyuqRbCLxTq4/view"}]}]}]},{"code":"anglais","nom":"Anglais"},{"code":"arabe","nom":"Arabe"},{"code":"histoire-geo","nom":"Histoire-g\u00e9ographie et EMC"},{"code":"physique-chimie","nom":"Physique-chimie","lecons":[{"titre":"Ch. 2 \u00b7 Interactions et forces","meta":"Activit\u00e9 1, TP 1, cours et vid\u00e9o sur l'\u00e9chelle","editions":[{"n":1,"iso":"2026-12-02","pieces":[{"type":"infographie","href":"4e/physique-chimie/ch2-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 vid\u00e9o du professeur \u00b7 imprimable"},{"type":"flashcards","href":"4e/physique-chimie/ch2-e1-flashcards.html","titre":"Flashcards","detail":"41 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"4e/physique-chimie/ch2-e1-quiz.html","titre":"Quiz interactif","detail":"30 questions \u00b7 environ 25 min \u00b7 lecture \u00e0 voix haute"},{"type":"papier","href":"4e/physique-chimie/ch2-e1-sujet.html","pdf":"4e/physique-chimie/ch2-e1-sujet.pdf","titre":"Contr\u00f4le \u00e9crit /20","detail":"sur papier \u00b7 40 min \u00b7 r\u00e8gle gradu\u00e9e \u00b7 photographier la copie"}],"supports":[{"titre":"Vid\u00e9o du professeur : le poids \u00e0 l'\u00e9chelle (YouTube)","url":"https://www.youtube.com/watch?v=cYEPo6gzIH4"},{"titre":"Cahier : activit\u00e9, TP, exercice et cours (scan du 15/11)","url":"https://drive.google.com/file/d/1VsWKjNcsPS3tZ15CrWzZPUde6-NWZ6PL/view"},{"titre":"Activit\u00e9 1 \u00b7 Les interactions","url":"https://drive.google.com/file/d/1J1iKSWo8KKopBEYu5dgBDsRjTUis_4Un/view"},{"titre":"Correction de l'activit\u00e9 1","url":"https://drive.google.com/file/d/1vB5fQXViYeSouqEawKj0m9ELcxu-NyTH/view"},{"titre":"TP 1 \u00b7 Mod\u00e9liser une action","url":"https://drive.google.com/file/d/1hIoI5yBZBzRwtvngdvUgP3kiTkp60C9q/view"},{"titre":"Correction du TP 1","url":"https://drive.google.com/file/d/1nBVv_Xhk51ksHJd3bHtU-0zshgzmSZyP/view"}]}]}]},{"code":"svt","nom":"SVT","lecons":[{"titre":"Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement","meta":"Activit\u00e9s 1, 2 et 3","editions":[{"n":1,"pieces":[{"type":"infographie","href":"4e/svt/ch3-e1-infographie.html","titre":"Infographie","detail":"l'essentiel du cours illustr\u00e9 \u00b7 neurone et synapse \u00b7 imprimable"},{"type":"flashcards","href":"4e/svt/ch3-e1-flashcards.html","titre":"Flashcards","detail":"44 cartes \u00b7 r\u00e9p\u00e9tition espac\u00e9e \u00b7 6 modes de jeu"},{"type":"quiz","href":"4e/svt/ch3-e1-quiz.html","titre":"Quiz interactif","detail":"27 questions \u00b7 environ 20 min \u00b7 lecture \u00e0 voix haute"},{"type":"papier","href":"4e/svt/ch3-e1-sujet.html","pdf":"4e/svt/ch3-e1-sujet.pdf","titre":"Contr\u00f4le \u00e9crit /20","detail":"sur papier \u00b7 40 min \u00b7 photographier la copie"}],"supports":[{"titre":"Photos de la le\u00e7on (activit\u00e9s 1 et 2)","url":"https://drive.google.com/drive/folders/1cTaNrmzOWzxnUZTt8-WybuUDo2x_imOX"},{"titre":"Correction de l'activit\u00e9 2 \u00b7 Traitement des informations par le cerveau","url":"https://drive.google.com/file/d/1qf3qqKM7C3knqU95LhZ7Qit6F2QPe3EC/view"},{"titre":"Activit\u00e9 3 \u00b7 Communication entre zones c\u00e9r\u00e9brales","url":"https://drive.google.com/file/d/1DZsdGpCy54av4oVfn6Qm1A9haIRGWNfI/view"},{"titre":"Correction de l'activit\u00e9 3","url":"https://drive.google.com/file/d/1fayX2uSdRBuVIXwcWXmdtq0D0q8caZnZ/view"}],"iso":"2026-11-29"}],"controle_le":"2026-12-14"}]},{"code":"technologie","nom":"Technologie"}]}]};
+var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+var ICONS = {
+  francais:'<svg '+S+'><path d="M4 20c4-1 7-4 9-8l5-8"/><path d="M18 4c1 3 0 6-3 8"/><path d="M13 12c-2 0-4 1-5 3"/><path d="M4 20h9"/></svg>',
+  mathematiques:'<svg '+S+'><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 8.5h3M9 7v3"/><path d="M13.5 8.5h3"/><path d="M7.5 14.5l3 3M10.5 14.5l-3 3"/><path d="M13.5 15h3M13.5 17.5h3"/></svg>',
+  anglais:'<svg '+S+'><path d="M4 4.5h16v11.5H9l-5 4z"/><text x="12" y="12.6" font-size="7" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">EN</text></svg>',
+  arabe:'<svg '+S+'><path d="M4 4.5h16v11.5H9l-5 4z"/><text x="12" y="13.4" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">\u0639</text></svg>',
+  "histoire-geo":'<svg '+S+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+  "sciences-technologie":'<svg '+S+'><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+  "physique-chimie":'<svg '+S+'><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg>',
+  svt:'<svg '+S+'><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
+  technologie:'<svg '+S+'><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg>',
+};
+var COLORS = {francais:"#e2513b",mathematiques:"#2f6fe4","anglais":"#d6336c",arabe:"#0f9b6e","histoire-geo":"#b7791f","sciences-technologie":"#0e9384","physique-chimie":"#7048e8",svt:"#2f9e44",technologie:"#5c677d"};
+var I = {
+  quiz:'<svg '+S+'><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>',
+  papier:'<svg '+S+'><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  go:'<svg width="18" height="18" '+S+'><path d="M9 6l6 6-6 6"/></svg>',
+  lock:'<svg '+S+'><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  infographie:'<svg '+S+'><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-3M11 16V9M15 16v-5M19 16V7" transform="translate(-1 0)"/></svg>',
+  flashcards:'<svg '+S+'><rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/><path d="M11 9h5M11 13h3"/></svg>',
+  notes:'<svg '+S+'><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  pdf:'<svg '+S+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6M9.5 15.5L12 18l2.5-2.5"/></svg>'
+};
+var TYPE = {infographie:"Infographie", flashcards:"Flashcards", quiz:"Quiz", papier:"Contr\u00f4le \u00e9crit"};
+var ECHELLE = [
+  {min:.9,  cls:"sc-vp", nom:"Vert +", sens:"tr\u00e8s bonne ma\u00eetrise"},
+  {min:.75, cls:"sc-v",  nom:"Vert",   sens:"ma\u00eetrise satisfaisante"},
+  {min:.5,  cls:"sc-j",  nom:"Jaune",  sens:"ma\u00eetrise fragile"},
+  {min:.35, cls:"sc-o",  nom:"Orange", sens:"ma\u00eetrise insuffisante"},
+  {min:0,   cls:"sc-r",  nom:"Rouge",  sens:"\u00e0 retravailler"}];
+
+var SITE = "https://revisionsdescartes.github.io/coach/";
+var KIDCOL = {"6e":"var(--l6)","4e":"var(--l4)"};
+var LABEL = {quiz:"Quiz", qcm:"QCM", flashcards:"Flashcards", papier:"Contr\u00f4le \u00e9crit"};
+var ORDRE = {papier:0, quiz:1, qcm:2, flashcards:3};
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function pct(x){ return x.s / x.n; }
+function niv(x){ var r = pct(x) + 1e-9; for(var i=0;i<ECHELLE.length;i++) if(r >= ECHELLE[i].min) return ECHELLE[i]; return ECHELLE[ECHELLE.length-1]; }
+function sfmt(v){ return String(Math.round(v*100)/100).replace(".", ","); }
+function sur20(x){ return sfmt(Math.round(pct(x)*200)/10); }
+function chip(x){ var n = niv(x); return '<span class="score '+n.cls+'" title="'+esc(n.nom+" \u00b7 "+n.sens)+'">'+sur20(x)+'/20</span>'; }
+function dcourt(iso){ try{ return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}); }catch(e){ return iso; } }
+function dlong(iso){ try{ return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); }catch(e){ return iso; } }
+function auj(){ var d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function jours(iso){ return Math.round((new Date(iso+"T12:00:00") - new Date(auj()+"T12:00:00"))/864e5); }
+function edKey(href){ var m = /^(.*-e\d+)-[a-z]+\.html$/.exec(href||""); return m ? m[1] : null; }
+var lsGet = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+var lsSet = function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
+
+/* ---------- Etat ---------- */
+var NOTES = undefined, KIDS = {};
+var niveau = (location.hash||"").replace("#","");
+if(!CAT.niveaux.some(function(n){ return n.code===niveau; })) niveau = lsGet("coach-niveau");
+if(!CAT.niveaux.some(function(n){ return n.code===niveau; })) niveau = CAT.niveaux[0].code;
+
+/* Index catalogue : cle d'edition (ex. 4e/svt/ch3-e1) -> {niveau, matiere, lecon, edition} */
+var EDS = {};
+CAT.niveaux.forEach(function(n){ n.matieres.forEach(function(m){ (m.lecons||[]).forEach(function(l){ l.editions.forEach(function(e){
+  var k = null; e.pieces.forEach(function(p){ k = k || edKey(p.href); });
+  if(k) EDS[k] = {n:n, m:m, l:l, e:e, k:k};
+}); }); }); });
+function notesDe(k){ return (NOTES && NOTES.notes || []).filter(function(x){ return edKey(x.href)===k; }); }
+function epreuves(k){
+  /* regroupe les notes d'une edition par epreuve (piece), la plus recente d'abord */
+  var g = {};
+  notesDe(k).forEach(function(x){ (g[x.p] = g[x.p] || []).push(x); });
+  return Object.keys(g).sort(function(a,b){ return (ORDRE[a]==null?9:ORDRE[a])-(ORDRE[b]==null?9:ORDRE[b]); }).map(function(p){
+    var ns = g[p].sort(function(a,b){ return (b.d+b.h).localeCompare(a.d+a.h); });
+    return {p:p, t:ns[0].t, ns:ns};
+  });
+}
+function moyenne(list){ /* list de notes (derniere par epreuve, hors flashcards) */
+  var xs = list.filter(function(x){ return x.t!=="flashcards"; }); if(!xs.length) return null;
+  var s = 0; xs.forEach(function(x){ s += pct(x); }); return {s:s/xs.length*20, n:20, k:xs.length};
+}
+
+/* ---------- Rendu ---------- */
+function kidName(code){ var k = KIDS[code]; return k ? k : ""; }
+function renderKids(){
+  $("kids").innerHTML = CAT.niveaux.map(function(n){
+    var nm = kidName(n.code);
+    return '<button type="button" data-n="'+esc(n.code)+'" aria-pressed="'+(n.code===niveau)+'"><span class="dot" style="background:'+KIDCOL[n.code]+'"></span>'+esc(n.code)+(nm?' \u00b7 '+esc(nm):"")+'</button>';
+  }).join("");
+}
+function lecons(n){ var r = []; n.matieres.forEach(function(m){ (m.lecons||[]).forEach(function(l){ r.push({m:m, l:l}); }); }); return r; }
+
+function render(){
+  renderKids();
+  var n = CAT.niveaux.filter(function(x){ return x.code===niveau; })[0];
+  var keys = Object.keys(EDS).filter(function(k){ return EDS[k].n===n; });
+  var toutes = []; keys.forEach(function(k){ toutes = toutes.concat(notesDe(k)); });
+  toutes.sort(function(a,b){ return (b.d+b.h).localeCompare(a.d+a.h); });
+  var dernieres = []; keys.forEach(function(k){ epreuves(k).forEach(function(g){ dernieres.push(g.ns[0]); }); });
+  var moy = moyenne(dernieres);
+  var today = auj();
+  var venir = lecons(n).filter(function(x){ return x.l.controle_le && x.l.controle_le >= today; }).sort(function(a,b){ return a.l.controle_le.localeCompare(b.l.controle_le); });
+
+  /* Chiffres */
+  var nm = kidName(n.code);
+  $("stats").innerHTML =
+    '<div class="stat"><b>'+(NOTES===undefined?"\u2026":toutes.length)+'</b><span>note'+(toutes.length>1?"s":"")+' relev\u00e9e'+(toutes.length>1?"s":"")+'</span></div>'+
+    '<div class="stat"><b>'+(moy?'<span class="score '+niv(moy).cls+'">'+sfmt(Math.round(moy.s*10)/10)+'/20</span>':"\u2014")+'</b><span>moyenne'+(moy?" sur "+moy.k+" \u00e9preuve"+(moy.k>1?"s":""):"")+'</span></div>'+
+    '<div class="stat wide"><b>'+(venir.length?esc(dcourt(venir[0].l.controle_le)):"\u2014")+'</b><span>'+(venir.length?"prochain contr\u00f4le \u00b7 "+esc(venir[0].m.nom):"aucun contr\u00f4le annonc\u00e9")+'</span></div>';
+
+  /* Controles a venir */
+  $("venirN").textContent = venir.length ? venir.length+" annonc\u00e9"+(venir.length>1?"s":"") : "";
+  $("venir").innerHTML = venir.length ? venir.map(function(x){
+    var j = jours(x.l.controle_le), c = COLORS[x.m.code]||"#5c677d";
+    var jt = j===0 ? "aujourd\u2019hui" : j===1 ? "demain" : "J\u2212"+j;
+    return '<a class="row" href="index.html#n='+esc(n.code)+'&amp;m='+encodeURIComponent(x.m.code)+'" style="--c:'+c+'"><span class="tile">'+(ICONS[x.m.code]||I.quiz)+'</span><span class="t"><strong>'+esc(x.l.titre)+'</strong><small>'+esc(x.m.nom)+' \u00b7 '+esc(dlong(x.l.controle_le))+' \u00b7 r\u00e9viser dans l\u2019appli</small></span><span class="jj'+(j<=3?" soon":"")+'">'+jt+'</span></a>';
+  }).join("") : '<p class="empty">Aucun contr\u00f4le annonc\u00e9'+(nm?" pour "+esc(nm):"")+'. Donne-moi la date quand le professeur l\u2019annonce.</p>';
+
+  /* Derniers resultats */
+  var der = toutes.slice(0,5);
+  $("derniersN").textContent = toutes.length>5 ? "5 sur "+toutes.length : "";
+  $("derniers").innerHTML = NOTES===undefined ? '<p class="empty">Chargement des notes\u2026</p>' : NOTES===null ? '<p class="empty">Notes indisponibles pour l\u2019instant (pas de connexion ?).</p>' :
+    der.length ? der.map(function(x){ var E = EDS[edKey(x.href)], c = E ? (COLORS[E.m.code]||"#5c677d") : "#5c677d";
+      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small></span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
+    }).join("") : '<p class="empty">Pas encore de note'+(nm?" pour "+esc(nm):"")+'. Un quiz termin\u00e9 appara\u00eet ici apr\u00e8s la rel\u00e8ve de la nuit (vers 23 h), un contr\u00f4le \u00e9crit d\u00e8s qu\u2019il est corrig\u00e9.</p>';
+
+  /* Par matiere */
+  var html = "";
+  n.matieres.forEach(function(m){
+    var ls = m.lecons||[]; if(!ls.length) return;
+    var c = COLORS[m.code]||"#5c677d", derM = [];
+    var body = ls.map(function(l){
+      return l.editions.slice().sort(function(a,b){ return b.n-a.n; }).map(function(e){
+        var k = null; e.pieces.forEach(function(p){ k = k || edKey(p.href); });
+        var gs = k ? epreuves(k) : [];
+        gs.forEach(function(g){ derM.push(g.ns[0]); });
+        /* epreuves notables de l'edition : quiz et papier du catalogue + ce qui a une note */
+        var vus = {}, lignes = [];
+        gs.forEach(function(g){ vus[g.p] = 1; lignes.push(g); });
+        e.pieces.forEach(function(p){ if((p.type==="quiz"||p.type==="papier") && !vus[p.type]) lignes.push({p:p.type, t:p.type, ns:[]}); });
+        lignes.sort(function(a,b){ return (ORDRE[a.p]==null?9:ORDRE[a.p])-(ORDRE[b.p]==null?9:ORDRE[b.p]); });
+        var pap = e.pieces.filter(function(p){ return p.type==="papier"; })[0];
+        var quiz = e.pieces.filter(function(p){ return p.type==="quiz"; })[0];
+        var rows = lignes.map(function(g){
+          var x = g.ns[0], best = g.ns.length ? g.ns.reduce(function(a,b){ return pct(b)>pct(a)?b:a; }) : null;
+          var sub = x ? "Le "+dcourt(x.d)+(g.ns.length>1?" \u00b7 "+g.ns.length+" essais, meilleure "+sur20(best)+"/20":"")+" \u00b7 "+niv(x).sens : (g.p==="papier" ? "Pas encore corrig\u00e9" : "Pas encore fait");
+          var right = x ? '<span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span>' : '<span class="score sc-none">\u2014</span>';
+          var hist = g.ns.length>1 ? '<details class="hist"><summary>Voir les '+g.ns.length+' essais</summary><ul>'+g.ns.map(function(y){ return '<li>'+chip(y)+'<span>'+sfmt(y.s)+'/'+sfmt(y.n)+' \u00b7 '+esc(dcourt(y.d))+(y.h?" "+esc(y.h.replace(":"," h ")):"")+'</span></li>'; }).join("")+'</ul></details>' : "";
+          return '<div class="ep"><span class="ai">'+(I[g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+hist;
+        }).join("");
+        var links = [];
+        if(pap && pap.pdf) links.push('<a href="'+esc(pap.pdf)+'">'+I.pdf+'Sujet en PDF</a>');
+        var fait = gs.some(function(g){ return g.p==="papier" && g.ns.length; });
+        if(pap && pap.corrige && fait) links.push('<a href="'+esc(pap.corrige)+'">'+I.pdf+'Corrig\u00e9 et bar\u00e8me</a>');
+        else if(pap) links.push('<span class="wait">Corrig\u00e9 disponible apr\u00e8s le contr\u00f4le</span>');
+        var share = "";
+        if(quiz){
+          var url = SITE+quiz.href;
+          share = '<details class="share"><summary>Partager le quiz</summary><div class="links">'+
+            '<a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent("Ton quiz \u00ab "+l.titre+" \u00bb : "+url+"\nA la fin, attends le message \u00ab Bilan envoy\u00e9 \u00bb.")+'">Envoyer par WhatsApp</a>'+
+            '<button type="button" data-copie="'+esc(url)+'">Copier le lien</button>'+
+            '<a target="_blank" rel="noopener" href="'+esc(quiz.href)+'?test=1">Essai non compt\u00e9</a></div></details>';
+        }
+        return '<div class="lec"><div class="lec-h"><b>'+esc(l.titre)+'</b><span>\u00c9dition '+e.n+' \u00b7 s\u00e9ance du '+esc(dcourt(e.iso))+(l.controle_le?' \u00b7 contr\u00f4le en classe le '+esc(dcourt(l.controle_le)):"")+'</span></div>'+rows+(links.length?'<div class="links">'+links.join("")+'</div>':"")+share+'</div>';
+      }).join("");
+    }).join("");
+    var mo = moyenne(derM);
+    html += '<section class="subj" style="--c:'+c+'"><div class="subj-h"><span class="tile">'+(ICONS[m.code]||I.quiz)+'</span><h3>'+esc(m.nom)+'</h3><span class="avg">'+(mo?'moyenne <span class="score '+niv(mo).cls+'">'+sfmt(Math.round(mo.s*10)/10)+'/20</span>':"pas encore de note")+'</span></div>'+body+'</section>';
+  });
+  $("matieres").innerHTML = html || '<p class="empty">Aucune s\u00e9ance pour ce niveau.</p>';
+  $("maj").textContent = NOTES && NOTES.maj ? "Notes mises \u00e0 jour le "+new Date(NOTES.maj).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+"." : "";
+}
+
+$("kids").addEventListener("click", function(ev){
+  var b = ev.target.closest("button[data-n]"); if(!b) return;
+  niveau = b.getAttribute("data-n"); lsSet("coach-niveau", niveau); history.replaceState(null,"","#"+niveau); render();
+});
+$("legend").innerHTML = ECHELLE.map(function(e,i){ return '<div><span class="score '+e.cls+'">'+esc(e.nom)+'</span><span>'+(i<ECHELLE.length-1 ? "\u2265 "+Math.round(e.min*100)+" %" : "&lt; 35 %")+' \u00b7 '+esc(e.sens)+'</span></div>'; }).join("");
+
+function toast(t){ var e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ e.hidden = true; }, 2500); }
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest("button[data-copie]");
+  if(b){ var u = b.getAttribute("data-copie");
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function(){ toast("Lien copi\u00e9"); }, function(){ window.prompt("Lien :", u); });
+    else window.prompt("Lien :", u); return; }
+});
+
+/* ---------- Donnees ---------- */
+fetch("notes.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  NOTES = d && d.format==="coach-notes" ? d : {enfants:{}, notes:[]};
+  Object.keys(NOTES.enfants||{}).forEach(function(c){ var e = NOTES.enfants[c]; if(e.niveau) KIDS[e.niveau] = e.prenom; });
+  render();
+}).catch(function(){ NOTES = null; render(); });
+render();
+</script>
+</body>
+</html>

@@ -62,6 +62,9 @@ main.in{margin-top:-44px}
 .sendcopy .sc-ic svg{width:22px;height:22px}
 .sendcopy b{display:block}
 .sendcopy small{color:var(--muted)}
+.sendcopy.res{margin-top:12px}
+.sendcopy.res .sc-ic{background:#7048e8}
+.nts .nlink{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;color:var(--brand);text-decoration:none}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
 .seg{display:flex;gap:6px;background:var(--line2);padding:4px;border-radius:12px}
 .seg button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:9px;font-weight:650;font-size:.92rem;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -226,6 +229,7 @@ a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
   <div class="panel">
     <div class="seg" role="group" aria-label="Niveau" id="levels"></div>
   </div>
+  <a class="sendcopy res" id="resLink" href="resultats.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>R&#xE9;sultats et contr&#xF4;les &#xE0; venir</b><small>Toutes les notes, mati&#xE8;re par mati&#xE8;re, sujets et corrig&#xE9;s</small></span></a>
 
   <div class="sec-h"><h2>Mati&#xE8;res</h2><button class="linkbtn" id="allSubj" type="button" hidden>Toutes les mati&#xE8;res</button></div>
   <div class="subjects" id="subjects"></div>
@@ -426,12 +430,15 @@ function notesTile(e){
   var body = NOTES===undefined ? '<span class="d">Chargement\u2026</span>' : NOTES===null ? '<span class="d">Notes indisponibles</span>' :
     items.length ? '<span class="nl">'+items.join("")+'</span>' : '<span class="d">Pas encore de note</span>';
   var u = actPub(e); if(u) body += '<span class="d us"><span class="uc '+esc(u.c)+'">'+esc(u.b)+'</span>'+esc(u.r)+'</span>';
+  var nv0 = (e.pieces[0] && e.pieces[0].href || "").slice(0,2);
+  body += '<a class="nlink" href="resultats.html#'+esc(nv0)+'">Tous les r\u00e9sultats \u203a</a>';
   return '<div class="act nts"><span class="ai">'+I.notes+'</span><span class="at"><strong>Notes</strong>'+body+'</span></div>';
 }
 
 function render(){
   renderLevels();
   renderSubjects(); renderList();
+  $("resLink").href = "resultats.html#" + st.n;
   $("searchBox").classList.toggle("has", !!st.q); writeHash();
 }
 
