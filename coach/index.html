@@ -62,7 +62,7 @@ main.in{margin-top:-44px}
 .sendcopy .sc-ic svg{width:22px;height:22px}
 .sendcopy b{display:block}
 .sendcopy small{color:var(--muted)}
-.sendcopy.res{margin-top:12px}
+.sendcopy.res{margin-top:0}
 .sendcopy.res .sc-ic{background:#7048e8}
 .nts .nlink{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;color:var(--brand);text-decoration:none}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
@@ -167,7 +167,7 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .unx{background:color-mix(in srgb,#7048e8 10%,var(--paper));padding:6px 9px;border-radius:8px}
 .unote{font-size:.75rem;color:var(--muted);margin:0}
 .ulock{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem}.ulock input{-webkit-text-security:disc;text-security:disc;font:inherit;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);color:inherit;width:9.5em;text-transform:uppercase;letter-spacing:.06em}
-.prof{margin:0 0 18px;border:1.5px solid color-mix(in srgb,#7048e8 40%,var(--line));border-radius:16px;background:color-mix(in srgb,#7048e8 4%,var(--paper))}
+.prof{margin:0 0 12px;border:1.5px solid color-mix(in srgb,#7048e8 40%,var(--line));border-radius:16px;background:color-mix(in srgb,#7048e8 4%,var(--paper))}
 .prof>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .prof>summary::-webkit-details-marker{display:none}
 .prof h2{margin:0;font-size:1.05rem}.prof .pt{color:var(--muted);font-size:.82rem}
@@ -229,14 +229,16 @@ a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertica
   <div class="panel">
     <div class="seg" role="group" aria-label="Niveau" id="levels"></div>
   </div>
-  <a class="sendcopy res" id="resLink" href="resultats.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>R&#xE9;sultats et contr&#xF4;les &#xE0; venir</b><small>Toutes les notes, mati&#xE8;re par mati&#xE8;re, sujets et corrig&#xE9;s</small></span></a>
 
   <div class="sec-h"><h2>Mati&#xE8;res</h2><button class="linkbtn" id="allSubj" type="button" hidden>Toutes les mati&#xE8;res</button></div>
   <div class="subjects" id="subjects"></div>
 
-  <div id="profil"></div>
   <div class="sec-h"><h2 id="listTitle">S&#xE9;ances</h2><span class="aside" id="listCount"></span></div>
   <div class="list" id="list" aria-live="polite"></div>
+
+  <div class="sec-h"><h2>Bilans et r&#xE9;sultats</h2></div>
+  <div id="profil"></div>
+  <a class="sendcopy res" id="resLink" href="resultats.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>R&#xE9;sultats et contr&#xF4;les &#xE0; venir</b><small>Toutes les notes, mati&#xE8;re par mati&#xE8;re, sujets et corrig&#xE9;s</small></span></a>
 
   <a class="sendcopy" href="copie.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Scanner une copie ou une le&ccedil;on</b><small>Photos &rarr; PDF l&eacute;ger et lisible, pr&ecirc;t &agrave; envoyer</small></span></a>
 
