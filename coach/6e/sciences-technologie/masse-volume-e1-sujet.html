@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<title>Contr&#xF4;le &#xB7; Masse et volume</title>
+<style>
+@page{size:A4;margin:14mm}
+:root{--ink:#111;--muted:#555;--line:#999}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:11.5pt/1.45 "Segoe UI",Roboto,Arial,sans-serif}
+.page{max-width:182mm;margin:0 auto;padding:8px 12px}
+h1{font-size:16pt;margin:0 0 2px}
+h2{font-size:12.5pt;margin:16px 0 6px;border-bottom:1.5px solid #111;padding-bottom:2px;display:flex;justify-content:space-between}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1.5px solid #111;padding:8px 10px;border-radius:4px}
+.top div{min-width:150px}
+.consignes{font-size:10.5pt;margin:8px 0;padding:6px 10px;border-left:3px solid #111;background:#f3f3f3}
+.q{margin:8px 0 2px}
+.pts-q{float:right;color:var(--muted);font-size:10pt}
+.lines{margin:2px 0 6px}
+.lines div{border-bottom:1px dotted var(--line);height:8.2mm}
+.doc{border:1px solid #111;border-radius:4px;padding:6px 10px;margin:8px 0;break-inside:avoid}
+.doc .t{font-weight:700;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:4px 0}
+th,td{border:1px solid #111;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#eee}
+td.blank{height:15mm}
+svg{display:block;width:100%;height:auto}
+.small{font-size:9.5pt;color:var(--muted)}
+.models{font-size:10pt;border:1px dashed #111;padding:4px 8px;margin:6px 0;border-radius:4px}
+.break{break-before:page}
+.avoid{break-inside:avoid}
+.rep{color:#0b5d1e;font-weight:600}
+.bar{color:#7a3e00;font-size:10pt}
+@media screen{body{background:#e9e9e9}.page{background:#fff;margin:12px auto;padding:14mm;box-shadow:0 1px 6px rgba(0,0,0,.15)}}
+@media screen and (max-width:600px){.page{padding:14px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Contr&#xF4;le de sciences &#xB7; 6e</h1>
+<div><strong>Masse et volume</strong></div>
+<div class="top" style="margin-top:8px"><div>Nom : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Date : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Heure de d&#xE9;but : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div><div>Heure de fin : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div></div>
+<div class="consignes"><strong>Dur&#xE9;e conseill&#xE9;e : 35 minutes &#xB7; Not&#xE9; sur 20.</strong> Sans cahier ni livre. Calculatrice autoris&#xE9;e. <strong>L'orthographe n'est pas not&#xE9;e.</strong> Pour chaque calcul, &#xE9;cris l'op&#xE9;ration et <strong>n'oublie pas l'unit&#xE9;</strong>. Quand tu as fini, photographie chaque page.</div>
+<style>
+.sans-imp{margin:10px 0 14px;border:2px solid #2453c9;border-radius:10px;overflow:hidden}
+.sans-imp summary{cursor:pointer;list-style:none;padding:9px 12px;background:#e8eefc;color:#1a3a99;font-weight:700}
+.sans-imp summary::-webkit-details-marker{display:none}
+.sans-imp summary::after{content:" (toucher pour ouvrir)";font-weight:400;font-size:.9em}
+.sans-imp[open] summary::after{content:""}
+.sans-imp .b{padding:8px 14px 10px}
+.sans-imp ol{margin:4px 0;padding-left:20px}
+.sans-imp li{margin:4px 0}
+.sans-imp .ex{font-family:ui-monospace,Consolas,monospace;background:#f3f5f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+@media print{.sans-imp{display:none}}
+</style>
+<details class="sans-imp">
+  <summary>Pas d'imprimante ? Fais le contr&#xF4;le sur une feuille</summary>
+  <div class="b">
+    <ol>
+      <li><b>Concentr&#xE9;</b> : autres onglets et cahier ferm&#xE9;s. Note l'heure de d&#xE9;but et de fin.</li>
+      <li><b>Num&#xE9;rote</b> chaque r&#xE9;ponse (ex. <span class="ex">2.1</span>) et saute une ligne.</li>
+      <li><b>Sch&#xE9;ma ou tableau</b> : ne recopie rien. &#xC9;cris <span class="ex">l&#xE9;gende 1 : &#x2026;</span> ou une ligne par case. Sch&#xE9;ma (ex. 1.3) : &#xE9;cris <span class="ex">A : &#x2026;</span>, <span class="ex">B : &#x2026;</span>. &#xC9;prouvettes (ex. 2) : &#xE9;cris seulement le volume lu. Ordre (ex. 3.1) : &#xE9;cris les lettres dans l'ordre.</li>
+      <li><b>Photos</b> : une par page, droite et nette, pages num&#xE9;rot&#xE9;es. Envoie-les &#xE0; tes parents.</li>
+    </ol>
+  </div>
+</details>
+
+<h2>Exercice 1 &#xB7; Je connais ma le&#xE7;on <span>/ 4</span></h2>
+<div class="q"><b>1.1</b> Qu'est-ce que la masse d'un objet ? Donne son unit&#xE9;. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>1.2</b> Qu'est-ce que le volume d'un objet ? Donne une unit&#xE9; de volume. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>1.3</b> L&#xE9;gende le sch&#xE9;ma : &#xE9;cris le nom de A, B et C. <span class="pts-q">1,5 pt</span></div><svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,Arial,sans-serif" style="max-width:300px">
+<path d="M90 110h28V22H90z" fill="none" stroke="#111" stroke-width="2"/><path d="M91 60h26v50H91z" fill="#d0d0d0"/>
+<rect x="55" y="110" width="98" height="9" rx="3" fill="#888"/><rect x="45" y="119" width="118" height="36" rx="7" fill="#444"/>
+<rect x="55" y="127" width="56" height="18" rx="3" fill="#fff"/><text x="106" y="141" font-size="11" text-anchor="end" font-weight="700">85 g</text>
+<path d="M118 30H230M117 85H230M163 137H230" stroke="#111" stroke-width="1.2"/><g font-size="13" font-weight="700"><text x="236" y="35">A</text><text x="236" y="90">B</text><text x="236" y="142">C</text></g></svg><div class="lines"><div></div></div><div class="q"><b>1.4</b> Que veut dire &#xAB; tarer &#xBB; la balance ? <span class="pts-q">0,5 pt</span></div><div class="lines"><div></div></div><h2>Exercice 2 &#xB7; Je lis une &#xE9;prouvette <span>/ 3</span></h2>
+<div class="q"><b>2.1</b> &#xC9;cris le volume indiqu&#xE9; par chaque &#xE9;prouvette (graduations en mL). <span class="pts-q">2 pts</span></div><div style="text-align:center"><svg viewBox="0 0 140 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,Arial,sans-serif" style="width:130px;display:inline-block;margin:0 10px"><g transform="translate(30 0)"><path d="M0 45.26666666666668Q20.0 54.26666666666668 40 45.26666666666668V150H0z" fill="#d0d0d0"/><path d="M0 45.26666666666668Q20.0 54.26666666666668 40 45.26666666666668" stroke="#111" stroke-width="1.6" fill="none"/><path d="M0 8V150H40V8" stroke="#111" stroke-width="2" fill="none"/><path d="M-12 157H52" stroke="#111" stroke-width="4"/><path d="M40 150.0h-10" stroke="#111" stroke-width="1.2"/><text x="45" y="154.0" font-size="10">20</text><path d="M40 140.9h-5" stroke="#111" stroke-width="1.2"/><path d="M40 131.9h-5" stroke="#111" stroke-width="1.2"/><path d="M40 122.8h-5" stroke="#111" stroke-width="1.2"/><path d="M40 113.7h-5" stroke="#111" stroke-width="1.2"/><path d="M40 104.7h-10" stroke="#111" stroke-width="1.2"/><text x="45" y="108.7" font-size="10">30</text><path d="M40 95.6h-5" stroke="#111" stroke-width="1.2"/><path d="M40 86.5h-5" stroke="#111" stroke-width="1.2"/><path d="M40 77.5h-5" stroke="#111" stroke-width="1.2"/><path d="M40 68.4h-5" stroke="#111" stroke-width="1.2"/><path d="M40 59.3h-10" stroke="#111" stroke-width="1.2"/><text x="45" y="63.3" font-size="10">40</text><path d="M40 50.3h-5" stroke="#111" stroke-width="1.2"/><path d="M40 41.2h-5" stroke="#111" stroke-width="1.2"/><path d="M40 32.1h-5" stroke="#111" stroke-width="1.2"/><path d="M40 23.1h-5" stroke="#111" stroke-width="1.2"/><path d="M40 14.0h-10" stroke="#111" stroke-width="1.2"/><text x="45" y="18.0" font-size="10">50</text></g><text x="70" y="184" font-size="12" text-anchor="middle" font-weight="700">a</text></svg><svg viewBox="0 0 140 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Roboto,Arial,sans-serif" style="width:130px;display:inline-block;margin:0 10px"><g transform="translate(30 0)"><path d="M0 63.400000000000006Q20.0 72.4 40 63.400000000000006V150H0z" fill="#d0d0d0"/><path d="M0 63.400000000000006Q20.0 72.4 40 63.400000000000006" stroke="#111" stroke-width="1.6" fill="none"/><path d="M0 8V150H40V8" stroke="#111" stroke-width="2" fill="none"/><path d="M-12 157H52" stroke="#111" stroke-width="4"/><path d="M40 150.0h-10" stroke="#111" stroke-width="1.2"/><text x="45" y="154.0" font-size="10">0</text><path d="M40 136.4h-5" stroke="#111" stroke-width="1.2"/><path d="M40 122.8h-5" stroke="#111" stroke-width="1.2"/><path d="M40 109.2h-5" stroke="#111" stroke-width="1.2"/><path d="M40 95.6h-5" stroke="#111" stroke-width="1.2"/><path d="M40 82.0h-10" stroke="#111" stroke-width="1.2"/><text x="45" y="86.0" font-size="10">50</text><path d="M40 68.4h-5" stroke="#111" stroke-width="1.2"/><path d="M40 54.8h-5" stroke="#111" stroke-width="1.2"/><path d="M40 41.2h-5" stroke="#111" stroke-width="1.2"/><path d="M40 27.6h-5" stroke="#111" stroke-width="1.2"/><path d="M40 14.0h-10" stroke="#111" stroke-width="1.2"/><text x="45" y="18.0" font-size="10">100</text></g><text x="70" y="184" font-size="12" text-anchor="middle" font-weight="700">b</text></svg></div><p>a) &#x2026;&#x2026;&#x2026;&#x2026; mL &nbsp;&nbsp;&nbsp; b) &#x2026;&#x2026;&#x2026;&#x2026; mL</p><div class="q"><b>2.2</b> O&#xF9; places-tu ton &#x153;il pour lire le volume ? <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div><h2>Exercice 3 &#xB7; Le volume d'un solide <span>/ 3</span></h2>
+<div class="q"><b>3.1</b> Remets les &#xE9;tapes dans l'ordre (&#xE9;cris les lettres). <span class="pts-q">1,5 pt</span></div><div class="models">a. Je rel&#xE8;ve le nouveau volume. &#xB7; b. Je verse de l'eau dans l'&#xE9;prouvette gradu&#xE9;e. &#xB7; c. Je calcule la diff&#xE9;rence des deux volumes. &#xB7; d. J'ajoute le solide. &#xB7; e. Je rel&#xE8;ve le volume d'eau.</div><div class="lines"><div></div></div><div class="q"><b>3.2</b> L'eau est &#xE0; 36 mL. Avec une bille dedans, elle monte &#xE0; 44 mL. Calcule le volume de la bille. <span class="pts-q">1,5 pt</span></div><div class="lines"><div></div><div></div></div><h2 class="break">Exercice 4 &#xB7; Conversions <span>/ 4</span></h2>
+<p class="q" style="margin-top:0">Compl&#xE8;te (0,5 pt par conversion).</p>
+<table><tr><td style="padding:7px 8px">200 mL = &#x2026;&#x2026;&#x2026;&#x2026; L</td><td style="padding:7px 8px">45 g = &#x2026;&#x2026;&#x2026;&#x2026; kg</td></tr><tr><td style="padding:7px 8px">0,3 kg = &#x2026;&#x2026;&#x2026;&#x2026; g</td><td style="padding:7px 8px">0,06 L = &#x2026;&#x2026;&#x2026;&#x2026; mL</td></tr><tr><td style="padding:7px 8px">25 cm&#xB3; = &#x2026;&#x2026;&#x2026;&#x2026; mL</td><td style="padding:7px 8px">0,08 g = &#x2026;&#x2026;&#x2026;&#x2026; mg</td></tr><tr><td style="padding:7px 8px">250 mg = &#x2026;&#x2026;&#x2026;&#x2026; g</td><td style="padding:7px 8px">0,5 m&#xB3; = &#x2026;&#x2026;&#x2026;&#x2026; L</td></tr></table><h2>Exercice 5 &#xB7; Le plein d'essence <span>/ 3</span></h2>
+<div class="doc">Un scooter p&#xE8;se 118 kg avec le r&#xE9;servoir vide. Apr&#xE8;s le plein, il p&#xE8;se 124 kg.<br><b>Donn&#xE9;e :</b> 1 kg de carburant a un volume de 1,3 L.</div><div class="q"><b>5.1</b> Calcule la masse de carburant ajout&#xE9;e, en kg puis en g. <span class="pts-q">1,5 pt</span></div><div class="lines"><div></div><div></div></div><div class="q"><b>5.2</b> Compl&#xE8;te le tableau de proportionnalit&#xE9; pour trouver le volume de carburant. <span class="pts-q">1,5 pt</span></div><table style="width:60%"><tr><th>Masse</th><td>1 kg</td><td>6 kg</td></tr><tr><th>Volume</th><td>1,3 L</td><td class="blank"></td></tr></table><div class="lines"><div></div></div><h2>Exercice 6 &#xB7; Bain ou douche ? <span>/ 3</span></h2>
+<div class="doc">Un bain utilise 0,15 m&#xB3; d'eau. Une douche fait couler 10 L d'eau chaque minute.</div><div class="q"><b>6.1</b> Convertis le volume du bain en litres. <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div><div class="q"><b>6.2</b> Calcule le volume d'eau d'une douche de 6 minutes. <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div><div class="q"><b>6.3</b> Qui est le plus &#xE9;conome en eau : la douche de 6 minutes ou le bain ? Fais une phrase. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div>
+</div>
+</body>
+</html>

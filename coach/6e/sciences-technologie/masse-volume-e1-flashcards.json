@@ -1,0 +1,305 @@
+{
+"id": "6e-sc-masse-volume-e1",
+"titre": "Masse et volume",
+"controle": "omar-sc-masse-volume-e1",
+"couleur": "#0c8599",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"masse": "La masse",
+"volume": "Le volume",
+"conv": "Conversions",
+"lien": "Masse et volume"
+},
+"cartes": [
+{
+"id": "masse-def",
+"r": "Qu'est-ce que la masse d'un objet ?",
+"v": "La quantit\u00e9 de mati\u00e8re qui constitue l'objet.",
+"terme": "Masse",
+"court": "quantit\u00e9 de mati\u00e8re",
+"alt": [
+"la quantit\u00e9 de mati\u00e8re",
+"quantite de matiere"
+],
+"tags": [
+"masse"
+]
+},
+{
+"id": "masse-unite",
+"r": "Quelle est l'unit\u00e9 de la masse ?",
+"v": "Le kilogramme (kg). On utilise aussi le gramme (g).",
+"court": "kilogramme",
+"alt": [
+"le kilogramme",
+"kg",
+"kilo"
+],
+"tags": [
+"masse"
+]
+},
+{
+"id": "kg-g",
+"r": "1 kg = combien de grammes ?",
+"v": "1 kg = 1 000 g.",
+"court": "1000",
+"alt": [
+"1 000",
+"1000 g",
+"1 000 g",
+"mille"
+],
+"tags": [
+"masse",
+"conv"
+]
+},
+{
+"id": "balance",
+"r": "Avec quel appareil mesure-t-on une masse ?",
+"v": "Avec une balance.",
+"terme": "Balance",
+"court": "balance",
+"alt": [
+"la balance",
+"une balance"
+],
+"tags": [
+"masse"
+]
+},
+{
+"id": "tarer",
+"r": "Que veut dire \u00ab tarer \u00bb la balance ?",
+"v": "La remettre \u00e0 z\u00e9ro (bouton TARE) quand le r\u00e9cipient est pos\u00e9 dessus.",
+"terme": "Tarer",
+"tags": [
+"masse"
+]
+},
+{
+"id": "tarer-pourquoi",
+"r": "Pourquoi tare-t-on la balance apr\u00e8s avoir pos\u00e9 la coupelle ?",
+"v": "Pour ne pas compter la masse de la coupelle : la balance n'affiche ensuite que la masse de ce qu'on verse.",
+"tags": [
+"masse"
+]
+},
+{
+"id": "air-masse",
+"r": "L'air a-t-il une masse ?",
+"v": "Oui. Un ballon gonfl\u00e9 est un peu plus lourd que d\u00e9gonfl\u00e9 (en classe : 266,41 g \u2212 266,38 g = 0,03 g d'air).",
+"court": "oui",
+"tags": [
+"masse"
+]
+},
+{
+"id": "vol-def",
+"r": "Qu'est-ce que le volume d'un objet ?",
+"v": "L'espace occup\u00e9 par la mati\u00e8re.",
+"terme": "Volume",
+"court": "espace occup\u00e9",
+"alt": [
+"l'espace occup\u00e9",
+"espace occupe",
+"l'espace occupe"
+],
+"tags": [
+"volume"
+]
+},
+{
+"id": "vol-unite",
+"r": "Quelle unit\u00e9 utilise-t-on pour le volume ?",
+"v": "Le litre (L) et le millilitre (mL). L'unit\u00e9 officielle est le m\u00e8tre cube (m\u00b3).",
+"court": "litre",
+"alt": [
+"le litre",
+"L",
+"litres"
+],
+"tags": [
+"volume"
+]
+},
+{
+"id": "l-ml",
+"r": "1 L = combien de mL ?",
+"v": "1 L = 1 000 mL.",
+"court": "1000",
+"alt": [
+"1 000",
+"1000 mL",
+"1 000 mL",
+"mille"
+],
+"tags": [
+"volume",
+"conv"
+]
+},
+{
+"id": "eprouvette",
+"r": "Avec quel instrument mesure-t-on pr\u00e9cis\u00e9ment le volume d'un liquide ?",
+"v": "Avec une \u00e9prouvette gradu\u00e9e (plus pr\u00e9cise qu'un b\u00e9cher, un verre \u00e0 pied ou un erlenmeyer).",
+"terme": "\u00c9prouvette gradu\u00e9e",
+"court": "\u00e9prouvette gradu\u00e9e",
+"alt": [
+"eprouvette graduee",
+"\u00e9prouvette",
+"eprouvette",
+"une \u00e9prouvette gradu\u00e9e"
+],
+"tags": [
+"volume"
+]
+},
+{
+"id": "menisque",
+"r": "Qu'est-ce que le m\u00e9nisque ?",
+"v": "La surface courbe du liquide dans l'\u00e9prouvette (le liquide remonte un peu le long de la paroi).",
+"terme": "M\u00e9nisque",
+"tags": [
+"volume"
+]
+},
+{
+"id": "lire",
+"r": "O\u00f9 placer l'\u0153il pour lire le volume dans une \u00e9prouvette ?",
+"v": "En face du BAS du m\u00e9nisque, \u00e0 la m\u00eame hauteur.",
+"court": "bas du m\u00e9nisque",
+"alt": [
+"en bas du m\u00e9nisque",
+"bas du menisque",
+"le bas du m\u00e9nisque",
+"en face du bas du m\u00e9nisque"
+],
+"tags": [
+"volume"
+]
+},
+{
+"id": "lecture-36",
+"r": "Quel volume indique cette \u00e9prouvette ?",
+"v": "36 mL (une petite graduation = 2 mL).",
+"court": "36",
+"alt": [
+"36 mL",
+"36 ml",
+"36ml"
+],
+"svg_r": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"160\" rx=\"12\" fill=\"#f8f9fa\"/><g transform=\"translate(100 0)\"><path d=\"M0 67.0Q20.0 76.0 40 67.0V136H0z\" fill=\"#a5d8ff\"/><path d=\"M0 67.0Q20.0 76.0 40 67.0\" stroke=\"#1971c2\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M0 10V136H40V10\" stroke=\"#495057\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M-12 143H52\" stroke=\"#495057\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M40 136.0h-10\" stroke=\"#495057\" stroke-width=\"1.3\"/><text x=\"45\" y=\"140.0\" font-size=\"10\" fill=\"#495057\">20</text><path d=\"M40 128.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 120.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 112.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 104.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 96.0h-10\" stroke=\"#495057\" stroke-width=\"1.3\"/><text x=\"45\" y=\"100.0\" font-size=\"10\" fill=\"#495057\">30</text><path d=\"M40 88.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 80.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 72.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 64.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 56.0h-10\" stroke=\"#495057\" stroke-width=\"1.3\"/><text x=\"45\" y=\"60.0\" font-size=\"10\" fill=\"#495057\">40</text><path d=\"M40 48.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 40.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 32.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 24.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 16.0h-10\" stroke=\"#495057\" stroke-width=\"1.3\"/><text x=\"45\" y=\"20.0\" font-size=\"10\" fill=\"#495057\">50</text></g><text x=\"20\" y=\"150\" font-size=\"10\" fill=\"#495057\">graduations en mL</text></svg>",
+"tags": [
+"volume"
+]
+},
+{
+"id": "solide",
+"r": "Comment mesurer le volume d'un petit objet solide ?",
+"v": "Eau dans l'\u00e9prouvette : je lis V1. J'ajoute l'objet : je lis V2. Volume de l'objet = V2 \u2212 V1.",
+"ex": "47 mL puis 50 mL : l'objet fait 3 mL.",
+"svg_v": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"160\" rx=\"12\" fill=\"#f8f9fa\"/><g transform=\"translate(100 0)\"><path d=\"M0 71.0Q20.0 80.0 40 71.0V136H0z\" fill=\"#a5d8ff\"/><path d=\"M0 71.0Q20.0 80.0 40 71.0\" stroke=\"#1971c2\" stroke-width=\"2.2\" fill=\"none\"/><rect x=\"12.0\" y=\"108\" width=\"16\" height=\"25\" rx=\"3\" fill=\"#868e96\"/><path d=\"M0 10V136H40V10\" stroke=\"#495057\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M-12 143H52\" stroke=\"#495057\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M40 136.0h-10\" stroke=\"#495057\" stroke-width=\"1.3\"/><text x=\"45\" y=\"140.0\" font-size=\"10\" fill=\"#495057\">40</text><path d=\"M40 130.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 124.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 118.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 112.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 106.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 100.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 94.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 88.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 82.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 76.0h-10\" stroke=\"#495057\" stroke-width=\"1.3\"/><text x=\"45\" y=\"80.0\" font-size=\"10\" fill=\"#495057\">50</text><path d=\"M40 70.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 64.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 58.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 52.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 46.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 40.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 34.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 28.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 22.0h-5\" stroke=\"#495057\" stroke-width=\"1.3\"/><path d=\"M40 16.0h-10\" stroke=\"#495057\" stroke-width=\"1.3\"/><text x=\"45\" y=\"20.0\" font-size=\"10\" fill=\"#495057\">60</text></g><text x=\"20\" y=\"150\" font-size=\"10\" fill=\"#495057\">graduations en mL</text></svg>",
+"tags": [
+"volume"
+]
+},
+{
+"id": "gaz",
+"r": "Comment mesurer le volume d'un gaz (l'air qu'on souffle) ?",
+"v": "Par d\u00e9placement d'eau : \u00e9prouvette remplie d'eau et retourn\u00e9e dans un r\u00e9cipient d'eau ; le gaz chasse l'eau, on lit le volume de gaz.",
+"tags": [
+"volume"
+]
+},
+{
+"id": "m3-l",
+"r": "1 m\u00b3 = combien de litres ?",
+"v": "1 m\u00b3 = 1 000 L (\u00e0 savoir par c\u0153ur).",
+"court": "1000",
+"alt": [
+"1 000",
+"1000 L",
+"1 000 L",
+"mille"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "l-dm3",
+"r": "1 L = combien de dm\u00b3 ?",
+"v": "1 L = 1 dm\u00b3 (\u00e0 savoir par c\u0153ur).",
+"court": "1",
+"alt": [
+"1 dm3",
+"1 dm\u00b3",
+"un"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "ml-cm3",
+"r": "1 mL = combien de cm\u00b3 ?",
+"v": "1 mL = 1 cm\u00b3 (\u00e0 savoir par c\u0153ur).",
+"court": "1",
+"alt": [
+"1 cm3",
+"1 cm\u00b3",
+"un"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "g-mg",
+"r": "150 mg = combien de grammes ?",
+"v": "0,15 g (1 g = 1 000 mg, donc on divise par 1 000).",
+"court": "0,15",
+"alt": [
+"0,15 g",
+"0.15",
+"0.15 g"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "prop",
+"r": "Pour un m\u00eame mat\u00e9riau, comment varient la masse et le volume ?",
+"v": "Ils sont proportionnels : si le volume est multipli\u00e9 par 2, la masse aussi.",
+"tags": [
+"lien"
+]
+},
+{
+"id": "palets",
+"r": "1 cm\u00b3 de ce m\u00e9tal a une masse de 9 g. Masse de 12 palets de 6 cm\u00b3 ?",
+"v": "12 \u00d7 6 = 72 cm\u00b3, puis 72 \u00d7 9 = 648 g.",
+"court": "648",
+"alt": [
+"648 g",
+"648g"
+],
+"tags": [
+"lien"
+]
+},
+{
+"id": "plumes",
+"r": "1 kg de plumes et 1 kg de plomb ont-ils le m\u00eame volume ?",
+"v": "Non : m\u00eame masse, mais les plumes prennent beaucoup plus de place. Pour deux mat\u00e9riaux diff\u00e9rents, on ne peut pas pr\u00e9voir.",
+"court": "non",
+"tags": [
+"lien"
+]
+}
+]
+}
