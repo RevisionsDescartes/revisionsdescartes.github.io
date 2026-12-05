@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<title>Pourcentages, &#xE9;chelles, vitesses &#xB7; entra&#xEE;nement</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2433;--muted:#5b6578;--line:#dde3ec;--accent:#2f6fde;--ok:#1f8a4c;--ok-soft:#e5f5eb;--ko:#c0392b;--ko-soft:#fbeaea;--hint:#fff4e0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0 4px}
+.lead{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.count{font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.bar{height:6px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{font-size:13px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.q{font-weight:600;margin:4px 0 12px;line-height:2}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px;font-weight:600}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;margin:8px 0;font-size:16px;cursor:pointer;color:var(--ink);line-height:1.9}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.ans{flex:1;min-width:150px;font-size:19px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit}
+input.ans:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.keys{display:flex;gap:6px;margin:8px 0 0;flex-wrap:wrap}
+.key{border:1.5px solid var(--line);background:#f3f5f9;border-radius:8px;min-width:44px;padding:6px 10px;font-size:18px;cursor:pointer;color:var(--ink)}
+.ord{display:flex;gap:8px;margin:6px 0}
+.ord .key{min-width:64px;font-weight:700}
+.ord .key:disabled{opacity:.35}
+.picked{font-size:20px;font-weight:700;min-height:30px;margin:6px 0}
+.ex{font-size:14px;color:var(--muted);margin-top:6px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px;display:none;line-height:1.9}
+.fb.ok{display:block;background:var(--ok-soft);color:#11502c}
+.fb.ko{display:block;background:var(--ko-soft);color:#7a1f16}
+.fb.hint{display:block;background:var(--hint);color:#5a3b00}
+.sol{margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:#f3f6fd;font-size:15.5px;line-height:2}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer;margin-top:12px}
+.btn.sec{background:#e9edf3;color:var(--ink)}
+.score{font-size:30px;font-weight:700;border-radius:12px;padding:10px 14px;display:inline-block;color:#fff}
+ul.rev{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>&#x1F4D0; Pourcentages, &#xE9;chelles, vitesses</h1>
+  <p class="lead">Contr&#xF4;le n&#xB0;4, partie 2 : pourcentages, &#xE9;chelles, agrandissements et r&#xE9;ductions, vitesses, algorithme. <strong>18 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
+  <div class="card" id="quiz">
+    <div class="count"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="tag" id="tag"></div>
+    <div class="q" id="q"></div>
+    <div id="zone"></div>
+    <div class="fb" id="fb"></div>
+    <div id="solbox"></div>
+    <button class="btn" id="next" style="display:none">Question suivante &#x2192;</button>
+  </div>
+  <div class="card" id="end" style="display:none">
+    <div class="score" id="score"></div>
+    <p id="niv" style="margin:10px 0 0"></p>
+    <p id="msg"></p>
+    <div id="revbox"></div>
+    <div id="envoi"></div>
+    <button class="btn" id="again">&#x21BA; Nouveau tirage</button>
+  </div>
+</main>
+<script src="../../bilan.js"></script>
+<script>
+(function(){
+"use strict";
+/* ================= Outils numeriques ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+function isPrime(n){if(n<2)return false;for(let p=2;p*p<=n;p++)if(n%p===0)return false;return true;}
+function spf(n){for(let p=2;p*p<=n;p++)if(n%p===0)return p;return n;}
+function factors(n){const f=[];let p=2;while(n>1){while(n%p===0){f.push(p);n/=p;}p++;}return f;}
+function red(n,d){if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return [n/g,d/g];}
+const M='\u2212'; /* signe moins */
+function num(n){return n<0?M+(-n):String(n);}
+/* fraction affichee (n/d), d>0 ; d===1 -> entier */
+function F(n,d){if(d<0){n=-n;d=-d;}if(d===1)return num(n);const s=n<0?M:'';return s+'<span class="fr"><span>'+Math.abs(n)+'</span><span>'+d+'</span></span>';}
+function Fp(n,d){return n<0?'('+F(n,d)+')':F(n,d);} /* entre parentheses si negatif */
+function pw(f){/* tableau de facteurs -> 2\u00b2 \u00d7 3 \u00d7 7 */const c={};f.forEach(p=>c[p]=(c[p]||0)+1);const sup={2:'\u00b2',3:'\u00b3',4:'\u2074',5:'\u2075',6:'\u2076',7:'\u2077'};return Object.keys(c).map(Number).sort((a,b)=>a-b).map(p=>p+(c[p]>1?sup[c[p]]:'')).join(' \u00d7 ');}
+const PRIMES=[];for(let n=2;n<=211;n++)if(isPrime(n))PRIMES.push(n);
+
+/* lecture d'une reponse fraction ou entier */
+function norm(s){return String(s).replace(/[\u2212\u2013\u2014]/g,'-').replace(/\s+/g,'');}
+function readFrac(s){
+  s=norm(s);
+  if(/[,.]/.test(s)) return {err:'Pas de nombre \u00e0 virgule dans une fraction : \u00e9cris des nombres entiers (ton professeur l\u2019a not\u00e9 au test 2).'};
+  const m=s.match(/^(-?\d+)(?:\/(-?\d+))?$/);
+  if(!m) return {err:'\u00c9cris un entier ou une fraction, par exemple 3/4 ou -5/8.'};
+  const n=+m[1], d=m[2]===undefined?1:+m[2];
+  if(d===0) return {err:'Le d\u00e9nominateur ne peut pas \u00eatre 0.'};
+  return {n:d<0?-n:n,d:Math.abs(d)};
+}
+/* verifie une fraction attendue sous forme irreductible */
+function checkIrr(s,en,ed){
+  const r=readFrac(s); if(r.err) return {fmt:r.err};
+  if(r.n*ed!==en*r.d) return {ok:false};
+  if(gcd(r.n,r.d)!==1) return {ok:false,msg:'C\u2019est bien \u00e9gal, mais ce n\u2019est pas simplifi\u00e9 au maximum : '+F(r.n,r.d)+' se simplifie encore par '+gcd(r.n,r.d)+'.'};
+  return {ok:true};
+}
+
+/* ================= Generateurs de questions : partie 2 (pourcentages, echelles, agrandissements, vitesses, algorithme) ================= */
+function dec(x){x=Math.round(x*1000)/1000;return String(x).replace('.',',');}
+function sp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');} /* 25000 -> 25 000 */
+function readDec(s){s=norm(s).replace(/(km\/h|km|cm|mm|m|dh|min|h|g|L|%|\u00b0)\.?$/i,'').replace(',','.');
+  if(!/^-?\d+(\.\d+)?$/.test(s)) return {err:'\u00c9cris un nombre, par exemple 12 ou 12,5 (l\u2019unit\u00e9 n\u2019est pas obligatoire).'};
+  return {x:+s};}
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function numQ(o){ /* question a reponse numerique */
+  return {cat:o.cat,label:o.label,kind:'input',keys:[','],q:o.q+(o.ex?'<br><span class="ex">'+o.ex+'</span>':''),sol:o.sol,t:{ans:o.ans},
+    check(s){const r=readDec(s);if(r.err)return {fmt:r.err};if(near(r.x,o.ans))return {ok:true};
+      if(o.alt){const m=o.alt(r.x);if(m)return {ok:false,msg:m};}
+      return {ok:false,msg:o.hint};}};
+}
+
+/* P1. Appliquer un pourcentage */
+function genP1(){
+  let t,A;do{t=pick([5,10,15,20,25,30,40,60,75]);A=pick([20,40,60,80,120,140,160,200,240,300,360,480]);}while((A*t)%100!==0);
+  const C=pick([
+    {q:'Un v\u00e9lo co\u00fbte '+A+' dh. Le magasin fait une remise de '+t+' %. Combien vaut la remise ?',u:' dh'},
+    {q:'Un coll\u00e8ge compte '+A+' \u00e9l\u00e8ves de 4e. '+t+' % d\u2019entre eux sont demi-pensionnaires. Combien d\u2019\u00e9l\u00e8ves sont demi-pensionnaires ?',u:' \u00e9l\u00e8ves'},
+    {q:'Un sac contient '+A+' g de m\u00e9lange. '+t+' % de la masse est du sucre. Quelle masse de sucre ?',u:' g'}]);
+  const ans=A*t/100;
+  return numQ({cat:'Pourcentages',label:t+' % de '+A,q:C.q,ans,hint:'Pour prendre t % d\u2019un nombre : nombre \u00d7 t \u00f7 100.',
+    alt:x=>near(x,A-ans)?'Tu as calcul\u00e9 ce qui reste. La question demande la part qui fait '+t+' %.':null,
+    sol:t+' % de '+A+' = '+A+' \u00d7 '+t+' \u00f7 100 = <b>'+dec(ans)+C.u+'</b>.'});
+}
+/* P2. Augmentation ou baisse */
+function genP2(){
+  const up=Math.random()<0.45;let t,A;
+  do{t=pick(up?[5,10,20,25,50]:[10,20,25,30,40,50]);A=pick([30,40,50,60,80,90,120,150,250,400]);}while((A*t)%10!==0);
+  const ans=A*(up?100+t:100-t)/100,cm=dec((up?100+t:100-t)/100);
+  const q=up?'Le prix d\u2019un abonnement de '+A+' dh augmente de '+t+' %. Quel est le nouveau prix ?':'Un manteau \u00e0 '+A+' dh est sold\u00e9 \u00e0 \u2212'+t+' %. Quel est son prix sold\u00e9 ?';
+  return numQ({cat:'Pourcentages',label:(up?'Hausse':'Baisse')+' de '+t+' % sur '+A,q,ans,
+    hint:up?'Calcule l\u2019augmentation (prix \u00d7 '+t+' \u00f7 100), puis ajoute-la au prix de d\u00e9part.':'Calcule la remise (prix \u00d7 '+t+' \u00f7 100), puis enl\u00e8ve-la du prix de d\u00e9part.',
+    alt:x=>near(x,A*t/100)?'\u00c7a, c\u2019est '+(up?'l\u2019augmentation':'la remise')+'. Il faut encore '+(up?'l\u2019ajouter au':'l\u2019enlever du')+' prix de d\u00e9part.':null,
+    sol:(up?'Augmentation':'Remise')+' : '+A+' \u00d7 '+t+' \u00f7 100 = '+dec(A*t/100)+' dh, donc '+A+(up?' + ':' \u2212 ')+dec(A*t/100)+' = <b>'+dec(ans)+' dh</b>.<br>En un seul calcul : '+A+' \u00d7 '+cm+' = '+dec(ans)+'.'});
+}
+/* P3. Calculer un pourcentage */
+function genP3(){
+  let T,p,pc;do{T=pick([20,25,40,50,80,200,250,400,500]);pc=pick([5,10,15,20,25,30,35,40,45,60,64,72,75,80,90]);p=T*pc/100;}while(p!==Math.round(p));
+  const C=pick([
+    {q:'Dans une classe de '+T+' \u00e9l\u00e8ves, '+p+' font du sport en club. Quel pourcentage des \u00e9l\u00e8ves font du sport en club ?'},
+    {q:'Sur '+T+' tirs au but, une \u00e9quipe en a r\u00e9ussi '+p+'. Quel est son pourcentage de r\u00e9ussite ?'},
+    {q:'Un r\u00e9servoir de '+T+' L contient '+p+' L d\u2019eau. \u00c0 quel pourcentage est-il rempli ?'}]);
+  return numQ({cat:'Pourcentages',label:p+' sur '+T+' en %',q:C.q,ans:pc,ex:'R\u00e9ponds par un nombre (le signe % n\u2019est pas obligatoire).',
+    hint:'Pourcentage = partie \u00f7 total \u00d7 100.',sol:p+' \u00f7 '+T+' \u00d7 100 = <b>'+pc+' %</b>.'});
+}
+/* P4. Coefficient multiplicateur (QCM) */
+function genP4(){
+  const up=Math.random()<0.5,t=pick([3,5,8,12,15,20,35]);
+  const good=dec(1+(up?t:-t)/100),opts=[good,dec(t/100),dec(1+(up?-t:t)/100),(up?'+ ':'\u2212 ')+t];
+  return {cat:'Pourcentages',label:(up?'Augmenter':'Baisser')+' de '+t+' % = multiplier par ?',kind:'choice',opts,a:0,
+    q:(up?'Augmenter':'Baisser')+' une quantit\u00e9 de '+t+' %, cela revient \u00e0 la multiplier par\u2026',
+    sol:(up?'100 % + ':'100 % \u2212 ')+t+' % = '+(up?100+t:100-t)+' %, donc on multiplie par <b>'+good+'</b>.'};
+}
+/* E1. Distance reelle */
+function genE1(){
+  const den=pick([10000,25000,50000,100000,200000]);let cm=pick([2,3,4,5,6,7,8,9,12,1.5,2.5,3.5]);
+  const realCm=cm*den,km=realCm/100000,useKm=km>=1;const ans=useKm?km:realCm/100;
+  return numQ({cat:'\u00c9chelles',label:cm+' cm au 1/'+den,q:'Sur une carte \u00e0 l\u2019\u00e9chelle 1/'+sp(den)+', deux villes sont \u00e0 '+dec(cm)+' cm l\u2019une de l\u2019autre. Quelle est la distance r\u00e9elle, en <b>'+(useKm?'km':'m')+'</b> ?',ans,
+    hint:'1 cm sur la carte = '+sp(den)+' cm en vrai. Multiplie, puis convertis les cm en '+(useKm?'km (\u00f7 100 000)':'m (\u00f7 100)')+'.',
+    alt:x=>near(x,realCm)?'\u00c7a, ce sont des centim\u00e8tres. Convertis en '+(useKm?'km':'m')+'.':null,
+    sol:dec(cm)+' \u00d7 '+sp(den)+' = '+sp(dec(realCm))+' cm = <b>'+dec(ans)+' '+(useKm?'km':'m')+'</b>.'});
+}
+/* E2. Longueur sur le plan */
+function genE2(){
+  let den,cm;do{den=pick([200,500,1000,25000,50000,100000]);cm=pick([2,3,4,5,6,8,10,1.5,2.5,7.5]);}while(false);
+  const realCm=cm*den,big=realCm>=100000,real=big?realCm/100000:realCm/100,u=big?'km':'m';
+  return numQ({cat:'\u00c9chelles',label:real+' '+u+' au 1/'+den,q:'On veut repr\u00e9senter une longueur r\u00e9elle de '+dec(real)+' '+u+' sur un plan \u00e0 l\u2019\u00e9chelle 1/'+sp(den)+'. Quelle longueur faut-il tracer, en <b>cm</b> ?',ans:cm,
+    hint:'Convertis d\u2019abord '+dec(real)+' '+u+' en cm, puis divise par '+sp(den)+'.',
+    sol:dec(real)+' '+u+' = '+sp(dec(realCm))+' cm ; '+sp(dec(realCm))+' \u00f7 '+sp(den)+' = <b>'+dec(cm)+' cm</b>.'});
+}
+/* E3. Trouver l'echelle */
+function genE3(){
+  const den=pick([100,200,250,500,1000,2000,5000,10000,20000]),cm=pick([2,3,4,5,6,8]);
+  const realCm=cm*den,big=realCm>=100000,real=big?realCm/100000:realCm/100,u=big?'km':'m';
+  return {cat:'\u00c9chelles',label:'\u00c9chelle : '+cm+' cm pour '+real+' '+u,kind:'input',keys:['/'],
+    q:'Sur un plan, '+cm+' cm repr\u00e9sentent '+dec(real)+' '+u+' en r\u00e9alit\u00e9. Quelle est l\u2019\u00e9chelle du plan ?<br><span class="ex">R\u00e9ponds sous la forme 1/n (par exemple 1/500).</span>',
+    check(s){const r=readFrac(s);if(r.err)return {fmt:'\u00c9cris l\u2019\u00e9chelle sous la forme 1/n, par exemple 1/500.'};
+      if(r.n*den!==r.d)return {ok:false,msg:'Mets les deux longueurs dans la m\u00eame unit\u00e9 (en cm) avant de diviser.'};
+      if(r.n!==1)return {ok:false,msg:'C\u2019est \u00e9gal, mais une \u00e9chelle s\u2019\u00e9crit avec 1 au num\u00e9rateur : simplifie.'};return {ok:true};},
+    sol:dec(real)+' '+u+' = '+sp(realCm)+' cm. \u00c9chelle = '+F(cm,sp(realCm))+' = <b>1/'+sp(den)+'</b> (1 cm pour '+sp(den)+' cm).'};
+}
+/* A1. Agrandissement / reduction : longueur ou coefficient */
+function genA1(){
+  const k=pick([1.5,2,2.5,3,4,0.5,0.25,0.75,0.4,1.2]);let L;do{L=pick([2,3,4,5,6,8,10,12,15,20]);}while(!near(L*k*100,Math.round(L*k*100)));
+  const N=L*k,fig=pick(['triangle','rectangle','carr\u00e9','losange']),mode=Math.random()<0.6?'long':'coef';
+  if(mode==='long')return numQ({cat:'Agrandir, r\u00e9duire',label:(k>1?'Agrandissement':'R\u00e9duction')+' k = '+dec(k)+' de '+L+' cm',
+    q:'On fait '+(k>1?'un agrandissement':'une r\u00e9duction')+' de coefficient '+dec(k)+' d\u2019un '+fig+'. Un c\u00f4t\u00e9 mesure '+L+' cm. Combien mesure ce c\u00f4t\u00e9 sur la nouvelle figure (en cm) ?',ans:N,
+    hint:'Toutes les longueurs sont multipli\u00e9es par le coefficient '+dec(k)+'.',sol:L+' \u00d7 '+dec(k)+' = <b>'+dec(N)+' cm</b>.'});
+  return numQ({cat:'Agrandir, r\u00e9duire',label:'Coefficient de '+L+' cm \u00e0 '+dec(N)+' cm',
+    q:'Un '+fig+' a un c\u00f4t\u00e9 de '+L+' cm. Sur sa '+(k>1?'version agrandie':'version r\u00e9duite')+', ce c\u00f4t\u00e9 mesure '+dec(N)+' cm. Quel est le coefficient ?',ans:k,
+    hint:'Coefficient = nouvelle longueur \u00f7 ancienne longueur.',alt:x=>near(x,L/N)?'Tu as divis\u00e9 dans le mauvais sens : nouvelle \u00f7 ancienne.':null,
+    sol:'k = '+dec(N)+' \u00f7 '+L+' = <b>'+dec(k)+'</b>'+(k>1?' (plus grand que 1 : agrandissement).':' (entre 0 et 1 : r\u00e9duction).')});
+}
+/* A2. QCM agrandissement */
+function genA2(){
+  const t=pick(['type','angle','type','aire']);
+  if(t==='type'){const k=pick([0.8,1.25,0.3,2.4,0.95,1.05,3]);return {cat:'Agrandir, r\u00e9duire',label:'k = '+dec(k)+' : agrandissement ?',kind:'choice',
+    opts:['un agrandissement','une r\u00e9duction','ni l\u2019un ni l\u2019autre'],a:k>1?0:1,q:'Une figure est transform\u00e9e avec le coefficient k = '+dec(k)+'. C\u2019est\u2026',
+    sol:k>1?dec(k)+' &gt; 1 : les longueurs grandissent, c\u2019est un <b>agrandissement</b>.':dec(k)+' est entre 0 et 1 : les longueurs rapetissent, c\u2019est une <b>r\u00e9duction</b>.'};}
+  if(t==='angle'){const a=pick([30,35,40,50,55,70]),k=pick([2,3,0.5]);return {cat:'Agrandir, r\u00e9duire',label:'Angle de '+a+'\u00b0 apr\u00e8s k = '+dec(k),kind:'choice',
+    opts:[a+'\u00b0',dec(a*k)+'\u00b0',dec(a+k)+'\u00b0','on ne peut pas savoir'],a:0,q:'Un triangle a un angle de '+a+'\u00b0. On fait '+(k>1?'un agrandissement':'une r\u00e9duction')+' de coefficient '+dec(k)+'. Que mesure cet angle sur la nouvelle figure ?',
+    sol:'Un agrandissement ou une r\u00e9duction <b>ne change pas les angles</b> : il mesure toujours <b>'+a+'\u00b0</b>.'};}
+  return {cat:'Agrandir, r\u00e9duire',label:'Aire apr\u00e8s agrandissement k = 2',kind:'choice',opts:['par 4','par 2','par 8','elle ne change pas'],a:0,
+    q:'On double toutes les longueurs d\u2019un carr\u00e9 (k = 2). Son aire est multipli\u00e9e\u2026',sol:'Un carr\u00e9 de 3 cm (aire 9 cm\u00b2) devient un carr\u00e9 de 6 cm (aire 36 cm\u00b2) : l\u2019aire est multipli\u00e9e <b>par 4</b> = 2 \u00d7 2.'};
+}
+/* V4. Durees en heures decimales */
+function genV4(){
+  const m=pick([15,30,45,6,12,18,24,36,48,20,40]),h=pick([0,1,1,2,3]);
+  if(m===20||m===40){return {cat:'Vitesses',label:h+' h '+m+' min en heures',kind:'choice',
+    opts:[h?h+' h + '+F(m/20,3)+' h':F(m/20,3)+' h',dec(h+m/100)+' h',dec(h+m/10)+' h',(h+1)+' h '+(60-m)+' min'],a:0,
+    q:'Laquelle de ces \u00e9critures est \u00e9gale \u00e0 '+(h?h+' h ':'')+m+' min ?',sol:m+' min = '+F(m,60)+' h = '+F(m/20,3)+' h (ce n\u2019est pas un nombre d\u00e9cimal exact). Jamais '+dec(h+m/100)+' h !'};}
+  return numQ({cat:'Vitesses',label:(h?h+' h ':'')+m+' min en heures',q:'\u00c9cris '+(h?h+' h ':'')+m+' min en heures, avec un nombre d\u00e9cimal.',ans:h+m/60,
+    hint:'Les minutes se divisent par 60 : '+m+' \u00f7 60.',alt:x=>near(x,h+m/100)?'Pi\u00e8ge ! Une heure fait 60 minutes, pas 100. Calcule '+m+' \u00f7 60.':null,
+    sol:m+' min = '+m+' \u00f7 60 h = '+dec(m/60)+' h, donc '+(h?h+' h '+m+' min = ':'')+'<b>'+dec(h+m/60)+' h</b>.'});
+}
+const VT=[['Une voiture','km'],['Un train','km'],['Un cycliste','km'],['Un bus','km']];
+function vit(){const w=pick(VT);const v=w[0]==='Un cycliste'?pick([12,15,18,20,24]):(w[0]==='Un train'?pick([120,150,180,240]):pick([40,50,60,80,90,100,110]));return [w[0],v];}
+/* V1. Distance */
+function genV1(){
+  const [who,v]=vit(),h=pick([0,1,1,2,3]),m=pick(h?[0,15,30,45,12,6]:[15,30,45,12,24,36]);const t=h+m/60,d=v*t;
+  const ts=(h?h+' h':'')+(m?(h?' ':'')+m+' min':'');
+  return numQ({cat:'Vitesses',label:'Distance \u00e0 '+v+' km/h pendant '+ts,q:who+' roule pendant '+ts+' \u00e0 la vitesse constante de '+v+' km/h. Quelle distance parcourt-il, en km ?',ans:d,
+    hint:'d = v \u00d7 t, avec t en heures : '+ts+' = '+dec(t)+' h.',alt:x=>near(x,v*(h+m/100))?'Pi\u00e8ge des minutes : '+m+' min ne fait pas 0,'+m+' h. Divise par 60.':null,
+    sol:ts+' = '+dec(t)+' h. d = v \u00d7 t = '+v+' \u00d7 '+dec(t)+' = <b>'+dec(d)+' km</b>.'});
+}
+/* V2. Vitesse moyenne */
+function genV2(){
+  const [who,v]=vit(),t=pick([0.5,1.5,2,2.5,3,0.25,0.75,4]);const d=v*t,h=Math.floor(t),m=Math.round((t-h)*60);
+  const ts=(h?h+' h':'')+(m?(h?' ':'')+m+' min':'');
+  return numQ({cat:'Vitesses',label:'Vitesse : '+d+' km en '+ts,q:who+' parcourt '+dec(d)+' km en '+ts+'. Quelle est sa vitesse moyenne, en km/h ?',ans:v,
+    hint:'v = d \u00f7 t, avec t en heures : '+ts+' = '+dec(t)+' h.',sol:ts+' = '+dec(t)+' h. v = d \u00f7 t = '+dec(d)+' \u00f7 '+dec(t)+' = <b>'+v+' km/h</b>.'});
+}
+/* V3. Duree en minutes */
+function genV3(){
+  const [who,v]=vit(),mn=pick([30,45,90,120,150,40,20,75]);const d=v*mn/60;if(d!==Math.round(d*10)/10)return genV3();
+  return numQ({cat:'Vitesses',label:'Dur\u00e9e : '+d+' km \u00e0 '+v+' km/h',q:who+' doit parcourir '+dec(d)+' km \u00e0 '+v+' km/h. Combien de temps dure le trajet ? R\u00e9ponds en <b>minutes</b>.',ans:mn,
+    hint:'t = d \u00f7 v donne des heures ; multiplie ensuite par 60 pour avoir des minutes.',alt:x=>near(x,d/v)?'\u00c7a, ce sont des heures. Convertis en minutes (\u00d7 60).':null,
+    sol:'t = d \u00f7 v = '+dec(d)+' \u00f7 '+v+' = '+dec(d/v)+' h = '+dec(d/v)+' \u00d7 60 = <b>'+mn+' min</b>.'});
+}
+/* S. Algorithme Scratch (lecture de script) */
+function blk(t,c,ind){return '<div style="margin:3px 0 0 '+(ind||0)*22+'px;background:'+c+';color:#fff;font-weight:600;border-radius:8px;padding:4px 10px;display:inline-block;font-size:15px;line-height:1.5">'+t+'</div><br>';}
+const CEV='#d9a400',CVA='#f76707',CCT='#e8590c',CLO='#7048e8';
+function genS(){
+  const t=pick(['add','mul','cond','add2']);let h='<div style="background:#fff;border:1px solid #dde3ec;border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:400">'+blk('quand le drapeau vert est cliqu\u00e9',CEV),ans,sol;
+  if(t==='add'||t==='add2'){const a=R(2,20),b=R(2,9),n=R(3,6);h+=blk('mettre x \u00e0 '+a,CVA)+blk('r\u00e9p\u00e9ter '+n+' fois',CCT)+blk('ajouter '+b+' \u00e0 x',CVA,1);
+    if(t==='add2'){const c=pick([2,3]);h+=blk('mettre x \u00e0 x \u00d7 '+c,CVA);ans=(a+n*b)*c;sol='x = '+a+', puis on ajoute '+b+' '+n+' fois : '+a+' + '+n+' \u00d7 '+b+' = '+(a+n*b)+'. Enfin \u00d7 '+c+' : <b>'+ans+'</b>.';}
+    else{ans=a+n*b;sol='x = '+a+', puis on ajoute '+b+' '+n+' fois : '+a+' + '+n+' \u00d7 '+b+' = <b>'+ans+'</b>.';}}
+  else if(t==='mul'){const a=pick([100,200,50,80,400]),p=pick([10,20,50]),n=pick([2,3]);const c=1-p/100;
+    h+=blk('mettre prix \u00e0 '+a,CVA)+blk('r\u00e9p\u00e9ter '+n+' fois',CCT)+blk('mettre prix \u00e0 prix \u00d7 '+dec(c),CVA,1);ans=a*Math.pow(c,n);
+    const steps=[];let x=a;for(let k=0;k<n;k++){x=x*c;steps.push(dec(x));}
+    sol='Chaque passage baisse le prix de '+p+' % (\u00d7 '+dec(c)+') : '+a+' \u2192 '+steps.join(' \u2192 ')+'. Le lutin dit <b>'+dec(ans)+'</b>.';}
+  else{const s=pick([50,80,90,110]),v=s+pick([-20,-10,0,10,20]);const msgs=pick([['Trop vite','OK'],['Amende','Bonne route']]);
+    h+=blk('mettre vitesse \u00e0 '+v,CVA)+blk('si vitesse &gt; '+s+' alors',CCT)+blk('dire '+msgs[0],CLO,1)+blk('sinon',CCT)+blk('dire '+msgs[1],CLO,1)+'</div>';
+    const ok=v>s;return {cat:'Algorithme',label:'Script si/sinon (vitesse '+v+', seuil '+s+')',kind:'choice',opts:[msgs[0],msgs[1]],a:ok?0:1,
+      q:'Que dit le lutin quand on clique sur le drapeau vert ?'+h,
+      sol:v+(ok?' &gt; ':' n\u2019est pas strictement sup\u00e9rieur \u00e0 ')+s+', donc le lutin ex\u00e9cute la partie \u00ab '+(ok?'alors':'sinon')+' \u00bb : il dit <b>'+(ok?msgs[0]:msgs[1])+'</b>.'};}
+  h+=blk('dire '+(t==='mul'?'prix':'x'),CLO)+'</div>';
+  return numQ({cat:'Algorithme',label:'Script Scratch ('+t+')',q:'Que dit le lutin \u00e0 la fin du script ?'+h,ans,
+    hint:'Suis le script ligne par ligne et \u00e9cris la valeur de la variable apr\u00e8s chaque bloc.',sol});
+}
+/* GQ. Cours (QCM) */
+const GQ=[
+ {q:'\u00ab 30 % des \u00e9l\u00e8ves \u00bb veut dire\u2026',o:['30 \u00e9l\u00e8ves sur 100','30 \u00e9l\u00e8ves','3 \u00e9l\u00e8ves sur 10 000','0,30 \u00e9l\u00e8ve'],e:'t % = t pour 100. 30 % = 30/100 = 0,3 : 30 \u00e9l\u00e8ves sur 100, donc 3 sur 10.'},
+ {q:'Pour calculer 25 % d\u2019un nombre, on peut\u2026',o:['le diviser par 4','le diviser par 25','le multiplier par 25','lui enlever 25'],e:'25 % = 25/100 = 1/4 : c\u2019est le quart.'},
+ {q:'L\u2019\u00e9chelle d\u2019un plan, c\u2019est\u2026',o:['distance sur le plan \u00f7 distance r\u00e9elle (m\u00eame unit\u00e9)','distance r\u00e9elle \u00f7 distance sur le plan','distance r\u00e9elle \u2212 distance sur le plan','la taille du plan'],e:'\u00c9chelle = plan \u00f7 r\u00e9el, avec les deux longueurs dans la m\u00eame unit\u00e9.'},
+ {q:'Sur une carte au 1/100 000, 1 cm repr\u00e9sente\u2026',o:['1 km','100 m','10 km','100 km'],e:'100 000 cm = 1 000 m = 1 km.'},
+ {q:'Dans un agrandissement, les longueurs de la figure de d\u00e9part et de la nouvelle figure sont\u2026',o:['proportionnelles','\u00e9gales','toutes augment\u00e9es de la m\u00eame longueur','sans rapport'],e:'Toutes les longueurs sont multipli\u00e9es par le m\u00eame nombre k : elles sont proportionnelles.'},
+ {q:'Une vitesse de 60 km/h signifie\u2026',o:['qu\u2019on parcourt 60 km en 1 heure','qu\u2019on parcourt 1 km en 60 heures','qu\u2019on roule pendant 60 heures','qu\u2019on parcourt 60 km en 1 minute'],e:'km/h = kilom\u00e8tres par heure : 60 km en 1 h, donc 1 km par minute.'},
+ {q:'Pour calculer une dur\u00e9e connaissant la distance et la vitesse, on fait\u2026',o:['distance \u00f7 vitesse','vitesse \u00f7 distance','distance \u00d7 vitesse','distance \u2212 vitesse'],e:'t = d \u00f7 v. Exemple : 150 km \u00e0 50 km/h \u2192 150 \u00f7 50 = 3 h.'},
+ {q:'En Scratch, le bloc \u00ab r\u00e9p\u00e9ter 10 fois \u00bb est\u2026',o:['une boucle','une variable','une condition','un \u00e9v\u00e9nement'],e:'Une boucle refait plusieurs fois les blocs qu\u2019elle contient.'},
+ {q:'\u00c0 vitesse constante, la distance parcourue est\u2026',o:['proportionnelle \u00e0 la dur\u00e9e','toujours \u00e9gale \u00e0 la vitesse','proportionnelle \u00e0 la vitesse au carr\u00e9','ind\u00e9pendante de la dur\u00e9e'],e:'Deux fois plus de temps \u2192 deux fois plus de distance : d = v \u00d7 t.'}
+];
+function genGQ(used){
+  let k;do{k=R(0,GQ.length-1);}while(used.has(k));used.add(k);
+  const g=GQ[k];return {cat:'Je r\u00e9cite mon cours',label:g.q.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,90),kind:'choice',opts:g.o,a:0,q:g.q,sol:g.e};
+}
+
+/* ================= Tirage ================= */
+function tirage(){
+  const used=new Set();
+  return [genGQ(used),genP1(),genP2(),genP3(),genP4(),genE1(),genE2(),genE3(),genA1(),genA1(),genA2(),genV4(),genV1(),genV2(),genV3(),genS(),genS(),genGQ(used)];
+}
+
+/* ================= Deroulement ================= */
+const $=id=>document.getElementById(id);
+let QS,i,score,tries,rev,details;
+function start(){QS=tirage();i=0;score=0;rev=[];details=[];$('end').style.display='none';$('quiz').style.display='block';show();}
+function done(ok,first){
+  const q=QS[i];
+  if(ok){score++;}
+  if(!ok||!first) rev.push(q.label);
+  details.push({c:q.cat,ok:ok?1:0,essais:tries});
+  $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';
+  $('next').textContent=i<QS.length-1?'Question suivante \u2192':'Voir mon score';
+  $('next').style.display='inline-block';
+  $('pts').textContent=score+' pt'+(score>1?'s':'');
+  $('next').focus();
+}
+function show(){
+  const q=QS[i];tries=0;
+  $('count').textContent='Question '+(i+1)+' / '+QS.length;
+  $('pts').textContent=score+' pt'+(score>1?'s':'');
+  $('bar').style.width=(100*i/QS.length)+'%';
+  $('tag').textContent=q.cat;
+  $('q').innerHTML=q.q;$('fb').className='fb';$('fb').innerHTML='';$('solbox').innerHTML='';$('next').style.display='none';
+  const z=$('zone');z.innerHTML='';
+  if(q.kind==='choice'){
+    shuffle(q.opts.map((_,k)=>k)).forEach(k=>{
+      const b=document.createElement('button');b.className='opt';b.type='button';b.innerHTML=q.opts[k];b.dataset.k=k;
+      b.onclick=()=>{tries=1;z.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('right');});
+        if(k===q.a){$('fb').className='fb ok';$('fb').innerHTML='\u2705 Juste.';done(true,true);}
+        else{b.classList.add('wrong');$('fb').className='fb ko';$('fb').innerHTML='\u274c Non.';done(false,true);}};
+      z.append(b);});
+  }else if(q.kind==='order'){
+    let seq=[];
+    const pk=document.createElement('div');pk.className='picked';pk.textContent='\u2026';
+    const row=document.createElement('div');row.className='ord';
+    const btns={};
+    q.items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=it.l;btns[it.l]=b;
+      b.onclick=()=>{seq.push(it.l);b.disabled=true;pk.textContent=seq.join(' < ');val.disabled=seq.length<3;};row.append(b);});
+    const ctl=document.createElement('div');ctl.className='row';
+    const clr=document.createElement('button');clr.type='button';clr.className='btn sec';clr.textContent='Effacer';
+    const val=document.createElement('button');val.type='button';val.className='btn';val.textContent='Valider';val.disabled=true;
+    clr.onclick=()=>{seq=[];pk.textContent='\u2026';Object.values(btns).forEach(b=>b.disabled=false);val.disabled=true;};
+    val.onclick=()=>{tries=1;clr.disabled=val.disabled=true;Object.values(btns).forEach(b=>b.disabled=true);
+      const ok=seq.join('')===q.answer;
+      $('fb').className='fb '+(ok?'ok':'ko');$('fb').innerHTML=ok?'\u2705 Juste.':'\u274c Non. Le bon ordre est '+q.answer.split('').join(' &lt; ')+'.';done(ok,true);};
+    const ex=document.createElement('div');ex.className='ex';ex.textContent='Touche les lettres du plus petit au plus grand, puis Valider (un seul essai).';
+    ctl.append(clr,val);z.append(row,pk,ctl,ex);
+  }else{
+    const row=document.createElement('div');row.className='row';
+    const inp=document.createElement('input');inp.className='ans';inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label','Ta r\u00e9ponse');
+    const ok=document.createElement('button');ok.type='button';ok.className='btn';ok.style.marginTop='0';ok.textContent='V\u00e9rifier';
+    row.append(inp,ok);z.append(row);
+    if(q.keys){const kk=document.createElement('div');kk.className='keys';
+      q.keys.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=c;
+        b.onclick=()=>{const ins=c==='\u2212'?'-':(c==='\u00d7'?'\u00d7':c);const s=inp.selectionStart==null?inp.value.length:inp.selectionStart;
+          inp.value=inp.value.slice(0,s)+ins+inp.value.slice(inp.selectionEnd==null?s:inp.selectionEnd);inp.focus();inp.setSelectionRange(s+ins.length,s+ins.length);};kk.append(b);});
+      z.append(kk);}
+    const go=()=>{if(!inp.value.trim())return;const r=q.check(inp.value);
+      if(r.fmt){$('fb').className='fb hint';$('fb').innerHTML='\u270f\ufe0f '+r.fmt;return;}
+      tries++;
+      if(r.ok){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ok';$('fb').innerHTML='\u2705 Juste'+(tries>1?' (au '+tries+'<sup>e</sup> essai).':' du premier coup.');done(true,tries===1);return;}
+      if(tries>=3){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ko';$('fb').innerHTML='\u274c Trois essais. '+(r.msg||'')+' Lis bien la correction.';done(false,false);return;}
+      $('fb').className='fb ko';$('fb').innerHTML='\u274c Essai '+tries+'/3. '+(r.msg||'Ce n\u2019est pas \u00e7a.')+' R\u00e9essaie.';inp.select();};
+    ok.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+    setTimeout(()=>inp.focus(),50);
+  }
+}
+$('next').onclick=()=>{i++;if(i<QS.length)show();else end();};
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
+function end(){
+  $('quiz').style.display='none';$('end').style.display='block';
+  const T=QS.length;
+  const r=score/T;const E=echelle(r);
+  $('score').textContent=score+' / '+T;$('score').style.background=E[1];$('score').style.color=E[2];
+  $('niv').innerHTML='<span style="background:'+E[1]+';color:'+E[2]+';border-radius:999px;padding:3px 12px;font-weight:700">'+E[3]+'</span> '+E[4]+' \u00b7 '+sur20(r)+'/20';
+  $('msg').innerHTML=r>=0.85?'Solide. Passe au contr\u00f4le \u00e9crit : c\u2019est lui qui compte, avec la r\u00e9daction.':'Relis les corrections ci-dessous, puis refais un nouveau tirage avant le contr\u00f4le \u00e9crit.';
+  $('revbox').innerHTML=rev.length?'<strong>\u00c0 revoir (rat\u00e9 ou r\u00e9ussi apr\u00e8s plusieurs essais) :</strong><ul class="rev">'+rev.map(m=>'<li>'+m+'</li>').join('')+'</ul>':'';
+  const env=$('envoi');env.innerHTML='';
+  if(window.envoyerBilan){
+    const parCat={};details.forEach(d=>{parCat[d.c]=parCat[d.c]||[0,0];parCat[d.c][0]+=d.ok;parCat[d.c][1]++;});
+    const texte='Maths 4e \u00b7 Pourcentages, \u00e9chelles, vitesses \u00b7 \u00e9dition 1 \u00b7 entra\u00eenement \u00e9cran : '+score+'/'+T+'. Par th\u00e8me : '+Object.keys(parCat).map(c=>c+' '+parCat[c][0]+'/'+parCat[c][1]).join(' ; ')+'.';
+    window.envoyerBilan({controle:'ali-maths-propappli-e1',piece:'quiz',score:score,total:T,a_revoir:rev,details:details,texte:texte},env);
+  }
+}
+$('again').onclick=start;
+window.__test={tirage,genP1,genP2,genP3,genP4,genE1,genE2,genE3,genA1,genA2,genV1,genV2,genV3,genV4,genS,GQ,readDec,readFrac};
+start();
+})();
+</script>
+</body>
+</html>
