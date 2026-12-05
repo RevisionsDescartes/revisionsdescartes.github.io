@@ -11,7 +11,6 @@
 "epi": "\u00c9pith\u00e8te",
 "cdn": "Compl\u00e9ment du nom",
 "rel": "Relative",
-"enr": "Enrichir",
 "pc": "Phrase complexe",
 "jc": "Juxtapos\u00e9es et coordonn\u00e9es",
 "sub": "Subordonn\u00e9es"
@@ -63,39 +62,6 @@
 ]
 },
 {
-"id": "gn-tarte",
-"r": "Nom noyau de \u00ab une tarte aux pommes \u00bb ?",
-"v": "tarte (aux pommes est une expansion).",
-"court": "tarte",
-"svg_v": "<svg viewBox=\"0 0 240 82\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"82\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"10\" y=\"26\" width=\"32\" height=\"30\" rx=\"8\" fill=\"#868e96\"/><text x=\"26\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">une</text><rect x=\"46\" y=\"26\" width=\"46\" height=\"30\" rx=\"8\" fill=\"#d6336c\"/><text x=\"69\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">tarte</text><rect x=\"96\" y=\"26\" width=\"82\" height=\"30\" rx=\"8\" fill=\"#1c7ed6\"/><text x=\"137\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">aux pommes</text><text x=\"10\" y=\"74\" font-size=\"10\" fill=\"#495057\">gris d\u00e9t. \u00b7 rose nom \u00b7 vert \u00e9pith\u00e8te \u00b7 bleu CdN \u00b7 orange relative</text></svg>",
-"tags": [
-"gn"
-]
-},
-{
-"id": "gn-petit",
-"r": "Dans \u00ab un petit chien \u00bb, \u00ab petit \u00bb est-il un d\u00e9terminant ?",
-"v": "Non : c'est un adjectif qualificatif, donc une expansion (\u00e9pith\u00e8te). Le d\u00e9terminant est \u00ab un \u00bb.",
-"court": "non",
-"tags": [
-"gn"
-]
-},
-{
-"id": "gn-accord",
-"r": "Quel mot du GN commande l'accord des adjectifs ?",
-"v": "Le nom noyau (son genre et son nombre).",
-"court": "nom noyau",
-"alt": [
-"le nom noyau",
-"le nom",
-"nom"
-],
-"tags": [
-"gn"
-]
-},
-{
 "id": "nature-def",
 "r": "Qu'est-ce que la nature (ou classe grammaticale) d'un mot ?",
 "v": "Son identit\u00e9 : elle ne change pas d'une phrase \u00e0 l'autre (nom, adjectif, pr\u00e9position\u2026).",
@@ -109,66 +75,6 @@
 "r": "Qu'est-ce que la fonction grammaticale d'un mot ?",
 "v": "Le r\u00f4le qu'il joue dans la phrase (sujet, COD, \u00e9pith\u00e8te, compl\u00e9ment du nom\u2026).",
 "terme": "Fonction",
-"tags": [
-"nf"
-]
-},
-{
-"id": "nf-astuce",
-"r": "Astuce pour ne pas confondre nature et fonction ?",
-"v": "Nature = qui je suis ; fonction = ce que je fais dans la phrase.",
-"tags": [
-"nf"
-]
-},
-{
-"id": "nf-epithete",
-"r": "\u00ab \u00c9pith\u00e8te \u00bb : nature ou fonction ?",
-"v": "Fonction (la nature, c'est adjectif qualificatif).",
-"court": "fonction",
-"alt": [
-"une fonction",
-"la fonction"
-],
-"tags": [
-"nf"
-]
-},
-{
-"id": "nf-gnp",
-"r": "\u00ab GN pr\u00e9positionnel \u00bb : nature ou fonction ?",
-"v": "Nature (sa fonction : compl\u00e9ment du nom).",
-"court": "nature",
-"alt": [
-"une nature",
-"la nature"
-],
-"tags": [
-"nf"
-]
-},
-{
-"id": "nf-cant",
-"r": "\u00ab Compl\u00e9ment de l'ant\u00e9c\u00e9dent \u00bb : nature ou fonction ?",
-"v": "Fonction (nature : proposition subordonn\u00e9e relative).",
-"court": "fonction",
-"alt": [
-"une fonction",
-"la fonction"
-],
-"tags": [
-"nf"
-]
-},
-{
-"id": "nf-adj",
-"r": "\u00ab Adjectif qualificatif \u00bb : nature ou fonction ?",
-"v": "Nature (sa fonction dans le GN : \u00e9pith\u00e8te).",
-"court": "nature",
-"alt": [
-"une nature",
-"la nature"
-],
 "tags": [
 "nf"
 ]
@@ -195,43 +101,10 @@
 ]
 },
 {
-"id": "epi-pp",
-"r": "Dans \u00ab une plage ensoleill\u00e9e \u00bb, quelle est la nature de \u00ab ensoleill\u00e9e \u00bb ?",
-"v": "Un participe pass\u00e9 employ\u00e9 comme adjectif ; fonction : \u00e9pith\u00e8te de plage.",
-"tags": [
-"epi"
-]
-},
-{
 "id": "epi-attribut",
 "r": "\u00ab La rue est d\u00e9serte \u00bb : \u00ab d\u00e9serte \u00bb est-il \u00e9pith\u00e8te ?",
 "v": "Non : il est s\u00e9par\u00e9 du nom par le verbe \u00eatre. C'est un attribut du sujet, pas une expansion du nom.",
 "court": "non",
-"tags": [
-"epi"
-]
-},
-{
-"id": "epi-place",
-"r": "Un grand homme / un homme grand : m\u00eame sens ?",
-"v": "Non : un grand homme est c\u00e9l\u00e8bre, admir\u00e9 ; un homme grand est de grande taille. La place de l'adjectif peut changer le sens.",
-"court": "non",
-"tags": [
-"epi"
-]
-},
-{
-"id": "epi-avant",
-"r": "Cite 3 adjectifs souvent plac\u00e9s AVANT le nom.",
-"v": "petit, grand, vieux, beau, jeune, bon, joli\u2026",
-"tags": [
-"epi"
-]
-},
-{
-"id": "epi-accord2",
-"r": "Accorde : des fen\u00eatres (ouvert) et une lumi\u00e8re (tremblant).",
-"v": "des fen\u00eatres ouvertes, une lumi\u00e8re tremblante.",
 "tags": [
 "epi"
 ]
@@ -265,23 +138,6 @@
 ]
 },
 {
-"id": "cdn-prep",
-"r": "Phrase pour retenir les pr\u00e9positions courantes ?",
-"v": "\u00ab Adam part pour Anvers avec deux cents sous \u00bb : \u00e0, dans, par, pour, en, vers, avec, de, sans, sous.",
-"tags": [
-"cdn"
-]
-},
-{
-"id": "cdn-infinitif",
-"r": "\u00ab une machine \u00e0 laver \u00bb : nature et fonction de \u00ab \u00e0 laver \u00bb ?",
-"v": "GN pr\u00e9positionnel (pr\u00e9position + infinitif), compl\u00e9ment du nom machine.",
-"svg_v": "<svg viewBox=\"0 0 240 82\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"82\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"10\" y=\"26\" width=\"32\" height=\"30\" rx=\"8\" fill=\"#868e96\"/><text x=\"26\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">une</text><rect x=\"46\" y=\"26\" width=\"60\" height=\"30\" rx=\"8\" fill=\"#d6336c\"/><text x=\"76\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">machine</text><rect x=\"110\" y=\"26\" width=\"60\" height=\"30\" rx=\"8\" fill=\"#1c7ed6\"/><text x=\"140\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">\u00e0 laver</text><text x=\"10\" y=\"74\" font-size=\"10\" fill=\"#495057\">gris d\u00e9t. \u00b7 rose nom \u00b7 vert \u00e9pith\u00e8te \u00b7 bleu CdN \u00b7 orange relative</text></svg>",
-"tags": [
-"cdn"
-]
-},
-{
 "id": "cdn-du",
 "r": "Dans \u00ab la fen\u00eatre du grenier \u00bb, que cache \u00ab du \u00bb ?",
 "v": "de + le : une pr\u00e9position contract\u00e9e. \u00ab du grenier \u00bb est compl\u00e9ment du nom fen\u00eatre.",
@@ -289,33 +145,6 @@
 "alt": [
 "de + le",
 "de et le"
-],
-"tags": [
-"cdn"
-]
-},
-{
-"id": "cdn-aux",
-"r": "Dans \u00ab une tarte aux pommes \u00bb, que cache \u00ab aux \u00bb ?",
-"v": "\u00e0 + les : pr\u00e9position contract\u00e9e. \u00ab aux pommes \u00bb est compl\u00e9ment du nom tarte.",
-"court": "\u00e0 les",
-"alt": [
-"a les",
-"\u00e0 + les",
-"a + les"
-],
-"tags": [
-"cdn"
-]
-},
-{
-"id": "prep-prop",
-"r": "Pr\u00e9position ou proposition : laquelle contient un verbe conjugu\u00e9 ?",
-"v": "La proposition. La pr\u00e9position est un petit mot invariable (de, \u00e0, en\u2026).",
-"court": "proposition",
-"alt": [
-"la proposition",
-"une proposition"
 ],
 "tags": [
 "cdn"
@@ -339,22 +168,6 @@
 "un pronom relatif",
 "le pronom relatif"
 ],
-"tags": [
-"rel"
-]
-},
-{
-"id": "rel-pronoms",
-"r": "Cite les 5 pronoms relatifs simples.",
-"v": "qui, que, quoi, dont, o\u00f9.",
-"tags": [
-"rel"
-]
-},
-{
-"id": "rel-composes",
-"r": "Cite des pronoms relatifs compos\u00e9s.",
-"v": "lequel, laquelle, lesquels, lesquelles, auquel, auxquels, duquel, desquels\u2026",
 "tags": [
 "rel"
 ]
@@ -388,128 +201,10 @@
 ]
 },
 {
-"id": "rel-verbe",
-"r": "Qu'est-ce qu'une relative contient toujours (contrairement au compl\u00e9ment du nom) ?",
-"v": "Un verbe conjugu\u00e9.",
-"court": "verbe conjugu\u00e9",
-"alt": [
-"un verbe conjugu\u00e9",
-"verbe conjugue",
-"un verbe"
-],
-"tags": [
-"rel"
-]
-},
-{
-"id": "rel-ex1",
-"r": "Ant\u00e9c\u00e9dent de \u00ab dont \u00bb : \u00ab Le film dont tu parles est sorti hier. \u00bb",
-"v": "film.",
-"court": "film",
-"alt": [
-"le film"
-],
-"tags": [
-"rel"
-]
-},
-{
-"id": "rel-ex2",
-"r": "Ant\u00e9c\u00e9dent de \u00ab o\u00f9 \u00bb : \u00ab La ville o\u00f9 il est n\u00e9 est au bord de la mer. \u00bb",
-"v": "ville.",
-"court": "ville",
-"alt": [
-"la ville"
-],
-"tags": [
-"rel"
-]
-},
-{
-"id": "rel-que",
-"r": "\u00ab Je pense que tu as raison \u00bb : \u00ab que \u00bb est-il pronom relatif ?",
-"v": "Non : il n'a pas d'ant\u00e9c\u00e9dent (il suit un verbe). C'est une conjonction de subordination.",
-"court": "non",
-"tags": [
-"rel"
-]
-},
-{
-"id": "rel-pp",
-"r": "Accorde : \u00ab La lettre qu'il a (\u00e9crit) \u00bb.",
-"v": "\u00e9crite : avec avoir, le participe s'accorde avec que = la lettre, plac\u00e9 avant.",
-"court": "\u00e9crite",
-"alt": [
-"ecrite"
-],
-"tags": [
-"rel"
-]
-},
-{
-"id": "enr-but",
-"r": "\u00c0 quoi servent les expansions du nom dans un texte ?",
-"v": "\u00c0 enrichir le texte, surtout les descriptions et les portraits.",
-"tags": [
-"enr"
-]
-},
-{
-"id": "enr-epi-cdn",
-"r": "Remplace l'\u00e9pith\u00e8te par un compl\u00e9ment du nom : une soir\u00e9e amicale.",
-"v": "une soir\u00e9e entre amis.",
-"tags": [
-"enr"
-]
-},
-{
-"id": "enr-cdn-epi",
-"r": "Remplace le compl\u00e9ment du nom par une \u00e9pith\u00e8te : la lumi\u00e8re du soleil.",
-"v": "la lumi\u00e8re solaire.",
-"court": "solaire",
-"alt": [
-"la lumi\u00e8re solaire",
-"lumi\u00e8re solaire"
-],
-"tags": [
-"enr"
-]
-},
-{
-"id": "enr-rel",
-"r": "Remplace la relative par un adjectif : un enfant qui ment.",
-"v": "un enfant menteur.",
-"court": "menteur",
-"alt": [
-"un enfant menteur",
-"enfant menteur"
-],
-"tags": [
-"enr"
-]
-},
-{
-"id": "enr-rel2",
-"r": "Remplace l'\u00e9pith\u00e8te par une relative : un \u00e9l\u00e8ve travailleur.",
-"v": "un \u00e9l\u00e8ve qui travaille (beaucoup).",
-"tags": [
-"enr"
-]
-},
-{
 "id": "pc-prop",
 "r": "Qu'est-ce qu'une proposition ?",
 "v": "Un groupe de mots organis\u00e9 autour d'un verbe conjugu\u00e9.",
 "terme": "Proposition",
-"tags": [
-"pc"
-]
-},
-{
-"id": "pc-simple",
-"r": "Qu'est-ce qu'une phrase simple ?",
-"v": "Une phrase qui contient un seul verbe conjugu\u00e9, donc une seule proposition.",
-"terme": "Phrase simple",
 "tags": [
 "pc"
 ]
@@ -546,14 +241,6 @@
 ]
 },
 {
-"id": "pc-crochets",
-"r": "Comment isole-t-on les propositions d'une phrase ?",
-"v": "Entre crochets, chacune autour de son verbe conjugu\u00e9 : [Il est tard], [je dois rentrer].",
-"tags": [
-"pc"
-]
-},
-{
 "id": "pc-juxt",
 "r": "Comment sont reli\u00e9es des propositions juxtapos\u00e9es ?",
 "v": "Par une virgule, un point-virgule ou deux-points (aucun mot de liaison).",
@@ -577,42 +264,6 @@
 "id": "pc-ornicar",
 "r": "Phrase pour retenir les conjonctions de coordination ?",
 "v": "\u00ab Mais o\u00f9 est donc Ornicar ? \u00bb : mais, ou, et, donc, or, ni, car.",
-"tags": [
-"jc"
-]
-},
-{
-"id": "pc-car",
-"r": "\u00ab Je reste, car il pleut \u00bb : coordonn\u00e9e ou subordonn\u00e9e ?",
-"v": "Coordonn\u00e9e : car est une conjonction de coordination (m\u00eame s'il exprime la cause).",
-"court": "coordonn\u00e9e",
-"alt": [
-"coordonnee",
-"proposition coordonn\u00e9e"
-],
-"tags": [
-"jc"
-]
-},
-{
-"id": "pc-et-gn",
-"r": "\u00ab du pain et du fromage \u00bb : deux propositions coordonn\u00e9es ?",
-"v": "Non : \u00ab et \u00bb relie deux GN, il n'y a pas de verbe conjugu\u00e9 de chaque c\u00f4t\u00e9.",
-"court": "non",
-"tags": [
-"jc"
-]
-},
-{
-"id": "pc-indep",
-"r": "Comment appelle-t-on les propositions juxtapos\u00e9es ou coordonn\u00e9es qui pourraient former une phrase seules ?",
-"v": "Des propositions ind\u00e9pendantes.",
-"court": "ind\u00e9pendantes",
-"alt": [
-"independantes",
-"propositions ind\u00e9pendantes",
-"ind\u00e9pendante"
-],
 "tags": [
 "jc"
 ]
@@ -656,14 +307,6 @@
 ]
 },
 {
-"id": "pc-conj-liste",
-"r": "Cite 5 conjonctions de subordination.",
-"v": "que, quand, lorsque, si, comme, parce que, puisque, pour que, bien que, d\u00e8s que\u2026",
-"tags": [
-"sub"
-]
-},
-{
 "id": "pc-quand",
 "r": "\u00ab Elle ira au cin\u00e9ma quand elle aura fini son travail \u00bb : nature de \u00ab quand elle aura fini son travail \u00bb ?",
 "v": "Proposition subordonn\u00e9e conjonctive (quand = conjonction de subordination), pas une coordonn\u00e9e.",
@@ -675,73 +318,6 @@
 ],
 "tags": [
 "sub"
-]
-},
-{
-"id": "pc-ou",
-"r": "\u00ab La rue o\u00f9 j'habite est \u00e9troite \u00bb : nature de \u00ab o\u00f9 j'habite \u00bb ?",
-"v": "Proposition subordonn\u00e9e relative (o\u00f9 remplace l'ant\u00e9c\u00e9dent rue).",
-"court": "subordonn\u00e9e relative",
-"alt": [
-"subordonnee relative",
-"relative",
-"proposition relative"
-],
-"tags": [
-"sub"
-]
-},
-{
-"id": "pc-que2",
-"r": "\u00ab Je pense que tu as raison \u00bb : relative ou conjonctive ?",
-"v": "Conjonctive : \u00ab que \u00bb ne remplace aucun nom, il suit le verbe \u00ab pense \u00bb.",
-"court": "conjonctive",
-"alt": [
-"subordonn\u00e9e conjonctive",
-"subordonnee conjonctive"
-],
-"tags": [
-"sub"
-]
-},
-{
-"id": "pc-test",
-"r": "Test pour distinguer relative et conjonctive ?",
-"v": "Le mot juste avant : un nom que le subordonnant remplace \u2192 relative ; un verbe ou rien \u2192 conjonctive.",
-"tags": [
-"sub"
-]
-},
-{
-"id": "pc-lien",
-"r": "Quel lien entre la partie 1 (expansions) et la partie 2 (phrase complexe) ?",
-"v": "La subordonn\u00e9e relative est \u00e0 la fois une expansion du nom (compl\u00e9ment de l'ant\u00e9c\u00e9dent) et une proposition subordonn\u00e9e.",
-"tags": [
-"sub"
-]
-},
-{
-"id": "pc-transfo1",
-"r": "Rends la phrase complexe : \u00ab Il refuse de sortir \u00e0 cause de la pluie. \u00bb",
-"v": "Il refuse de sortir parce qu'il pleut.",
-"tags": [
-"pc"
-]
-},
-{
-"id": "pc-transfo2",
-"r": "Rends la phrase complexe : \u00ab Montrez-moi sa cachette. \u00bb",
-"v": "Montrez-moi o\u00f9 il se cache.",
-"tags": [
-"pc"
-]
-},
-{
-"id": "pc-usage",
-"r": "\u00c0 quoi sert la phrase complexe ?",
-"v": "\u00c0 relier les id\u00e9es : ordre des actions, cause, opposition, but. Utile pour raconter, expliquer, d\u00e9battre.",
-"tags": [
-"pc"
 ]
 }
 ]
