@@ -1,6 +1,6 @@
 {
 "id": "4e-fr-expansions-e1",
-"titre": "Les expansions du nom",
+"titre": "Expansions du nom et phrase complexe",
 "controle": "ali-fr-expansions-e1",
 "couleur": "#e2513b",
 "lang": "fr-FR",
@@ -11,7 +11,10 @@
 "epi": "\u00c9pith\u00e8te",
 "cdn": "Compl\u00e9ment du nom",
 "rel": "Relative",
-"enr": "Enrichir"
+"enr": "Enrichir",
+"pc": "Phrase complexe",
+"jc": "Juxtapos\u00e9es et coordonn\u00e9es",
+"sub": "Subordonn\u00e9es"
 },
 "cartes": [
 {
@@ -491,6 +494,254 @@
 "v": "un \u00e9l\u00e8ve qui travaille (beaucoup).",
 "tags": [
 "enr"
+]
+},
+{
+"id": "pc-prop",
+"r": "Qu'est-ce qu'une proposition ?",
+"v": "Un groupe de mots organis\u00e9 autour d'un verbe conjugu\u00e9.",
+"terme": "Proposition",
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-simple",
+"r": "Qu'est-ce qu'une phrase simple ?",
+"v": "Une phrase qui contient un seul verbe conjugu\u00e9, donc une seule proposition.",
+"terme": "Phrase simple",
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-complexe",
+"r": "Qu'est-ce qu'une phrase complexe ?",
+"v": "Une phrase qui contient plusieurs verbes conjugu\u00e9s, donc plusieurs propositions.",
+"terme": "Phrase complexe",
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-compter",
+"r": "Comment savoir combien une phrase a de propositions ?",
+"v": "On compte les verbes conjugu\u00e9s : autant de verbes conjugu\u00e9s, autant de propositions.",
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-infinitif",
+"r": "\u00ab Elle \u00e9coutait dormir la petite \u00bb : combien de verbes conjugu\u00e9s ?",
+"v": "Un seul : \u00e9coutait (dormir est un infinitif).",
+"court": "1",
+"alt": [
+"un",
+"un seul",
+"1 seul"
+],
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-crochets",
+"r": "Comment isole-t-on les propositions d'une phrase ?",
+"v": "Entre crochets, chacune autour de son verbe conjugu\u00e9 : [Il est tard], [je dois rentrer].",
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-juxt",
+"r": "Comment sont reli\u00e9es des propositions juxtapos\u00e9es ?",
+"v": "Par une virgule, un point-virgule ou deux-points (aucun mot de liaison).",
+"terme": "Propositions juxtapos\u00e9es",
+"ex": "[Il est tard], [je dois rentrer].",
+"tags": [
+"jc"
+]
+},
+{
+"id": "pc-coord",
+"r": "Comment sont reli\u00e9es des propositions coordonn\u00e9es ?",
+"v": "Par une conjonction de coordination (mais, ou, et, donc, or, ni, car) ou un adverbe (puis, ensuite, alors\u2026).",
+"terme": "Propositions coordonn\u00e9es",
+"ex": "[Le professeur prit la parole] [et le silence se fit].",
+"tags": [
+"jc"
+]
+},
+{
+"id": "pc-ornicar",
+"r": "Phrase pour retenir les conjonctions de coordination ?",
+"v": "\u00ab Mais o\u00f9 est donc Ornicar ? \u00bb : mais, ou, et, donc, or, ni, car.",
+"tags": [
+"jc"
+]
+},
+{
+"id": "pc-car",
+"r": "\u00ab Je reste, car il pleut \u00bb : coordonn\u00e9e ou subordonn\u00e9e ?",
+"v": "Coordonn\u00e9e : car est une conjonction de coordination (m\u00eame s'il exprime la cause).",
+"court": "coordonn\u00e9e",
+"alt": [
+"coordonnee",
+"proposition coordonn\u00e9e"
+],
+"tags": [
+"jc"
+]
+},
+{
+"id": "pc-et-gn",
+"r": "\u00ab du pain et du fromage \u00bb : deux propositions coordonn\u00e9es ?",
+"v": "Non : \u00ab et \u00bb relie deux GN, il n'y a pas de verbe conjugu\u00e9 de chaque c\u00f4t\u00e9.",
+"court": "non",
+"tags": [
+"jc"
+]
+},
+{
+"id": "pc-indep",
+"r": "Comment appelle-t-on les propositions juxtapos\u00e9es ou coordonn\u00e9es qui pourraient former une phrase seules ?",
+"v": "Des propositions ind\u00e9pendantes.",
+"court": "ind\u00e9pendantes",
+"alt": [
+"independantes",
+"propositions ind\u00e9pendantes",
+"ind\u00e9pendante"
+],
+"tags": [
+"jc"
+]
+},
+{
+"id": "pc-sub",
+"r": "Qu'est-ce qu'une proposition subordonn\u00e9e ?",
+"v": "Une proposition qui ne peut pas \u00eatre seule : elle d\u00e9pend d'une autre proposition et commence par un mot subordonnant.",
+"terme": "Proposition subordonn\u00e9e",
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-princ",
+"r": "Comment appelle-t-on la proposition dont d\u00e9pend une subordonn\u00e9e conjonctive ?",
+"v": "La proposition principale.",
+"court": "principale",
+"alt": [
+"la principale",
+"proposition principale"
+],
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-rel",
+"r": "Par quoi est introduite une subordonn\u00e9e relative ? De quoi d\u00e9pend-elle ?",
+"v": "Par un pronom relatif (qui, que, dont, o\u00f9\u2026) ; elle d\u00e9pend de l'ant\u00e9c\u00e9dent (un nom).",
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-conj",
+"r": "Par quoi est introduite une subordonn\u00e9e conjonctive ? De quoi d\u00e9pend-elle ?",
+"v": "Par une conjonction de subordination (que, quand, si, comme, parce que\u2026) ; elle d\u00e9pend du verbe de la principale.",
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-conj-liste",
+"r": "Cite 5 conjonctions de subordination.",
+"v": "que, quand, lorsque, si, comme, parce que, puisque, pour que, bien que, d\u00e8s que\u2026",
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-quand",
+"r": "\u00ab Elle ira au cin\u00e9ma quand elle aura fini son travail \u00bb : nature de \u00ab quand elle aura fini son travail \u00bb ?",
+"v": "Proposition subordonn\u00e9e conjonctive (quand = conjonction de subordination), pas une coordonn\u00e9e.",
+"court": "subordonn\u00e9e conjonctive",
+"alt": [
+"subordonnee conjonctive",
+"conjonctive",
+"subordonn\u00e9e"
+],
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-ou",
+"r": "\u00ab La rue o\u00f9 j'habite est \u00e9troite \u00bb : nature de \u00ab o\u00f9 j'habite \u00bb ?",
+"v": "Proposition subordonn\u00e9e relative (o\u00f9 remplace l'ant\u00e9c\u00e9dent rue).",
+"court": "subordonn\u00e9e relative",
+"alt": [
+"subordonnee relative",
+"relative",
+"proposition relative"
+],
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-que2",
+"r": "\u00ab Je pense que tu as raison \u00bb : relative ou conjonctive ?",
+"v": "Conjonctive : \u00ab que \u00bb ne remplace aucun nom, il suit le verbe \u00ab pense \u00bb.",
+"court": "conjonctive",
+"alt": [
+"subordonn\u00e9e conjonctive",
+"subordonnee conjonctive"
+],
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-test",
+"r": "Test pour distinguer relative et conjonctive ?",
+"v": "Le mot juste avant : un nom que le subordonnant remplace \u2192 relative ; un verbe ou rien \u2192 conjonctive.",
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-lien",
+"r": "Quel lien entre la partie 1 (expansions) et la partie 2 (phrase complexe) ?",
+"v": "La subordonn\u00e9e relative est \u00e0 la fois une expansion du nom (compl\u00e9ment de l'ant\u00e9c\u00e9dent) et une proposition subordonn\u00e9e.",
+"tags": [
+"sub"
+]
+},
+{
+"id": "pc-transfo1",
+"r": "Rends la phrase complexe : \u00ab Il refuse de sortir \u00e0 cause de la pluie. \u00bb",
+"v": "Il refuse de sortir parce qu'il pleut.",
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-transfo2",
+"r": "Rends la phrase complexe : \u00ab Montrez-moi sa cachette. \u00bb",
+"v": "Montrez-moi o\u00f9 il se cache.",
+"tags": [
+"pc"
+]
+},
+{
+"id": "pc-usage",
+"r": "\u00c0 quoi sert la phrase complexe ?",
+"v": "\u00c0 relier les id\u00e9es : ordre des actions, cause, opposition, but. Utile pour raconter, expliquer, d\u00e9battre.",
+"tags": [
+"pc"
 ]
 }
 ]

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#3048d8">
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
 <script src="../../usage.js" defer></script>
-<title>Quiz &#xB7; Les expansions du nom</title>
+<title>Quiz &#xB7; Expansions du nom et phrase complexe</title>
 <style>
 :root{
   --bg:#f6f7fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6675; --line:#d9dee7;
@@ -92,13 +92,13 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 <div class="wrap">
   <a class="back" href="../../index.html#n=4e&m=francais">&larr; Retour aux s&#xE9;ances</a>
   <header>
-    <h1>&#x270D;&#xFE0F; Les expansions du nom</h1>
+    <h1>&#x270D;&#xFE0F; Expansions du nom et phrase complexe</h1>
     <button class="speak" id="readBtn" title="Lire la question &#xE0; voix haute" aria-label="Lire &#xE0; voix haute">&#x1F50A; Lire</button>
   </header>
   <div class="step-label" id="stepLabel"></div>
   <div class="bar"><div id="barFill"></div></div>
   <main id="app"></main>
-  <p class="small">D'apr&#xE8;s la le&#xE7;on &#xAB; Les expansions du nom &#xBB; (cahier du 15/10 et page de le&#xE7;on du manuel). Pour les mots de grammaire, une petite faute de frappe est accept&#xE9;e ; pour les accords, l'orthographe compte.</p>
+  <p class="small">D'apr&#xE8;s les le&#xE7;ons &#xAB; Les expansions du nom &#xBB; (cahier du 15/10) et &#xAB; La phrase complexe &#xBB; (cahier du 02/11), avec les pages du manuel. Pour les mots de grammaire, une petite faute de frappe est accept&#xE9;e ; pour les accords, l'orthographe compte.</p>
 </div>
 
 <script src="../../bilan.js"></script>
@@ -109,7 +109,7 @@ const P = h => '<p style="font-size:1.08rem;line-height:1.7;margin:.2em 0;paddin
 
 // ---------- Donn\u00e9es ----------
 // types : intro | mcq | text | order | match | classify | multi | selfcheck
-const STEPS = ["Le GN et son nom noyau", "Nature ou fonction", "L'\u00e9pith\u00e8te", "Le compl\u00e9ment du nom", "La relative", "Analyse compl\u00e8te", "Enrichir un texte", "J'explique"];
+const STEPS = ["Le GN et son nom noyau", "Nature ou fonction", "L'\u00e9pith\u00e8te", "Le compl\u00e9ment du nom", "La relative", "Analyse compl\u00e8te", "Enrichir un texte", "Phrase simple ou complexe", "Juxtapos\u00e9es et coordonn\u00e9es", "Subordonn\u00e9es", "Analyser une phrase", "J'explique"];
 const Q = [
   {type:"intro", step:0},
 
@@ -267,11 +267,97 @@ const Q = [
    hints:["On ajoute une expansion \u00e0 chaque \u00e9tape."],
    expl:"Nom seul \u2192 + \u00e9pith\u00e8te \u2192 + compl\u00e9ment du nom \u2192 + relative."},
 
-  {type:"selfcheck", step:7, q:"Explique \u00e0 voix haute la diff\u00e9rence entre la nature et la fonction d'une expansion, avec un exemple. Puis coche ce que tu as dit.",
+  // ===================== PARTIE 2 : LA PHRASE COMPLEXE =====================
+  {type:"mcq", step:7, q:"Qu'est-ce qu'une phrase complexe ?",
+   choices:["Une phrase tr\u00e8s longue","Une phrase qui contient plusieurs verbes conjugu\u00e9s","Une phrase difficile \u00e0 comprendre","Une phrase avec plusieurs virgules"], answer:1,
+   expl:"Une phrase complexe contient plusieurs verbes conjugu\u00e9s, donc plusieurs propositions. Une phrase longue peut tr\u00e8s bien \u00eatre simple."},
+
+  {type:"text", step:7, q:"Combien de verbes conjugu\u00e9s (donc de propositions) dans cette phrase ? (\u00e9cris le nombre)", fig:P("Quand le r\u00e9veil sonna, L\u00e9o se leva, ouvrit les volets et regarda la pluie qui tombait."),
+   ans:["5","cinq"], hints:["Souligne chaque verbe conjugu\u00e9 : sonna\u2026","sonna, se leva, ouvrit, regarda, tombait."],
+   expl:"5 verbes conjugu\u00e9s : sonna, se leva, ouvrit, regarda, tombait. Donc 5 propositions."},
+
+  {type:"text", step:7, q:"Combien de verbes conjugu\u00e9s dans cette phrase ? (\u00e9cris le nombre)", fig:P("Elle aime lire des romans pour s'\u00e9vader."),
+   ans:["1"], hints:["\u00c9cris un chiffre. \u00ab lire \u00bb et \u00ab s'\u00e9vader \u00bb sont des infinitifs."],
+   expl:"Un seul : \u00ab aime \u00bb. \u00ab lire \u00bb et \u00ab s'\u00e9vader \u00bb sont \u00e0 l'infinitif : ce n'est pas une phrase complexe."},
+
+  {type:"mcq", step:7, q:"Quel d\u00e9coupage en propositions est juste ?",
+   choices:["[Il pleuvait] [depuis le matin, nous rest\u00e2mes \u00e0 la maison.]","[Il pleuvait depuis le matin], [nous rest\u00e2mes \u00e0 la maison.]","[Il pleuvait depuis] [le matin, nous rest\u00e2mes] [\u00e0 la maison.]","[Il pleuvait depuis le matin, nous rest\u00e2mes \u00e0 la maison.]"], answer:1,
+   expl:"Deux verbes conjugu\u00e9s (pleuvait, rest\u00e2mes) donc deux propositions, s\u00e9par\u00e9es ici par la virgule."},
+
+  {type:"mcq", step:8, q:"Comment sont reli\u00e9es des propositions JUXTAPOS\u00c9ES ?",
+   choices:["Par une conjonction de coordination","Par un pronom relatif","Par une virgule, un point-virgule ou deux-points","Par une conjonction de subordination"], answer:2,
+   expl:"Juxtapos\u00e9es = c\u00f4te \u00e0 c\u00f4te, s\u00e9par\u00e9es par la ponctuation seulement : virgule, point-virgule ou deux-points."},
+
+  {type:"text", step:8, q:"Compl\u00e8te la phrase mn\u00e9motechnique des conjonctions de coordination : \u00ab Mais o\u00f9 est donc \u2026 ? \u00bb",
+   ans:["Ornicar"], hints:["Un pr\u00e9nom invent\u00e9 qui commence par \u00ab Or\u2026 \u00bb."],
+   expl:"\u00ab Mais o\u00f9 est donc Ornicar ? \u00bb : mais, ou, et, donc, or, ni, car."},
+
+  {type:"classify", step:8, labels:["Juxtapos\u00e9es","Coordonn\u00e9es"],
+   q:"Les deux propositions sont-elles juxtapos\u00e9es ou coordonn\u00e9es ?",
+   items:[["Il est tard, je dois rentrer.",0],["Le professeur prit la parole et le silence se fit.",1],["Je reste \u00e0 la maison car il pleut.",1],["Elle ouvrit la porte : la pi\u00e8ce \u00e9tait vide.",0],["Tu viens avec nous ou tu restes ici ?",1],["Le vent soufflait ; la mer grondait.",0],["Il avait r\u00e9vis\u00e9, pourtant il a h\u00e9sit\u00e9.",1],["Nous avons couru, nous avons rat\u00e9 le bus quand m\u00eame.",0]],
+   hints:["Cherche un mot de liaison : s'il n'y a que de la ponctuation, c'est juxtapos\u00e9.","\u00ab pourtant \u00bb est un adverbe de liaison : il coordonne."],
+   expl:"Juxtapos\u00e9es : il est tard / je dois rentrer ; ouvrit / \u00e9tait vide ; soufflait / grondait ; avons couru / avons rat\u00e9. Coordonn\u00e9es : et, car, ou, pourtant (adverbe)."},
+
+  {type:"multi", step:8, q:"Coche TOUTES les conjonctions de COORDINATION.",
+   choices:["car","parce que","donc","quand","or","si","ni"], good:[0,2,4,6], tries:2,
+   hints:["Il y a 4 bonnes r\u00e9ponses : pense \u00e0 Ornicar."],
+   expl:"car, donc, or, ni (et mais, ou, et). \u00ab parce que \u00bb, \u00ab quand \u00bb, \u00ab si \u00bb sont des conjonctions de subordination."},
+
+  {type:"mcq", step:8, q:"\u00ab J'ai achet\u00e9 du pain et du fromage. \u00bb Y a-t-il deux propositions coordonn\u00e9es ?",
+   choices:["Oui, gr\u00e2ce \u00e0 \u00ab et \u00bb","Non : \u00ab et \u00bb relie deux GN, il n'y a qu'un verbe conjugu\u00e9","Oui, car il y a deux noms","Non, car il n'y a pas de virgule"], answer:1,
+   expl:"Un seul verbe conjugu\u00e9 (\u00ab ai achet\u00e9 \u00bb) : c'est une phrase simple. \u00ab et \u00bb relie ici deux GN."},
+
+  {type:"mcq", step:9, q:"Quelle est la diff\u00e9rence entre une proposition subordonn\u00e9e et une proposition ind\u00e9pendante ?",
+   choices:["La subordonn\u00e9e est plus longue","La subordonn\u00e9e ne peut pas \u00eatre seule : elle d\u00e9pend d'une autre proposition","La subordonn\u00e9e n'a pas de verbe","Il n'y en a pas"], answer:1,
+   expl:"Une subordonn\u00e9e d\u00e9pend d'une autre proposition (la principale ou un ant\u00e9c\u00e9dent) ; elle ne peut pas former une phrase \u00e0 elle seule."},
+
+  {type:"classify", step:9, labels:["Relative","Conjonctive"],
+   q:"Dans chaque phrase, la subordonn\u00e9e est-elle relative ou conjonctive ?",
+   items:[["La rue o\u00f9 j'habite est \u00e9troite.",0],["Elle ira au cin\u00e9ma quand elle aura fini son travail.",1],["Romain se demande si son ami viendra.",1],["Le chien que nous avons adopt\u00e9 dort beaucoup.",0],["La v\u00e9rit\u00e9 est qu'il ne l'aime pas.",1],["Voici l'ami dont je t'ai parl\u00e9.",0],["Je reste parce qu'il pleut.",1],["Je pense que tu as raison.",1]],
+   hints:["Un nom juste avant que le mot subordonnant remplace ? \u2192 relative.","\u00ab que \u00bb apr\u00e8s \u00ab pense \u00bb ou \u00ab est \u00bb ne remplace aucun nom \u2192 conjonctive."],
+   expl:"Relatives (pronom relatif + ant\u00e9c\u00e9dent) : o\u00f9 (rue), que (chien), dont (ami). Conjonctives : quand, si, qu' (la v\u00e9rit\u00e9 est\u2026), parce que, que (je pense\u2026)."},
+
+  {type:"mcq", step:9, q:"\u00ab Elle ira au cin\u00e9ma quand elle aura fini son travail. \u00bb Un \u00e9l\u00e8ve dit que \u00ab quand elle aura fini son travail \u00bb est coordonn\u00e9e. A-t-il raison ?",
+   choices:["Oui : il y a deux verbes","Non : \u00ab quand \u00bb est une conjonction de subordination, c'est une subordonn\u00e9e conjonctive","Non : c'est une juxtapos\u00e9e","Oui : \u00ab quand \u00bb est une conjonction de coordination"], answer:1,
+   expl:"\u00ab quand \u00bb n'est pas dans Ornicar : c'est une conjonction de SUBORDINATION. La proposition est subordonn\u00e9e conjonctive ; \u00ab Elle ira au cin\u00e9ma \u00bb est la principale."},
+
+  {type:"text", step:9, q:"Recopie la proposition PRINCIPALE : \u00ab D\u00e8s que la cloche sonna, les \u00e9l\u00e8ves sortirent en courant. \u00bb",
+   ans:["les \u00e9l\u00e8ves sortirent en courant","les \u00e9l\u00e8ves sortirent"], hints:["C'est la proposition qui peut rester seule.","Elle n'est pas introduite par \u00ab d\u00e8s que \u00bb."],
+   expl:"Principale : \u00ab les \u00e9l\u00e8ves sortirent en courant \u00bb. \u00ab D\u00e8s que la cloche sonna \u00bb est une subordonn\u00e9e conjonctive qui d\u00e9pend du verbe \u00ab sortirent \u00bb."},
+
+  {type:"multi", step:9, q:"Coche TOUTES les conjonctions de SUBORDINATION.",
+   choices:["lorsque","mais","puisque","bien que","donc","comme","or"], good:[0,2,3,5], tries:2,
+   hints:["Il y a 4 bonnes r\u00e9ponses. Les autres sont dans \u00ab Mais o\u00f9 est donc Ornicar ? \u00bb."],
+   expl:"lorsque, puisque, bien que, comme. \u00ab mais \u00bb, \u00ab donc \u00bb, \u00ab or \u00bb sont des conjonctions de coordination."},
+
+  {type:"match", step:10, q:"\u00ab Quand la nuit tomba, le berger rentra ses moutons et ferma la porte qui grin\u00e7ait. \u00bb Nomme chaque proposition.",
+   pairs:[["Quand la nuit tomba","subordonn\u00e9e conjonctive"],["le berger rentra ses moutons","principale"],["et ferma la porte","coordonn\u00e9e"],["qui grin\u00e7ait","subordonn\u00e9e relative"]],
+   options:["principale","subordonn\u00e9e relative","coordonn\u00e9e","subordonn\u00e9e conjonctive"], tries:2,
+   hints:["Rep\u00e8re les mots de liaison : quand, et, qui."],
+   expl:"Quand\u2026 : subordonn\u00e9e conjonctive ; le berger rentra\u2026 : principale ; et ferma la porte : coordonn\u00e9e (par \u00ab et \u00bb) ; qui grin\u00e7ait : subordonn\u00e9e relative (ant\u00e9c\u00e9dent : porte)."},
+
+  {type:"order", step:10, q:"Remets dans l'ordre la m\u00e9thode pour analyser une phrase complexe.",
+   items:["Souligner les verbes conjugu\u00e9s","Compter : autant de verbes, autant de propositions","Mettre chaque proposition entre crochets","Rep\u00e9rer les mots de liaison et nommer chaque proposition"], tries:2,
+   hints:["On commence toujours par les verbes conjugu\u00e9s."],
+   expl:"Verbes conjugu\u00e9s \u2192 les compter \u2192 crochets \u2192 mots de liaison et nom de chaque proposition."},
+
+  {type:"text", step:10, q:"Transforme en phrase complexe de m\u00eame sens : \u00ab Elle refuse de sortir \u00e0 cause de la pluie. \u00bb \u2192 \u00ab Elle refuse de sortir parce qu'\u2026 \u00bb",
+   kw:[["pleut","pleuvait","la pluie tombe"]], hints:["Il faut un verbe conjugu\u00e9 apr\u00e8s \u00ab parce qu' \u00bb.","parce qu'il p\u2026"],
+   expl:"\u00ab Elle refuse de sortir parce qu'il pleut. \u00bb : le GN \u00ab \u00e0 cause de la pluie \u00bb devient une subordonn\u00e9e conjonctive de cause."},
+
+  {type:"text", step:10, q:"Transforme en phrase complexe : \u00ab Les enfants fatigu\u00e9s peuvent rentrer. \u00bb \u2192 \u00ab Les enfants qui \u2026 peuvent rentrer. \u00bb",
+   kw:[["sont fatigu\u00e9s","sont fatigues","se sentent fatigu\u00e9s","fatigu\u00e9s"]], hints:["Il faut un verbe conjugu\u00e9 dans la relative : qui sont\u2026"],
+   expl:"\u00ab Les enfants qui sont fatigu\u00e9s peuvent rentrer. \u00bb : l'adjectif devient une subordonn\u00e9e relative (ant\u00e9c\u00e9dent : enfants)."},
+
+  {type:"selfcheck", step:11, q:"Explique \u00e0 voix haute comment on distingue une proposition coordonn\u00e9e d'une subordonn\u00e9e conjonctive, avec un exemple de chaque. Puis coche ce que tu as dit.",
+   criteria:["Coordonn\u00e9e : reli\u00e9e par mais, ou, et, donc, or, ni, car (ou un adverbe).","Subordonn\u00e9e conjonctive : introduite par que, quand, si, parce que\u2026 et d\u00e9pend de la principale.","J'ai donn\u00e9 un exemple de chaque."],
+   expl:"Exemple : \u00ab Je reste, car il pleut \u00bb : car est une conjonction de coordination, la proposition est coordonn\u00e9e. \u00ab Je reste parce qu'il pleut \u00bb : parce que est une conjonction de subordination, c'est une subordonn\u00e9e conjonctive qui d\u00e9pend de \u00ab je reste \u00bb."},
+
+  {type:"selfcheck", step:11, q:"Explique \u00e0 voix haute la diff\u00e9rence entre la nature et la fonction d'une expansion, avec un exemple. Puis coche ce que tu as dit.",
    criteria:["La nature = l'identit\u00e9 (elle ne change pas).","La fonction = le r\u00f4le dans la phrase.","J'ai donn\u00e9 un exemple avec les deux (ex. adjectif / \u00e9pith\u00e8te)."],
    expl:"Exemple : \u00ab La nature, c'est ce qu'est le mot : par exemple un adjectif qualificatif. La fonction, c'est son r\u00f4le : dans un ciel gris, gris est \u00e9pith\u00e8te du nom ciel. \u00bb"},
 
-  {type:"selfcheck", step:7, q:"D\u00e9cris \u00e0 voix haute ta chambre en 3 phrases, avec au moins une \u00e9pith\u00e8te, un compl\u00e9ment du nom et une relative. Puis coche ce que tu as utilis\u00e9.",
+  {type:"selfcheck", step:11, q:"D\u00e9cris \u00e0 voix haute ta chambre en 3 phrases, avec au moins une \u00e9pith\u00e8te, un compl\u00e9ment du nom et une relative. Puis coche ce que tu as utilis\u00e9.",
    criteria:["Au moins un adjectif \u00e9pith\u00e8te.","Au moins un compl\u00e9ment du nom (pr\u00e9position + nom).","Au moins une relative (qui, que, dont, o\u00f9\u2026)."],
    expl:"Exemple : \u00ab Ma chambre est une petite pi\u00e8ce lumineuse. Il y a un bureau en bois pr\u00e8s de la fen\u00eatre. Sur le mur, il y a une affiche que j'ai achet\u00e9e l'\u00e9t\u00e9 dernier. \u00bb"}
 ];
@@ -343,9 +429,9 @@ function render(){
   let h=`<div class="card">`;
   if(q.type==="intro"){
     h+=`<div class="intro">
-      <p><b>Ta mission :</b> reconna\u00eetre, nommer et utiliser les trois expansions du nom comme un pro.</p>
-      <p>Nom noyau, nature ou fonction, \u00e9pith\u00e8te, compl\u00e9ment du nom, relative et ant\u00e9c\u00e9dent, analyse compl\u00e8te, puis enrichir un texte.</p>
-      <p class="small">Dur\u00e9e : environ 25 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
+      <p><b>Ta mission :</b> ma\u00eetriser les expansions du nom (partie 1) puis la phrase complexe (partie 2).</p>
+      <p>Partie 1 : nom noyau, nature ou fonction, \u00e9pith\u00e8te, compl\u00e9ment du nom, relative, enrichir un texte. Partie 2 : propositions juxtapos\u00e9es, coordonn\u00e9es, subordonn\u00e9es relatives et conjonctives, principale.</p>
+      <p class="small">Dur\u00e9e : environ 40 minutes (tu peux faire une partie, puis l'autre plus tard). Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
   }
@@ -477,7 +563,7 @@ function renderEnd(){
   app.innerHTML=h;
   if(!bilanEnvoye&&window.envoyerBilan){
     bilanEnvoye=true;
-    const texte=`Fran\u00e7ais \u00b7 Les expansions du nom \u00b7 \u00e9dition 1 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. Auto-\u00e9valuation orale : ${selfCount}/${selfMax}. `+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
+    const texte=`Fran\u00e7ais \u00b7 Expansions du nom et phrase complexe \u00b7 \u00e9dition 1 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. Auto-\u00e9valuation orale : ${selfCount}/${selfMax}. `+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
     window.envoyerBilan({controle:"ali-fr-expansions-e1",piece:"quiz",score:got,total:scored.length,a_revoir:toReview,
       details:{premier_coup:first,non_faites:unanswered,auto_evaluation:selfCount+"/"+selfMax,par_etape:perStep},texte},document.getElementById('envoi'));
   } else if(bilanEnvoye){document.getElementById('envoi').innerHTML='<p class="small">Bilan de cette tentative d\u00e9j\u00e0 envoy\u00e9. \u00ab Recommencer \u00bb lance une nouvelle tentative.</p>';}

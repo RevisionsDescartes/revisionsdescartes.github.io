@@ -2,7 +2,7 @@
    Strategie "reseau d'abord" : on sert toujours la version en ligne quand il y a du reseau,
    le cache ne sert qu'en secours hors connexion. Rien d'autre que les fichiers de coach/ n'est mis en cache.
    Les envois (POST, Web3Forms) et les autres sites ne passent pas par ici. */
-var CACHE = "coach-v13";
+var CACHE = "coach-v14";
 var BASE = new URL("./", self.location).pathname; /* /coach/ */
 var PRECACHE = ["./", "index.html", "revision.css", "flashcards.js", "bilan.js", "usage.js", "favicon.svg", "icon-192.png", "manifest.webmanifest"];
 
