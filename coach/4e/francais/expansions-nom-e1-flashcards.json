@@ -1,0 +1,497 @@
+{
+"id": "4e-fr-expansions-e1",
+"titre": "Les expansions du nom",
+"controle": "ali-fr-expansions-e1",
+"couleur": "#e2513b",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"gn": "GN et nom noyau",
+"nf": "Nature ou fonction",
+"epi": "\u00c9pith\u00e8te",
+"cdn": "Compl\u00e9ment du nom",
+"rel": "Relative",
+"enr": "Enrichir"
+},
+"cartes": [
+{
+"id": "exp-def",
+"r": "Qu'est-ce qu'une expansion du nom ?",
+"v": "Un mot ou un groupe de mots qui pr\u00e9cise ou compl\u00e8te le nom noyau d'un groupe nominal. On peut la supprimer.",
+"terme": "Expansion du nom",
+"tags": [
+"gn"
+]
+},
+{
+"id": "noyau",
+"r": "Comment appelle-t-on le nom autour duquel s'organise un groupe nominal ?",
+"v": "Le nom noyau.",
+"court": "nom noyau",
+"alt": [
+"le nom noyau",
+"noyau"
+],
+"tags": [
+"gn"
+]
+},
+{
+"id": "suppression",
+"r": "Quel test permet de reconna\u00eetre une expansion du nom ?",
+"v": "Le test de suppression : on peut l'enlever, la phrase reste correcte.",
+"court": "suppression",
+"alt": [
+"test de suppression",
+"la suppression",
+"supprimer"
+],
+"tags": [
+"gn"
+]
+},
+{
+"id": "gn-maison",
+"r": "D\u00e9compose : \u00ab la vieille maison de pierre qui domine la mer \u00bb",
+"v": "D\u00e9t. : la \u00b7 Nom : maison \u00b7 Expansions : vieille, de pierre, qui domine la mer.",
+"svg_v": "<svg viewBox=\"0 0 381 82\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"381\" height=\"82\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"10\" y=\"26\" width=\"24\" height=\"30\" rx=\"8\" fill=\"#868e96\"/><text x=\"22\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">la</text><rect x=\"38\" y=\"26\" width=\"60\" height=\"30\" rx=\"8\" fill=\"#2f9e44\"/><text x=\"69\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">vieille</text><rect x=\"103\" y=\"26\" width=\"53\" height=\"30\" rx=\"8\" fill=\"#d6336c\"/><text x=\"129\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">maison</text><rect x=\"160\" y=\"26\" width=\"75\" height=\"30\" rx=\"8\" fill=\"#1c7ed6\"/><text x=\"197\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">de pierre</text><rect x=\"239\" y=\"26\" width=\"132\" height=\"30\" rx=\"8\" fill=\"#f76707\"/><text x=\"305\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">qui domine la mer</text><text x=\"10\" y=\"74\" font-size=\"10\" fill=\"#495057\">gris d\u00e9t. \u00b7 rose nom \u00b7 vert \u00e9pith\u00e8te \u00b7 bleu CdN \u00b7 orange relative</text></svg>",
+"tags": [
+"gn"
+]
+},
+{
+"id": "gn-tarte",
+"r": "Nom noyau de \u00ab une tarte aux pommes \u00bb ?",
+"v": "tarte (aux pommes est une expansion).",
+"court": "tarte",
+"svg_v": "<svg viewBox=\"0 0 240 82\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"82\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"10\" y=\"26\" width=\"32\" height=\"30\" rx=\"8\" fill=\"#868e96\"/><text x=\"26\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">une</text><rect x=\"46\" y=\"26\" width=\"46\" height=\"30\" rx=\"8\" fill=\"#d6336c\"/><text x=\"69\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">tarte</text><rect x=\"96\" y=\"26\" width=\"82\" height=\"30\" rx=\"8\" fill=\"#1c7ed6\"/><text x=\"137\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">aux pommes</text><text x=\"10\" y=\"74\" font-size=\"10\" fill=\"#495057\">gris d\u00e9t. \u00b7 rose nom \u00b7 vert \u00e9pith\u00e8te \u00b7 bleu CdN \u00b7 orange relative</text></svg>",
+"tags": [
+"gn"
+]
+},
+{
+"id": "gn-petit",
+"r": "Dans \u00ab un petit chien \u00bb, \u00ab petit \u00bb est-il un d\u00e9terminant ?",
+"v": "Non : c'est un adjectif qualificatif, donc une expansion (\u00e9pith\u00e8te). Le d\u00e9terminant est \u00ab un \u00bb.",
+"court": "non",
+"tags": [
+"gn"
+]
+},
+{
+"id": "gn-accord",
+"r": "Quel mot du GN commande l'accord des adjectifs ?",
+"v": "Le nom noyau (son genre et son nombre).",
+"court": "nom noyau",
+"alt": [
+"le nom noyau",
+"le nom",
+"nom"
+],
+"tags": [
+"gn"
+]
+},
+{
+"id": "nature-def",
+"r": "Qu'est-ce que la nature (ou classe grammaticale) d'un mot ?",
+"v": "Son identit\u00e9 : elle ne change pas d'une phrase \u00e0 l'autre (nom, adjectif, pr\u00e9position\u2026).",
+"terme": "Nature",
+"tags": [
+"nf"
+]
+},
+{
+"id": "fonction-def",
+"r": "Qu'est-ce que la fonction grammaticale d'un mot ?",
+"v": "Le r\u00f4le qu'il joue dans la phrase (sujet, COD, \u00e9pith\u00e8te, compl\u00e9ment du nom\u2026).",
+"terme": "Fonction",
+"tags": [
+"nf"
+]
+},
+{
+"id": "nf-astuce",
+"r": "Astuce pour ne pas confondre nature et fonction ?",
+"v": "Nature = qui je suis ; fonction = ce que je fais dans la phrase.",
+"tags": [
+"nf"
+]
+},
+{
+"id": "nf-epithete",
+"r": "\u00ab \u00c9pith\u00e8te \u00bb : nature ou fonction ?",
+"v": "Fonction (la nature, c'est adjectif qualificatif).",
+"court": "fonction",
+"alt": [
+"une fonction",
+"la fonction"
+],
+"tags": [
+"nf"
+]
+},
+{
+"id": "nf-gnp",
+"r": "\u00ab GN pr\u00e9positionnel \u00bb : nature ou fonction ?",
+"v": "Nature (sa fonction : compl\u00e9ment du nom).",
+"court": "nature",
+"alt": [
+"une nature",
+"la nature"
+],
+"tags": [
+"nf"
+]
+},
+{
+"id": "nf-cant",
+"r": "\u00ab Compl\u00e9ment de l'ant\u00e9c\u00e9dent \u00bb : nature ou fonction ?",
+"v": "Fonction (nature : proposition subordonn\u00e9e relative).",
+"court": "fonction",
+"alt": [
+"une fonction",
+"la fonction"
+],
+"tags": [
+"nf"
+]
+},
+{
+"id": "nf-adj",
+"r": "\u00ab Adjectif qualificatif \u00bb : nature ou fonction ?",
+"v": "Nature (sa fonction dans le GN : \u00e9pith\u00e8te).",
+"court": "nature",
+"alt": [
+"une nature",
+"la nature"
+],
+"tags": [
+"nf"
+]
+},
+{
+"id": "epi-def",
+"r": "Fonction de l'adjectif qualificatif plac\u00e9 directement avant ou apr\u00e8s le nom ?",
+"v": "\u00c9pith\u00e8te.",
+"court": "\u00e9pith\u00e8te",
+"alt": [
+"epithete",
+"\u00e9pith\u00e8te du nom"
+],
+"tags": [
+"epi"
+]
+},
+{
+"id": "epi-accord",
+"r": "Avec quoi s'accorde l'adjectif \u00e9pith\u00e8te ?",
+"v": "Avec le nom qu'il qualifie, en genre et en nombre.",
+"tags": [
+"epi"
+]
+},
+{
+"id": "epi-pp",
+"r": "Dans \u00ab une plage ensoleill\u00e9e \u00bb, quelle est la nature de \u00ab ensoleill\u00e9e \u00bb ?",
+"v": "Un participe pass\u00e9 employ\u00e9 comme adjectif ; fonction : \u00e9pith\u00e8te de plage.",
+"tags": [
+"epi"
+]
+},
+{
+"id": "epi-attribut",
+"r": "\u00ab La rue est d\u00e9serte \u00bb : \u00ab d\u00e9serte \u00bb est-il \u00e9pith\u00e8te ?",
+"v": "Non : il est s\u00e9par\u00e9 du nom par le verbe \u00eatre. C'est un attribut du sujet, pas une expansion du nom.",
+"court": "non",
+"tags": [
+"epi"
+]
+},
+{
+"id": "epi-place",
+"r": "Un grand homme / un homme grand : m\u00eame sens ?",
+"v": "Non : un grand homme est c\u00e9l\u00e8bre, admir\u00e9 ; un homme grand est de grande taille. La place de l'adjectif peut changer le sens.",
+"court": "non",
+"tags": [
+"epi"
+]
+},
+{
+"id": "epi-avant",
+"r": "Cite 3 adjectifs souvent plac\u00e9s AVANT le nom.",
+"v": "petit, grand, vieux, beau, jeune, bon, joli\u2026",
+"tags": [
+"epi"
+]
+},
+{
+"id": "epi-accord2",
+"r": "Accorde : des fen\u00eatres (ouvert) et une lumi\u00e8re (tremblant).",
+"v": "des fen\u00eatres ouvertes, une lumi\u00e8re tremblante.",
+"tags": [
+"epi"
+]
+},
+{
+"id": "cdn-def",
+"r": "Quelle est la nature d'un compl\u00e9ment du nom ?",
+"v": "Un groupe pr\u00e9positionnel (GN pr\u00e9positionnel) : pr\u00e9position + nom, GN, pronom ou infinitif.",
+"court": "groupe pr\u00e9positionnel",
+"alt": [
+"GN pr\u00e9positionnel",
+"groupe nominal pr\u00e9positionnel",
+"groupe prepositionnel"
+],
+"tags": [
+"cdn"
+]
+},
+{
+"id": "cdn-place",
+"r": "O\u00f9 se place toujours le compl\u00e9ment du nom ?",
+"v": "Apr\u00e8s le nom qu'il compl\u00e8te.",
+"court": "apr\u00e8s",
+"alt": [
+"apres",
+"apr\u00e8s le nom",
+"apres le nom"
+],
+"tags": [
+"cdn"
+]
+},
+{
+"id": "cdn-prep",
+"r": "Phrase pour retenir les pr\u00e9positions courantes ?",
+"v": "\u00ab Adam part pour Anvers avec deux cents sous \u00bb : \u00e0, dans, par, pour, en, vers, avec, de, sans, sous.",
+"tags": [
+"cdn"
+]
+},
+{
+"id": "cdn-infinitif",
+"r": "\u00ab une machine \u00e0 laver \u00bb : nature et fonction de \u00ab \u00e0 laver \u00bb ?",
+"v": "GN pr\u00e9positionnel (pr\u00e9position + infinitif), compl\u00e9ment du nom machine.",
+"svg_v": "<svg viewBox=\"0 0 240 82\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"82\" rx=\"12\" fill=\"#f8f9fa\"/><rect x=\"10\" y=\"26\" width=\"32\" height=\"30\" rx=\"8\" fill=\"#868e96\"/><text x=\"26\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">une</text><rect x=\"46\" y=\"26\" width=\"60\" height=\"30\" rx=\"8\" fill=\"#d6336c\"/><text x=\"76\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">machine</text><rect x=\"110\" y=\"26\" width=\"60\" height=\"30\" rx=\"8\" fill=\"#1c7ed6\"/><text x=\"140\" y=\"46\" font-size=\"12.5\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#fff\">\u00e0 laver</text><text x=\"10\" y=\"74\" font-size=\"10\" fill=\"#495057\">gris d\u00e9t. \u00b7 rose nom \u00b7 vert \u00e9pith\u00e8te \u00b7 bleu CdN \u00b7 orange relative</text></svg>",
+"tags": [
+"cdn"
+]
+},
+{
+"id": "cdn-du",
+"r": "Dans \u00ab la fen\u00eatre du grenier \u00bb, que cache \u00ab du \u00bb ?",
+"v": "de + le : une pr\u00e9position contract\u00e9e. \u00ab du grenier \u00bb est compl\u00e9ment du nom fen\u00eatre.",
+"court": "de le",
+"alt": [
+"de + le",
+"de et le"
+],
+"tags": [
+"cdn"
+]
+},
+{
+"id": "cdn-aux",
+"r": "Dans \u00ab une tarte aux pommes \u00bb, que cache \u00ab aux \u00bb ?",
+"v": "\u00e0 + les : pr\u00e9position contract\u00e9e. \u00ab aux pommes \u00bb est compl\u00e9ment du nom tarte.",
+"court": "\u00e0 les",
+"alt": [
+"a les",
+"\u00e0 + les",
+"a + les"
+],
+"tags": [
+"cdn"
+]
+},
+{
+"id": "prep-prop",
+"r": "Pr\u00e9position ou proposition : laquelle contient un verbe conjugu\u00e9 ?",
+"v": "La proposition. La pr\u00e9position est un petit mot invariable (de, \u00e0, en\u2026).",
+"court": "proposition",
+"alt": [
+"la proposition",
+"une proposition"
+],
+"tags": [
+"cdn"
+]
+},
+{
+"id": "cdn-piege",
+"r": "Le sch\u00e9ma du manuel donne \u00ab compl\u00e9ment de l'ant\u00e9c\u00e9dent \u00bb pour le GN pr\u00e9positionnel. Juste ?",
+"v": "Non, c'est une erreur : la fonction du GN pr\u00e9positionnel est compl\u00e9ment du nom. \u00ab Compl\u00e9ment de l'ant\u00e9c\u00e9dent \u00bb, c'est pour la relative.",
+"court": "non",
+"tags": [
+"cdn"
+]
+},
+{
+"id": "rel-def",
+"r": "Par quoi commence une proposition subordonn\u00e9e relative ?",
+"v": "Par un pronom relatif (qui, que, quoi, dont, o\u00f9, lequel\u2026).",
+"court": "pronom relatif",
+"alt": [
+"un pronom relatif",
+"le pronom relatif"
+],
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-pronoms",
+"r": "Cite les 5 pronoms relatifs simples.",
+"v": "qui, que, quoi, dont, o\u00f9.",
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-composes",
+"r": "Cite des pronoms relatifs compos\u00e9s.",
+"v": "lequel, laquelle, lesquels, lesquelles, auquel, auxquels, duquel, desquels\u2026",
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-antecedent",
+"r": "Comment appelle-t-on le nom que remplace le pronom relatif ?",
+"v": "L'ant\u00e9c\u00e9dent.",
+"court": "ant\u00e9c\u00e9dent",
+"alt": [
+"l'ant\u00e9c\u00e9dent",
+"antecedent",
+"l antecedent"
+],
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-fonction",
+"r": "Fonction de la proposition subordonn\u00e9e relative ?",
+"v": "Compl\u00e9ment de l'ant\u00e9c\u00e9dent.",
+"court": "compl\u00e9ment de l'ant\u00e9c\u00e9dent",
+"alt": [
+"complement de l antecedent",
+"compl\u00e9ment de l ant\u00e9c\u00e9dent",
+"complement de l'antecedent"
+],
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-verbe",
+"r": "Qu'est-ce qu'une relative contient toujours (contrairement au compl\u00e9ment du nom) ?",
+"v": "Un verbe conjugu\u00e9.",
+"court": "verbe conjugu\u00e9",
+"alt": [
+"un verbe conjugu\u00e9",
+"verbe conjugue",
+"un verbe"
+],
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-ex1",
+"r": "Ant\u00e9c\u00e9dent de \u00ab dont \u00bb : \u00ab Le film dont tu parles est sorti hier. \u00bb",
+"v": "film.",
+"court": "film",
+"alt": [
+"le film"
+],
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-ex2",
+"r": "Ant\u00e9c\u00e9dent de \u00ab o\u00f9 \u00bb : \u00ab La ville o\u00f9 il est n\u00e9 est au bord de la mer. \u00bb",
+"v": "ville.",
+"court": "ville",
+"alt": [
+"la ville"
+],
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-que",
+"r": "\u00ab Je pense que tu as raison \u00bb : \u00ab que \u00bb est-il pronom relatif ?",
+"v": "Non : il n'a pas d'ant\u00e9c\u00e9dent (il suit un verbe). C'est une conjonction de subordination.",
+"court": "non",
+"tags": [
+"rel"
+]
+},
+{
+"id": "rel-pp",
+"r": "Accorde : \u00ab La lettre qu'il a (\u00e9crit) \u00bb.",
+"v": "\u00e9crite : avec avoir, le participe s'accorde avec que = la lettre, plac\u00e9 avant.",
+"court": "\u00e9crite",
+"alt": [
+"ecrite"
+],
+"tags": [
+"rel"
+]
+},
+{
+"id": "enr-but",
+"r": "\u00c0 quoi servent les expansions du nom dans un texte ?",
+"v": "\u00c0 enrichir le texte, surtout les descriptions et les portraits.",
+"tags": [
+"enr"
+]
+},
+{
+"id": "enr-epi-cdn",
+"r": "Remplace l'\u00e9pith\u00e8te par un compl\u00e9ment du nom : une soir\u00e9e amicale.",
+"v": "une soir\u00e9e entre amis.",
+"tags": [
+"enr"
+]
+},
+{
+"id": "enr-cdn-epi",
+"r": "Remplace le compl\u00e9ment du nom par une \u00e9pith\u00e8te : la lumi\u00e8re du soleil.",
+"v": "la lumi\u00e8re solaire.",
+"court": "solaire",
+"alt": [
+"la lumi\u00e8re solaire",
+"lumi\u00e8re solaire"
+],
+"tags": [
+"enr"
+]
+},
+{
+"id": "enr-rel",
+"r": "Remplace la relative par un adjectif : un enfant qui ment.",
+"v": "un enfant menteur.",
+"court": "menteur",
+"alt": [
+"un enfant menteur",
+"enfant menteur"
+],
+"tags": [
+"enr"
+]
+},
+{
+"id": "enr-rel2",
+"r": "Remplace l'\u00e9pith\u00e8te par une relative : un \u00e9l\u00e8ve travailleur.",
+"v": "un \u00e9l\u00e8ve qui travaille (beaucoup).",
+"tags": [
+"enr"
+]
+}
+]
+}
