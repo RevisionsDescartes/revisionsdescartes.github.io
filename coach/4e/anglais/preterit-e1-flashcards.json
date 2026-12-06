@@ -1,0 +1,295 @@
+{
+"id": "4e-ang-preterit-e1",
+"titre": "Le pr\u00e9t\u00e9rit et les verbes irr\u00e9guliers",
+"controle": "ali-ang-preterit-e1",
+"couleur": "#5f3dc4",
+"lang": "en-GB",
+"test_total": 10,
+"tags": {
+"regles": "R\u00e8gles (-ed, n\u00e9gation)",
+"trois": "3 formes identiques",
+"ght": "Les -GHT",
+"t": "En T",
+"d": "En D",
+"come": "Come",
+"voy": "La 2e voyelle dispara\u00eet",
+"iau": "I \u2192 A \u2192 U",
+"en": "Participe en -EN",
+"ne": "Les 2 -NE",
+"wn": "Participe en -WN"
+},
+"cartes": [
+{
+"id": "reg-play",
+"r": "Past simple of PLAY?",
+"v": "played (base verb + -ED)",
+"court": "played",
+"tags": [
+"regles"
+]
+},
+{
+"id": "reg-try",
+"r": "Past simple of TRY?",
+"v": "tried (consonant + y \u2192 -IED)",
+"court": "tried",
+"tags": [
+"regles"
+]
+},
+{
+"id": "reg-stop",
+"r": "Past simple of STOP?",
+"v": "stopped (one vowel + one consonant: double it)",
+"court": "stopped",
+"tags": [
+"regles"
+]
+},
+{
+"id": "neg-forget",
+"r": "Make it negative: I forgot my homework.",
+"v": "I didn't forget my homework. (didn't + base verb)",
+"court": "I didn't forget my homework",
+"alt": [
+"I did not forget my homework",
+"I didn't forget my homework.",
+"I did not forget my homework."
+],
+"tags": [
+"regles"
+]
+},
+{
+"id": "neg-go",
+"r": "Make it negative: She went to school.",
+"v": "She didn't go to school. (not \u00ab didn't went \u00bb)",
+"court": "She didn't go to school",
+"alt": [
+"She did not go to school",
+"She didn't go to school.",
+"She did not go to school."
+],
+"tags": [
+"regles"
+]
+},
+{
+"id": "neg-was",
+"r": "Make it negative: He was sick.",
+"v": "He wasn't sick. (BE does not need DID)",
+"court": "He wasn't sick",
+"alt": [
+"He was not sick",
+"He wasn't sick.",
+"He was not sick."
+],
+"tags": [
+"regles"
+]
+},
+{
+"id": "neg-were",
+"r": "Make it negative: We were at home.",
+"v": "We weren't at home.",
+"court": "We weren't at home",
+"alt": [
+"We were not at home",
+"We weren't at home.",
+"We were not at home."
+],
+"tags": [
+"regles"
+]
+},
+{
+"id": "v-put",
+"r": "Past simple of PUT? (mettre)",
+"v": "put (put \u2013 put \u2013 put)",
+"court": "put",
+"tags": [
+"trois"
+]
+},
+{
+"id": "v-cut",
+"r": "Past simple of CUT? (couper)",
+"v": "cut (cut \u2013 cut \u2013 cut)",
+"court": "cut",
+"tags": [
+"trois"
+]
+},
+{
+"id": "v-bring",
+"r": "Past simple of BRING? (apporter)",
+"v": "brought (bring \u2013 brought \u2013 brought)",
+"court": "brought",
+"tags": [
+"ght"
+]
+},
+{
+"id": "v-buy",
+"r": "Past simple of BUY? (acheter)",
+"v": "bought (buy \u2013 bought \u2013 bought)",
+"court": "bought",
+"tags": [
+"ght"
+]
+},
+{
+"id": "v-think",
+"r": "Past simple of THINK? (penser)",
+"v": "thought (think \u2013 thought \u2013 thought)",
+"court": "thought",
+"tags": [
+"ght"
+]
+},
+{
+"id": "v-catch",
+"r": "Past simple of CATCH? (attraper)",
+"v": "caught (catch \u2013 caught \u2013 caught)",
+"court": "caught",
+"tags": [
+"ght"
+]
+},
+{
+"id": "v-leave",
+"r": "Past simple of LEAVE? (partir, quitter)",
+"v": "left (leave \u2013 left \u2013 left)",
+"court": "left",
+"tags": [
+"t"
+]
+},
+{
+"id": "v-lose",
+"r": "Past simple of LOSE? (perdre)",
+"v": "lost (lose \u2013 lost \u2013 lost)",
+"court": "lost",
+"tags": [
+"t"
+]
+},
+{
+"id": "v-sleep",
+"r": "Past simple of SLEEP? (dormir)",
+"v": "slept (sleep \u2013 slept \u2013 slept)",
+"court": "slept",
+"tags": [
+"t"
+]
+},
+{
+"id": "v-have",
+"r": "Past simple of HAVE? (avoir)",
+"v": "had (have \u2013 had \u2013 had)",
+"court": "had",
+"tags": [
+"d"
+]
+},
+{
+"id": "v-say",
+"r": "Past simple of SAY? (dire)",
+"v": "said (say \u2013 said \u2013 said)",
+"court": "said",
+"tags": [
+"d"
+]
+},
+{
+"id": "v-tell",
+"r": "Past simple of TELL? (raconter, dire)",
+"v": "told (tell \u2013 told \u2013 told)",
+"court": "told",
+"tags": [
+"d"
+]
+},
+{
+"id": "v-come",
+"r": "Past simple of COME? (venir)",
+"v": "came (come \u2013 came \u2013 come)",
+"court": "came",
+"tags": [
+"come"
+]
+},
+{
+"id": "v-meet",
+"r": "Past simple of MEET? (rencontrer)",
+"v": "met (meet \u2013 met \u2013 met)",
+"court": "met",
+"tags": [
+"voy"
+]
+},
+{
+"id": "v-swim",
+"r": "Past simple of SWIM? (nager)",
+"v": "swam (swim \u2013 swam \u2013 swum)",
+"court": "swam",
+"tags": [
+"iau"
+]
+},
+{
+"id": "v-begin",
+"r": "Past simple of BEGIN? (commencer)",
+"v": "began (begin \u2013 began \u2013 begun)",
+"court": "began",
+"tags": [
+"iau"
+]
+},
+{
+"id": "v-eat",
+"r": "Past simple of EAT? (manger)",
+"v": "ate (eat \u2013 ate \u2013 eaten)",
+"court": "ate",
+"tags": [
+"en"
+]
+},
+{
+"id": "v-write",
+"r": "Past simple of WRITE? (\u00e9crire)",
+"v": "wrote (write \u2013 wrote \u2013 written)",
+"court": "wrote",
+"tags": [
+"en"
+]
+},
+{
+"id": "v-see",
+"r": "Past simple of SEE? (voir)",
+"v": "saw (see \u2013 saw \u2013 seen)",
+"court": "saw",
+"tags": [
+"en"
+]
+},
+{
+"id": "v-go",
+"r": "Past simple of GO? (aller)",
+"v": "went (go \u2013 went \u2013 gone)",
+"court": "went",
+"tags": [
+"ne"
+]
+},
+{
+"id": "v-know",
+"r": "Past simple of KNOW? (savoir)",
+"v": "knew (know \u2013 knew \u2013 known)",
+"court": "knew",
+"tags": [
+"wn"
+]
+}
+]
+}
