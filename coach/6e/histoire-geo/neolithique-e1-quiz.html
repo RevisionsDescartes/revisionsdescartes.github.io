@@ -10,7 +10,6 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#3048d8">
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
-<script src="../../usage.js" defer></script>
 <title>Mission N&#xE9;olithique</title>
 <style>
 :root{
@@ -115,7 +114,7 @@ const SVG_MEGA = '<div style="display:grid;grid-template-columns:repeat(3,1fr);g
 // ---------- Donn\u00e9es ----------
 // types : intro | mcq | text | date | order | match | classify | multi | selfcheck
 const STEPS = ["Deux modes de vie", "Quand et o\u00f9 ?", "Domestiquer", "Villages et m\u00e9tiers", "Les cons\u00e9quences", "Les m\u00e9galithes", "J'explique"];
-const Q = [
+const Q_TOUT = [
   {type:"intro", step:0},
 
   {type:"classify", step:0, labels:["Pal\u00e9olithique","N\u00e9olithique"],
@@ -248,6 +247,10 @@ const Q = [
    expl:"Exemple : \u00ab Gr\u00e2ce \u00e0 l'agriculture, la population, mieux nourrie, augmente. Avec les richesses, des in\u00e9galit\u00e9s apparaissent : des chefs dirigent les autres, comme le montrent leurs tombes. Les violences augmentent : on retrouve des traces de massacres et des villages fortifi\u00e9s. \u00bb"}
 ];
 
+// 07/12/2026 : quiz all\u00e9g\u00e9 \u00e0 la demande de Mamoun (l'essentiel du cahier) : 14 questions not\u00e9es + 1 explication orale.
+const GARDER = [0,1,2,5,6,8,14,15,18,19,20,22,23,25,26,29];
+const Q = Q_TOUT.filter((q,k)=>GARDER.includes(k));
+
 // ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
 function norm(s){
   return String(s).toLowerCase().replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
@@ -317,7 +320,7 @@ function render(){
     h+=`<div class="intro">
       <p><b>Ta mission :</b> devenir un expert du N\u00e9olithique avant le contr\u00f4le de lundi.</p>
       <p>Tu vas voyager de \u221210 000 \u00e0 \u22123 500 : modes de vie, foyers, domestication, villages, cons\u00e9quences et m\u00e9galithes.</p>
-      <p class="small">Dur\u00e9e : environ 30 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. L'orthographe ne compte pas : si on reconna\u00eet le mot, c'est juste. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
+      <p class="small">Dur\u00e9e : environ 15 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. L'orthographe ne compte pas : si on reconna\u00eet le mot, c'est juste. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
   }
@@ -433,6 +436,7 @@ function renderEnd(){
   const perStep=STEPS.map((name,st)=>{const ks=scored.filter(k=>Q[k].step===st);const ok=ks.filter(k=>state[k].done&&!state[k].revealed).length;return {name,ok,n:ks.length};}).filter(r=>r.n>0);
   const toReview=perStep.filter(r=>r.ok<r.n).map(r=>r.name);
   const selfs=Q.map((q,k)=>k).filter(k=>Q[k].type==="selfcheck");
+  const selfMax=selfs.reduce((a,k)=>a+Q[k].criteria.length,0);
   const selfCount=selfs.reduce((a,k)=>a+(state[k].sel||[]).filter(Boolean).length,0);
   const r=scored.length?got/scored.length:0, E=echelle(r);
   let h=`<div class="card"><h2 style="margin-top:0">Bilan de la mission</h2>
@@ -440,7 +444,7 @@ function renderEnd(){
     <p><span style="background:${E[1]};color:${E[2]};border-radius:999px;padding:3px 12px;font-weight:700">${E[3]}</span> ${E[4]} \u00b7 ${sur20(r)}/20</p>
     <p>dont <b>${first}</b> du premier coup.${unanswered?` ${unanswered} question(s) non faite(s).`:""}</p>
     <table><tr><th>\u00c9tape</th><th>Trouv\u00e9es</th></tr>${perStep.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.ok} / ${x.n}</td></tr>`).join("")}
-    <tr><td>Explications \u00e0 l'oral (auto-\u00e9valuation)</td><td>${selfCount} / 6 points coch\u00e9s</td></tr></table>
+    <tr><td>Explications \u00e0 l'oral (auto-\u00e9valuation)</td><td>${selfCount} / ${selfMax} points coch\u00e9s</td></tr></table>
     <p style="margin-top:14px">${toReview.length?"\u00c0 revoir : <b>"+toReview.map(esc).join(", ")+"</b>. Relis ces parties de l'infographie, puis refais le quiz.":"Toutes les \u00e9tapes sont r\u00e9ussies. Refais les flashcards dans deux jours pour v\u00e9rifier que c'est bien retenu."}</p>
     <details><summary>Voir le corrig\u00e9 complet</summary><ol>${Q.map((q,k)=>q.type==="intro"?"":`<li value="${k}"><b>${esc(q.q)}</b><br>${esc(q.expl)}</li>`).join("")}</ol></details>
     <div class="nav" style="margin-top:16px"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" onclick="restart()">Recommencer</button></div>
@@ -448,9 +452,9 @@ function renderEnd(){
   app.innerHTML=h;
   if(!bilanEnvoye&&window.envoyerBilan){
     bilanEnvoye=true;
-    const texte=`Histoire \u00b7 La r\u00e9volution n\u00e9olithique \u00b7 \u00e9dition 1 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. Auto-\u00e9valuation orale : ${selfCount}/6. `+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
+    const texte=`Histoire \u00b7 La r\u00e9volution n\u00e9olithique \u00b7 \u00e9dition 1 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. Auto-\u00e9valuation orale : ${selfCount}/${selfMax}. `+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
     window.envoyerBilan({controle:"omar-hist-neolithique-e1",piece:"quiz",score:got,total:scored.length,a_revoir:toReview,
-      details:{premier_coup:first,non_faites:unanswered,auto_evaluation:selfCount+"/6",par_etape:perStep},texte},document.getElementById('envoi'));
+      details:{premier_coup:first,non_faites:unanswered,auto_evaluation:selfCount+"/"+selfMax,par_etape:perStep},texte},document.getElementById('envoi'));
   } else if(bilanEnvoye){document.getElementById('envoi').innerHTML='<p class="small">Bilan de cette tentative d\u00e9j\u00e0 envoy\u00e9. \u00ab Recommencer \u00bb lance une nouvelle tentative.</p>';}
 }
 function restart(){bilanEnvoye=false;state=fresh();i=0;render();}
