@@ -12,8 +12,6 @@
 "t": "En T",
 "d": "En D",
 "come": "Come",
-"voy": "La 2e voyelle dispara\u00eet",
-"iau": "I \u2192 A \u2192 U",
 "en": "Participe en -EN",
 "ne": "Les 2 -NE",
 "wn": "Participe en -WN"
@@ -112,15 +110,6 @@
 ]
 },
 {
-"id": "v-cut",
-"r": "Past simple of CUT? (couper)",
-"v": "cut (cut \u2013 cut \u2013 cut)",
-"court": "cut",
-"tags": [
-"trois"
-]
-},
-{
 "id": "v-bring",
 "r": "Past simple of BRING? (apporter)",
 "v": "brought (bring \u2013 brought \u2013 brought)",
@@ -148,12 +137,12 @@
 ]
 },
 {
-"id": "v-catch",
-"r": "Past simple of CATCH? (attraper)",
-"v": "caught (catch \u2013 caught \u2013 caught)",
-"court": "caught",
+"id": "v-get",
+"r": "Past simple of GET? (obtenir)",
+"v": "got (get \u2013 got \u2013 got)",
+"court": "got",
 "tags": [
-"ght"
+"t"
 ]
 },
 {
@@ -175,19 +164,19 @@
 ]
 },
 {
-"id": "v-sleep",
-"r": "Past simple of SLEEP? (dormir)",
-"v": "slept (sleep \u2013 slept \u2013 slept)",
-"court": "slept",
-"tags": [
-"t"
-]
-},
-{
 "id": "v-have",
 "r": "Past simple of HAVE? (avoir)",
 "v": "had (have \u2013 had \u2013 had)",
 "court": "had",
+"tags": [
+"d"
+]
+},
+{
+"id": "v-make",
+"r": "Past simple of MAKE? (faire, fabriquer)",
+"v": "made (make \u2013 made \u2013 made)",
+"court": "made",
 "tags": [
 "d"
 ]
@@ -211,6 +200,15 @@
 ]
 },
 {
+"id": "v-find",
+"r": "Past simple of FIND? (trouver)",
+"v": "found (find \u2013 found \u2013 found)",
+"court": "found",
+"tags": [
+"d"
+]
+},
+{
 "id": "v-come",
 "r": "Past simple of COME? (venir)",
 "v": "came (come \u2013 came \u2013 come)",
@@ -220,37 +218,28 @@
 ]
 },
 {
-"id": "v-meet",
-"r": "Past simple of MEET? (rencontrer)",
-"v": "met (meet \u2013 met \u2013 met)",
-"court": "met",
-"tags": [
-"voy"
-]
-},
-{
-"id": "v-swim",
-"r": "Past simple of SWIM? (nager)",
-"v": "swam (swim \u2013 swam \u2013 swum)",
-"court": "swam",
-"tags": [
-"iau"
-]
-},
-{
-"id": "v-begin",
-"r": "Past simple of BEGIN? (commencer)",
-"v": "began (begin \u2013 began \u2013 begun)",
-"court": "began",
-"tags": [
-"iau"
-]
-},
-{
 "id": "v-eat",
 "r": "Past simple of EAT? (manger)",
 "v": "ate (eat \u2013 ate \u2013 eaten)",
 "court": "ate",
+"tags": [
+"en"
+]
+},
+{
+"id": "v-give",
+"r": "Past simple of GIVE? (donner)",
+"v": "gave (give \u2013 gave \u2013 given)",
+"court": "gave",
+"tags": [
+"en"
+]
+},
+{
+"id": "v-take",
+"r": "Past simple of TAKE? (prendre)",
+"v": "took (take \u2013 took \u2013 taken)",
+"court": "took",
 "tags": [
 "en"
 ]
@@ -271,6 +260,15 @@
 "court": "saw",
 "tags": [
 "en"
+]
+},
+{
+"id": "v-do",
+"r": "Past simple of DO? (faire)",
+"v": "did (do \u2013 did \u2013 done)",
+"court": "did",
+"tags": [
+"ne"
 ]
 },
 {
