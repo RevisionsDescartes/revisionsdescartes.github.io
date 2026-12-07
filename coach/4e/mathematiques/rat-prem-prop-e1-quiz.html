@@ -56,7 +56,7 @@ ul.rev{padding-left:20px}
 <body>
 <main>
   <h1>&#x1F522; Rationnels, premiers, proportionnalit&#xE9;</h1>
-  <p class="lead">Pr&#xE9;paration du prochain contr&#xF4;le. <strong>18 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
+  <p class="lead">Pr&#xE9;paration du prochain contr&#xF4;le. <strong>15 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
   <div class="card" id="quiz">
     <div class="count"><span id="count"></span><span id="pts"></span></div>
     <div class="bar"><span id="bar"></span></div>
@@ -393,7 +393,7 @@ function genGP(used){
 /* ================= Tirage ================= */
 function tirage(){
   const used=new Set();
-  return [genG(used),genA(),genB(),genC(),genK(),genL(),genD1(),genD2(),genE(),genE(),genGP(used),genI(),genH(),genH(),genJ2(),genJ(),genJ(),genGP(used)];
+  return [genG(used),genA(),genB(),genC(),genK(),genD1(),genD2(),genE(),genE(),genGP(used),genI(),genH(),genH(),genJ2(),genJ()];
 }
 
 /* ================= Deroulement ================= */

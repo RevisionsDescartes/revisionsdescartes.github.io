@@ -56,7 +56,7 @@ ul.rev{padding-left:20px}
 <body>
 <main>
   <h1>&#x1F4D0; Pourcentages, &#xE9;chelles, vitesses</h1>
-  <p class="lead">Contr&#xF4;le n&#xB0;4, partie 2 : pourcentages, &#xE9;chelles, agrandissements et r&#xE9;ductions, vitesses, algorithme. <strong>18 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
+  <p class="lead">Contr&#xF4;le n&#xB0;4, partie 2 : pourcentages, &#xE9;chelles, agrandissements et r&#xE9;ductions, vitesses, algorithme. <strong>15 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
   <div class="card" id="quiz">
     <div class="count"><span id="count"></span><span id="pts"></span></div>
     <div class="bar"><span id="bar"></span></div>
@@ -214,7 +214,7 @@ function genA1(){
 }
 /* A2. QCM agrandissement */
 function genA2(){
-  const t=pick(['type','angle','type','aire']);
+  const t=pick(['type','angle','type']);
   if(t==='type'){const k=pick([0.8,1.25,0.3,2.4,0.95,1.05,3]);return {cat:'Agrandir, r\u00e9duire',label:'k = '+dec(k)+' : agrandissement ?',kind:'choice',
     opts:['un agrandissement','une r\u00e9duction','ni l\u2019un ni l\u2019autre'],a:k>1?0:1,q:'Une figure est transform\u00e9e avec le coefficient k = '+dec(k)+'. C\u2019est\u2026',
     sol:k>1?dec(k)+' &gt; 1 : les longueurs grandissent, c\u2019est un <b>agrandissement</b>.':dec(k)+' est entre 0 et 1 : les longueurs rapetissent, c\u2019est une <b>r\u00e9duction</b>.'};}
@@ -299,7 +299,7 @@ function genGQ(used){
 /* ================= Tirage ================= */
 function tirage(){
   const used=new Set();
-  return [genGQ(used),genP1(),genP2(),genP3(),genP4(),genE1(),genE2(),genE3(),genA1(),genA1(),genA2(),genV4(),genV1(),genV2(),genV3(),genS(),genS(),genGQ(used)];
+  return [genGQ(used),genP1(),genP2(),genP3(),genE1(),genE2(),genE3(),genA1(),genA2(),genV4(),genV1(),genV2(),genV3(),genS(),genGQ(used)];
 }
 
 /* ================= Deroulement ================= */

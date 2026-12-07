@@ -75,36 +75,10 @@
 ]
 },
 {
-"id": "pct-simples",
-"r": "Les pourcentages \u00ab faciles \u00bb : 50 %, 25 %, 10 % d'un nombre, c'est\u2026",
-"v": "50 % = la moiti\u00e9 (\u00f7 2) ; 25 % = le quart (\u00f7 4) ; 10 % = \u00f7 10.",
-"ex": "10 % de 340 = 34 ; 25 % de 340 = 85.",
-"tags": [
-"pct"
-]
-},
-{
-"id": "pct-piege",
-"r": "Un prix augmente de 10 %, puis baisse de 10 %. Revient-il au prix de d\u00e9part ?",
-"v": "Non : 100 \u00d7 1,1 = 110, puis 110 \u00d7 0,9 = 99. Il a baiss\u00e9 de 1 %.",
-"court": "non",
-"tags": [
-"pct"
-]
-},
-{
 "id": "ech-def",
 "r": "Comment calcule-t-on l'\u00e9chelle d'un plan ?",
 "v": "\u00c9chelle = distance sur le plan \u00f7 distance r\u00e9elle, les deux dans la m\u00eame unit\u00e9.",
 "terme": "\u00c9chelle",
-"tags": [
-"ech"
-]
-},
-{
-"id": "ech-sens",
-"r": "Que veut dire une \u00e9chelle de 1/25 000 ?",
-"v": "1 cm sur la carte repr\u00e9sente 25 000 cm en vrai, soit 250 m.",
 "tags": [
 "ech"
 ]
@@ -164,14 +138,6 @@
 "reduction",
 "une r\u00e9duction"
 ],
-"tags": [
-"agr"
-]
-},
-{
-"id": "agr-calc",
-"r": "Un rectangle de 4 cm sur 7 cm est agrandi avec k = 1,5. Nouvelles dimensions ?",
-"v": "4 \u00d7 1,5 = 6 cm et 7 \u00d7 1,5 = 10,5 cm.",
 "tags": [
 "agr"
 ]
@@ -263,15 +229,6 @@
 ]
 },
 {
-"id": "vit-piege",
-"r": "1 h 15 min, est-ce 1,15 h ?",
-"v": "Non : 15 min = 15 \u00f7 60 = 0,25 h, donc 1 h 15 min = 1,25 h.",
-"court": "non",
-"tags": [
-"vit"
-]
-},
-{
 "id": "algo-var",
 "r": "En Scratch, qu'est-ce qu'une variable ?",
 "v": "Une case m\u00e9moire qui porte un nom (prix, score\u2026) et dont la valeur peut changer pendant le script.",
@@ -285,15 +242,6 @@
 "r": "\u00ab mettre n \u00e0 5 \u00bb puis \u00ab r\u00e9p\u00e9ter 3 fois : ajouter 2 \u00e0 n \u00bb. Que vaut n \u00e0 la fin ?",
 "v": "5 + 2 + 2 + 2 = 11.",
 "court": "11",
-"tags": [
-"algo"
-]
-},
-{
-"id": "algo-si",
-"r": "\u00ab si vitesse > 50 alors dire Trop vite sinon dire OK \u00bb. Que dit le lutin si vitesse = 50 ?",
-"v": "OK : 50 n'est pas strictement sup\u00e9rieur \u00e0 50, donc on fait la partie \u00ab sinon \u00bb.",
-"court": "OK",
 "tags": [
 "algo"
 ]
