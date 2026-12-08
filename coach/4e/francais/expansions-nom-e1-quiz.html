@@ -489,6 +489,7 @@ function showFinal(){
   if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
   else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
   else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
+  try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
   triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
 }
 function result(ok,msg){
@@ -585,5 +586,42 @@ document.getElementById('readBtn').addEventListener('click',()=>{
 render();
 </script>
 <script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
+<!-- lien-infographie -->
+<style>
+.igbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid #7b4ff2;color:#5a32c8;background:#f3efff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.igov{position:fixed;inset:0;z-index:50;background:#f3f5fb;display:flex;flex-direction:column}
+.igov header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#3048d8;color:#fff;font-weight:600}
+.igov header span{flex:1;font-size:15px;line-height:1.3}
+.igov header button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:#3048d8;cursor:pointer}
+.igov iframe{flex:1;border:0;width:100%;background:#f3f5fb}
+</style>
+<script>
+(function(){
+  var IG="expansions-nom-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 0], "titres": {"1": "Les expansions du nom", "2": "La phrase complexe"}};
+  function ecran(q){
+    if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
+    if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
+    if(CFG.cat&&CFG.cat[q.cat])return CFG.cat[q.cat];
+    var t=(q.label||"")+" "+(q.q||"");
+    for(var k=0;k<(CFG.mots||[]).length;k++)if(new RegExp(CFG.mots[k][0],"i").test(t))return CFG.mots[k][1];
+    return 0;
+  }
+  function ouvrir(n){
+    var o=document.createElement("div");o.className="igov";
+    o.innerHTML='<header><span>Onglet '+n+' de l\u2019infographie : '+(CFG.titres[n]||"")+'</span><button type="button">\u2715 Revenir \u00e0 la question</button></header><iframe title="Infographie" src="'+IG+'?embed=1#s'+n+'"></iframe>';
+    document.body.appendChild(o);document.body.style.overflow="hidden";
+    o.querySelector("button").addEventListener("click",function(){o.remove();document.body.style.overflow="";});
+  }
+  window.coachIg=function(q,ok,first){
+    if(ok&&first)return;
+    var n=ecran(q);if(!n)return;
+    var box=document.getElementById(CFG.moteur==="etapes"?"fb":"solbox");if(!box)return;
+    var b=document.createElement("button");b.type="button";b.className="igbtn";
+    b.innerHTML="\ud83d\udcd6 Revoir l\u2019onglet "+n+" de l\u2019infographie";
+    b.addEventListener("click",function(){ouvrir(n);});box.appendChild(b);
+  };
+})();
+</script>
+<!-- /lien-infographie -->
 </body>
 </html>
