@@ -405,7 +405,7 @@ function done(ok,first){
   if(ok){score++;}
   if(!ok||!first) rev.push(q.label);
   details.push({c:q.cat,ok:ok?1:0,essais:tries});
-  $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';
+  $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';try{window.coachIg&&window.coachIg(q,ok,first);}catch(e){}
   $('next').textContent=i<QS.length-1?'Question suivante \u2192':'Voir mon score';
   $('next').style.display='inline-block';
   $('pts').textContent=score+' pt'+(score>1?'s':'');
@@ -486,5 +486,40 @@ window.__test={tirage,genA,genB,genC,genD1,genD2,genE,genH,genI,genJ,genJ2,genK,
 start();
 })();
 </script>
+<!-- lien-infographie -->
+<style>
+.igbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid #7b4ff2;color:#5a32c8;background:#f3efff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.igov{position:fixed;inset:0;z-index:50;background:#f3f5fb;display:flex;flex-direction:column}
+.igov header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#3048d8;color:#fff;font-weight:600}
+.igov header span{flex:1;font-size:15px;line-height:1.3}
+.igov header button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:#3048d8;cursor:pointer}
+.igov iframe{flex:1;border:0;width:100%;background:#f3f5fb}
+</style>
+<script>
+(function(){
+  var IG="rat-prem-prop-e1-infographie.html", CFG={"cat": {"Nombres premiers": 1, "D\u00e9composition": 1, "Simplifier": 1, "Fractions \u00e9gales": 1, "Calculer": 2, "Comparer, ranger": 2, "Partager": 2, "Proportionnalit\u00e9": 3, "Graphique": 3}, "mots": [["premier|diviseur|d[\u00e9e]compos|divisible|simplif|irr[\u00e9e]ductible", 1], ["proportion|graphique|tableau|co[\u00fbu]te|croissant", 3], ["fraction|rationnel|n[\u00e9e]gatif|d[\u00e9e]nominateur|comparer|calculer", 2]], "titres": {"1": "Nombres premiers", "2": "Fractions", "3": "Proportionnalit\u00e9"}};
+  function ecran(q){
+    if(CFG.cat[q.cat])return CFG.cat[q.cat];
+    var t=(q.label||"")+" "+(q.q||"");
+    for(var k=0;k<CFG.mots.length;k++)if(new RegExp(CFG.mots[k][0],"i").test(t))return CFG.mots[k][1];
+    return 0;
+  }
+  function ouvrir(n){
+    var o=document.createElement("div");o.className="igov";
+    o.innerHTML='<header><span>\u00c9cran '+n+' de l\u2019infographie : '+(CFG.titres[n]||"")+'</span><button type="button">\u2715 Revenir \u00e0 la question</button></header><iframe title="Infographie" src="'+IG+'?embed=1#s'+n+'"></iframe>';
+    document.body.appendChild(o);document.body.style.overflow="hidden";
+    o.querySelector("button").addEventListener("click",function(){o.remove();document.body.style.overflow="";});
+  }
+  window.coachIg=function(q,ok,first){
+    if(ok&&first)return;
+    var n=ecran(q);if(!n)return;
+    var box=document.getElementById("solbox");if(!box)return;
+    var b=document.createElement("button");b.type="button";b.className="igbtn";
+    b.innerHTML="\ud83d\udcd6 Revoir l\u2019\u00e9cran "+n+" de l\u2019infographie";
+    b.addEventListener("click",function(){ouvrir(n);});box.appendChild(b);
+  };
+})();
+</script>
+<!-- /lien-infographie -->
 </body>
 </html>
