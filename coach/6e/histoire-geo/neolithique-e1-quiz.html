@@ -503,8 +503,9 @@ render();
 </style>
 <script>
 (function(){
-  var IG="neolithique-e1-infographie.html", CFG={"moteur": "etapes", "step": 6, "titres": {"1": "Deux modes de vie", "2": "Quand et o\u00f9 ?", "3": "Devenir agriculteurs", "4": "Outils et artisans", "5": "Les cons\u00e9quences", "6": "Les m\u00e9galithes"}};
+  var IG="neolithique-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [2, 3, 4, 5, 6, 7, 0], "titres": {"1": "Le d\u00e9fi", "2": "Deux modes de vie", "3": "Quand et o\u00f9 ?", "4": "Devenir agriculteurs", "5": "Outils et artisans", "6": "Les cons\u00e9quences", "7": "Les m\u00e9galithes"}};
   function ecran(q){
+    if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
     if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
     if(CFG.cat&&CFG.cat[q.cat])return CFG.cat[q.cat];
     var t=(q.label||"")+" "+(q.q||"");
@@ -520,7 +521,7 @@ render();
   window.coachIg=function(q,ok,first){
     if(ok&&first)return;
     var n=ecran(q);if(!n)return;
-    var box=document.getElementById(CFG.step?"fb":"solbox");if(!box)return;
+    var box=document.getElementById(CFG.moteur==="etapes"?"fb":"solbox");if(!box)return;
     var b=document.createElement("button");b.type="button";b.className="igbtn";
     b.innerHTML="\ud83d\udcd6 Revoir l\u2019onglet "+n+" de l\u2019infographie";
     b.addEventListener("click",function(){ouvrir(n);});box.appendChild(b);
