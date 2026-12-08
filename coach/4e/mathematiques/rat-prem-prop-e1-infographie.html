@@ -57,6 +57,8 @@
 .sbar.ptabs{gap:6px;margin:14px 0 8px;padding:8px 0}
 .sbar.ptabs button{flex:1;min-width:0;height:auto;padding:7px 3px;border-radius:14px;border:2px solid var(--c);background:var(--paper);color:var(--c);font:inherit;font-weight:700;font-size:1rem;line-height:1.15}
 .sbar.ptabs button::after{display:none}
+.sbar.ptabs button:last-child{flex:.6}
+.sbar.ptabs.serre{gap:4px}.sbar.ptabs.serre button{padding:7px 1px}.sbar.ptabs.serre button small{font-size:.66rem;text-overflow:clip}
 .sbar.ptabs button small{display:block;font-weight:500;font-size:.72rem;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sbar.ptabs button.vu{background:var(--paper)}
 .sbar.ptabs button.on{background:var(--c);color:#fff}
@@ -75,7 +77,7 @@
 <path d="M22 98H100M22 98V20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M22 98L96 30" stroke="#ffe066" stroke-width="5" stroke-linecap="round"/>
 <circle cx="47" cy="75" r="6" fill="#fff"/><circle cx="72" cy="52" r="6" fill="#fff"/><circle cx="96" cy="30" r="6" fill="#fff"/>
 <text x="28" y="40" font-size="20" font-weight="700" fill="#fff" font-family="Lexend,sans-serif">7</text></svg></div></header>
-<div class="sbar ptabs"><button type="button" style="--s:#7048e8">1<small>Premiers</small></button><button type="button" style="--s:#f76707">2<small>Fractions</small></button><button type="button" style="--s:#0ca678">3<small>Proport.</small></button><button type="button">&#x2714;<small>Bilan</small></button></div>
+<div class="sbar ptabs"><button type="button" style="--s:#7048e8">1<small>Premiers</small></button><button type="button" style="--s:#f76707">2<small>Fractions</small></button><button type="button" style="--s:#0ca678">3<small>Proport.</small></button><button type="button" aria-label="Bilan">&#x2714;<small>Fin</small></button></div>
 <div class="scount" id="sCount">&Eacute;cran 1<span></span></div>
 <nav class="toc" aria-label="Sommaire"><a href="#s1" style="--s:#7048e8"><i>1</i>Nombres premiers</a><a href="#s2" style="--s:#f76707"><i>2</i>Fractions</a><a href="#s3" style="--s:#0ca678"><i>3</i>Proportionnalit&#xE9;</a></nav>
 <div class="ig2">
@@ -123,7 +125,7 @@
     if(cur===n-1)fin();
     D.classList.toggle("apres",cur>0);
     maj(); if(haut!==false)window.scrollTo(0,0);
-    try{history.replaceState(null,"",location.pathname+location.search+(cur===n-1?"#fin":"#s"+(cur+1)));}catch(e){}
+    if(haut!==false){try{history.replaceState(null,"",location.pathname+location.search+(cur===n-1?"#fin":"#s"+(cur+1)));}catch(e){}}
   }
   bars.forEach(function(b,k){b.addEventListener("click",function(){show(k);});});
   prev.addEventListener("click",function(){show(cur-1);});

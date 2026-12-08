@@ -499,23 +499,24 @@ start();
 (function(){
   var IG="rat-prem-prop-e1-infographie.html", CFG={"cat": {"Nombres premiers": 1, "D\u00e9composition": 1, "Simplifier": 1, "Fractions \u00e9gales": 1, "Calculer": 2, "Comparer, ranger": 2, "Partager": 2, "Proportionnalit\u00e9": 3, "Graphique": 3}, "mots": [["premier|diviseur|d[\u00e9e]compos|divisible|simplif|irr[\u00e9e]ductible", 1], ["proportion|graphique|tableau|co[\u00fbu]te|croissant", 3], ["fraction|rationnel|n[\u00e9e]gatif|d[\u00e9e]nominateur|comparer|calculer", 2]], "titres": {"1": "Nombres premiers", "2": "Fractions", "3": "Proportionnalit\u00e9"}};
   function ecran(q){
-    if(CFG.cat[q.cat])return CFG.cat[q.cat];
+    if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
+    if(CFG.cat&&CFG.cat[q.cat])return CFG.cat[q.cat];
     var t=(q.label||"")+" "+(q.q||"");
-    for(var k=0;k<CFG.mots.length;k++)if(new RegExp(CFG.mots[k][0],"i").test(t))return CFG.mots[k][1];
+    for(var k=0;k<(CFG.mots||[]).length;k++)if(new RegExp(CFG.mots[k][0],"i").test(t))return CFG.mots[k][1];
     return 0;
   }
   function ouvrir(n){
     var o=document.createElement("div");o.className="igov";
-    o.innerHTML='<header><span>\u00c9cran '+n+' de l\u2019infographie : '+(CFG.titres[n]||"")+'</span><button type="button">\u2715 Revenir \u00e0 la question</button></header><iframe title="Infographie" src="'+IG+'?embed=1#s'+n+'"></iframe>';
+    o.innerHTML='<header><span>Onglet '+n+' de l\u2019infographie : '+(CFG.titres[n]||"")+'</span><button type="button">\u2715 Revenir \u00e0 la question</button></header><iframe title="Infographie" src="'+IG+'?embed=1#s'+n+'"></iframe>';
     document.body.appendChild(o);document.body.style.overflow="hidden";
     o.querySelector("button").addEventListener("click",function(){o.remove();document.body.style.overflow="";});
   }
   window.coachIg=function(q,ok,first){
     if(ok&&first)return;
     var n=ecran(q);if(!n)return;
-    var box=document.getElementById("solbox");if(!box)return;
+    var box=document.getElementById(CFG.step?"fb":"solbox");if(!box)return;
     var b=document.createElement("button");b.type="button";b.className="igbtn";
-    b.innerHTML="\ud83d\udcd6 Revoir l\u2019\u00e9cran "+n+" de l\u2019infographie";
+    b.innerHTML="\ud83d\udcd6 Revoir l\u2019onglet "+n+" de l\u2019infographie";
     b.addEventListener("click",function(){ouvrir(n);});box.appendChild(b);
   };
 })();
