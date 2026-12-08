@@ -55,6 +55,8 @@ ul.rev{padding-left:20px}
 </head>
 <body>
 <main>
+<a class="retour-seance" href="../../index.html#n=4e&m=mathematiques" style="display:inline-flex;gap:6px;align-items:center;color:#5f6b84;text-decoration:none;font-size:.9rem;margin:0 0 10px">&larr; Retour aux s&eacute;ances</a>
+<style>@media print{.retour-seance{display:none!important}}</style>
   <h1>&#x1F522; Fractions et nombres premiers</h1>
   <p class="lead">Rattrapage du contr&#xF4;le 3. <strong>14 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
   <div class="card" id="quiz">
@@ -351,5 +353,6 @@ window.__test={tirage,genA,genB,genC,genD1,genD2,genE,G,readFrac,checkIrr};
 start();
 })();
 </script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 </body>
 </html>

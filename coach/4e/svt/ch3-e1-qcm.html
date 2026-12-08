@@ -38,6 +38,8 @@ ul.rev{padding-left:20px}
 </head>
 <body>
 <main>
+<a class="retour-seance" href="../../index.html#n=4e&m=svt" style="display:inline-flex;gap:6px;align-items:center;color:#5f6b84;text-decoration:none;font-size:.9rem;margin:0 0 10px">&larr; Retour aux s&eacute;ances</a>
+<style>@media print{.retour-seance{display:none!important}}</style>
   <h1>&#x1F9E0; &#xC9;chauffement &#xB7; vocabulaire</h1>
   <p class="lead">8 questions sur la le&#xE7;on &#xAB; Syst&#xE8;me nerveux et commande du mouvement &#xBB;. <strong>Une seule r&#xE9;ponse par question</strong>, sans cahier. Ensuite, passe au contr&#xF4;le sur papier.</p>
   <div class="card" id="quiz">
@@ -114,5 +116,6 @@ $('again').onclick=start;
 start();
 })();
 </script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 </body>
 </html>

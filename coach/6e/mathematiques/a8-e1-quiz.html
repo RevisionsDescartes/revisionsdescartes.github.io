@@ -73,6 +73,8 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 </head>
 <body>
 <div class="wrap">
+<a class="retour-seance" href="../../index.html#n=6e&m=mathematiques" style="display:inline-flex;gap:6px;align-items:center;color:#5f6b84;text-decoration:none;font-size:.9rem;margin:0 0 10px">&larr; Retour aux s&eacute;ances</a>
+<style>@media print{.retour-seance{display:none!important}}</style>
   <header>
     <h1>&#x1F50E; Enqu&#xEA;te : ordres de grandeur</h1>
     <button class="speak" id="readBtn" title="Lire la question &#xE0; voix haute" aria-label="Lire &#xE0; voix haute">&#x1F50A; Lire</button>
@@ -415,5 +417,6 @@ document.getElementById('readBtn').addEventListener('click',()=>{
 
 render();
 </script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 </body>
 </html>
