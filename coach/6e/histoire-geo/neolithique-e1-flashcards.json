@@ -14,15 +14,6 @@
 },
 "cartes": [
 {
-"id": "def",
-"r": "Qu'est-ce que la r\u00e9volution n\u00e9olithique ?",
-"v": "La p\u00e9riode de grands changements dans la vie de l'humanit\u00e9 qui commence vers \u221210 000.",
-"terme": "R\u00e9volution n\u00e9olithique",
-"tags": [
-"temps"
-]
-},
-{
 "id": "debut",
 "r": "Vers quelle date commence la r\u00e9volution n\u00e9olithique ?",
 "v": "Vers \u221210 000 (10 000 ans avant J.-C.).",
@@ -42,6 +33,23 @@
 ]
 },
 {
+"id": "fin",
+"r": "Vers quelle date se termine la r\u00e9volution n\u00e9olithique (d'apr\u00e8s le cahier) ?",
+"v": "Vers \u22123 500. Elle a donc dur\u00e9 de \u221210 000 \u00e0 \u22123 500.",
+"court": "-3500",
+"alt": [
+"\u22123 500",
+"-3 500",
+"3500",
+"3 500",
+"moins 3500",
+"3500 avant JC"
+],
+"tags": [
+"temps"
+]
+},
+{
 "id": "ou",
 "r": "Dans quelle r\u00e9gion a commenc\u00e9 la r\u00e9volution n\u00e9olithique ?",
 "v": "Au Proche-Orient.",
@@ -56,60 +64,36 @@
 ]
 },
 {
-"id": "foyers",
-"r": "Dans combien de foyers diff\u00e9rents la r\u00e9volution n\u00e9olithique s'est-elle produite ?",
-"v": "Dans 7 foyers.",
-"court": "7",
-"alt": [
-"sept",
-"7 foyers",
-"sept foyers"
-],
-"tags": [
-"temps"
-]
-},
-{
-"id": "ble",
-"r": "Quelle plante est cultiv\u00e9e au Proche-Orient ?",
-"v": "Le bl\u00e9.",
-"court": "le bl\u00e9",
-"alt": [
-"bl\u00e9",
-"ble",
-"du bl\u00e9"
-],
+"id": "f-po",
+"r": "Proche-Orient : quelle c\u00e9r\u00e9ale ? quels animaux ?",
+"v": "C\u00e9r\u00e9ale : le bl\u00e9. Animaux : ch\u00e8vre, mouton, b\u0153uf, porc.",
 "tags": [
 "temps",
 "domest"
 ]
 },
 {
-"id": "riz",
-"r": "Quelle plante est cultiv\u00e9e en Chine ?",
-"v": "Le riz (vers \u22128 000 / \u22127 000).",
-"court": "le riz",
-"alt": [
-"riz",
-"du riz"
-],
-"svg_v": "<svg viewBox=\"0 0 288 90\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"90\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M12 46H276\" stroke=\"#1d2433\" stroke-width=\"2\"/><path d=\"M31.4 41v10\" stroke=\"#1d2433\"/><text x=\"31.4\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u221210 000</text><path d=\"M76.8 41v10\" stroke=\"#1d2433\"/><text x=\"76.8\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22128 000</text><path d=\"M122.3 41v10\" stroke=\"#1d2433\"/><text x=\"122.3\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22126 000</text><path d=\"M167.7 41v10\" stroke=\"#1d2433\"/><text x=\"167.7\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22124 000</text><path d=\"M213.2 41v10\" stroke=\"#1d2433\"/><text x=\"213.2\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22122 000</text><path d=\"M258.6 41v10\" stroke=\"#1d2433\"/><text x=\"258.6\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">0</text><circle cx=\"31.4\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"76.8\" cy=\"46\" r=\"5\" fill=\"#e03131\"/><text x=\"76.8\" y=\"30\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#e03131\">Chine \u22128 000</text><circle cx=\"133.6\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"145.0\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/></svg>",
+"id": "f-chine",
+"r": "Chine : quelle c\u00e9r\u00e9ale ? quels animaux ?",
+"v": "C\u00e9r\u00e9ale : le riz. Animaux : poulet, porc, b\u0153uf.",
 "tags": [
 "temps",
 "domest"
 ]
 },
 {
-"id": "mais",
-"r": "Quelle plante est cultiv\u00e9e au Mexique et dans les Andes ?",
-"v": "Le ma\u00efs (\u00e0 partir de \u22125 000).",
-"court": "le ma\u00efs",
-"alt": [
-"ma\u00efs",
-"mais",
-"du ma\u00efs"
-],
-"svg_v": "<svg viewBox=\"0 0 288 90\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"288\" height=\"90\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M12 46H276\" stroke=\"#1d2433\" stroke-width=\"2\"/><path d=\"M31.4 41v10\" stroke=\"#1d2433\"/><text x=\"31.4\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u221210 000</text><path d=\"M76.8 41v10\" stroke=\"#1d2433\"/><text x=\"76.8\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22128 000</text><path d=\"M122.3 41v10\" stroke=\"#1d2433\"/><text x=\"122.3\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22126 000</text><path d=\"M167.7 41v10\" stroke=\"#1d2433\"/><text x=\"167.7\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22124 000</text><path d=\"M213.2 41v10\" stroke=\"#1d2433\"/><text x=\"213.2\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">\u22122 000</text><path d=\"M258.6 41v10\" stroke=\"#1d2433\"/><text x=\"258.6\" y=\"66\" text-anchor=\"middle\" font-size=\"9\" fill=\"#868e96\">0</text><circle cx=\"31.4\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"76.8\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"133.6\" cy=\"46\" r=\"5\" fill=\"#adb5bd\"/><circle cx=\"145.0\" cy=\"46\" r=\"5\" fill=\"#e03131\"/><text x=\"145.0\" y=\"30\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#e03131\">Am\u00e9rique \u22125 000</text></svg>",
+"id": "f-europe",
+"r": "Europe : quelle c\u00e9r\u00e9ale ? quels animaux ?",
+"v": "C\u00e9r\u00e9ale : le bl\u00e9. Animaux : mouton, ch\u00e8vre, b\u0153uf, porc (comme au Proche-Orient, d'o\u00f9 ils viennent).",
+"tags": [
+"temps",
+"domest"
+]
+},
+{
+"id": "f-andes",
+"r": "Andes : quelle c\u00e9r\u00e9ale ? quel animal ?",
+"v": "C\u00e9r\u00e9ale : le ma\u00efs. Animal : le lama.",
 "tags": [
 "temps",
 "domest"
@@ -186,24 +170,26 @@
 ]
 },
 {
-"id": "etapes",
-"r": "Quelles sont les deux \u00e9tapes de la domestication des animaux ?",
-"v": "1. Capturer des animaux sauvages et les mettre dans des enclos. 2. Choisir des jeunes animaux et les apprivoiser.",
+"id": "selection",
+"r": "Comment les humains ont-ils obtenu des c\u00e9r\u00e9ales domestiques ?",
+"v": "\u00c0 chaque moisson, ils ont gard\u00e9 les \u00e9pis de bl\u00e9 les plus r\u00e9sistants pour les ressemer. Cela a pris environ 2 000 ans.",
 "tags": [
 "domest"
 ]
 },
 {
-"id": "aurochs",
-"r": "Quel animal sauvage est l'anc\u00eatre du b\u0153uf ?",
-"v": "L'aurochs.",
-"court": "l'aurochs",
-"alt": [
-"aurochs",
-"un aurochs",
-"auroch",
-"l'auroch"
-],
+"id": "domestiquer",
+"r": "Qu'est-ce que la domestication ?",
+"v": "Rendre un animal sauvage utile \u00e0 l'homme et le faire vivre pr\u00e8s de lui pour l'\u00e9lever.",
+"terme": "Domestication",
+"tags": [
+"domest"
+]
+},
+{
+"id": "etapes",
+"r": "Quelles sont les deux \u00e9tapes de la domestication des animaux ?",
+"v": "1. Capturer des animaux sauvages et les mettre dans des enclos. 2. Choisir des jeunes animaux et les apprivoiser.",
 "tags": [
 "domest"
 ]
@@ -213,6 +199,38 @@
 "r": "Qu'est-ce qu'un artisan ? Donne des exemples de ce qu'il fabrique au N\u00e9olithique.",
 "v": "Une personne qui fabrique des objets \u00e0 la main : du tissu, des poteries, des paniers en osier.",
 "terme": "Artisan",
+"tags": [
+"vie"
+]
+},
+{
+"id": "meule",
+"r": "\u00c0 quoi sert une meule en pierre ?",
+"v": "\u00c0 \u00e9craser les grains pour faire de la farine.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "poterie",
+"r": "\u00c0 quoi sert un pot en terre (poterie) ?",
+"v": "\u00c0 stocker la nourriture et les r\u00e9coltes.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "panier",
+"r": "\u00c0 quoi sert un panier en osier ?",
+"v": "\u00c0 transporter et \u00e0 ranger.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "hache",
+"r": "\u00c0 quoi sert une hache en pierre polie ?",
+"v": "\u00c0 couper le bois (abattre les arbres pour faire des champs et construire les maisons).",
 "tags": [
 "vie"
 ]
@@ -239,19 +257,6 @@
 "v": "Elle existait d\u00e9j\u00e0 au Pal\u00e9olithique, mais elle augmente : massacres et villages fortifi\u00e9s.",
 "tags": [
 "conseq"
-]
-},
-{
-"id": "megalithe",
-"r": "Qu'est-ce qu'un m\u00e9galithe ?",
-"v": "Un grand monument de pierre (m\u00e9ga = tr\u00e8s grand, lithos = pierre) : les premiers monuments construits par l'homme.",
-"terme": "M\u00e9galithe",
-"alt_terme": [
-"megalithe",
-"les m\u00e9galithes"
-],
-"tags": [
-"mega"
 ]
 },
 {

@@ -114,7 +114,7 @@ const SVG_MEGA = '<div style="display:grid;grid-template-columns:repeat(3,1fr);g
 
 // ---------- Donn\u00e9es ----------
 // types : intro | mcq | text | date | order | match | classify | multi | selfcheck
-const STEPS = ["Deux modes de vie", "Quand et o\u00f9 ?", "Domestiquer", "Villages et m\u00e9tiers", "Les cons\u00e9quences", "Les m\u00e9galithes", "J'explique"];
+const STEPS = ["Deux modes de vie", "Quand et o\u00f9 ?", "Devenir agriculteurs", "Outils et artisans", "Les cons\u00e9quences", "Les m\u00e9galithes", "J'explique"];
 const Q_TOUT = [
   {type:"intro", step:0},
 
@@ -199,7 +199,7 @@ const Q_TOUT = [
    ans:["artisan","artisans"], no:["artiste","artistes"], hints:["Le mot commence par \u00ab ar\u2026 \u00bb.","Aujourd'hui encore, le boulanger ou le menuisier sont des ar\u2026"],
    expl:"Un artisan. Dans les villages, les habitants se sp\u00e9cialisent dans des m\u00e9tiers."},
 
-  {type:"text", step:3, q:"L'agriculture a deux activit\u00e9s. \u00c9cris-les toutes les deux.",
+  {type:"text", step:2, q:"L'agriculture a deux activit\u00e9s. \u00c9cris-les toutes les deux.",
    kw:[["culture","cultures","cultiver"],["\u00e9levage","\u00e9lever"]], hints:["L'une concerne les plantes, l'autre les animaux.","Les c\u2026 et l'\u00e9\u2026"],
    expl:"Les cultures (semer des graines de c\u00e9r\u00e9ales puis les r\u00e9colter) et l'\u00e9levage (\u00e9lever des animaux domestiqu\u00e9s)."},
 
@@ -245,12 +245,28 @@ const Q_TOUT = [
 
   {type:"selfcheck", step:6, q:"Explique \u00e0 voix haute les cons\u00e9quences de la r\u00e9volution n\u00e9olithique. Puis coche ce que tu as dit.",
    criteria:["La population augmente gr\u00e2ce \u00e0 l'agriculture.","Des in\u00e9galit\u00e9s apparaissent, avec des chefs (tombes de chefs).","Les violences augmentent (massacres, villages fortifi\u00e9s)."],
-   expl:"Exemple : \u00ab Gr\u00e2ce \u00e0 l'agriculture, la population, mieux nourrie, augmente. Avec les richesses, des in\u00e9galit\u00e9s apparaissent : des chefs dirigent les autres, comme le montrent leurs tombes. Les violences augmentent : on retrouve des traces de massacres et des villages fortifi\u00e9s. \u00bb"}
+   expl:"Exemple : \u00ab Gr\u00e2ce \u00e0 l'agriculture, la population, mieux nourrie, augmente. Avec les richesses, des in\u00e9galit\u00e9s apparaissent : des chefs dirigent les autres, comme le montrent leurs tombes. Les violences augmentent : on retrouve des traces de massacres et des villages fortifi\u00e9s. \u00bb"},
+  // 08/12/2026 : questions ajoutees pour couvrir la fiche de competences (indices 30 a 33)
+  {type:"date", step:1, q:"D'apr\u00e8s ton cahier, vers quelle date se termine la r\u00e9volution n\u00e9olithique ? (\u00e9cris la date, par exemple \u22121 000)",
+   value:3500, hints:["C'est un nombre de 4 chiffres, plus petit que 10 000.","Elle a dur\u00e9 de \u221210 000 \u00e0 \u22123 \u2026"],
+   expl:"Elle se termine vers \u22123 500. Elle a donc dur\u00e9 de \u221210 000 \u00e0 \u22123 500 : tr\u00e8s lentement, pendant des milliers d'ann\u00e9es."},
+  {type:"match", step:1, q:"Quelle c\u00e9r\u00e9ale cultive-t-on dans chaque foyer ?",
+   pairs:[["Proche-Orient","bl\u00e9"],["Chine","riz"],["Europe","bl\u00e9"],["Andes","ma\u00efs"]], options:["bl\u00e9","ma\u00efs","riz"], tries:2,
+   hints:["L'Europe a re\u00e7u l'agriculture du Proche-Orient : m\u00eame c\u00e9r\u00e9ale.","Chine : la c\u00e9r\u00e9ale des rizi\u00e8res. Andes (Am\u00e9rique) : le ma\u00efs."],
+   expl:"Proche-Orient : bl\u00e9. Chine : riz. Europe : bl\u00e9 (venu du Proche-Orient). Andes : ma\u00efs."},
+  {type:"match", step:1, q:"Quels animaux a-t-on domestiqu\u00e9s dans chaque foyer ?",
+   pairs:[["Proche-Orient","ch\u00e8vre, mouton, b\u0153uf, porc"],["Chine","poulet, porc, b\u0153uf"],["Andes","lama"]], options:["ch\u00e8vre, mouton, b\u0153uf, porc","lama","poulet, porc, b\u0153uf"], tries:2,
+   hints:["Le lama vit en Am\u00e9rique du Sud.","Le poulet a \u00e9t\u00e9 domestiqu\u00e9 en Chine."],
+   expl:"Proche-Orient (et Europe) : ch\u00e8vre, mouton, b\u0153uf, porc. Chine : poulet, porc, b\u0153uf. Andes : lama."},
+  {type:"mcq", step:2, q:"Qu'est-ce que la domestication ?",
+   choices:["Chasser des animaux sauvages pour les manger","Rendre une plante ou un animal sauvage utile \u00e0 l'homme et le faire vivre pr\u00e8s de lui","Construire des maisons en pierre","Fabriquer des objets \u00e0 la main"], answer:1,
+   expl:"Domestiquer, c'est rendre une plante ou un animal sauvage utile \u00e0 l'homme et le faire vivre pr\u00e8s de lui (bl\u00e9, mouton, b\u0153uf\u2026)."},
 ];
 
-// 07/12/2026 : quiz all\u00e9g\u00e9 \u00e0 la demande de Mamoun (l'essentiel du cahier) : 14 questions not\u00e9es + 1 explication orale.
-const GARDER = [0,1,2,5,6,8,14,15,18,19,20,22,23,25,26,29];
-const Q = Q_TOUT.filter((q,k)=>GARDER.includes(k));
+// 07/12/2026 : quiz all\u00e9g\u00e9 (l'essentiel du cahier). 08/12/2026 : limit\u00e9 aux 10 comp\u00e9tences de la fiche de r\u00e9vision :
+// 17 questions not\u00e9es + 1 explication orale, dans l'ordre des comp\u00e9tences.
+const GARDER = [0, 1,3, 5,30,6,31,32, 13,19,14,33, 17,18, 20,22,23, 25, 28];
+const Q = GARDER.map(k=>Q_TOUT[k]);
 
 // ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
 function norm(s){
@@ -319,8 +335,8 @@ function render(){
   let h=`<div class="card">`;
   if(q.type==="intro"){
     h+=`<div class="intro">
-      <p><b>Ta mission :</b> devenir un expert du N\u00e9olithique avant le contr\u00f4le de lundi.</p>
-      <p>Tu vas voyager de \u221210 000 \u00e0 \u22123 500 : modes de vie, foyers, domestication, villages, cons\u00e9quences et m\u00e9galithes.</p>
+      <p><b>Ta mission :</b> r\u00e9viser les comp\u00e9tences du contr\u00f4le sur le N\u00e9olithique.</p>
+      <p>Tu vas voyager de \u221210 000 \u00e0 \u22123 500 : modes de vie, foyers, agriculture et domestication, outils, cons\u00e9quences et m\u00e9galithes.</p>
       <p class="small">Dur\u00e9e : environ 15 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. L'orthographe ne compte pas : si on reconna\u00eet le mot, c'est juste. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
@@ -379,7 +395,6 @@ function showFinal(){
   if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
   else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
   else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
-  
   try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
   triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
 }
@@ -476,6 +491,7 @@ document.getElementById('readBtn').addEventListener('click',()=>{
 });
 render();
 </script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 <!-- lien-infographie -->
 <style>
 .igbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid #7b4ff2;color:#5a32c8;background:#f3efff;border-radius:10px;padding:8px 12px;cursor:pointer}
@@ -487,7 +503,7 @@ render();
 </style>
 <script>
 (function(){
-  var IG="neolithique-e1-infographie.html", CFG={"moteur": "etapes", "step": 6, "titres": {"1": "Deux modes de vie", "2": "Quand et o\u00f9 ?", "3": "Domestiquer", "4": "Villages et artisans", "5": "Les cons\u00e9quences", "6": "Les m\u00e9galithes"}};
+  var IG="neolithique-e1-infographie.html", CFG={"moteur": "etapes", "step": 6, "titres": {"1": "Deux modes de vie", "2": "Quand et o\u00f9 ?", "3": "Devenir agriculteurs", "4": "Outils et artisans", "5": "Les cons\u00e9quences", "6": "Les m\u00e9galithes"}};
   function ecran(q){
     if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
     if(CFG.cat&&CFG.cat[q.cat])return CFG.cat[q.cat];
@@ -512,6 +528,5 @@ render();
 })();
 </script>
 <!-- /lien-infographie -->
-<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 </body>
 </html>
