@@ -74,6 +74,17 @@
       ]
     },
     {
+      "name": "D\u00e9poser une le\u00e7on",
+      "short_name": "D\u00e9p\u00f4t",
+      "url": "/coach/depot.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "S\u00e9ances de 6e",
       "short_name": "6e",
       "url": "/coach/index.html#n=6e",
@@ -95,5 +106,50 @@
         }
       ]
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/coach/depot.html",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "fichiers",
+          "accept": [
+            "application/pdf",
+            "image/*",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.ms-powerpoint",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/vnd.oasis.opendocument.text",
+            "application/vnd.oasis.opendocument.presentation",
+            "application/rtf",
+            "text/plain",
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic",
+            ".webp",
+            ".doc",
+            ".docx",
+            ".ppt",
+            ".pptx",
+            ".xls",
+            ".xlsx",
+            ".odt",
+            ".odp",
+            ".rtf",
+            ".txt"
+          ]
+        }
+      ]
+    }
+  }
 }
