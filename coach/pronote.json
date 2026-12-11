@@ -1,0 +1,1234 @@
+{
+ "maj": "2026-12-11T20:52",
+ "construit": "2026-12-11T21:15",
+ "jours_devoirs": 14,
+ "jours_edt": 7,
+ "enfants": {
+  "6e": {
+   "prenom": "Omar",
+   "classe": "6e4",
+   "controles": [
+    {
+     "date": "2026-12-11",
+     "heure": "15:00",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "fiable": true,
+     "detail": "",
+     "seances": []
+    },
+    {
+     "date": "2026-12-14",
+     "heure": "",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "fiable": false,
+     "detail": "1) Apporter \"Les contes bleus du chat perch\u00e9\".\n2) \u00c9valuation : lire \"Le loup\".",
+     "seances": []
+    },
+    {
+     "date": "2026-12-15",
+     "heure": "",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "fiable": false,
+     "detail": "Devoir commun de math\u00e9matiques en 6e\nEnsemble des chapitres vus depuis le d\u00e9but de l'ann\u00e9e abord\u00e9",
+     "seances": []
+    },
+    {
+     "date": "2026-12-17",
+     "heure": "",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "fiable": false,
+     "detail": "\u00c9valuation sur les accords : revoir les r\u00e8gles et les exercices des fiches sur l'accord des noms masculin / f\u00e9minin et singulier / pluriel + l'accord sujet/verbe.",
+     "seances": []
+    }
+   ],
+   "devoirs": [
+    {
+     "pour_le": "2026-12-11",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "Apporter le manuel.",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-14",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "description": "Homework: exercises 1,2,3 and 4 on page 49",
+     "fait": false,
+     "pj": [
+      "French Grammar_ Complement Pronouns Infographic.png"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-14",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "1) Apporter \"Les contes bleus du chat perch\u00e9\".\n2) \u00c9valuation : lire \"Le loup\".",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    },
+    {
+     "pour_le": "2026-12-14",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "description": "G\u00e9ographie : apporter le manuel \u00b0 crayons de couelurs",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-14",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Finir les exercices jusqu'au 57 page 72",
+     "fait": false,
+     "pj": [
+      "6e ------ 3NC - A9 - Liste des exercices.pdf"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-15",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "Apporter le manuel.",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-15",
+     "matiere": "Musique",
+     "code": "",
+     "description": "Finalisez la frise chronologique ( \u00e0 colorier)",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-15",
+     "matiere": "Musique",
+     "code": "",
+     "description": "\u00e9crire le cours ci joint",
+     "fait": false,
+     "pj": [
+      "Shema orchestre.pdf"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-15",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Devoir commun de math\u00e9matiques en 6e\nEnsemble des chapitres vus depuis le d\u00e9but de l'ann\u00e9e abord\u00e9",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    },
+    {
+     "pour_le": "2026-12-17",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "\u00c9valuation sur les accords : revoir les r\u00e8gles et les exercices des fiches sur l'accord des noms masculin / f\u00e9minin et singulier / pluriel + l'accord sujet/verbe.",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    }
+   ],
+   "edt": [
+    {
+     "debut": "2026-12-11T08:00",
+     "fin": "2026-12-11T09:55",
+     "matiere": "EPS",
+     "code": "",
+     "prof": "VALLEE K.",
+     "salle": "",
+     "annule": true,
+     "statut": "Prof. absent",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T10:10",
+     "fin": "2026-12-11T11:05",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "METZ G.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T11:10",
+     "fin": "2026-12-11T12:05",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "ERRIFI Y.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "Remplacement",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T13:05",
+     "fin": "2026-12-11T13:55",
+     "matiere": "Arts plastiques",
+     "code": "",
+     "prof": "MULLER A.",
+     "salle": "Salle ART P - coll\u00e8ge",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T14:00",
+     "fin": "2026-12-11T14:55",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "KRUCZEK A.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T15:00",
+     "fin": "2026-12-11T15:55",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "OUMOUMAD E.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": true,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T16:10",
+     "fin": "2026-12-11T17:05",
+     "matiere": "Accompagnement perso.",
+     "code": "",
+     "prof": "KHALIL L.",
+     "salle": "A009 (2)",
+     "annule": false,
+     "statut": "Exceptionnel",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T08:00",
+     "fin": "2026-12-14T08:55",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "MARCIL M.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T09:00",
+     "fin": "2026-12-14T09:55",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "OUMOUMAD E.",
+     "salle": "A012 INFO COLLEGE (13)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T10:10",
+     "fin": "2026-12-14T11:05",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "METZ G.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T11:10",
+     "fin": "2026-12-14T12:05",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "ERRIFI Y.",
+     "salle": "A111",
+     "annule": false,
+     "statut": "Remplacement",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T13:05",
+     "fin": "2026-12-14T13:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A008 (1)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T14:00",
+     "fin": "2026-12-14T14:55",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "KRUCZEK A.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T15:00",
+     "fin": "2026-12-14T15:55",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "METZ G.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T08:00",
+     "fin": "2026-12-15T08:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A008 (1)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T09:00",
+     "fin": "2026-12-15T09:55",
+     "matiere": "Musique",
+     "code": "",
+     "prof": "MESKINE M.",
+     "salle": "-A  AUDITORIUM Salle Rouicha",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T10:10",
+     "fin": "2026-12-15T11:05",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "ERRIFI Y.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "Remplacement",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T11:10",
+     "fin": "2026-12-15T12:05",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "METZ G.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T13:05",
+     "fin": "2026-12-15T13:55",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "KRUCZEK A.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T14:00",
+     "fin": "2026-12-15T14:55",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "ERRIFI Y.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "Remplacement",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T15:00",
+     "fin": "2026-12-15T15:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A008 (1)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T16:10",
+     "fin": "2026-12-15T17:05",
+     "matiere": "Sciences",
+     "code": "sciences-technologie",
+     "prof": "BELBACHIR S.",
+     "salle": "-A SPC",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-16T08:00",
+     "fin": "2026-12-16T08:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A008 (1)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-16T09:00",
+     "fin": "2026-12-16T09:55",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "MARCIL M.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-16T10:10",
+     "fin": "2026-12-16T12:05",
+     "matiere": "EPS",
+     "code": "",
+     "prof": "VALLEE K.",
+     "salle": "",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T08:00",
+     "fin": "2026-12-17T09:55",
+     "matiere": "Sciences",
+     "code": "sciences-technologie",
+     "prof": "BELBACHIR S.",
+     "salle": "-A SPC",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T10:10",
+     "fin": "2026-12-17T11:05",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "METZ G.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T11:10",
+     "fin": "2026-12-17T12:05",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "MARCIL M.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T13:05",
+     "fin": "2026-12-17T13:55",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "KRUCZEK A.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T14:00",
+     "fin": "2026-12-17T14:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A008 (1)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T15:00",
+     "fin": "2026-12-17T15:55",
+     "matiere": "Devoirs faits",
+     "code": "",
+     "prof": "ADIASSE A.",
+     "salle": "Salle Fatima Mernissi",
+     "annule": false,
+     "statut": "Cours modifi\u00e9",
+     "controle": false,
+     "sortie": false
+    }
+   ],
+   "documents": [
+    {
+     "date": "2026-12-15",
+     "titre": "Shema orchestre",
+     "matiere": "Musique",
+     "code": "",
+     "url": "https://drive.google.com/file/d/1I6r2O1R6ijYR2ynMlF7qM2yQl_Iw5ntw/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-14",
+     "titre": "French Grammar_ Complement Pronouns Infographic",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "url": "https://drive.google.com/file/d/1Pm9-OOm9VCZYx9CfKSt3WZNoM-Wotym5/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-14",
+     "titre": "6e ------ 3NC - A9 - Liste des exercices",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "url": "https://drive.google.com/file/d/17mAeuV_yPrTn5DPkSGeH9KXKRj9G71mv/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-10",
+     "titre": "Fiche r\u00e9vision N\u00e9olithique",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "url": "https://drive.google.com/file/d/1SVcLPmv0lTwInufmLRlLIsw7OKMWXPkj/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-11-30",
+     "titre": "6e ------ 3NC - A7 - Exercices",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "url": "https://drive.google.com/file/d/1yP8Ocd2vFPDAogEjGBqnhiqn43zSjNdm/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-11-24",
+     "titre": "6e ------ 3NC - A8 - Exercices x2",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "url": "https://drive.google.com/file/d/1un0XJDKJYZhuT79aDVEKJjngEwBoqmul/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-11-20",
+     "titre": "6e ------ 3NC - A6 - Exercices",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "url": "https://drive.google.com/file/d/1LDohd4lOEAfg2pZoKuEnIBJqUQnc3uyP/view",
+     "utilise": ""
+    }
+   ]
+  },
+  "4e": {
+   "prenom": "Ali",
+   "classe": "4e3",
+   "controles": [
+    {
+     "date": "2026-12-11",
+     "heure": "",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "fiable": false,
+     "detail": "Contr\u00f4le 4 : voir feuille d'objectifs",
+     "seances": [
+      {
+       "titre": "Rationnels, premiers et proportionnalit\u00e9",
+       "hash": "n=4e&m=mathematiques"
+      },
+      {
+       "titre": "Pourcentages, \u00e9chelles, vitesses",
+       "hash": "n=4e&m=mathematiques"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-14",
+     "heure": "12:10",
+     "matiere": "SVT",
+     "code": "svt",
+     "fiable": true,
+     "detail": "",
+     "seances": [
+      {
+       "titre": "Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement",
+       "hash": "n=4e&m=svt"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "heure": "",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "fiable": false,
+     "detail": "R\u00e9viser toute les le\u00e7ons de la s\u00e9quence \"Funny excuses\", la le\u00e7on sur le pr\u00e9terit et les verbes irr\u00e9guliers. Evaluation de la compr\u00e9hension orale+expression \u00e9crite",
+     "seances": [
+      {
+       "titre": "Le pr\u00e9t\u00e9rit et les verbes irr\u00e9guliers",
+       "hash": "n=4e&m=anglais"
+      }
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "heure": "",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "fiable": false,
+     "detail": "\u00e9valuation Expansion Europ\u00e9ene",
+     "seances": []
+    },
+    {
+     "date": "2026-12-18",
+     "heure": "",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "fiable": false,
+     "detail": "\u00e9valuation sur les figures de style : apprendre le\u00e7ons manuel p p. 291 et 293",
+     "seances": []
+    }
+   ],
+   "devoirs": [
+    {
+     "pour_le": "2026-12-11",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "description": "Exercices n\u00b0",
+     "fait": true,
+     "pj": [
+      "\u062a\u0645\u0631\u064a\u0646 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0647\u062c\u0631\u0629.pdf"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-11",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Contr\u00f4le 4 : voir feuille d'objectifs",
+     "fait": true,
+     "pj": [],
+     "controle": true
+    },
+    {
+     "pour_le": "2026-12-11",
+     "matiere": "Physique-chimie",
+     "code": "physique-chimie",
+     "description": "Faire exercices 8 - 9 - 12 page 85",
+     "fait": true,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-11",
+     "matiere": "Physique-chimie",
+     "code": "physique-chimie",
+     "description": "Faire fiche conversion",
+     "fait": true,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-14",
+     "matiere": "Musique",
+     "code": "",
+     "description": "Apprendre 2 couplets et le refrain de la chanson travaill\u00e9 en classe",
+     "fait": false,
+     "pj": [
+      "Ill think of you"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-14",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Exercices 20 et 24 p.72",
+     "fait": true,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-14",
+     "matiere": "SVT",
+     "code": "svt",
+     "description": "Ci-joint la correction de la question Q4 de l'activit\u00e9 3 et son bilan \u00e0 recopier dans son cahier de cours. Venez avec votre cahier de cours.",
+     "fait": false,
+     "pj": [
+      "Correction Q4 et bilan A3C3T3-4e.pdf"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-15",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "r\u00e9viser les figures de style manuel pp 291 et 293.",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-15",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "lire la nouvelle int\u00e9grale  manuel pp 128 \u00e0 131",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-16",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "description": "R\u00e9viser toute les le\u00e7ons de la s\u00e9quence \"Funny excuses\", la le\u00e7on sur le pr\u00e9terit et les verbes irr\u00e9guliers. Evaluation de la compr\u00e9hension orale+expression \u00e9crite",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    },
+    {
+     "pour_le": "2026-12-17",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "description": "\u00e9valuation Expansion Europ\u00e9ene",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    },
+    {
+     "pour_le": "2026-12-18",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "\u00e9valuation sur les figures de style : apprendre le\u00e7ons manuel p p. 291 et 293",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    }
+   ],
+   "edt": [
+    {
+     "debut": "2026-12-11T08:00",
+     "fin": "2026-12-11T08:55",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "BENOMAR A.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T09:00",
+     "fin": "2026-12-11T09:55",
+     "matiere": "Physique-chimie",
+     "code": "physique-chimie",
+     "prof": "BOUZOUBAA K.",
+     "salle": "-A SPC",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T10:10",
+     "fin": "2026-12-11T11:05",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T11:10",
+     "fin": "2026-12-11T12:05",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "GLEIZE F.",
+     "salle": "A110",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T12:10",
+     "fin": "2026-12-11T13:00",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "AHMIMAD Y.",
+     "salle": "A117",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-11T14:00",
+     "fin": "2026-12-11T14:55",
+     "matiere": "Technologie",
+     "code": "technologie",
+     "prof": "ANBARI T.",
+     "salle": "TICE 3",
+     "annule": false,
+     "statut": "Changement de salle",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T09:00",
+     "fin": "2026-12-14T09:55",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "BOSSY J.",
+     "salle": "A 016-modulaire",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T10:10",
+     "fin": "2026-12-14T11:05",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "GLEIZE F.",
+     "salle": "A113",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T11:10",
+     "fin": "2026-12-14T12:05",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T12:10",
+     "fin": "2026-12-14T13:00",
+     "matiere": "SVT",
+     "code": "svt",
+     "prof": "DIOMANDE V.",
+     "salle": "-A SVT",
+     "annule": false,
+     "statut": "",
+     "controle": true,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T14:00",
+     "fin": "2026-12-14T14:55",
+     "matiere": "Musique",
+     "code": "",
+     "prof": "MESKINE M.",
+     "salle": "-A  AUDITORIUM Salle Rouicha",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-14T15:00",
+     "fin": "2026-12-14T15:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T08:00",
+     "fin": "2026-12-15T08:55",
+     "matiere": "LCE Anglais",
+     "code": "anglais",
+     "prof": "ABDOULMOULAH A.",
+     "salle": "A115",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T09:00",
+     "fin": "2026-12-15T09:55",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "BOSSY J.",
+     "salle": "A 016-modulaire",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T10:10",
+     "fin": "2026-12-15T11:05",
+     "matiere": "Physique-chimie",
+     "code": "physique-chimie",
+     "prof": "BOUZOUBAA K.",
+     "salle": "-A SPC",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T11:10",
+     "fin": "2026-12-15T12:05",
+     "matiere": "SVT",
+     "code": "svt",
+     "prof": "DIOMANDE V.",
+     "salle": "-A SVT",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T12:10",
+     "fin": "2026-12-15T13:00",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "BENOMAR A.",
+     "salle": "A117",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T14:00",
+     "fin": "2026-12-15T14:55",
+     "matiere": "Arts plastiques",
+     "code": "",
+     "prof": "MULLER A.",
+     "salle": "Salle ART P - coll\u00e8ge",
+     "annule": true,
+     "statut": "Prof. absent",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T14:00",
+     "fin": "2026-12-15T14:55",
+     "matiere": "Technologie",
+     "code": "technologie",
+     "prof": "ANBARI T.",
+     "salle": "TICE 3",
+     "annule": false,
+     "statut": "Remplacement",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T15:00",
+     "fin": "2026-12-15T15:55",
+     "matiere": "EPS",
+     "code": "",
+     "prof": "CIRECH A.",
+     "salle": "",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-15T16:10",
+     "fin": "2026-12-15T17:05",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "AHMIMAD Y.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-16T08:00",
+     "fin": "2026-12-16T08:55",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "CHAKIR H.",
+     "salle": "A109",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-16T09:00",
+     "fin": "2026-12-16T09:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-16T10:10",
+     "fin": "2026-12-16T11:05",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "BENOMAR A.",
+     "salle": "A117",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-16T11:10",
+     "fin": "2026-12-16T12:05",
+     "matiere": "LCE Anglais",
+     "code": "anglais",
+     "prof": "ABDOULMOULAH A.",
+     "salle": "A115",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T09:00",
+     "fin": "2026-12-17T09:55",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "BOSSY J.",
+     "salle": "A112",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T10:10",
+     "fin": "2026-12-17T11:05",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T11:10",
+     "fin": "2026-12-17T12:05",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "CHAKIR H.",
+     "salle": "A111",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T13:05",
+     "fin": "2026-12-17T13:55",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "GLEIZE F.",
+     "salle": "A218",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T14:00",
+     "fin": "2026-12-17T14:55",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "CHAKIR H.",
+     "salle": "TICE 1",
+     "annule": false,
+     "statut": "Changement de salle",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T15:00",
+     "fin": "2026-12-17T15:55",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "BENOMAR A.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-17T16:10",
+     "fin": "2026-12-17T18:00",
+     "matiere": "EPS",
+     "code": "",
+     "prof": "CIRECH A.",
+     "salle": "",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    }
+   ],
+   "documents": [
+    {
+     "date": "2026-12-14",
+     "titre": "Correction Q4 et bilan A3C3T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1e6oyb7-MUpLKRXvfGqFSDrF_IFrcf85P/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-11",
+     "titre": "\u062a\u0645\u0631\u064a\u0646 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0647\u062c\u0631\u0629",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "url": "https://drive.google.com/file/d/1O6UFN9ljjoVV-ggTjqA29hTbKizgdeOI/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-09",
+     "titre": "FICHE DE REVISION 4 EME 3",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "url": "https://drive.google.com/file/d/1o3KSKxl8hdTEREgAwljin88lM1FuAnW1/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-07",
+     "titre": "Correction Q4 et le bilan-A2C3T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1tHnpZYl0Z0OPWmINRuEp8SYlhhwpZFl-/view",
+     "utilise": "Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement"
+    },
+    {
+     "date": "2026-12-07",
+     "titre": "Correction Q1 et Q2-A3C3T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1sO-kARKhDkwKyGgP1BVrGCyC0mjs7JIW/view",
+     "utilise": "Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement"
+    },
+    {
+     "date": "2026-12-07",
+     "titre": "Body Percu-P1,2",
+     "matiere": "Musique",
+     "code": "",
+     "url": "https://drive.google.com/file/d/1NTuRsuonQJHl4BOuhWTscrMcDYGwija7/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-07",
+     "titre": "A3C3T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1R6guH8PetM8XWRunVGk950hmtj3Pi6ho/view",
+     "utilise": "Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement"
+    },
+    {
+     "date": "2026-11-23",
+     "titre": "Correction A1C3T3 -4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1uC26Juc_bfr7acnRydKgqe0F96D1hXuA/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-11-23",
+     "titre": "A2C3T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1BhGIrXmidmQppj4tPT-MNV4S2VCh82of/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-11-23",
+     "titre": "A1C3T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1Z2lQTgG4CJmwPgNm4Y4UMPLEmlNG0Cpr/view",
+     "utilise": ""
+    }
+   ]
+  }
+ }
+}
