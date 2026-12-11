@@ -1,0 +1,327 @@
+{
+"id": "4e-pc-ch3-e1",
+"titre": "Vitesse et mouvements",
+"controle": "ali-pc-ch3-e1",
+"couleur": "#7048e8",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"traj": "Trajectoire",
+"ref": "R\u00e9f\u00e9rentiel",
+"chrono": "Chronophotographie",
+"vit": "Calculer une vitesse",
+"conv": "Conversions",
+"fleche": "Segment fl\u00e9ch\u00e9"
+},
+"cartes": [
+{
+"id": "traj-def",
+"r": "Qu'est-ce que la trajectoire d'un objet ?",
+"v": "La succession des positions occup\u00e9es par l'objet au cours de son mouvement.",
+"terme": "Trajectoire",
+"tags": [
+"traj"
+]
+},
+{
+"id": "traj-rect",
+"r": "Trajectoire rectiligne : c'est\u2026",
+"v": "Une trajectoire en ligne droite.",
+"terme": "Trajectoire rectiligne",
+"ex": "Un point de la cabine du t\u00e9l\u00e9ph\u00e9rique.",
+"tags": [
+"traj"
+]
+},
+{
+"id": "traj-circ",
+"r": "Trajectoire circulaire : c'est\u2026",
+"v": "Une trajectoire en forme de cercle (ou de portion de cercle).",
+"terme": "Trajectoire circulaire",
+"ex": "Un point de la grande roue.",
+"tags": [
+"traj"
+]
+},
+{
+"id": "traj-curv",
+"r": "Trajectoire curviligne : c'est\u2026",
+"v": "Une trajectoire courbe, qui n'est ni une droite ni un cercle.",
+"terme": "Trajectoire curviligne",
+"ex": "Le skieur, le kart sur son circuit.",
+"tags": [
+"traj"
+]
+},
+{
+"id": "ref-def",
+"r": "Qu'est-ce qu'un r\u00e9f\u00e9rentiel ?",
+"v": "L'objet de r\u00e9f\u00e9rence par rapport auquel on \u00e9tudie un mouvement.",
+"terme": "R\u00e9f\u00e9rentiel",
+"tags": [
+"ref"
+]
+},
+{
+"id": "ref-nacelle",
+"r": "Le passager de la grande roue est-il en mouvement par rapport \u00e0 la nacelle ?",
+"v": "Non : par rapport \u00e0 la nacelle, il est immobile.",
+"court": "non",
+"alt": [
+"immobile"
+],
+"tags": [
+"ref"
+]
+},
+{
+"id": "ref-sol",
+"r": "Le passager de la grande roue est-il en mouvement par rapport au sol ?",
+"v": "Oui : par rapport au sol, il a un mouvement circulaire.",
+"court": "oui",
+"tags": [
+"ref"
+]
+},
+{
+"id": "ref-terrestre",
+"r": "Des cam\u00e9ras pos\u00e9es au sol filment un kart. Dans quel r\u00e9f\u00e9rentiel \u00e9tudie-t-on son mouvement ?",
+"v": "Le r\u00e9f\u00e9rentiel terrestre (le sol).",
+"court": "terrestre",
+"alt": [
+"r\u00e9f\u00e9rentiel terrestre",
+"referentiel terrestre",
+"le sol",
+"sol"
+],
+"tags": [
+"ref"
+]
+},
+{
+"id": "chrono-def",
+"r": "Qu'est-ce qu'une chronophotographie ?",
+"v": "Une s\u00e9rie de photos du m\u00eame objet, prises \u00e0 intervalles de temps \u00e9gaux. On y lit la trajectoire et l'\u00e9volution de la vitesse.",
+"terme": "Chronophotographie",
+"tags": [
+"chrono"
+]
+},
+{
+"id": "chrono-unif",
+"r": "\u00c9carts \u00e9gaux entre les positions : quel mouvement ?",
+"v": "Uniforme : la vitesse est constante.",
+"court": "uniforme",
+"svg_r": "<svg viewBox=\"0 0 240 60\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"60\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M30 30H210\" stroke=\"#1c7ed6\" stroke-width=\"2\" stroke-dasharray=\"4 4\" opacity=\".5\"/><circle cx=\"30\" cy=\"30\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"66\" cy=\"30\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"102\" cy=\"30\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"138\" cy=\"30\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"174\" cy=\"30\" r=\"6\" fill=\"#1c7ed6\"/><circle cx=\"210\" cy=\"30\" r=\"6\" fill=\"#1c7ed6\"/></svg>",
+"tags": [
+"chrono"
+]
+},
+{
+"id": "chrono-acc",
+"r": "\u00c9carts de plus en plus grands : quel mouvement ?",
+"v": "Acc\u00e9l\u00e9r\u00e9 : la vitesse augmente.",
+"court": "acc\u00e9l\u00e9r\u00e9",
+"alt": [
+"accelere",
+"acc\u00e9lere"
+],
+"svg_r": "<svg viewBox=\"0 0 240 60\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"60\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M30 30H162\" stroke=\"#2f9e44\" stroke-width=\"2\" stroke-dasharray=\"4 4\" opacity=\".5\"/><circle cx=\"30\" cy=\"30\" r=\"6\" fill=\"#2f9e44\"/><circle cx=\"38\" cy=\"30\" r=\"6\" fill=\"#2f9e44\"/><circle cx=\"54\" cy=\"30\" r=\"6\" fill=\"#2f9e44\"/><circle cx=\"80\" cy=\"30\" r=\"6\" fill=\"#2f9e44\"/><circle cx=\"116\" cy=\"30\" r=\"6\" fill=\"#2f9e44\"/><circle cx=\"162\" cy=\"30\" r=\"6\" fill=\"#2f9e44\"/></svg>",
+"tags": [
+"chrono"
+]
+},
+{
+"id": "chrono-ral",
+"r": "\u00c9carts de plus en plus petits : quel mouvement ?",
+"v": "Ralenti (d\u00e9c\u00e9l\u00e9r\u00e9) : la vitesse diminue.",
+"court": "ralenti",
+"alt": [
+"d\u00e9c\u00e9l\u00e9r\u00e9",
+"decelere",
+"ralentit"
+],
+"svg_r": "<svg viewBox=\"0 0 240 60\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Lexend,system-ui,sans-serif\"><rect width=\"240\" height=\"60\" rx=\"12\" fill=\"#f8f9fa\"/><path d=\"M30 30H168\" stroke=\"#f76707\" stroke-width=\"2\" stroke-dasharray=\"4 4\" opacity=\".5\"/><circle cx=\"30\" cy=\"30\" r=\"6\" fill=\"#f76707\"/><circle cx=\"76\" cy=\"30\" r=\"6\" fill=\"#f76707\"/><circle cx=\"114\" cy=\"30\" r=\"6\" fill=\"#f76707\"/><circle cx=\"142\" cy=\"30\" r=\"6\" fill=\"#f76707\"/><circle cx=\"160\" cy=\"30\" r=\"6\" fill=\"#f76707\"/><circle cx=\"168\" cy=\"30\" r=\"6\" fill=\"#f76707\"/></svg>",
+"tags": [
+"chrono"
+]
+},
+{
+"id": "decrire",
+"r": "Avec quelles deux informations d\u00e9crit-on un mouvement ?",
+"v": "Sa trajectoire et l'\u00e9volution de sa vitesse. Exemple : rectiligne uniforme.",
+"tags": [
+"chrono"
+]
+},
+{
+"id": "v-formule",
+"r": "Relation entre la vitesse, la distance et la dur\u00e9e ?",
+"v": "v = d \u00f7 \u0394t",
+"court": "v = d / \u0394t",
+"alt": [
+"v=d/t",
+"v = d/t",
+"v=d/\u0394t",
+"v = d \u00f7 t",
+"v=d\u00f7t"
+],
+"tags": [
+"vit"
+]
+},
+{
+"id": "v-d",
+"r": "Comment calculer une distance \u00e0 partir de v et \u0394t ?",
+"v": "d = v \u00d7 \u0394t",
+"court": "d = v \u00d7 \u0394t",
+"alt": [
+"d=v*t",
+"d = v x t",
+"d=vxt",
+"d = v \u00d7 t",
+"d=v\u00d7t"
+],
+"tags": [
+"vit"
+]
+},
+{
+"id": "v-t",
+"r": "Comment calculer une dur\u00e9e \u00e0 partir de d et v ?",
+"v": "\u0394t = d \u00f7 v",
+"court": "\u0394t = d / v",
+"alt": [
+"t=d/v",
+"t = d/v",
+"t = d \u00f7 v"
+],
+"tags": [
+"vit"
+]
+},
+{
+"id": "v-unites",
+"r": "Si d est en km et \u0394t en h, en quelle unit\u00e9 est v ?",
+"v": "En km/h. (d en m et \u0394t en s donnent des m/s.)",
+"court": "km/h",
+"alt": [
+"kilom\u00e8tres par heure",
+"km.h-1"
+],
+"tags": [
+"vit"
+]
+},
+{
+"id": "v-skieur",
+"r": "Un skieur parcourt 100 m en 4 s. Sa vitesse moyenne ?",
+"v": "v = 100 \u00f7 4 = 25 m/s.",
+"court": "25",
+"alt": [
+"25 m/s"
+],
+"tags": [
+"vit"
+]
+},
+{
+"id": "v-regulateur",
+"r": "Une voiture roule \u00e0 120 km/h pendant 1 h 30. Distance parcourue ?",
+"v": "1 h 30 = 1,5 h ; d = 120 \u00d7 1,5 = 180 km.",
+"court": "180",
+"alt": [
+"180 km"
+],
+"tags": [
+"vit"
+]
+},
+{
+"id": "c-ms-kmh",
+"r": "Comment passer d'une vitesse en m/s \u00e0 des km/h ?",
+"v": "On multiplie par 3,6 (1 m/s = 3,6 km/h).",
+"court": "\u00d7 3,6",
+"alt": [
+"x 3,6",
+"x3,6",
+"multiplier par 3,6",
+"fois 3,6",
+"*3,6"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "c-kmh-ms",
+"r": "Comment passer d'une vitesse en km/h \u00e0 des m/s ?",
+"v": "On divise par 3,6.",
+"court": "\u00f7 3,6",
+"alt": [
+"/3,6",
+"/ 3,6",
+"diviser par 3,6",
+"divise par 3,6"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "c-36",
+"r": "10 m/s = \u2026 km/h ?",
+"v": "10 \u00d7 3,6 = 36 km/h.",
+"court": "36",
+"alt": [
+"36 km/h"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "c-90",
+"r": "90 km/h = \u2026 m/s ?",
+"v": "90 \u00f7 3,6 = 25 m/s.",
+"court": "25",
+"alt": [
+"25 m/s"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "c-duree",
+"r": "2,4 h = \u2026 h \u2026 min ?",
+"v": "2 h + 0,4 \u00d7 60 min = 2 h 24 min.",
+"court": "2 h 24 min",
+"alt": [
+"2h24",
+"2 h 24",
+"2h24min",
+"2 h 24min"
+],
+"tags": [
+"conv"
+]
+},
+{
+"id": "fl-4",
+"r": "Que donne le segment fl\u00e9ch\u00e9 qui repr\u00e9sente la vitesse ?",
+"v": "Origine : la position de l'objet. Direction et sens : ceux du mouvement. Longueur : proportionnelle \u00e0 la valeur de la vitesse.",
+"tags": [
+"fleche"
+]
+},
+{
+"id": "fl-long",
+"r": "Deux segments fl\u00e9ch\u00e9s : l'un est deux fois plus long. Que peut-on dire ?",
+"v": "Sa vitesse a une valeur deux fois plus grande.",
+"tags": [
+"fleche"
+]
+}
+]
+}
