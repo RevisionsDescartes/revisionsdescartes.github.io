@@ -108,7 +108,7 @@ const SVG_SYN = '<svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" f
 const SVG_NEUR = '<svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="170" rx="10" fill="#f8f9fa"/><rect x="10" y="10" width="170" height="66" rx="8" fill="#dee2e6"/><rect x="10" y="80" width="170" height="80" rx="8" fill="#fff" stroke="#dee2e6" stroke-width="2"/><g stroke="#7048e8" stroke-width="2.6" stroke-linecap="round"><path d="M86 44l-20-16M86 44l-22 10M92 38l0-22M98 44l20-14M96 50l18 10"/></g><circle cx="92" cy="46" r="14" fill="#e5dbff" stroke="#7048e8" stroke-width="3"/><circle cx="92" cy="46" r="6" fill="#7048e8"/><path d="M92 60C92 90 96 120 92 150" stroke="#7048e8" stroke-width="4.5" fill="none"/><g font-size="13" font-weight="bold" fill="#fff"><circle cx="236" cy="30" r="13" fill="#495057"/><text x="236" y="35" text-anchor="middle">A</text><circle cx="236" cy="62" r="13" fill="#495057"/><text x="236" y="67" text-anchor="middle">B</text><circle cx="236" cy="118" r="13" fill="#495057"/><text x="236" y="123" text-anchor="middle">C</text></g><g stroke="#495057" stroke-width="1.6" stroke-dasharray="3 3"><path d="M223 30H106"/><path d="M223 62H96"/><path d="M223 118H96"/></g></svg>';
 const SVG_ZONES = '<svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="120" rx="10" fill="#f8f9fa"/><path d="M40 90C20 50 60 14 150 12C230 10 300 40 300 80C300 100 280 108 260 108H70C56 108 46 102 40 90Z" fill="#ffe3ec" stroke="#c2255c" stroke-width="3"/><circle cx="262" cy="72" r="22" fill="#1c7ed6" opacity=".85"/><text x="262" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">V</text><text x="20" y="22" font-size="11" fill="#495057">avant</text><text x="300" y="22" font-size="11" fill="#495057">arri\u00e8re</text></svg>';
 
-const STEPS = ["Le trajet du message", "Le cortex et ses aires", "Vision et int\u00e9gration", "Le neurone", "Communication entre aires", "La synapse", "Moelle, nerfs et entra\u00eenement", "J'explique"];
+const STEPS = ["Le trajet du message", "Le cortex et ses aires", "Vision et int\u00e9gration", "Le neurone", "Communication entre aires", "La synapse", "Moelle et entra\u00eenement", "J'explique"];
 const Q = [
   {type:"intro", step:0},
 
@@ -116,10 +116,6 @@ const Q = [
    items:["Stimulus (la lumi\u00e8re du ballon)","Organe r\u00e9cepteur : l'\u0153il","Message nerveux sensitif","Centres nerveux : cerveau et moelle \u00e9pini\u00e8re","Message nerveux moteur","Organe effecteur : le muscle du bras"], tries:2,
    hints:["Le muscle est forc\u00e9ment \u00e0 la fin : c'est lui qui bouge.","Le message sensitif part des sens, le moteur va au muscle."],
    expl:"Stimulus \u2192 \u0153il (r\u00e9cepteur) \u2192 message sensitif \u2192 centres nerveux \u2192 message moteur \u2192 muscle (effecteur) \u2192 mouvement."},
-
-  {type:"text", step:0, q:"Comment appelle-t-on ce qui agit sur un organe des sens (la lumi\u00e8re, un son, la chaleur\u2026) ?",
-   ans:["un stimulus","stimulus","le stimulus","des stimulus","stimuli"], hints:["Le mot commence par \u00ab sti\u2026 \u00bb."],
-   expl:"Un stimulus : une information de l'environnement capt\u00e9e par un organe r\u00e9cepteur sensoriel."},
 
   {type:"classify", step:0, labels:["Sensitif","Moteur"],
    q:"Range chaque message nerveux : sensitif ou moteur ?",
@@ -132,23 +128,11 @@ const Q = [
    hints:["Il y a 2 bonnes r\u00e9ponses. Attention : la colonne vert\u00e9brale, ce sont des os."],
    expl:"Le cerveau et la moelle \u00e9pini\u00e8re. La colonne vert\u00e9brale est faite d'os qui prot\u00e8gent la moelle ; le nerf transporte les messages ; le muscle est l'organe effecteur."},
 
-  {type:"text", step:0, q:"Je touche une plaque chaude et je retire la main. Quel est l'organe effecteur ?",
-   kw:[["muscle","muscles"]], hints:["C'est l'organe qui fait bouger la main.","Il se contracte\u2026"],
-   expl:"Les muscles du bras : ce sont eux qui r\u00e9alisent le mouvement (le stimulus est la chaleur, le r\u00e9cepteur la peau)."},
-
-  {type:"mcq", step:1, q:"O\u00f9 arrivent les messages nerveux sensitifs dans le cerveau ?",
-   choices:["Dans la moelle \u00e9pini\u00e8re","Dans le cortex c\u00e9r\u00e9bral, dans des aires pr\u00e9cises","Dans les nerfs","Directement dans les muscles"], answer:1,
-   expl:"Ils arrivent dans le cortex c\u00e9r\u00e9bral, la couche externe du cerveau, d\u00e9coup\u00e9e en aires c\u00e9r\u00e9brales."},
-
   {type:"match", step:1, q:"Associe chaque aire \u00e0 son r\u00f4le.",
    pairs:[["Aire visuelle","traite ce que l'on voit"],["Aire auditive","traite les sons"],["Aire motrice","envoie les ordres aux muscles"]],
    options:["envoie les ordres aux muscles","traite les sons","traite ce que l'on voit"], tries:2,
    hints:["\u00ab Motrice \u00bb comme moteur : elle fait bouger."],
    expl:"Visuelle : la vision ; auditive : les sons ; motrice : la commande des mouvements."},
-
-  {type:"text", step:1, q:"Sur ce cerveau vu de profil, la zone V est l'aire visuelle. Est-elle \u00e0 l'avant ou \u00e0 l'arri\u00e8re du cerveau ?",
-   fig:SVG_ZONES, ans:["\u00e0 l'arri\u00e8re","arri\u00e8re","l'arri\u00e8re","derri\u00e8re","\u00e0 l'arri\u00e8re du cerveau"], hints:["Regarde les mots \u00ab avant \u00bb et \u00ab arri\u00e8re \u00bb sur le sch\u00e9ma."],
-   expl:"\u00c0 l'arri\u00e8re du cerveau, loin des yeux : c'est le cerveau, pas l'\u0153il, qui fabrique l'image."},
 
   {type:"mcq", step:1, q:"Un patient a les yeux normaux mais une l\u00e9sion de l'aire visuelle. Que se passe-t-il ?",
    choices:["Il voit normalement, puisque ses yeux sont normaux","Sa vision est perturb\u00e9e","Il n'entend plus","Il ne peut plus bouger les bras"], answer:1,
@@ -161,19 +145,6 @@ const Q = [
   {type:"text", step:2, q:"Compl\u00e8te : le cerveau traite en m\u00eame temps plusieurs informations ; on dit qu'il r\u00e9alise une \u2026",
    ans:["int\u00e9gration","une int\u00e9gration","integration"], hints:["Le mot commence par \u00ab int\u2026 \u00bb."],
    expl:"Une int\u00e9gration : le cerveau rassemble des informations trait\u00e9es en simultan\u00e9 par plusieurs zones."},
-
-  {type:"text", step:2, q:"Qu'obtient-on gr\u00e2ce \u00e0 l'int\u00e9gration des informations visuelles par le cerveau ? Une perception \u2026",
-   ans:["visuelle","perception visuelle","une perception visuelle"], hints:["Elle concerne la vue."],
-   expl:"Une perception visuelle : l'image que l'on \u00ab voit \u00bb."},
-
-  {type:"multi", step:2, q:"Je regarde un clip musical. Coche TOUTES les phrases vraies.",
-   choices:["L'aire visuelle et l'aire auditive travaillent en m\u00eame temps","Seule l'aire visuelle s'active","Le cerveau int\u00e8gre des messages venant des yeux et des oreilles","Ce sont les yeux qui entendent la musique"], good:[0,2], tries:2,
-   hints:["Il y a 2 bonnes r\u00e9ponses. Un clip, c'est des images ET du son."],
-   expl:"Les aires visuelle et auditive s'activent ensemble, et le cerveau int\u00e8gre les messages des yeux et des oreilles."},
-
-  {type:"text", step:3, q:"Comment appelle-t-on une cellule nerveuse ?",
-   ans:["un neurone","neurone","neurones","le neurone"], hints:["Le mot commence par \u00ab neu\u2026 \u00bb."],
-   expl:"Un neurone. Le cerveau humain en contient environ 100 milliards."},
 
   {type:"match", step:3, q:"Le sch\u00e9ma montre un neurone du cerveau. Associe chaque lettre \u00e0 son nom.",
    fig:SVG_NEUR,
@@ -188,29 +159,13 @@ const Q = [
    hints:["Grise = les corps cellulaires, dehors. Blanche = les prolongements, dedans."],
    expl:"Grise : externe, le cortex, les corps cellulaires. Blanche : interne, les prolongements, donc les faisceaux."},
 
-  {type:"text", step:3, q:"Environ combien de neurones le cerveau humain contient-il ? (en milliards)",
-   exact:true, ans:["100","100 milliards","cent","cent milliards","environ 100 milliards","100 milliards de neurones"], hints:["C'est un nombre rond, \u00e0 trois chiffres."],
-   expl:"Environ 100 milliards de neurones."},
-
-  {type:"mcq", step:4, q:"Quelles cellules sont le support de la communication entre les aires du cortex ?",
-   choices:["Les cellules musculaires","Les neurones","Les globules rouges","Les cellules de l'\u0153il"], answer:1,
-   expl:"Les neurones : ils relient les aires entre elles."},
-
   {type:"mcq", step:4, q:"Comment un neurone d'une aire est-il reli\u00e9 aux neurones d'une autre aire ?",
    choices:["Par son noyau, qui se d\u00e9place","Par son prolongement cytoplasmique, qui va jusqu'aux corps cellulaires de l'autre aire","Par le sang","Il n'y a aucun lien entre les aires"], answer:1,
    expl:"Le corps cellulaire d'un neurone d'une aire est reli\u00e9, par son prolongement cytoplasmique, aux corps cellulaires des neurones d'une autre aire."},
 
-  {type:"text", step:4, q:"Comment s'appelle un paquet de nombreux prolongements de neurones qui relie deux zones du cerveau ?",
-   ans:["un faisceau","faisceau","faisceaux","des faisceaux","le faisceau"], hints:["Le mot commence par \u00ab fai\u2026 \u00bb."],
-   expl:"Un faisceau : des milliers de prolongements regroup\u00e9s, qui passent dans la substance blanche."},
-
   {type:"mcq", step:4, q:"Deux neurones voisins se touchent-ils ?",
    choices:["Oui, ils sont coll\u00e9s","Non : au niveau d'une synapse, ils sont s\u00e9par\u00e9s par une fente","Oui, ils sont soud\u00e9s par leur noyau","Non, ils ne communiquent jamais"], answer:1,
    expl:"Non : ils communiquent au niveau d'une synapse, o\u00f9 une fente d'environ 20 nm les s\u00e9pare."},
-
-  {type:"text", step:5, q:"Comment s'appelle la zone de jonction entre deux neurones ?",
-   ans:["une synapse","synapse","la synapse","synapses"], hints:["Le mot commence par \u00ab syn\u2026 \u00bb."],
-   expl:"Une synapse. Un neurone peut en avoir jusqu'\u00e0 10 000."},
 
   {type:"match", step:5, q:"Voici une synapse. Associe chaque num\u00e9ro \u00e0 son nom.",
    fig:SVG_SYN,
@@ -228,41 +183,17 @@ const Q = [
    kw:[["substance chimique","chimique"]], hints:["Le message nerveux ne \u00ab saute \u00bb pas la fente."],
    expl:"Une substance chimique : elle est lib\u00e9r\u00e9e par le neurone A et se fixe sur le neurone B, o\u00f9 na\u00eet un nouveau message."},
 
-  {type:"text", step:5, q:"La fente synaptique mesure environ combien de nanom\u00e8tres (nm) ?",
-   exact:true, ans:["20","20 nm","vingt","environ 20","environ 20 nm","20nm"], hints:["C'est 20 millioni\u00e8mes de millim\u00e8tre."],
-   expl:"Environ 20 nm, soit 20 millioni\u00e8mes de millim\u00e8tre."},
-
   {type:"mcq", step:5, q:"Une substance emp\u00eache la substance chimique de se fixer sur le neurone B. Que se passe-t-il ?",
    choices:["Le message passe quand m\u00eame dans le neurone B","Aucun message ne na\u00eet dans le neurone B : l'information ne passe plus","Le neurone A n'est plus stimul\u00e9","La fente synaptique dispara\u00eet"], answer:1,
    expl:"Sans fixation sur le neurone B, aucun message nerveux n'y na\u00eet : la synapse ne transmet plus l'information. C'est pour cela que les synapses sont indispensables."},
-
-  {type:"mcq", step:6, q:"O\u00f9 se trouve la moelle \u00e9pini\u00e8re ?",
-   choices:["Dans le cr\u00e2ne, sous le cerveau","Dans la colonne vert\u00e9brale, dans le prolongement du cerveau","Dans les muscles du dos","Le long des bras"], answer:1,
-   expl:"Dans la colonne vert\u00e9brale : elle prolonge le cerveau, et les vert\u00e8bres la prot\u00e8gent. Avec l'enc\u00e9phale, elle forme le centre nerveux."},
-
-  {type:"mcq", step:6, q:"De quelle nature est le message nerveux qui circule le long d'une fibre nerveuse ?",
-   choices:["Sonore","Lumineuse","\u00c9lectrique","C'est du sang qui circule"], answer:2,
-   expl:"\u00c9lectrique : un ensemble de signaux \u00e9lectriques. (La substance chimique, c'est seulement dans la fente d'une synapse.)"},
-
-  {type:"text", step:6, q:"Le message nerveux se propage \u00e0 environ combien de m\u00e8tres par seconde ?",
-   exact:true, ans:["100","100 m/s","cent","environ 100","100 m par seconde","100 m\u00e8tres par seconde","100m/s"], hints:["C'est un nombre rond, \u00e0 trois chiffres."],
-   expl:"Environ 100 m/s, soit 360 km/h."},
 
   {type:"mcq", step:6, q:"Apr\u00e8s un accident, la moelle \u00e9pini\u00e8re de Karim est ab\u00eem\u00e9e en bas du dos. Les muscles de ses jambes ne sont pas bless\u00e9s, mais il ne peut plus bouger les jambes. Pourquoi ?",
    choices:["Ses muscles ne savent plus se contracter tout seuls","Le message nerveux moteur ne passe plus jusqu'aux muscles des jambes","Ses yeux ne voient plus ses jambes","Son cerveau n'a plus de neurones"], answer:1,
    expl:"La l\u00e9sion bloque le message moteur venu du cerveau : les muscles sont intacts mais ne re\u00e7oivent plus d'ordre. C'est la paralysie."},
 
-  {type:"mcq", step:6, q:"Temps de r\u00e9action au coup de d\u00e9part : non sportif 210 ms ; sportif occasionnel 200 ms ; sportif de haut niveau 180 ms. Que montrent ces donn\u00e9es ?",
-   choices:["Plus on s'entra\u00eene, plus le temps de r\u00e9action est court","Plus on s'entra\u00eene, plus le temps de r\u00e9action est long","L'entra\u00eenement ne change rien","Les sportifs ont des messages nerveux \u00e9lectriques, pas les autres"], answer:0,
-   expl:"Avec l'entra\u00eenement, la r\u00e9ponse est plus rapide : le temps de r\u00e9action diminue (210 \u2192 180 ms)."},
-
   {type:"text", step:6, q:"Avec l'apprentissage, le cerveau se r\u00e9organise et cr\u00e9e de nouveaux r\u00e9seaux de neurones. Comment appelle-t-on cette capacit\u00e9 ? La \u2026 c\u00e9r\u00e9brale.",
    ans:["plasticit\u00e9","plasticit\u00e9 c\u00e9r\u00e9brale","la plasticit\u00e9 c\u00e9r\u00e9brale","la plasticit\u00e9","plasticite"], hints:["Le mot commence par \u00ab plas\u2026 \u00bb, comme la p\u00e2te \u00e0 modeler."],
    expl:"La plasticit\u00e9 c\u00e9r\u00e9brale : c'est pour cela que l'entra\u00eenement rend la r\u00e9ponse plus rapide et plus pr\u00e9cise."},
-
-  {type:"selfcheck", step:7, q:"Explique \u00e0 voix haute comment deux aires du cortex communiquent. Puis coche ce que tu as dit.",
-   criteria:["Les neurones relient les aires entre elles.","Le prolongement cytoplasmique d'un neurone va jusqu'aux neurones de l'autre aire.","Le message passe d'un neurone \u00e0 l'autre au niveau d'une synapse."],
-   expl:"Exemple : \u00ab Les neurones sont le support de la communication. Le corps cellulaire d'un neurone d'une aire est reli\u00e9, par son prolongement cytoplasmique, aux neurones d'une autre aire. Le message passe d'un neurone \u00e0 l'autre au niveau des synapses. \u00bb"},
 
   {type:"selfcheck", step:7, q:"Explique \u00e0 voix haute le fonctionnement d'une synapse, en 4 \u00e9tapes. Puis coche ce que tu as dit.",
    criteria:["Le message nerveux arrive \u00e0 l'extr\u00e9mit\u00e9 du neurone A.","La substance chimique est d\u00e9vers\u00e9e dans la fente, puis se fixe sur le neurone B.","Un nouveau message nerveux na\u00eet dans le neurone B."],
@@ -337,8 +268,8 @@ function render(){
   if(q.type==="intro"){
     h+=`<div class="intro">
       <p><b>Ta mission :</b> ma\u00eetriser tout le chapitre 3 de SVT avant le contr\u00f4le du 14 d\u00e9cembre, du ballon qui arrive jusqu'\u00e0 la synapse.</p>
-      <p>Trajet du message nerveux, aires du cortex, vision et int\u00e9gration, le neurone, la synapse, puis la moelle \u00e9pini\u00e8re, la paralysie et ce que change l'entra\u00eenement.</p>
-      <p class="small">Dur\u00e9e : environ 25 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
+      <p>L'essentiel : trajet du message nerveux, aires du cortex, int\u00e9gration, neurone, synapse, paralysie et entra\u00eenement.</p>
+      <p class="small">Dur\u00e9e : environ 15 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
   }
@@ -504,7 +435,7 @@ render();
 </style>
 <script>
 (function(){
-  var IG="ch3-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 2, 3, 3, 4, 5, 0], "titres": {"1": "Le message nerveux", "2": "Les aires du cortex", "3": "Les neurones", "4": "La synapse", "5": "Moelle \u00e9pini\u00e8re, nerfs et entra\u00eenement", "6": "Les mots \u00e0 conna\u00eetre"}};
+  var IG="ch3-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 2, 3, 3, 4, 5, 0], "titres": {"1": "Le message nerveux", "2": "Les aires du cortex", "3": "Les neurones", "4": "La synapse", "5": "Moelle \u00e9pini\u00e8re, nerfs et entra\u00eenement"}};
   function ecran(q){
     if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
     if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
