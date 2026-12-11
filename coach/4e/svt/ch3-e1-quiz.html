@@ -98,7 +98,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
   <div class="step-label" id="stepLabel"></div>
   <div class="bar"><div id="barFill"></div></div>
   <main id="app"></main>
-  <p class="small">D'apr&#xE8;s le chapitre 3 &#xAB; Syst&#xE8;me nerveux et commande du mouvement &#xBB; (activit&#xE9;s 1, 2 et 3 et leurs corrections). Pour les mots, une petite faute d'orthographe est accept&#xE9;e ; pour les nombres, la r&#xE9;ponse doit &#xEA;tre exacte.</p>
+  <p class="small">D'apr&#xE8;s le chapitre 3 &#xAB; Syst&#xE8;me nerveux et commande du mouvement &#xBB; (activit&#xE9;s 1, 2 et 3, leurs corrections et le bilan du livre). Pour les mots, une petite faute d'orthographe est accept&#xE9;e ; pour les nombres, la r&#xE9;ponse doit &#xEA;tre exacte.</p>
 </div>
 
 <script src="../../bilan.js"></script>
@@ -108,7 +108,7 @@ const SVG_SYN = '<svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" f
 const SVG_NEUR = '<svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="170" rx="10" fill="#f8f9fa"/><rect x="10" y="10" width="170" height="66" rx="8" fill="#dee2e6"/><rect x="10" y="80" width="170" height="80" rx="8" fill="#fff" stroke="#dee2e6" stroke-width="2"/><g stroke="#7048e8" stroke-width="2.6" stroke-linecap="round"><path d="M86 44l-20-16M86 44l-22 10M92 38l0-22M98 44l20-14M96 50l18 10"/></g><circle cx="92" cy="46" r="14" fill="#e5dbff" stroke="#7048e8" stroke-width="3"/><circle cx="92" cy="46" r="6" fill="#7048e8"/><path d="M92 60C92 90 96 120 92 150" stroke="#7048e8" stroke-width="4.5" fill="none"/><g font-size="13" font-weight="bold" fill="#fff"><circle cx="236" cy="30" r="13" fill="#495057"/><text x="236" y="35" text-anchor="middle">A</text><circle cx="236" cy="62" r="13" fill="#495057"/><text x="236" y="67" text-anchor="middle">B</text><circle cx="236" cy="118" r="13" fill="#495057"/><text x="236" y="123" text-anchor="middle">C</text></g><g stroke="#495057" stroke-width="1.6" stroke-dasharray="3 3"><path d="M223 30H106"/><path d="M223 62H96"/><path d="M223 118H96"/></g></svg>';
 const SVG_ZONES = '<svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="120" rx="10" fill="#f8f9fa"/><path d="M40 90C20 50 60 14 150 12C230 10 300 40 300 80C300 100 280 108 260 108H70C56 108 46 102 40 90Z" fill="#ffe3ec" stroke="#c2255c" stroke-width="3"/><circle cx="262" cy="72" r="22" fill="#1c7ed6" opacity=".85"/><text x="262" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">V</text><text x="20" y="22" font-size="11" fill="#495057">avant</text><text x="300" y="22" font-size="11" fill="#495057">arri\u00e8re</text></svg>';
 
-const STEPS = ["Le trajet du message", "Le cortex et ses aires", "Vision et int\u00e9gration", "Le neurone", "Communication entre aires", "La synapse", "J'explique"];
+const STEPS = ["Le trajet du message", "Le cortex et ses aires", "Vision et int\u00e9gration", "Le neurone", "Communication entre aires", "La synapse", "Moelle, nerfs et entra\u00eenement", "J'explique"];
 const Q = [
   {type:"intro", step:0},
 
@@ -236,11 +236,35 @@ const Q = [
    choices:["Le message passe quand m\u00eame dans le neurone B","Aucun message ne na\u00eet dans le neurone B : l'information ne passe plus","Le neurone A n'est plus stimul\u00e9","La fente synaptique dispara\u00eet"], answer:1,
    expl:"Sans fixation sur le neurone B, aucun message nerveux n'y na\u00eet : la synapse ne transmet plus l'information. C'est pour cela que les synapses sont indispensables."},
 
-  {type:"selfcheck", step:6, q:"Explique \u00e0 voix haute comment deux aires du cortex communiquent. Puis coche ce que tu as dit.",
+  {type:"mcq", step:6, q:"O\u00f9 se trouve la moelle \u00e9pini\u00e8re ?",
+   choices:["Dans le cr\u00e2ne, sous le cerveau","Dans la colonne vert\u00e9brale, dans le prolongement du cerveau","Dans les muscles du dos","Le long des bras"], answer:1,
+   expl:"Dans la colonne vert\u00e9brale : elle prolonge le cerveau, et les vert\u00e8bres la prot\u00e8gent. Avec l'enc\u00e9phale, elle forme le centre nerveux."},
+
+  {type:"mcq", step:6, q:"De quelle nature est le message nerveux qui circule le long d'une fibre nerveuse ?",
+   choices:["Sonore","Lumineuse","\u00c9lectrique","C'est du sang qui circule"], answer:2,
+   expl:"\u00c9lectrique : un ensemble de signaux \u00e9lectriques. (La substance chimique, c'est seulement dans la fente d'une synapse.)"},
+
+  {type:"text", step:6, q:"Le message nerveux se propage \u00e0 environ combien de m\u00e8tres par seconde ?",
+   exact:true, ans:["100","100 m/s","cent","environ 100","100 m par seconde","100 m\u00e8tres par seconde","100m/s"], hints:["C'est un nombre rond, \u00e0 trois chiffres."],
+   expl:"Environ 100 m/s, soit 360 km/h."},
+
+  {type:"mcq", step:6, q:"Apr\u00e8s un accident, la moelle \u00e9pini\u00e8re de Karim est ab\u00eem\u00e9e en bas du dos. Les muscles de ses jambes ne sont pas bless\u00e9s, mais il ne peut plus bouger les jambes. Pourquoi ?",
+   choices:["Ses muscles ne savent plus se contracter tout seuls","Le message nerveux moteur ne passe plus jusqu'aux muscles des jambes","Ses yeux ne voient plus ses jambes","Son cerveau n'a plus de neurones"], answer:1,
+   expl:"La l\u00e9sion bloque le message moteur venu du cerveau : les muscles sont intacts mais ne re\u00e7oivent plus d'ordre. C'est la paralysie."},
+
+  {type:"mcq", step:6, q:"Temps de r\u00e9action au coup de d\u00e9part : non sportif 210 ms ; sportif occasionnel 200 ms ; sportif de haut niveau 180 ms. Que montrent ces donn\u00e9es ?",
+   choices:["Plus on s'entra\u00eene, plus le temps de r\u00e9action est court","Plus on s'entra\u00eene, plus le temps de r\u00e9action est long","L'entra\u00eenement ne change rien","Les sportifs ont des messages nerveux \u00e9lectriques, pas les autres"], answer:0,
+   expl:"Avec l'entra\u00eenement, la r\u00e9ponse est plus rapide : le temps de r\u00e9action diminue (210 \u2192 180 ms)."},
+
+  {type:"text", step:6, q:"Avec l'apprentissage, le cerveau se r\u00e9organise et cr\u00e9e de nouveaux r\u00e9seaux de neurones. Comment appelle-t-on cette capacit\u00e9 ? La \u2026 c\u00e9r\u00e9brale.",
+   ans:["plasticit\u00e9","plasticit\u00e9 c\u00e9r\u00e9brale","la plasticit\u00e9 c\u00e9r\u00e9brale","la plasticit\u00e9","plasticite"], hints:["Le mot commence par \u00ab plas\u2026 \u00bb, comme la p\u00e2te \u00e0 modeler."],
+   expl:"La plasticit\u00e9 c\u00e9r\u00e9brale : c'est pour cela que l'entra\u00eenement rend la r\u00e9ponse plus rapide et plus pr\u00e9cise."},
+
+  {type:"selfcheck", step:7, q:"Explique \u00e0 voix haute comment deux aires du cortex communiquent. Puis coche ce que tu as dit.",
    criteria:["Les neurones relient les aires entre elles.","Le prolongement cytoplasmique d'un neurone va jusqu'aux neurones de l'autre aire.","Le message passe d'un neurone \u00e0 l'autre au niveau d'une synapse."],
    expl:"Exemple : \u00ab Les neurones sont le support de la communication. Le corps cellulaire d'un neurone d'une aire est reli\u00e9, par son prolongement cytoplasmique, aux neurones d'une autre aire. Le message passe d'un neurone \u00e0 l'autre au niveau des synapses. \u00bb"},
 
-  {type:"selfcheck", step:6, q:"Explique \u00e0 voix haute le fonctionnement d'une synapse, en 4 \u00e9tapes. Puis coche ce que tu as dit.",
+  {type:"selfcheck", step:7, q:"Explique \u00e0 voix haute le fonctionnement d'une synapse, en 4 \u00e9tapes. Puis coche ce que tu as dit.",
    criteria:["Le message nerveux arrive \u00e0 l'extr\u00e9mit\u00e9 du neurone A.","La substance chimique est d\u00e9vers\u00e9e dans la fente, puis se fixe sur le neurone B.","Un nouveau message nerveux na\u00eet dans le neurone B."],
    expl:"Exemple : \u00ab Un message arrive au bout du neurone A. Les poches d\u00e9versent une substance chimique dans la fente synaptique. Cette substance se fixe sur le neurone B, et un message nerveux na\u00eet dans le neurone B. \u00bb"}
 ];
@@ -313,8 +337,8 @@ function render(){
   if(q.type==="intro"){
     h+=`<div class="intro">
       <p><b>Ta mission :</b> ma\u00eetriser tout le chapitre 3 de SVT avant le contr\u00f4le du 14 d\u00e9cembre, du ballon qui arrive jusqu'\u00e0 la synapse.</p>
-      <p>Trajet du message nerveux, aires du cortex, vision et int\u00e9gration, le neurone, la communication entre les aires et le fonctionnement d'une synapse.</p>
-      <p class="small">Dur\u00e9e : environ 20 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
+      <p>Trajet du message nerveux, aires du cortex, vision et int\u00e9gration, le neurone, la synapse, puis la moelle \u00e9pini\u00e8re, la paralysie et ce que change l'entra\u00eenement.</p>
+      <p class="small">Dur\u00e9e : environ 25 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
   }
@@ -480,7 +504,7 @@ render();
 </style>
 <script>
 (function(){
-  var IG="ch3-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 2, 3, 3, 4, 0], "titres": {"1": "Le message nerveux", "2": "Les aires du cortex", "3": "Les neurones", "4": "La synapse", "5": "Les mots \u00e0 conna\u00eetre"}};
+  var IG="ch3-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 2, 3, 3, 4, 5, 0], "titres": {"1": "Le message nerveux", "2": "Les aires du cortex", "3": "Les neurones", "4": "La synapse", "5": "Moelle \u00e9pini\u00e8re, nerfs et entra\u00eenement", "6": "Les mots \u00e0 conna\u00eetre"}};
   function ecran(q){
     if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
     if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}

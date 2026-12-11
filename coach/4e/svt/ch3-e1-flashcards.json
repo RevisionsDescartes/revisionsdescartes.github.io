@@ -9,7 +9,8 @@
 "trajet": "Trajet du message",
 "cortex": "Cerveau et aires",
 "vocab": "Vocabulaire",
-"neurone": "Neurones et synapses"
+"neurone": "Neurones et synapses",
+"moelle": "Moelle, nerfs et entra\u00eenement"
 },
 "cartes": [
 {
@@ -575,6 +576,107 @@
 "v": "Le message passe d'une aire \u00e0 l'autre de neurone en neurone, au niveau des synapses : si une synapse ne fonctionne pas, le message ne passe plus.",
 "tags": [
 "neurone"
+]
+},
+{
+"id": "sn-composition",
+"r": "De quoi est constitu\u00e9 le syst\u00e8me nerveux ?",
+"v": "Du centre nerveux (enc\u00e9phale + moelle \u00e9pini\u00e8re) et des nerfs.",
+"tags": [
+"moelle"
+]
+},
+{
+"id": "moelle-place",
+"r": "O\u00f9 se trouve la moelle \u00e9pini\u00e8re, et qu'est-ce qui la prot\u00e8ge ?",
+"v": "Dans la colonne vert\u00e9brale, dans le prolongement du cerveau. Les vert\u00e8bres la prot\u00e8gent.",
+"court": "dans la colonne vert\u00e9brale",
+"alt": [
+"colonne vert\u00e9brale",
+"dans la colonne",
+"la colonne vert\u00e9brale",
+"dans le dos"
+],
+"tags": [
+"moelle"
+]
+},
+{
+"id": "nerf-fibres",
+"r": "De quoi est fait un nerf ?",
+"v": "De tr\u00e8s nombreuses fibres nerveuses (des prolongements de neurones), comme un c\u00e2ble contient des fils.",
+"court": "de fibres nerveuses",
+"alt": [
+"fibres nerveuses",
+"des fibres nerveuses",
+"fibres",
+"prolongements de neurones"
+],
+"tags": [
+"moelle"
+]
+},
+{
+"id": "message-electrique",
+"r": "De quelle nature est le message nerveux qui circule le long d'un nerf ?",
+"v": "\u00c9lectrique : un ensemble de signaux \u00e9lectriques.",
+"court": "\u00e9lectrique",
+"alt": [
+"electrique",
+"des signaux \u00e9lectriques",
+"signaux \u00e9lectriques",
+"de nature \u00e9lectrique"
+],
+"tags": [
+"moelle"
+]
+},
+{
+"id": "message-vitesse",
+"r": "\u00c0 quelle vitesse environ se propage un message nerveux ?",
+"v": "Environ 100 m/s.",
+"court": "100 m/s",
+"alt": [
+"100",
+"100 m par seconde",
+"100 m\u00e8tres par seconde",
+"environ 100 m/s",
+"100m/s"
+],
+"tags": [
+"moelle"
+]
+},
+{
+"id": "paralysie",
+"r": "Pourquoi une l\u00e9sion de la moelle \u00e9pini\u00e8re peut-elle paralyser les jambes ?",
+"v": "Le message nerveux moteur ne passe plus jusqu'aux muscles des jambes : ils ne re\u00e7oivent plus d'ordre, m\u00eame s'ils sont intacts.",
+"terme": "Paralysie",
+"tags": [
+"moelle"
+]
+},
+{
+"id": "plasticite",
+"r": "Qu'est-ce que la plasticit\u00e9 c\u00e9r\u00e9brale ?",
+"v": "La capacit\u00e9 du cerveau \u00e0 se r\u00e9organiser : avec l'apprentissage et l'entra\u00eenement, il cr\u00e9e de nouveaux r\u00e9seaux de neurones.",
+"terme": "Plasticit\u00e9 c\u00e9r\u00e9brale",
+"alt_terme": [
+"la plasticit\u00e9 c\u00e9r\u00e9brale",
+"plasticit\u00e9"
+],
+"tags": [
+"moelle",
+"vocab"
+]
+},
+{
+"id": "entrainement",
+"r": "Que change l'entra\u00eenement sur la r\u00e9ponse de l'organisme (ex. un sprinteur au d\u00e9part) ?",
+"v": "La r\u00e9ponse devient plus rapide (temps de r\u00e9action plus court) et plus pr\u00e9cise.",
+"ex": "Non sportif : environ 210 ms ; grand sprinteur : environ 165 ms.",
+"tags": [
+"moelle"
 ]
 }
 ]
