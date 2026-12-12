@@ -1,0 +1,173 @@
+{
+"id": "4e-pc-ch3-e2",
+"titre": "Vitesse et mouvements : je corrige",
+"controle": "ali-pc-ch3-e2",
+"couleur": "#7048e8",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"portion": "Vitesse sur une portion",
+"justif": "Justifier",
+"vdt": "v, d, \u0394t",
+"fleche": "Segments fl\u00e9ch\u00e9s"
+},
+"cartes": [
+{
+"id": "p-dist",
+"r": "Comment trouver la distance parcourue sur une portion ?",
+"v": "Position de fin \u2212 position de d\u00e9but.",
+"ex": "Du piquet \u00e0 100 m au piquet \u00e0 200 m : 200 \u2212 100 = 100 m.",
+"tags": [
+"portion"
+]
+},
+{
+"id": "p-duree",
+"r": "Comment trouver la dur\u00e9e d'une portion ?",
+"v": "Temps de fin \u2212 temps de d\u00e9but.",
+"ex": "Passages \u00e0 5,0 s puis \u00e0 8,2 s : 8,2 \u2212 5,0 = 3,2 s.",
+"tags": [
+"portion"
+]
+},
+{
+"id": "p-calc1",
+"r": "Passages : 100 m \u00e0 5,0 s ; 200 m \u00e0 8,2 s. Vitesse sur cette portion (au dixi\u00e8me) ?",
+"v": "d = 100 m ; \u0394t = 3,2 s ; v = 100 \u00f7 3,2 \u2248 31,3 m/s.",
+"court": "31,3",
+"alt": [
+"31,3 m/s",
+"31.3"
+],
+"tags": [
+"portion"
+]
+},
+{
+"id": "p-calc2",
+"r": "Passages : 200 m \u00e0 8,2 s ; 300 m \u00e0 10,7 s. Vitesse sur cette portion ?",
+"v": "d = 100 m ; \u0394t = 2,5 s ; v = 100 \u00f7 2,5 = 40 m/s.",
+"court": "40",
+"alt": [
+"40 m/s"
+],
+"tags": [
+"portion"
+]
+},
+{
+"id": "p-piege",
+"r": "Que donne 200 \u00f7 8,2 dans le tableau du skieur ?",
+"v": "La vitesse moyenne depuis le d\u00e9part (\u2248 24,4 m/s), PAS la vitesse sur la portion B.",
+"tags": [
+"portion"
+]
+},
+{
+"id": "p-chrono",
+"r": "Chronophotographie : 1,5 m entre deux positions, une photo toutes les 0,5 s. Vitesse ?",
+"v": "v = 1,5 \u00f7 0,5 = 3 m/s (un seul intervalle : la distance d'un \u00e9cart et la dur\u00e9e d'un \u00e9cart).",
+"court": "3",
+"alt": [
+"3 m/s"
+],
+"tags": [
+"portion"
+]
+},
+{
+"id": "j-ref",
+"r": "Justifie : Lina, assise dans le bus, est immobile par rapport au bus.",
+"v": "Dans le r\u00e9f\u00e9rentiel du bus, sa position ne change pas par rapport au bus.",
+"tags": [
+"justif"
+]
+},
+{
+"id": "j-ecarts",
+"r": "Justifie qu'un mouvement est acc\u00e9l\u00e9r\u00e9 sur une chronophotographie.",
+"v": "Les photos sont prises \u00e0 intervalles de temps \u00e9gaux ; les \u00e9carts augmentent, donc la vitesse augmente.",
+"tags": [
+"justif"
+]
+},
+{
+"id": "j-nature",
+"r": "Le skieur descend en ligne droite de plus en plus vite. Nature compl\u00e8te du mouvement ?",
+"v": "Rectiligne acc\u00e9l\u00e9r\u00e9 (trajectoire + vitesse).",
+"court": "rectiligne acc\u00e9l\u00e9r\u00e9",
+"alt": [
+"rectiligne accelere"
+],
+"tags": [
+"justif"
+]
+},
+{
+"id": "c-duree1",
+"r": "2 h 15 min = \u2026 h ?",
+"v": "15 \u00f7 60 = 0,25, donc 2,25 h.",
+"court": "2,25",
+"alt": [
+"2,25 h",
+"2.25"
+],
+"tags": [
+"vdt"
+]
+},
+{
+"id": "c-dist",
+"r": "110 km/h pendant 2 h 15 min. Distance ?",
+"v": "d = v \u00d7 \u0394t = 110 \u00d7 2,25 = 247,5 km.",
+"court": "247,5",
+"alt": [
+"247,5 km",
+"247.5"
+],
+"tags": [
+"vdt"
+]
+},
+{
+"id": "c-duree2",
+"r": "240 km \u00e0 160 km/h. Dur\u00e9e en h et min ?",
+"v": "\u0394t = d \u00f7 v = 1,5 h = 1 h 30 min.",
+"court": "1 h 30 min",
+"alt": [
+"1h30",
+"1 h 30",
+"1h30min",
+"1,5 h",
+"1,5"
+],
+"tags": [
+"vdt"
+]
+},
+{
+"id": "f-dir",
+"r": "Deux segments fl\u00e9ch\u00e9s ont la m\u00eame direction si\u2026",
+"v": "\u2026ils sont parall\u00e8les (m\u00eame droite d'action), quel que soit le sens.",
+"tags": [
+"fleche"
+]
+},
+{
+"id": "f-sens",
+"r": "Deux segments fl\u00e9ch\u00e9s ont le m\u00eame sens si\u2026",
+"v": "\u2026ils ont la m\u00eame direction ET leurs pointes vont du m\u00eame c\u00f4t\u00e9.",
+"tags": [
+"fleche"
+]
+},
+{
+"id": "f-val",
+"r": "Deux segments fl\u00e9ch\u00e9s repr\u00e9sentent la m\u00eame valeur de vitesse si\u2026",
+"v": "\u2026ils ont la m\u00eame longueur.",
+"tags": [
+"fleche"
+]
+}
+]
+}

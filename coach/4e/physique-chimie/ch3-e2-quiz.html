@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<title>Quiz &#xB7; Vitesse et mouvements &#xB7; &#xE9;dition 2</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6675; --line:#d9dee7;
+  --accent:#7048e8; --accent-soft:#efeafe; --ok:#1d8a4b; --ok-soft:#e3f5ea;
+  --ko:#c2410c; --ko-soft:#fdeee5; --hint:#8a6d00; --hint-soft:#fff6d6; --sel:#1c7ed6; --sel-soft:#e7f1ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141821; --card:#1d2330; --ink:#e8ecf3; --muted:#a3adbd; --line:#323a4a;
+    --accent:#b197fc; --accent-soft:#2a2342; --ok:#5fd394; --ok-soft:#1b3326;
+    --ko:#ff9b6b; --ko-soft:#3a2418; --hint:#f2d266; --hint-soft:#3a3218; --sel:#74b4ff; --sel-soft:#1d2c44;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,sans-serif;font-size:19px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:1.2em;margin:0}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:.85em;margin-bottom:8px}
+.step-label{font-size:.85em;color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.q{font-size:1.05em;margin:0 0 14px}
+.data{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.data ul{margin:0;padding-left:1.2em}
+.doc{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-style:italic}
+.fig{background:#fff;border-radius:12px;padding:6px;margin:0 0 14px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.choices{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.choice{text-align:left;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.choice:hover{border-color:var(--accent)}
+.choice.on{border-color:var(--sel);background:var(--sel-soft)}
+.choice.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice:disabled{cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:22em}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 14px;align-items:center;margin-bottom:14px}
+.match b{font-size:.95em}
+.cls{display:grid;gap:8px;margin-bottom:14px}
+.cls .it{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px}
+.cls .it.bad{border-color:var(--ko);background:var(--ko-soft)}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.8em;min-height:40px}
+.seg button.on.p{background:#f76707;border-color:#f76707;color:#fff}
+.seg button.on.n{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:46px;text-align:left}
+.tag.used{opacity:.35}
+.seq{counter-reset:s;list-style:none;padding:0;margin:0 0 12px;min-height:40px;border:2px dashed var(--line);border-radius:10px;padding:6px}
+.seq li{counter-increment:s;padding:6px 8px 6px 40px;position:relative;margin:4px 0;border-radius:8px;background:var(--sel-soft)}
+.seq li::before{content:counter(s);position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--sel);color:#fff;text-align:center;font-size:.8em;line-height:24px}
+.seq:empty::after{content:"Touche les &#xE9;tiquettes dans le bon ordre";color:var(--muted);font-size:.85em;padding:4px}
+.primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;min-height:48px}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:10px 16px;min-height:48px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border-left:5px solid var(--ok)}
+.fb.ko{display:block;background:var(--ko-soft);border-left:5px solid var(--ko)}
+.fb.hint{display:block;background:var(--hint-soft);border-left:5px solid var(--hint)}
+.tries{font-size:.85em;color:var(--muted);margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.speak{white-space:nowrap;flex-shrink:0;background:transparent;border:2px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink)}
+.intro p{margin:.4em 0}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:bold}
+.crit label{display:block;margin:8px 0}
+.small{font-size:.85em;color:var(--muted)}
+.big{font-size:1.25em;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html#n=4e&m=physique-chimie">&larr; Retour aux s&#xE9;ances</a>
+  <header>
+    <h1>&#x1F3CE;&#xFE0F; Vitesse : je corrige</h1>
+    <button class="speak" id="readBtn" title="Lire la question &#xE0; voix haute" aria-label="Lire &#xE0; voix haute">&#x1F50A; Lire</button>
+  </header>
+  <div class="step-label" id="stepLabel"></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <main id="app"></main>
+  <p class="small">D'apr&#xE8;s le chapitre 3 &#xAB; Vitesse et mouvements &#xBB; (&#xE9;dition 2 : les points &#xE0; reprendre apr&#xE8;s ton contr&#xF4;le). Pour les mots, une petite faute d'orthographe est accept&#xE9;e ; pour les nombres, la r&#xE9;ponse doit &#xEA;tre exacte.</p>
+</div>
+
+<script src="../../bilan.js"></script>
+<script>
+// ---------- Dessins ----------
+const SVG_FL2 = '<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="150" rx="10" fill="#f8f9fa"/><defs><marker id="qb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7048e8"/></marker></defs>'
+ + '<g stroke="#7048e8" stroke-width="4" marker-end="url(#qb)"><path d="M20 60H100"/><path d="M140 20V100"/><path d="M250 60H170"/><path d="M280 60H320"/></g>'
+ + '<g font-size="14" font-weight="bold" text-anchor="middle"><text x="60" y="90">v1</text><text x="158" y="125">v2</text><text x="210" y="90">v3</text><text x="300" y="90">v4</text></g></svg>';
+
+// ---------- Donn\u00e9es ----------
+const STEPS = ["La vitesse sur une portion", "Justifier", "v, d, \u0394t et fl\u00e8ches"];
+const Q = [
+  {type:"intro", step:0},
+
+  {type:"text", step:0, q:"Un cycliste passe au panneau 400 m \u00e0 50 s, puis au panneau 700 m \u00e0 80 s. Quelle distance parcourt-il entre les deux panneaux (en m) ?",
+   ans:["300","300 m"], exact:true, hints:["Position de fin \u2212 position de d\u00e9but."],
+   expl:"700 \u2212 400 = 300 m."},
+
+  {type:"text", step:0, q:"M\u00eame cycliste : quelle est la dur\u00e9e de ce trajet entre les deux panneaux (en s) ?",
+   ans:["30","30 s"], exact:true, hints:["Temps de fin \u2212 temps de d\u00e9but."],
+   expl:"80 \u2212 50 = 30 s."},
+
+  {type:"text", step:0, q:"Quelle est sa vitesse entre les deux panneaux (en m/s) ?",
+   ans:["10","10 m/s"], exact:true, hints:["v = d \u00f7 \u0394t avec les valeurs de la portion : 300 et 30."],
+   expl:"v = 300 \u00f7 30 = 10 m/s. (700 \u00f7 80 = 8,75 m/s serait la vitesse depuis le d\u00e9part.)"},
+
+  {type:"mcq", step:0, q:"Skieur : 200 m \u00e0 8,2 s et 300 m \u00e0 10,7 s. Quel calcul donne sa vitesse sur cette portion ?",
+   choices:["300 \u00f7 10,7","100 \u00f7 2,5","300 \u00f7 2,5","200 \u00f7 8,2"], answer:1,
+   expl:"d = 300 \u2212 200 = 100 m ; \u0394t = 10,7 \u2212 8,2 = 2,5 s ; v = 100 \u00f7 2,5 = 40 m/s."},
+
+  {type:"mcq", step:1, q:"Quelle phrase justifie correctement que Lina est immobile ?",
+   choices:["Lina est immobile car elle est assise.","Dans le r\u00e9f\u00e9rentiel du bus, sa position ne change pas par rapport au bus.","Lina ne bouge pas.","Le bus roule, donc Lina est immobile."], answer:1,
+   expl:"On nomme le r\u00e9f\u00e9rentiel et on parle de la position par rapport \u00e0 lui."},
+
+  {type:"multi", step:1, q:"Chronophotographie d'un mouvement ralenti. Coche les \u00e9l\u00e9ments qu'une justification compl\u00e8te doit contenir.",
+   choices:["Les photos sont prises \u00e0 intervalles de temps \u00e9gaux","Les \u00e9carts entre les positions diminuent","Donc la vitesse diminue","La couleur de l'objet"], good:[0,1,2], tries:2,
+   hints:["Il y a 3 bonnes r\u00e9ponses : le temps, les \u00e9carts, la vitesse."],
+   expl:"Temps \u00e9gaux + \u00e9carts qui diminuent \u2192 la vitesse diminue \u2192 mouvement ralenti."},
+
+  {type:"text", step:2, q:"Convertis 2 h 15 min en heures (nombre d\u00e9cimal).",
+   ans:["2,25","2,25 h"], exact:true, hints:["15 min = 15 \u00f7 60 h."],
+   expl:"15 \u00f7 60 = 0,25, donc 2,25 h."},
+
+  {type:"text", step:2, q:"Une voiture roule \u00e0 110 km/h pendant 2 h 15 min. Quelle distance parcourt-elle (en km) ?",
+   ans:["247,5","247,5 km"], exact:true, hints:["d = v \u00d7 \u0394t, avec \u0394t = 2,25 h."],
+   expl:"d = 110 \u00d7 2,25 = 247,5 km."},
+
+  {type:"mcq", step:2, q:"Un train parcourt 240 km \u00e0 160 km/h. Combien de temps dure le trajet ?",
+   choices:["1 h 50 min","1 h 30 min","1 h 05 min","2 h 40 min"], answer:1,
+   expl:"\u0394t = 240 \u00f7 160 = 1,5 h = 1 h 30 min (0,5 \u00d7 60 = 30 min)."},
+
+  {type:"multi", step:2, q:"Coche les vitesses qui ont la m\u00eame valeur que v1.",
+   fig:SVG_FL2, choices:["v2","v3","v4"], good:[0,1], tries:2,
+   hints:["M\u00eame valeur = m\u00eame longueur, quelle que soit la direction."],
+   expl:"v2 et v3 ont la m\u00eame longueur que v1. v4 est plus courte (valeur plus petite)."},
+
+  {type:"multi", step:2, q:"M\u00eame figure : coche les vitesses qui ont la m\u00eame direction ET le m\u00eame sens que v1.",
+   fig:SVG_FL2, choices:["v2","v3","v4"], good:[2], tries:2,
+   hints:["v3 est horizontale mais va vers la gauche."],
+   expl:"Seule v4 est horizontale ET vers la droite. v3 : m\u00eame direction, sens contraire. v2 : verticale."}
+];
+
+// ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
+function norm(s){
+  return String(s).toLowerCase().replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9 ]+/g," ").replace(/\b(le|la|les|l|un|une|des|du|de|d|au|aux|c|est|ce|sont|ils|elle|il)\b/g," ").replace(/\s+/g," ").trim();
+}
+function phon(s){
+  return norm(s).split(" ").map(w=>w
+    .replace(/ph/g,"f").replace(/qu/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/g(?=[eiy])/g,"j").replace(/h/g,"").replace(/y/g,"i")
+    .replace(/eau|au/g,"o").replace(/ai|ei/g,"e")
+    .replace(/(an|am|en|em)(?![aeiou])/g,"A").replace(/(ain|ein|in|im|un)(?![aeiou])/g,"I")
+    .replace(/(.)\1+/g,"$1").replace(/[estxd]+$/g,"")).join(" ").trim();
+}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function tol(w){const L=w.length;return L<=3?0:L<=6?1:2;}
+function close(ans, exp){ // 0 = exact, 1 = proche (orthographe), -1 = non
+  const a=norm(ans), e=norm(exp);
+  if(!a) return -1;
+  if(a===e) return 0;
+  const pa=phon(ans), pe=phon(exp);
+  if(pa===pe || lev(pa,pe)<=tol(pe) || lev(a,e)<=tol(e)) return 1;
+  return -1;
+}
+function hasKw(ans, variants){ // un groupe de mots-cl\u00e9s est-il pr\u00e9sent dans la r\u00e9ponse ?
+  const words=norm(ans).split(" ");
+  for(const v of variants){
+    const nv=norm(v);
+    if((" "+norm(ans)+" ").includes(" "+nv+" ")) return 0;
+    const pv=phon(v);
+    if(nv.includes(" ")){ if(phon(ans).includes(pv)) return 1; continue; }
+    for(const w of words){ if(w && (phon(w)===pv || lev(phon(w),pv)<=tol(pv) || lev(w,nv)<=tol(nv))) return 1; }
+  }
+  return -1;
+}
+
+// ---------- \u00c9tat ----------
+let i = 0;
+const fresh = ()=>Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null, spell:""}));
+let state = fresh();
+const app = document.getElementById('app');
+const scored = Q.map((q,k)=>k).filter(k=>Q[k].type!=="intro" && Q[k].type!=="selfcheck");
+const maxTries = q => q.type==="mcq" ? 1 : (q.tries||3);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+const orderShown = Q.map(q=>q.type==="order"?shuffleNotSame(q.items):null);
+function shuffleNotSame(a){let s;do{s=shuffle(a);}while(s.join("|")===a.join("|"));return s;}
+
+function header(){
+  const q = Q[i];
+  document.getElementById('stepLabel').textContent =
+    i>=Q.length ? "Bilan" : `\u00c9tape ${q.step+1} sur ${STEPS.length} : ${STEPS[q.step]}  \u00b7  question ${i+1} sur ${Q.length}`;
+  document.getElementById('barFill').style.width = (Math.min(i,Q.length)/Q.length*100)+"%";
+}
+function extras(q){
+  let h="";
+  if(q.doc) h+=`<div class="doc">${esc(q.doc)}</div>`;
+  if(q.fig) h+=`<div class="fig">${q.fig}</div>`;
+  return h;
+}
+
+function render(){
+  header();
+  if(i>=Q.length) return renderEnd();
+  const q=Q[i], s=state[i];
+  let h=`<div class="card">`;
+  if(q.type==="intro"){
+    h+=`<div class="intro">
+      <p><b>Ta mission :</b> corriger les 3 points du contr\u00f4le avant mardi.</p>
+      <p>La vitesse sur une portion, justifier, puis v, d, \u0394t et les segments fl\u00e9ch\u00e9s.</p>
+      <p class="small">Dur\u00e9e : environ 10 minutes. Garde une feuille de brouillon et ta calculatrice. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
+    </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
+    app.innerHTML=h+`</div>`; return;
+  }
+  h+=`<p class="q">${esc(q.q)}</p>`+extras(q);
+  const dis = s.done?"disabled":"";
+  if(q.type==="mcq"){
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"; if(s.done&&k===q.answer) cls+=" right"; if(s.done&&s.sel===k&&k!==q.answer) cls+=" wrong";
+      return `<button class="${cls}" ${dis} onclick="pick(${k})">${esc(c)}</button>`;}).join("")+`</div>`;
+  }
+  if(q.type==="text"||q.type==="date"){
+    h+=`<div class="row"><input type="text" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${esc(s.sel??"")}" aria-label="Ta r\u00e9ponse" onkeydown="if(event.key==='Enter')checkText()">
+      <button class="primary" ${dis} onclick="checkText()">Valider</button></div>`;
+  }
+  if(q.type==="multi"){
+    const on=s.sel||[];
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"+(on.includes(k)?" on":""); if(s.done){ if(q.good.includes(k)) cls="choice right"; else if(on.includes(k)) cls="choice wrong"; }
+      return `<button class="${cls}" ${dis} onclick="toggle(${k})">${on.includes(k)?"\u2611":"\u2610"} ${esc(c)}</button>`;}).join("")+`</div>
+      <div class="nav"><span></span><button class="primary" ${dis} onclick="checkMulti()">Valider</button></div>`;
+  }
+  if(q.type==="match"){
+    h+=`<div class="match">`+q.pairs.map((p,k)=>{const v=(s.sel||[])[k]||"";
+      return `<b>${esc(p[0])}</b><select id="m${k}" ${dis}><option value="">choisir\u2026</option>${q.options.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;}).join("")+
+      `</div><button class="primary" ${dis} onclick="checkMatch()">Valider</button>`;
+  }
+  if(q.type==="classify"){
+    const v=s.sel||[];
+    h+=`<div class="cls">`+q.items.map((it,k)=>`<div class="it${s.bad&&s.bad.includes(k)&&!s.done?" bad":""}"><span>${esc(it[0])}</span><span class="seg">
+      <button class="p${v[k]===0?" on":""}" ${dis} onclick="setCls(${k},0)">${esc(q.labels[0])}</button><button class="n${v[k]===1?" on":""}" ${dis} onclick="setCls(${k},1)">${esc(q.labels[1])}</button></span></div>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkCls()">Valider</button>`;
+  }
+  if(q.type==="order"){
+    const seq=s.sel||[];
+    h+=`<ol class="seq">${seq.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="tags">`+
+      orderShown[i].map((t,k)=>`<button class="tag${seq.includes(t)?" used":""}" ${dis||seq.includes(t)?"disabled":""} onclick="addSeq(${k})">${esc(t)}</button>`).join("")+
+      `</div><div class="row"><button class="ghost" ${dis} onclick="clearSeq()">Effacer</button><button class="primary" ${dis} onclick="checkOrder()">Valider</button></div>`;
+  }
+  if(q.type==="selfcheck"){
+    h+=`<div class="crit">`+q.criteria.map((c,k)=>`<label><input type="checkbox" id="c${k}" ${(s.sel||[])[k]?"checked":""} ${dis}> ${esc(c)}</label>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkSelf()">J'ai fini</button>`;
+  }
+  h+=`<div id="fb" class="fb"></div><div class="tries" id="tries"></div>`;
+  h+=`<div class="nav"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" id="nextBtn" onclick="go(1)" ${s.done?"":"disabled"}>Suivant \u2192</button></div>`;
+  app.innerHTML=h+`</div>`;
+  if(s.done) showFinal(); else if(s.tries>0) showHint();
+  const inp=document.getElementById('tIn'); if(inp&&!s.done) inp.focus({preventScroll:true});
+}
+function feedback(cls,html){const fb=document.getElementById('fb');fb.className="fb "+cls;fb.innerHTML=html;}
+function triesInfo(){const q=Q[i],s=state[i];document.getElementById('tries').textContent=(!s.done&&s.tries>0)?`Essais restants : ${maxTries(q)-s.tries}`:"";}
+function showHint(){const q=Q[i],s=state[i];const hs=q.hints||[];const hint=hs.length?hs[Math.min(s.tries-1,hs.length-1)]:"Relis bien la question.";
+  feedback("hint",`<b>Pas encore.</b> ${s.msg?esc(s.msg)+" ":""}Indice : ${esc(hint)}`);triesInfo();}
+function showFinal(){
+  const q=Q[i],s=state[i];
+  if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
+  else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
+  else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
+  try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
+  triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
+}
+function result(ok,msg){
+  const q=Q[i],s=state[i]; if(s.done) return;
+  s.msg=msg||"";
+  if(ok){s.done=true;s.firstTry=(s.tries===0);}
+  else{s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;}}
+  render();
+}
+function pick(k){const q=Q[i],s=state[i];if(s.done)return;s.sel=k;result(k===q.answer);}
+function checkText(){
+  const q=Q[i],s=state[i]; const raw=document.getElementById('tIn').value; s.sel=raw;
+  if(!norm(raw)){feedback("hint","\u00c9cris ta r\u00e9ponse dans la case.");return;}
+  if(q.type==="date"){
+    const neg=/[-\u2212\u2013]|\bav/.test(raw.toLowerCase()); const n=parseInt(raw.replace(/[^0-9]/g,""),10);
+    if(n===q.value && !neg){ s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;} s.msg="Le nombre est bon, mais une date avant J.-C. s'\u00e9crit avec un signe \u2212 (ou \u00ab av. J.-C. \u00bb)."; render(); return; }
+    return result(n===q.value && neg);
+  }
+  if(q.exact){ return result(q.ans.some(a=>norm(a)===norm(raw))); }
+  if(q.kw){
+    const r=q.kw.map(g=>hasKw(raw,g)); const ok=r.every(x=>x>=0);
+    if(ok && r.some(x=>x===1)) s.spell=q.kw.map(g=>g[0]).join(", ");
+    const missing=r.filter(x=>x<0).length;
+    return result(ok, ok?"":(missing<q.kw.length?"Il te manque une partie de la r\u00e9ponse.":""));
+  }
+  if(q.no && q.no.some(x=>norm(x)===norm(raw))) return result(false, "Presque : ce n'est pas le bon mot.");
+  let best=-1; for(const a of q.ans){const c=close(raw,a); if(c===0){best=0;break;} if(c===1)best=1;}
+  if(best===1) s.spell=q.ans[0];
+  result(best>=0);
+}
+function toggle(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const p=s.sel.indexOf(k);if(p<0)s.sel.push(k);else s.sel.splice(p,1);render();}
+function checkMulti(){const q=Q[i],s=state[i];const on=(s.sel||[]).slice().sort();if(!on.length){feedback("hint","Coche au moins une r\u00e9ponse.");return;}
+  const ok=on.length===q.good.length&&q.good.every(g=>on.includes(g)); result(ok, ok?"":"Il y a une erreur ou un oubli.");}
+function checkMatch(){const q=Q[i],s=state[i];s.sel=q.pairs.map((p,k)=>document.getElementById('m'+k).value);
+  if(s.sel.some(v=>!v)){feedback("hint","Choisis une r\u00e9ponse pour chaque ligne.");return;}
+  const bad=q.pairs.filter((p,k)=>s.sel[k]!==p[1]).length; result(bad===0, bad?`${bad} association(s) fausse(s).`:"");}
+function setCls(k,v){const s=state[i];if(s.done)return;s.sel=s.sel||[];s.sel[k]=v;s.bad=null;render();}
+function checkCls(){const q=Q[i],s=state[i];const v=s.sel||[];if(q.items.some((it,k)=>v[k]===undefined)){feedback("hint","Choisis une r\u00e9ponse pour chaque \u00e9l\u00e9ment.");return;}
+  s.bad=q.items.map((it,k)=>v[k]===it[1]?-1:k).filter(k=>k>=0); result(s.bad.length===0, s.bad.length?`${s.bad.length} \u00e9l\u00e9ment(s) mal rang\u00e9(s), en rouge.`:"");}
+function addSeq(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const t=orderShown[i][k];if(!s.sel.includes(t))s.sel.push(t);render();}
+function clearSeq(){const s=state[i];if(s.done)return;s.sel=[];render();}
+function checkOrder(){const q=Q[i],s=state[i];const seq=s.sel||[];if(seq.length<q.items.length){feedback("hint","Place toutes les \u00e9tiquettes.");return;}
+  const ok=seq.join("|")===q.items.join("|"); if(!ok) s.sel=[]; result(ok, ok?"":"L'ordre n'est pas bon, recommence.");}
+function checkSelf(){const q=Q[i],s=state[i];s.sel=q.criteria.map((c,k)=>document.getElementById('c'+k).checked);s.done=true;render();}
+function go(d){window.speechSynthesis&&speechSynthesis.cancel();i=Math.max(0,Math.min(Q.length,i+d));render();window.scrollTo(0,0);}
+
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
+let bilanEnvoye=false;
+
+function renderEnd(){
+  const got=scored.filter(k=>state[k].done&&!state[k].revealed).length;
+  const first=scored.filter(k=>state[k].firstTry).length;
+  const unanswered=scored.filter(k=>!state[k].done).length;
+  const perStep=STEPS.map((name,st)=>{const ks=scored.filter(k=>Q[k].step===st);const ok=ks.filter(k=>state[k].done&&!state[k].revealed).length;return {name,ok,n:ks.length};}).filter(r=>r.n>0);
+  const toReview=perStep.filter(r=>r.ok<r.n).map(r=>r.name);
+  const selfs=Q.map((q,k)=>k).filter(k=>Q[k].type==="selfcheck");
+  const selfMax=selfs.reduce((a,k)=>a+Q[k].criteria.length,0);
+  const selfCount=selfs.reduce((a,k)=>a+(state[k].sel||[]).filter(Boolean).length,0);
+  const r=scored.length?got/scored.length:0, E=echelle(r);
+  let h=`<div class="card"><h2 style="margin-top:0">Bilan de la mission</h2>
+    <p class="big">${got} / ${scored.length} questions trouv\u00e9es</p>
+    <p><span style="background:${E[1]};color:${E[2]};border-radius:999px;padding:3px 12px;font-weight:700">${E[3]}</span> ${E[4]} \u00b7 ${sur20(r)}/20</p>
+    <p>dont <b>${first}</b> du premier coup.${unanswered?` ${unanswered} question(s) non faite(s).`:""}</p>
+    <table><tr><th>\u00c9tape</th><th>Trouv\u00e9es</th></tr>${perStep.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.ok} / ${x.n}</td></tr>`).join("")}
+    ${selfMax?`<tr><td>Explications \u00e0 l'oral (auto-\u00e9valuation)</td><td>${selfCount} / ${selfMax} points coch\u00e9s</td></tr>`:""}</table>
+    <p style="margin-top:14px">${toReview.length?"\u00c0 revoir : <b>"+toReview.map(esc).join(", ")+"</b>. Relis ces parties de l'infographie, puis refais le quiz.":"Toutes les \u00e9tapes sont r\u00e9ussies. Refais les flashcards dans deux jours pour v\u00e9rifier que c'est bien retenu."}</p>
+    <details><summary>Voir le corrig\u00e9 complet</summary><ol>${Q.map((q,k)=>q.type==="intro"?"":`<li value="${k}"><b>${esc(q.q)}</b><br>${esc(q.expl)}</li>`).join("")}</ol></details>
+    <div class="nav" style="margin-top:16px"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" onclick="restart()">Recommencer</button></div>
+    <div id="envoi"></div></div>`;
+  app.innerHTML=h;
+  if(!bilanEnvoye&&window.envoyerBilan){
+    bilanEnvoye=true;
+    const texte=`Physique-chimie \u00b7 Vitesse et mouvements \u00b7 \u00e9dition 2 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. Auto-\u00e9valuation orale : ${selfCount}/${selfMax}. `+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
+    window.envoyerBilan({controle:"ali-pc-ch3-e2",piece:"quiz",score:got,total:scored.length,a_revoir:toReview,
+      details:{premier_coup:first,non_faites:unanswered,auto_evaluation:selfCount+"/"+selfMax,par_etape:perStep},texte},document.getElementById('envoi'));
+  } else if(bilanEnvoye){document.getElementById('envoi').innerHTML='<p class="small">Bilan de cette tentative d\u00e9j\u00e0 envoy\u00e9. \u00ab Recommencer \u00bb lance une nouvelle tentative.</p>';}
+}
+function restart(){bilanEnvoye=false;state=fresh();i=0;render();}
+
+document.getElementById('readBtn').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){alert("La lecture \u00e0 voix haute n'est pas disponible sur cet appareil.");return;}
+  speechSynthesis.cancel(); let text;
+  if(i>=Q.length||Q[i].type==="intro") text=document.getElementById('app').innerText;
+  else{const q=Q[i]; text=q.q+". "+(q.doc?q.doc+". ":"");
+    if(q.choices) text+="R\u00e9ponses possibles : "+q.choices.join(". ");
+    if(q.items&&q.type==="classify") text+="\u00c9l\u00e9ments : "+q.items.map(x=>x[0]).join(". ");
+    if(q.type==="order") text+="\u00c9tiquettes : "+orderShown[i].join(". ");
+    if(q.pairs) text+=q.pairs.map(p=>p[0]).join(". ")+". R\u00e9ponses possibles : "+q.options.join(". ");
+    if(q.criteria) text+=q.criteria.join(". ");}
+  const u=new SpeechSynthesisUtterance(text.replace(/\u2212/g,"moins ")); u.lang="fr-FR"; u.rate=0.9; speechSynthesis.speak(u);
+});
+render();
+</script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
+<!-- lien-infographie -->
+<style>
+.igbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid #7b4ff2;color:#5a32c8;background:#f3efff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.igov{position:fixed;inset:0;z-index:50;background:#f3f5fb;display:flex;flex-direction:column}
+.igov header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#3048d8;color:#fff;font-weight:600}
+.igov header span{flex:1;font-size:15px;line-height:1.3}
+.igov header button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:#3048d8;cursor:pointer}
+.igov iframe{flex:1;border:0;width:100%;background:#f3f5fb}
+</style>
+<script>
+(function(){
+  var IG="ch3-e2-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 3], "titres": {"1": "La vitesse sur une portion", "2": "Justifier", "3": "v, d, \u0394t et fl\u00e8ches"}};
+  function ecran(q){
+    if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
+    if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
+    if(CFG.cat&&CFG.cat[q.cat])return CFG.cat[q.cat];
+    var t=(q.label||"")+" "+(q.q||"");
+    for(var k=0;k<(CFG.mots||[]).length;k++)if(new RegExp(CFG.mots[k][0],"i").test(t))return CFG.mots[k][1];
+    return 0;
+  }
+  function ouvrir(n){
+    var o=document.createElement("div");o.className="igov";
+    o.innerHTML='<header><span>Onglet '+n+' de l\u2019infographie : '+(CFG.titres[n]||"")+'</span><button type="button">\u2715 Revenir \u00e0 la question</button></header><iframe title="Infographie" src="'+IG+'?embed=1#s'+n+'"></iframe>';
+    document.body.appendChild(o);document.body.style.overflow="hidden";
+    o.querySelector("button").addEventListener("click",function(){o.remove();document.body.style.overflow="";});
+  }
+  window.coachIg=function(q,ok,first){
+    if(ok&&first)return;
+    var n=ecran(q);if(!n)return;
+    var box=document.getElementById(CFG.moteur==="etapes"?"fb":"solbox");if(!box)return;
+    var b=document.createElement("button");b.type="button";b.className="igbtn";
+    b.innerHTML="\ud83d\udcd6 Revoir l\u2019onglet "+n+" de l\u2019infographie";
+    b.addEventListener("click",function(){ouvrir(n);});box.appendChild(b);
+  };
+})();
+</script>
+<!-- /lien-infographie -->
+</body>
+</html>
