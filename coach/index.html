@@ -207,6 +207,9 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .cal .out{visibility:hidden}.cal .fut{opacity:.45}.pb .gris{color:var(--muted)}
 .ulock button{font:inherit;font-weight:600;padding:7px 14px;border-radius:9px;border:0;background:#7048e8;color:#fff;cursor:pointer}.ulock .uerr{color:#c92a2a;width:100%}
 .nts .nl{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
+/* Copie corrigee (12/12/2026) : lien juste sous la note du controle, publiee en clair (choix de Mamoun 12/12). */
+.nts .ncop{display:inline-flex;gap:4px;align-items:center;font-size:.78rem;font-weight:650;color:var(--brand);text-decoration:none}
+.nts .ncop svg{width:13px;height:13px}
 .nts .ni{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:.78rem;color:var(--muted)}
 .nts .ni em{font-style:normal;font-size:.74rem}
 .nts .ni .score{font-size:.74rem;padding:1px 7px}
@@ -344,7 +347,7 @@ function count(n){ return n+" s\u00e9ance"+(n>1?"s":""); }
 
 /* ---------- Etat (dans l'adresse, pour partager un lien filtre) ---------- */
 var st = {n:"", m:"", q:""};
-var NOTES, BYHREF = {}, ACT = null, DET = null;
+var NOTES, BYHREF = {}, ACT = null, DET = null, COPIES = {};
 function pct(x){ return x.s / x.n; }
 var ECHELLE = [
   {min:.9,  cls:"sc-vp", nom:"Vert +", sens:"tr\u00e8s bonne ma\u00eetrise"},
@@ -484,7 +487,9 @@ function notesTile(e){
     var tip = "Derni\u00e8re note le "+fmtc(x.d)+(ns.length>1 ? " \u00b7 "+ns.length+" essais, meilleure "+sfmt(best.s)+"/"+sfmt(best.n) : "");
     var lab = p.type==="papier" ? "Contr\u00f4le" : (TYPE[p.type]||"Quiz");
     var nv = niv(x);
-    items.push('<span class="ni" title="'+esc(tip)+'">'+esc(lab)+' \u00b7 '+sfmt(x.s)+'/'+sfmt(x.n)+'<span class="score '+nv.cls+'">'+sur20(x)+'/20 \u00b7 '+esc(nv.nom)+'</span><em>'+esc(nv.sens)+'</em></span>');
+    var cl = p.type==="papier" ? (COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []) : [], cp = cl.filter(function(y){ return y.d===x.d; })[0] || cl[0];
+    var cop = cp ? '<a class="ncop" href="'+esc(cp.f)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>Voir la copie corrig\u00e9e</a>' : "";
+    items.push('<span class="ni" title="'+esc(tip)+'">'+esc(lab)+' \u00b7 '+sfmt(x.s)+'/'+sfmt(x.n)+'<span class="score '+nv.cls+'">'+sur20(x)+'/20 \u00b7 '+esc(nv.nom)+'</span><em>'+esc(nv.sens)+'</em>'+cop+'</span>');
   });
   var body = NOTES===undefined ? '<span class="d">Chargement\u2026</span>' : NOTES===null ? '<span class="d">Notes indisponibles</span>' :
     items.length ? '<span class="nl">'+items.join("")+'</span>' : '<span class="d">Pas encore de note</span>';
@@ -544,6 +549,10 @@ $("updX").addEventListener("click", function(){ $("upd").hidden = true; dismisse
 verifier();
 setInterval(function(){ if(document.visibilityState==="visible") verifier(); }, 3e5);
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") verifier(); });
+fetch("copies.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  COPIES = {}; ((d && d.format==="coach-copies" && d.copies) || []).forEach(function(c){ (COPIES[c.k] = COPIES[c.k] || []).push(c); });
+  if(NOTES) renderList();
+}).catch(function(){});
 fetch("notes.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
   NOTES = d && d.format==="coach-notes" ? d : {enfants:{}, notes:[]}; BYHREF = {};
   NOTES.notes.forEach(function(x){ (BYHREF[x.href] = BYHREF[x.href] || []).push(x); });

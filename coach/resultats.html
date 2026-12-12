@@ -97,6 +97,10 @@ details.hist li .score{font-size:.72rem;padding:1px 7px}
 .links a,.links button{display:inline-flex;gap:6px;align-items:center;color:var(--brand);text-decoration:none;font-weight:600;background:none;border:0;padding:2px 0;cursor:pointer}
 .links a:hover,.links button:hover{text-decoration:underline}
 .links .wait{color:var(--muted);font-weight:500}
+/* Copie corrigee (12/12/2026) : lien juste sous la note du controle ; publiee en clair (choix de Mamoun 12/12). */
+.copie{display:inline-flex;gap:6px;align-items:center;margin:0 0 8px 42px;font-size:.86rem;font-weight:650;color:var(--brand);text-decoration:none}
+.copie svg{width:15px;height:15px}.copie:hover{text-decoration:underline}
+.row .t .copie{margin:2px 0 0;display:inline-flex}
 .links svg{width:15px;height:15px}
 .legend{margin-top:22px}
 .legend h2{margin:0 0 8px;font-size:1rem}
@@ -184,6 +188,10 @@ function dcourt(iso){ try{ return new Date(iso+"T12:00:00").toLocaleDateString("
 function dlong(iso){ try{ return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); }catch(e){ return iso; } }
 function auj(){ var d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function jours(iso){ return Math.round((new Date(iso+"T12:00:00") - new Date(auj()+"T12:00:00"))/864e5); }
+var COPIES = {};
+var ICOPIE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>';
+function copieLien(k, d, tag){ var l = k && COPIES[k]; if(!l || !l.length) return ""; var c = l.filter(function(y){ return y.d===d; })[0] || l[0];
+  return '<a class="copie" href="'+esc(c.f)+'">'+ICOPIE+'Voir la copie corrig\u00e9e</a>'; }
 function edKey(href){ var m = /^(.*-e\d+)-[a-z]+\.html$/.exec(href||""); return m ? m[1] : null; }
 var lsGet = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 var lsSet = function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
@@ -256,7 +264,7 @@ function render(){
   $("derniersN").textContent = toutes.length>5 ? "5 sur "+toutes.length : "";
   $("derniers").innerHTML = NOTES===undefined ? '<p class="empty">Chargement des notes\u2026</p>' : NOTES===null ? '<p class="empty">Notes indisponibles pour l\u2019instant (pas de connexion ?).</p>' :
     der.length ? der.map(function(x){ var E = EDS[edKey(x.href)], c = E ? (COLORS[E.m.code]||"#5c677d") : "#5c677d";
-      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small></span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
+      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small>'+(x.p==="papier"?copieLien(edKey(x.href), x.d):"")+'</span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
     }).join("") : '<p class="empty">Pas encore de note'+(nm?" pour "+esc(nm):"")+'. Un quiz termin\u00e9 appara\u00eet ici apr\u00e8s la rel\u00e8ve de la nuit (vers 23 h), un contr\u00f4le \u00e9crit d\u00e8s qu\u2019il est corrig\u00e9.</p>';
 
   /* Par matiere */
@@ -281,7 +289,8 @@ function render(){
           var sub = x ? "Le "+dcourt(x.d)+(g.ns.length>1?" \u00b7 "+g.ns.length+" essais, meilleure "+sur20(best)+"/20":"")+" \u00b7 "+niv(x).sens : (g.p==="papier" ? "Pas encore corrig\u00e9" : "Pas encore fait");
           var right = x ? '<span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span>' : '<span class="score sc-none">\u2014</span>';
           var hist = g.ns.length>1 ? '<details class="hist"><summary>Voir les '+g.ns.length+' essais</summary><ul>'+g.ns.map(function(y){ return '<li>'+chip(y)+'<span>'+sfmt(y.s)+'/'+sfmt(y.n)+' \u00b7 '+esc(dcourt(y.d))+(y.h?" "+esc(y.h.replace(":"," h ")):"")+'</span></li>'; }).join("")+'</ul></details>' : "";
-          return '<div class="ep"><span class="ai">'+(I[g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+hist;
+          var cop = (g.p==="papier" && x) ? copieLien(k, x.d) : "";
+          return '<div class="ep"><span class="ai">'+(I[g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+cop+hist;
         }).join("");
         var links = [];
         if(pap && pap.pdf) links.push('<a href="'+esc(pap.pdf)+'">'+I.pdf+'Sujet en PDF</a>');
@@ -321,6 +330,10 @@ document.addEventListener("click", function(ev){
 });
 
 /* ---------- Donnees ---------- */
+fetch("copies.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  COPIES = {}; ((d && d.format==="coach-copies" && d.copies) || []).forEach(function(c){ (COPIES[c.k] = COPIES[c.k] || []).push(c); });
+  render();
+}).catch(function(){});
 fetch("notes.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
   NOTES = d && d.format==="coach-notes" ? d : {enfants:{}, notes:[]};
   Object.keys(NOTES.enfants||{}).forEach(function(c){ var e = NOTES.enfants[c]; if(e.niveau) KIDS[e.niveau] = e.prenom; });
