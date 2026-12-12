@@ -351,6 +351,37 @@
 ]
 },
 {
+"id": "bilan-integration",
+"r": "De quoi le cerveau a-t-il besoin pour int\u00e9grer les informations ?",
+"v": "Que diff\u00e9rentes zones c\u00e9r\u00e9brales communiquent entre elles, gr\u00e2ce aux neurones.",
+"tags": [
+"neurone"
+]
+},
+{
+"id": "reseau-neurones",
+"r": "Gr\u00e2ce \u00e0 quoi les neurones forment-ils un vaste r\u00e9seau ?",
+"v": "Gr\u00e2ce \u00e0 leurs prolongements, qui les relient \u00e0 d'autres neurones.",
+"court": "leurs prolongements",
+"alt": [
+"prolongements",
+"les prolongements",
+"gr\u00e2ce \u00e0 leurs prolongements",
+"prolongements cytoplasmiques"
+],
+"tags": [
+"neurone"
+]
+},
+{
+"id": "q4-synapses",
+"r": "Montre l'importance des synapses dans la communication entre les aires c\u00e9r\u00e9brales (r\u00e9ponse en 2 phrases).",
+"v": "Les synapses sont les zones de communication entre deux neurones. Sans synapse, les neurones ne communiquent plus, donc les aires c\u00e9r\u00e9brales ne communiquent plus entre elles.",
+"tags": [
+"neurone"
+]
+},
+{
 "id": "paralysie",
 "r": "Pourquoi une l\u00e9sion de la moelle \u00e9pini\u00e8re peut-elle paralyser les jambes ?",
 "v": "Le message nerveux moteur ne passe plus jusqu'aux muscles des jambes : ils ne re\u00e7oivent plus d'ordre, m\u00eame s'ils sont intacts.",

@@ -77,7 +77,7 @@ header p{margin:0;opacity:.85;font-size:.9rem}
   <div class="tabs" id="tabs" role="group" aria-label="Rubrique"></div>
   <p class="maj" id="maj"></p>
   <div id="vue" aria-live="polite"></div>
-  <p class="note">Recopi&#xE9; chaque jour depuis Pronote. Un contr&#xF4;le &#xAB; probable &#xBB; est d&#xE9;duit d'un mot du cahier de textes : &#xE0; v&#xE9;rifier. Un contr&#xF4;le que le prof n'a pas saisi dans Pronote n'appara&#xEE;t pas. Les documents des profs restent dans le Drive priv&#xE9; des parents.</p>
+  <p class="note">Recopi&#xE9; chaque jour depuis Pronote. Un contr&#xF4;le &#xAB; probable &#xBB; est d&#xE9;duit d'un mot du cahier de textes : &#xE0; v&#xE9;rifier. Un contr&#xF4;le que le prof n'a pas saisi dans Pronote n'appara&#xEE;t pas. Les documents des profs s'ouvrent en lecture seule dans Google Drive.</p>
 </main>
 <script>
 var COLORS = {francais:"#e2513b",mathematiques:"#2f6fe4","anglais":"#d6336c",arabe:"#0f9b6e","histoire-geo":"#b7791f","sciences-technologie":"#0e9384","physique-chimie":"#7048e8",svt:"#2f9e44",technologie:"#5c677d"};
@@ -137,7 +137,7 @@ function vEdt(E){
 function vDocs(E){
   var l = E.documents;
   if(!l.length) return '<p class="vide">Aucun document des profs r\u00e9cup\u00e9r\u00e9.</p>';
-  return '<p class="leg">Lien vers le Drive priv\u00e9 des parents : il ne s\'ouvre qu\'avec leur compte.</p>' + l.map(function(d){
+  return '<p class="leg">Documents donn\u00e9s par les profs dans Pronote, en lecture seule.</p>' + l.map(function(d){
     return '<div class="it" style="--c:'+(COLORS[d.code]||"#adb5bd")+'"><div class="h"><span class="m">'+esc(d.titre)+'</span>'+
       (d.utilise?'<span class="tag t-fait">Utilis\u00e9 dans Coach</span>':(d.code?'<span class="tag t-new">Pas encore dans une s\u00e9ance</span>':""))+'</div>'+
       '<div class="w">'+esc(d.matiere)+(d.date?' \u00b7 '+esc(jour(d.date,true)):"")+(d.utilise?' \u00b7 s\u00e9ance \u00ab '+esc(d.utilise)+' \u00bb':"")+'</div>'+
