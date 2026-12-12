@@ -107,6 +107,22 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .pill{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;background:var(--lc)}
 .ed{padding:4px 16px 14px}
 .ed+.ed{border-top:1px dashed var(--line);padding-top:12px}
+details.prev{margin:0 16px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--line2)}
+details.prev>summary{cursor:pointer;padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:8px}
+details.prev>summary::-webkit-details-marker{display:none}
+details.prev>summary::before{content:"\25B8";transition:transform .15s}
+details.prev[open]>summary::before{transform:rotate(90deg)}
+details.prev .ed{padding:4px 12px 12px;opacity:.92}
+details.prev .ed+.ed{border-top:1px dashed var(--line)}
+details.arch{margin-top:18px;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--paper)}
+details.arch>summary{cursor:pointer;padding:13px 16px;list-style:none;display:flex;align-items:center;gap:10px;font-weight:650}
+details.arch>summary::-webkit-details-marker{display:none}
+details.arch>summary::before{content:"\25B8";color:var(--muted);transition:transform .15s}
+details.arch[open]>summary::before{transform:rotate(90deg)}
+details.arch>summary small{font-weight:400;color:var(--muted);font-size:.8rem}
+details.arch .list{padding:0 10px 12px}
+details.arch .card{box-shadow:none}
+.passe{font-size:.7rem;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:1px 7px;border-radius:999px}
 .ed-h{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:8px}
 .ed-h b{color:var(--ink2);font-weight:650}
 .new{font-size:.7rem;font-weight:700;color:#fff;background:#e2513b;padding:1px 7px;border-radius:999px}
@@ -400,10 +416,21 @@ function renderList(){
     $("list").innerHTML = '<div class="card none"><strong>'+(st.q?"Aucune s\u00e9ance ne correspond.":"Pas encore de s\u00e9ance ici.")+'</strong>'+(st.q?"Essaie un autre mot ou retire un filtre.":"Les prochaines s\u00e9ances appara\u00eetront dans cette mati\u00e8re.")+'</div>';
     return;
   }
-  FIRST = {}; rows.forEach(function(x){ if(!FIRST["m:"+x.m.code]){ FIRST["m:"+x.m.code] = 1; FIRST[lid(x)] = 1; } });
-  $("list").innerHTML = rows.map(card).join("");
+  var auj = aujIso(), actifs = rows.filter(function(x){ return !estArchive(x, auj); }), arch = rows.filter(function(x){ return estArchive(x, auj); });
+  FIRST = {}; actifs.forEach(function(x){ if(!FIRST["m:"+x.m.code]){ FIRST["m:"+x.m.code] = 1; FIRST[lid(x)] = 1; } });
+  var h = actifs.length ? actifs.map(card).join("") : '<div class="card none"><strong>Aucune s\u00e9ance en cours ici.</strong>Les s\u00e9ances dont le contr\u00f4le est pass\u00e9 sont dans les archives, juste en dessous.</div>';
+  if(arch.length){
+    var ouvreA = ARCH_OUVERT || !!st.q || !actifs.length;
+    h += '<details class="arch" id="arch"'+(ouvreA?" open":"")+'><summary>Archives</summary><div class="list">'+arch.map(card).join("")+'</div></details>';
+  }
+  $("list").innerHTML = h;
+  var da = $("arch"); if(da) da.addEventListener("toggle", function(){ if(!st.q) ARCH_OUVERT = da.open; });
 }
 
+/* Archives (12/12/2026, choix de Mamoun) : une lecon dont le controle en classe est passe (lecon.controle_le < aujourd'hui) va dans la section repliee Archives. Rien n'est supprime. */
+var ARCH_OUVERT = false;
+function aujIso(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function estArchive(x, auj){ if(x.l.archive === true || x.l.archive === false) return x.l.archive; return !!(x.l.controle_le && x.l.controle_le < (auj || aujIso())); }
 /* Seances repliables : par defaut, la plus recente de chaque matiere est ouverte ; le choix est garde sur l'appareil. */
 var FIRST = {}, OUVERT = {};
 try{ OUVERT = JSON.parse(localStorage.getItem("coach-ouvert") || "{}") || {}; }catch(e){ OUVERT = {}; }
@@ -413,13 +440,15 @@ function resume(x){
   var ns = []; x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){ ns = ns.concat(BYHREF[p.href] || []); }); });
   ns.sort(function(a,b){ return (b.d+b.h).localeCompare(a.d+a.h); });
   var nEd = x.l.editions.length, h = '<span>'+(nEd>1 ? nEd+" \u00e9ditions \u00b7 " : "")+"derni\u00e8re le "+esc(fmt(x.last))+'</span>';
-  if(isNew(x.last)) h += '<span class="new">Nouveau</span>';
+  if(estArchive(x)) h += '<span class="passe">'+(x.l.controle_le && x.l.controle_le < aujIso() ? 'Contr\u00f4le pass\u00e9 le '+esc(fmtc(x.l.controle_le)) : 'Archiv\u00e9e')+'</span>';
+  else if(isNew(x.last)) h += '<span class="new">Nouveau</span>';
   if(ns.length){ var nv = niv(ns[0]); h += '<span class="score '+nv.cls+'" title="Derni\u00e8re note : '+esc(nv.sens)+'">'+sur20(ns[0])+'/20 \u00b7 '+esc(nv.nom)+'</span>'; }
   return h;
 }
 function card(x){
   var c = COLORS[x.m.code]||"#5c677d";
-  var eds = x.l.editions.slice().sort(function(a,b){return b.n-a.n;}).map(function(e){
+  var tri = x.l.editions.slice().sort(function(a,b){return b.n-a.n;});
+  var edHtml = function(e){
     var acts = e.pieces.map(function(p){
       return '<a class="act" href="'+esc(p.href)+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong>'+esc(p.titre)+'</strong><span class="d">'+[TYPE[p.type]!==p.titre?TYPE[p.type]:"", p.detail||""].filter(Boolean).map(esc).join(" \u00b7 ")+'</span></span><span class="go">'+I.go+'</span></a>';
     }).join("") + notesTile(e);
@@ -429,7 +458,10 @@ function card(x){
     var priv = sup.length ? '<details class="docs"><summary>Documents du cours ('+sup.length+')</summary><div class="extra">'+sup.join("")+'</div><div class="priv">Documents priv\u00e9s : connexion au compte Google de la famille demand\u00e9e.</div></details>' : "";
     return '<div class="ed"><div class="ed-h"><b>\u00c9dition '+e.n+'</b><span>'+fmt(e.iso)+'</span>'+(isNew(e.iso)?'<span class="new">Nouveau</span>':"")+'</div>'+
       '<div class="acts" style="--k:'+(e.pieces.length+1)+'">'+acts+'</div>'+usagePanel(e)+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
-  }).join("");
+  };
+  /* Editions (12/12/2026) : seule la derniere edition s'affiche ; les precedentes sont repliees, avec leurs notes. */
+  var eds = edHtml(tri[0]);
+  if(tri.length > 1) eds += '<details class="prev"><summary>\u00c9ditions pr\u00e9c\u00e9dentes ('+(tri.length-1)+')</summary>'+tri.slice(1).map(edHtml).join("")+'</details>';
   var op = estOuvert(x), id = "c"+(++CID);
   return '<article class="card'+(op?"":" shut")+'" data-id="'+esc(lid(x))+'" style="--c:'+c+';--lc:'+levelColor(x.n.code)+'"><div class="card-h" role="button" tabindex="0" aria-expanded="'+op+'" aria-controls="'+id+'"><span class="tile sm">'+(ICONS[x.m.code]||I.quiz)+'</span><div class="t">'+
     '<h3>'+esc(x.l.titre)+'</h3><div class="crumbs"><span class="pill">'+esc(x.n.code)+'</span><span>'+esc(x.m.nom)+'</span>'+(x.l.meta?'<span>\u00b7 '+esc(x.l.meta)+'</span>':"")+'</div><div class="sum">'+resume(x)+'</div></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="cbody" id="'+id+'"'+(op?"":" hidden")+'>'+eds+'</div></article>';
