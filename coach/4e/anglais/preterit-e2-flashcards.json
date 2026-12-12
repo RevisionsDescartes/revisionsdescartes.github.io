@@ -1,0 +1,239 @@
+{
+"id": "4e-ang-preterit-e2",
+"titre": "Unit 4 \u00ab Honest! \u00bb : vocabulaire et pr\u00e9t\u00e9rit",
+"controle": "ali-ang-preterit-e2",
+"couleur": "#5f3dc4",
+"lang": "en-GB",
+"test_total": 10,
+"tags": {
+"vocab": "Vocabulaire Unit 4",
+"preterit": "Pr\u00e9t\u00e9rit de ces verbes"
+},
+"cartes": [
+{
+"id": "u4-hide",
+"r": "What's the English for \u00ab cacher \u00bb?",
+"v": "hide",
+"court": "hide",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-catch",
+"r": "What's the English for \u00ab attraper \u00bb?",
+"v": "catch",
+"court": "catch",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-drop",
+"r": "What's the English for \u00ab faire tomber \u00bb?",
+"v": "drop",
+"court": "drop",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-steal",
+"r": "What's the English for \u00ab voler, piquer \u00bb?",
+"v": "steal",
+"court": "steal",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-hit",
+"r": "What's the English for \u00ab frapper \u00bb?",
+"v": "hit",
+"court": "hit",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-kidnap",
+"r": "What's the English for \u00ab kidnapper \u00bb?",
+"v": "kidnap",
+"court": "kidnap",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-run-away",
+"r": "What's the English for \u00ab se sauver \u00bb?",
+"v": "run away",
+"court": "run away",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-blow-away",
+"r": "What's the English for \u00ab s'envoler \u00bb?",
+"v": "blow away",
+"court": "blow away",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-blow-up",
+"r": "What's the English for \u00ab exploser \u00bb?",
+"v": "blow up",
+"court": "blow up",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-run-out",
+"r": "What's the English for \u00ab manquer de, ne plus avoir \u00bb?",
+"v": "run out",
+"court": "run out",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-spill",
+"r": "What's the English for \u00ab renverser (de l'eau) \u00bb?",
+"v": "spill",
+"court": "spill",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-flush-down-the-toilet",
+"r": "What's the English for \u00ab jeter dans les toilettes \u00bb?",
+"v": "flush down the toilet",
+"court": "flush down the toilet",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-burn",
+"r": "What's the English for \u00ab br\u00fbler \u00bb?",
+"v": "burn",
+"court": "burn",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-catch-fire",
+"r": "What's the English for \u00ab prendre feu \u00bb?",
+"v": "catch fire",
+"court": "catch fire",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-chew",
+"r": "What's the English for \u00ab m\u00e2cher \u00bb?",
+"v": "chew",
+"court": "chew",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-swallow",
+"r": "What's the English for \u00ab avaler \u00bb?",
+"v": "swallow",
+"court": "swallow",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-attack",
+"r": "What's the English for \u00ab attaquer \u00bb?",
+"v": "attack",
+"court": "attack",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4-destroy",
+"r": "What's the English for \u00ab d\u00e9truire \u00bb?",
+"v": "destroy",
+"court": "destroy",
+"tags": [
+"vocab"
+]
+},
+{
+"id": "u4p-hide",
+"r": "Past simple of HIDE?",
+"v": "hid (hide \u2013 hid \u2013 hidden)",
+"court": "hid",
+"tags": [
+"preterit"
+]
+},
+{
+"id": "u4p-catch",
+"r": "Past simple of CATCH?",
+"v": "caught (catch \u2013 caught \u2013 caught)",
+"court": "caught",
+"tags": [
+"preterit"
+]
+},
+{
+"id": "u4p-steal",
+"r": "Past simple of STEAL?",
+"v": "stole (steal \u2013 stole \u2013 stolen)",
+"court": "stole",
+"tags": [
+"preterit"
+]
+},
+{
+"id": "u4p-blow",
+"r": "Past simple of BLOW?",
+"v": "blew (blow \u2013 blew \u2013 blown)",
+"court": "blew",
+"tags": [
+"preterit"
+]
+},
+{
+"id": "u4p-run",
+"r": "Past simple of RUN?",
+"v": "ran (run \u2013 ran \u2013 run)",
+"court": "ran",
+"tags": [
+"preterit"
+]
+},
+{
+"id": "u4p-strike",
+"r": "Past simple of STRIKE?",
+"v": "struck (strike \u2013 struck \u2013 struck)",
+"court": "struck",
+"tags": [
+"preterit"
+]
+},
+{
+"id": "u4p-drop",
+"r": "Past simple of DROP?",
+"v": "dropped (drop \u2013 dropped \u2013 dropped)",
+"court": "dropped",
+"tags": [
+"preterit"
+]
+}
+]
+}

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<title>Quiz &#xB7; Unit 4 &#xAB; Honest! &#xBB; et le pr&#xE9;t&#xE9;rit</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6675; --line:#d9dee7;
+  --accent:#5f3dc4; --accent-soft:#f3f0ff; --ok:#1d8a4b; --ok-soft:#e3f5ea;
+  --ko:#c2410c; --ko-soft:#fdeee5; --hint:#8a6d00; --hint-soft:#fff6d6; --sel:#1c7ed6; --sel-soft:#e7f1ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141821; --card:#1d2330; --ink:#e8ecf3; --muted:#a3adbd; --line:#323a4a;
+    --accent:#b197fc; --accent-soft:#251d3d; --ok:#5fd394; --ok-soft:#1b3326;
+    --ko:#ff9b6b; --ko-soft:#3a2418; --hint:#f2d266; --hint-soft:#3a3218; --sel:#74b4ff; --sel-soft:#1d2c44;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,sans-serif;font-size:19px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:1.2em;margin:0}
+.back{display:inline-block;color:var(--muted);text-decoration:none;font-size:.85em;margin-bottom:8px}
+.step-label{font-size:.85em;color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.q{font-size:1.05em;margin:0 0 14px}
+.data{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.data ul{margin:0;padding-left:1.2em}
+.doc{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-style:italic}
+.fig{background:#fff;border-radius:12px;padding:6px;margin:0 0 14px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.choices{display:grid;gap:10px}
+button{font:inherit;cursor:pointer}
+.choice{text-align:left;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.choice:hover{border-color:var(--accent)}
+.choice.on{border-color:var(--sel);background:var(--sel-soft)}
+.choice.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice:disabled{cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:22em}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 14px;align-items:center;margin-bottom:14px}
+.match b{font-size:.95em}
+.cls{display:grid;gap:8px;margin-bottom:14px}
+.cls .it{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px}
+.cls .it.bad{border-color:var(--ko);background:var(--ko-soft)}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.8em;min-height:40px}
+.seg button.on.p{background:#f76707;border-color:#f76707;color:#fff}
+.seg button.on.n{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:46px;text-align:left}
+.tag.used{opacity:.35}
+.seq{counter-reset:s;list-style:none;padding:0;margin:0 0 12px;min-height:40px;border:2px dashed var(--line);border-radius:10px;padding:6px}
+.seq li{counter-increment:s;padding:6px 8px 6px 40px;position:relative;margin:4px 0;border-radius:8px;background:var(--sel-soft)}
+.seq li::before{content:counter(s);position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--sel);color:#fff;text-align:center;font-size:.8em;line-height:24px}
+.seq:empty::after{content:"Touche les &#xE9;tiquettes dans le bon ordre";color:var(--muted);font-size:.85em;padding:4px}
+.primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;min-height:48px}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:10px 16px;min-height:48px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border-left:5px solid var(--ok)}
+.fb.ko{display:block;background:var(--ko-soft);border-left:5px solid var(--ko)}
+.fb.hint{display:block;background:var(--hint-soft);border-left:5px solid var(--hint)}
+.tries{font-size:.85em;color:var(--muted);margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.speak{white-space:nowrap;flex-shrink:0;background:transparent;border:2px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink)}
+.intro p{margin:.4em 0}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:bold}
+.crit label{display:block;margin:8px 0}
+.small{font-size:.85em;color:var(--muted)}
+.big{font-size:1.25em;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html#n=4e&m=anglais">&larr; Retour aux s&#xE9;ances</a>
+  <header>
+    <h1>&#x23EA; Unit 4 &#xAB; Honest! &#xBB; : vocabulaire et pr&#xE9;t&#xE9;rit</h1>
+    <button class="speak" id="readBtn" title="Lire la question &#xE0; voix haute" aria-label="Lire &#xE0; voix haute">&#x1F50A; Lire</button>
+  </header>
+  <div class="step-label" id="stepLabel"></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <main id="app"></main>
+  <p class="small">D'apr&#xE8;s la fiche de cours &#xAB; Unit 4 Honest! &#xBB; du prof. En anglais, l'orthographe compte : &#xE9;cris le mot exact (avec l'apostrophe dans didn't).</p>
+</div>
+
+<script src="../../bilan.js"></script>
+<script>
+// ---------- Dessins ----------
+// (aucun dessin pour cette seance)
+
+// ---------- Donn\u00e9es ----------
+// Edition 2 (12/12/2026) : fiche de revision \u00ab Unit 4 Honest! \u00bb (document Pronote du 09/12, valide par Mamoun).
+const STEPS = ["Unit 4 : le vocabulaire", "Le pr\u00e9t\u00e9rit de ces verbes", "Funny excuses"];
+const Q = [
+  {type:"intro", step:0},
+
+  {type:"text", step:0, lang:"en-GB", q:"What's the English for \u00ab cacher \u00bb ?",
+   ans:["hide"], exact:true, hints:["4 lettres, commence par H."],
+   expl:"cacher = hide (pr\u00e9t\u00e9rit : hid)."},
+
+  {type:"text", step:0, lang:"en-GB", q:"What's the English for \u00ab attraper \u00bb ?",
+   ans:["catch"], exact:true, hints:["Comme \u00ab catch fire \u00bb (prendre feu)."],
+   expl:"attraper = catch (pr\u00e9t\u00e9rit : caught)."},
+
+  {type:"text", step:0, lang:"en-GB", q:"What's the English for \u00ab faire tomber \u00bb ?",
+   ans:["drop"], exact:true, hints:["4 lettres, commence par D."],
+   expl:"faire tomber = drop (pr\u00e9t\u00e9rit : dropped, consonne doubl\u00e9e)."},
+
+  {type:"mcq", step:0, q:"Comment dit-on \u00ab jeter dans les toilettes \u00bb ?",
+   choices:["spill water","flush down the toilet","blow up","run out"], answer:1,
+   expl:"flush down the toilet. spill = renverser, blow up = exploser, run out = ne plus avoir."},
+
+  {type:"match", step:0, q:"Associe chaque expression \u00e0 sa traduction.",
+   pairs:[["blow away","s'envoler"],["blow up","exploser"],["run away","se sauver"],["run out","manquer de, ne plus avoir"]],
+   options:["se sauver","manquer de, ne plus avoir","s'envoler","exploser"], tries:2,
+   hints:["AWAY = loin : on part loin. UP = vers le haut : \u00e7a saute."],
+   expl:"blow away = s'envoler \u00b7 blow up = exploser \u00b7 run away = se sauver \u00b7 run out = manquer de."},
+
+  {type:"multi", step:0, q:"Coche TOUS les mots qui parlent de manger (synonymes de \u00ab eat \u00bb).",
+   choices:["chew","swallow","gobble","swipe","strike"], good:[0,1,2], tries:2,
+   hints:["Il y a 3 bonnes r\u00e9ponses. swipe = piquer, strike = frapper."],
+   expl:"chew (m\u00e2cher), swallow (avaler), gobble (engloutir). swipe = voler, strike = frapper."},
+
+  {type:"classify", step:0, labels:["la guerre","le feu"],
+   q:"Range chaque mot : guerre ou feu ?",
+   items:[["attack",0],["destroy",0],["invade",0],["burn",1],["catch fire",1]],
+   hints:["catch fire = prendre feu."],
+   expl:"Guerre : attack, destroy, invade. Feu : burn, catch fire."},
+
+  {type:"text", step:1, lang:"en-GB", q:"Write the past simple of HIDE.",
+   ans:["hid"], exact:true, no:["hided","hidden"], hints:["3 lettres. hidden est le participe pass\u00e9."],
+   expl:"hide \u2192 hid \u2192 hidden."},
+
+  {type:"text", step:1, lang:"en-GB", q:"Write the past simple of CATCH.",
+   ans:["caught"], exact:true, no:["catched"], hints:["Famille des \u00ab -GHT \u00bb, comme teach \u2192 taught."],
+   expl:"catch \u2192 caught \u2192 caught."},
+
+  {type:"text", step:1, lang:"en-GB", q:"Write the past simple of STEAL.",
+   ans:["stole"], exact:true, no:["stealed","stolen"], hints:["stolen est le participe pass\u00e9."],
+   expl:"steal \u2192 stole \u2192 stolen."},
+
+  {type:"match", step:1, q:"Associe chaque verbe \u00e0 son pr\u00e9t\u00e9rit.",
+   pairs:[["blow","blew"],["run","ran"],["hit","hit"],["strike","struck"]],
+   options:["struck","hit","blew","ran"], tries:2,
+   hints:["hit ne change pas (3 formes identiques)."],
+   expl:"blow \u2192 blew \u00b7 run \u2192 ran \u00b7 hit \u2192 hit \u00b7 strike \u2192 struck."},
+
+  {type:"mcq", step:1, q:"Quel est le pr\u00e9t\u00e9rit de DROP ?",
+   choices:["droped","dropped","drapped","drop"], answer:1,
+   expl:"Une voyelle + une consonne : on double la consonne. drop \u2192 dropped (comme kidnap \u2192 kidnapped)."},
+
+  {type:"text", step:2, lang:"en-GB", q:"Complete with the past simple: My little brother ___ (flush) my homework down the toilet.",
+   ans:["flushed"], exact:true, hints:["Verbe r\u00e9gulier : + ED."],
+   expl:"My little brother flushed my homework down the toilet."},
+
+  {type:"text", step:2, lang:"en-GB", q:"Complete with the past simple: Aliens ___ (steal) my notebook.",
+   ans:["stole"], exact:true, no:["stealed","stolen"], hints:["steal est irr\u00e9gulier."],
+   expl:"Aliens stole my notebook."},
+
+  {type:"mcq", step:2, q:"Choisis la phrase correcte.",
+   choices:["I didn't hid my homework.","I didn't hide my homework.","I not hid my homework.","I didn't hidden my homework."], answer:1,
+   expl:"didn't + base verbale : I didn't hide my homework."},
+
+  {type:"order", step:2, q:"Remets les mots dans l'ordre pour faire une excuse.",
+   items:["The wind","blew","my homework","away."], tries:2,
+   hints:["Sujet + verbe au pr\u00e9t\u00e9rit + compl\u00e9ment + away."],
+   expl:"The wind blew my homework away. (blow \u2192 blew)"}
+];
+
+// ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
+function norm(s){
+  return String(s).toLowerCase().replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9 ]+/g," ").replace(/\b(le|la|les|l|un|une|des|du|de|d|au|aux|c|est|ce|sont|ils|elle|il)\b/g," ").replace(/\s+/g," ").trim();
+}
+function phon(s){
+  return norm(s).split(" ").map(w=>w
+    .replace(/ph/g,"f").replace(/qu/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/g(?=[eiy])/g,"j").replace(/h/g,"").replace(/y/g,"i")
+    .replace(/eau|au/g,"o").replace(/ai|ei/g,"e")
+    .replace(/(an|am|en|em)(?![aeiou])/g,"A").replace(/(ain|ein|in|im|un)(?![aeiou])/g,"I")
+    .replace(/(.)\1+/g,"$1").replace(/[estxd]+$/g,"")).join(" ").trim();
+}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function tol(w){const L=w.length;return L<=3?0:L<=6?1:2;}
+function close(ans, exp){ // 0 = exact, 1 = proche (orthographe), -1 = non
+  const a=norm(ans), e=norm(exp);
+  if(!a) return -1;
+  if(a===e) return 0;
+  const pa=phon(ans), pe=phon(exp);
+  if(pa===pe || lev(pa,pe)<=tol(pe) || lev(a,e)<=tol(e)) return 1;
+  return -1;
+}
+function hasKw(ans, variants){ // un groupe de mots-cl\u00e9s est-il pr\u00e9sent dans la r\u00e9ponse ?
+  const words=norm(ans).split(" ");
+  for(const v of variants){
+    const nv=norm(v);
+    if((" "+norm(ans)+" ").includes(" "+nv+" ")) return 0;
+    const pv=phon(v);
+    if(nv.includes(" ")){ if(phon(ans).includes(pv)) return 1; continue; }
+    for(const w of words){ if(w && (phon(w)===pv || lev(phon(w),pv)<=tol(pv) || lev(w,nv)<=tol(nv))) return 1; }
+  }
+  return -1;
+}
+
+// ---------- \u00c9tat ----------
+let i = 0;
+const fresh = ()=>Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null, spell:""}));
+let state = fresh();
+const app = document.getElementById('app');
+const scored = Q.map((q,k)=>k).filter(k=>Q[k].type!=="intro" && Q[k].type!=="selfcheck");
+const maxTries = q => q.type==="mcq" ? 1 : (q.tries||3);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+const orderShown = Q.map(q=>q.type==="order"?shuffleNotSame(q.items):null);
+function shuffleNotSame(a){let s;do{s=shuffle(a);}while(s.join("|")===a.join("|"));return s;}
+
+function header(){
+  const q = Q[i];
+  document.getElementById('stepLabel').textContent =
+    i>=Q.length ? "Bilan" : `\u00c9tape ${q.step+1} sur ${STEPS.length} : ${STEPS[q.step]}  \u00b7  question ${i+1} sur ${Q.length}`;
+  document.getElementById('barFill').style.width = (Math.min(i,Q.length)/Q.length*100)+"%";
+}
+function extras(q){
+  let h="";
+  if(q.doc) h+=`<div class="doc">${esc(q.doc)}</div>`;
+  if(q.fig) h+=`<div class="fig">${q.fig}</div>`;
+  return h;
+}
+
+function render(){
+  header();
+  if(i>=Q.length) return renderEnd();
+  const q=Q[i], s=state[i];
+  let h=`<div class="card">`;
+  if(q.type==="intro"){
+    h+=`<div class="intro">
+      <p><b>Ta mission :</b> le vocabulaire de la Unit 4 et le pr\u00e9t\u00e9rit de ces verbes, pour le contr\u00f4le du 16/12.</p>
+      <p>Les mots de la fiche (manger, feu, guerre, accidents, m\u00e9chants), leur pr\u00e9t\u00e9rit, puis des funny excuses au pass\u00e9.</p>
+      <p class="small">Dur\u00e9e : environ 15 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a (voix anglaise pour les phrases en anglais).</p>
+    </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
+    app.innerHTML=h+`</div>`; return;
+  }
+  h+=`<p class="q">${esc(q.q)}</p>`+extras(q);
+  const dis = s.done?"disabled":"";
+  if(q.type==="mcq"){
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"; if(s.done&&k===q.answer) cls+=" right"; if(s.done&&s.sel===k&&k!==q.answer) cls+=" wrong";
+      return `<button class="${cls}" ${dis} onclick="pick(${k})">${esc(c)}</button>`;}).join("")+`</div>`;
+  }
+  if(q.type==="text"||q.type==="date"){
+    h+=`<div class="row"><input type="text" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${esc(s.sel??"")}" aria-label="Ta r\u00e9ponse" onkeydown="if(event.key==='Enter')checkText()">
+      <button class="primary" ${dis} onclick="checkText()">Valider</button></div>`;
+  }
+  if(q.type==="multi"){
+    const on=s.sel||[];
+    h+=`<div class="choices">`+q.choices.map((c,k)=>{
+      let cls="choice"+(on.includes(k)?" on":""); if(s.done){ if(q.good.includes(k)) cls="choice right"; else if(on.includes(k)) cls="choice wrong"; }
+      return `<button class="${cls}" ${dis} onclick="toggle(${k})">${on.includes(k)?"\u2611":"\u2610"} ${esc(c)}</button>`;}).join("")+`</div>
+      <div class="nav"><span></span><button class="primary" ${dis} onclick="checkMulti()">Valider</button></div>`;
+  }
+  if(q.type==="match"){
+    h+=`<div class="match">`+q.pairs.map((p,k)=>{const v=(s.sel||[])[k]||"";
+      return `<b>${esc(p[0])}</b><select id="m${k}" ${dis}><option value="">choisir\u2026</option>${q.options.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;}).join("")+
+      `</div><button class="primary" ${dis} onclick="checkMatch()">Valider</button>`;
+  }
+  if(q.type==="classify"){
+    const v=s.sel||[];
+    h+=`<div class="cls">`+q.items.map((it,k)=>`<div class="it${s.bad&&s.bad.includes(k)&&!s.done?" bad":""}"><span>${esc(it[0])}</span><span class="seg">
+      <button class="p${v[k]===0?" on":""}" ${dis} onclick="setCls(${k},0)">${esc(q.labels[0])}</button><button class="n${v[k]===1?" on":""}" ${dis} onclick="setCls(${k},1)">${esc(q.labels[1])}</button></span></div>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkCls()">Valider</button>`;
+  }
+  if(q.type==="order"){
+    const seq=s.sel||[];
+    h+=`<ol class="seq">${seq.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="tags">`+
+      orderShown[i].map((t,k)=>`<button class="tag${seq.includes(t)?" used":""}" ${dis||seq.includes(t)?"disabled":""} onclick="addSeq(${k})">${esc(t)}</button>`).join("")+
+      `</div><div class="row"><button class="ghost" ${dis} onclick="clearSeq()">Effacer</button><button class="primary" ${dis} onclick="checkOrder()">Valider</button></div>`;
+  }
+  if(q.type==="selfcheck"){
+    h+=`<div class="crit">`+q.criteria.map((c,k)=>`<label><input type="checkbox" id="c${k}" ${(s.sel||[])[k]?"checked":""} ${dis}> ${esc(c)}</label>`).join("")+
+      `</div><button class="primary" ${dis} onclick="checkSelf()">J'ai fini</button>`;
+  }
+  h+=`<div id="fb" class="fb"></div><div class="tries" id="tries"></div>`;
+  h+=`<div class="nav"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" id="nextBtn" onclick="go(1)" ${s.done?"":"disabled"}>Suivant \u2192</button></div>`;
+  app.innerHTML=h+`</div>`;
+  if(s.done) showFinal(); else if(s.tries>0) showHint();
+  const inp=document.getElementById('tIn'); if(inp&&!s.done) inp.focus({preventScroll:true});
+}
+function feedback(cls,html){const fb=document.getElementById('fb');fb.className="fb "+cls;fb.innerHTML=html;}
+function triesInfo(){const q=Q[i],s=state[i];document.getElementById('tries').textContent=(!s.done&&s.tries>0)?`Essais restants : ${maxTries(q)-s.tries}`:"";}
+function showHint(){const q=Q[i],s=state[i];const hs=q.hints||[];const hint=hs.length?hs[Math.min(s.tries-1,hs.length-1)]:"Relis bien la question.";
+  feedback("hint",`<b>Pas encore.</b> ${s.msg?esc(s.msg)+" ":""}Indice : ${esc(hint)}`);triesInfo();}
+function showFinal(){
+  const q=Q[i],s=state[i];
+  if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
+  else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
+  else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
+  try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
+  triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
+}
+function result(ok,msg){
+  const q=Q[i],s=state[i]; if(s.done) return;
+  s.msg=msg||"";
+  if(ok){s.done=true;s.firstTry=(s.tries===0);}
+  else{s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;}}
+  render();
+}
+function pick(k){const q=Q[i],s=state[i];if(s.done)return;s.sel=k;result(k===q.answer);}
+function checkText(){
+  const q=Q[i],s=state[i]; const raw=document.getElementById('tIn').value; s.sel=raw;
+  if(!norm(raw)){feedback("hint","\u00c9cris ta r\u00e9ponse dans la case.");return;}
+  if(q.type==="date"){
+    const neg=/[-\u2212\u2013]|\bav/.test(raw.toLowerCase()); const n=parseInt(raw.replace(/[^0-9]/g,""),10);
+    if(n===q.value && !neg){ s.tries++; if(s.tries>=maxTries(q)){s.done=true;s.revealed=true;} s.msg="Le nombre est bon, mais une date avant J.-C. s'\u00e9crit avec un signe \u2212 (ou \u00ab av. J.-C. \u00bb)."; render(); return; }
+    return result(n===q.value && neg);
+  }
+  if(q.exact){ return result(q.ans.some(a=>norm(a)===norm(raw))); }
+  if(q.kw){
+    const r=q.kw.map(g=>hasKw(raw,g)); const ok=r.every(x=>x>=0);
+    if(ok && r.some(x=>x===1)) s.spell=q.kw.map(g=>g[0]).join(", ");
+    const missing=r.filter(x=>x<0).length;
+    return result(ok, ok?"":(missing<q.kw.length?"Il te manque une partie de la r\u00e9ponse.":""));
+  }
+  if(q.no && q.no.some(x=>norm(x)===norm(raw))) return result(false, "Presque : ce n'est pas le bon mot.");
+  let best=-1; for(const a of q.ans){const c=close(raw,a); if(c===0){best=0;break;} if(c===1)best=1;}
+  if(best===1) s.spell=q.ans[0];
+  result(best>=0);
+}
+function toggle(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const p=s.sel.indexOf(k);if(p<0)s.sel.push(k);else s.sel.splice(p,1);render();}
+function checkMulti(){const q=Q[i],s=state[i];const on=(s.sel||[]).slice().sort();if(!on.length){feedback("hint","Coche au moins une r\u00e9ponse.");return;}
+  const ok=on.length===q.good.length&&q.good.every(g=>on.includes(g)); result(ok, ok?"":"Il y a une erreur ou un oubli.");}
+function checkMatch(){const q=Q[i],s=state[i];s.sel=q.pairs.map((p,k)=>document.getElementById('m'+k).value);
+  if(s.sel.some(v=>!v)){feedback("hint","Choisis une r\u00e9ponse pour chaque ligne.");return;}
+  const bad=q.pairs.filter((p,k)=>s.sel[k]!==p[1]).length; result(bad===0, bad?`${bad} association(s) fausse(s).`:"");}
+function setCls(k,v){const s=state[i];if(s.done)return;s.sel=s.sel||[];s.sel[k]=v;s.bad=null;render();}
+function checkCls(){const q=Q[i],s=state[i];const v=s.sel||[];if(q.items.some((it,k)=>v[k]===undefined)){feedback("hint","Choisis une r\u00e9ponse pour chaque \u00e9l\u00e9ment.");return;}
+  s.bad=q.items.map((it,k)=>v[k]===it[1]?-1:k).filter(k=>k>=0); result(s.bad.length===0, s.bad.length?`${s.bad.length} \u00e9l\u00e9ment(s) mal rang\u00e9(s), en rouge.`:"");}
+function addSeq(k){const s=state[i];if(s.done)return;s.sel=s.sel||[];const t=orderShown[i][k];if(!s.sel.includes(t))s.sel.push(t);render();}
+function clearSeq(){const s=state[i];if(s.done)return;s.sel=[];render();}
+function checkOrder(){const q=Q[i],s=state[i];const seq=s.sel||[];if(seq.length<q.items.length){feedback("hint","Place toutes les \u00e9tiquettes.");return;}
+  const ok=seq.join("|")===q.items.join("|"); if(!ok) s.sel=[]; result(ok, ok?"":"L'ordre n'est pas bon, recommence.");}
+function checkSelf(){const q=Q[i],s=state[i];s.sel=q.criteria.map((c,k)=>document.getElementById('c'+k).checked);s.done=true;render();}
+function go(d){window.speechSynthesis&&speechSynthesis.cancel();i=Math.max(0,Math.min(Q.length,i+d));render();window.scrollTo(0,0);}
+
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
+let bilanEnvoye=false;
+
+function renderEnd(){
+  const got=scored.filter(k=>state[k].done&&!state[k].revealed).length;
+  const first=scored.filter(k=>state[k].firstTry).length;
+  const unanswered=scored.filter(k=>!state[k].done).length;
+  const perStep=STEPS.map((name,st)=>{const ks=scored.filter(k=>Q[k].step===st);const ok=ks.filter(k=>state[k].done&&!state[k].revealed).length;return {name,ok,n:ks.length};}).filter(r=>r.n>0);
+  const toReview=perStep.filter(r=>r.ok<r.n).map(r=>r.name);
+  const selfs=Q.map((q,k)=>k).filter(k=>Q[k].type==="selfcheck");
+  const selfCount=selfs.reduce((a,k)=>a+(state[k].sel||[]).filter(Boolean).length,0);
+  const selfMax=selfs.reduce((a,k)=>a+Q[k].criteria.length,0);
+  const r=scored.length?got/scored.length:0, E=echelle(r);
+  let h=`<div class="card"><h2 style="margin-top:0">Bilan de la mission</h2>
+    <p class="big">${got} / ${scored.length} questions trouv\u00e9es</p>
+    <p><span style="background:${E[1]};color:${E[2]};border-radius:999px;padding:3px 12px;font-weight:700">${E[3]}</span> ${E[4]} \u00b7 ${sur20(r)}/20</p>
+    <p>dont <b>${first}</b> du premier coup.${unanswered?` ${unanswered} question(s) non faite(s).`:""}</p>
+    <table><tr><th>\u00c9tape</th><th>Trouv\u00e9es</th></tr>${perStep.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.ok} / ${x.n}</td></tr>`).join("")}
+    ${selfMax?`<tr><td>Explications \u00e0 l'oral (auto-\u00e9valuation)</td><td>${selfCount} / ${selfMax} points coch\u00e9s</td></tr>`:""}</table>
+    <p style="margin-top:14px">${toReview.length?"\u00c0 revoir : <b>"+toReview.map(esc).join(", ")+"</b>. Relis ces parties de l'infographie, puis refais le quiz.":"Toutes les \u00e9tapes sont r\u00e9ussies. Refais les flashcards dans deux jours pour v\u00e9rifier que c'est bien retenu."}</p>
+    <details><summary>Voir le corrig\u00e9 complet</summary><ol>${Q.map((q,k)=>q.type==="intro"?"":`<li value="${k}"><b>${esc(q.q)}</b><br>${esc(q.expl)}</li>`).join("")}</ol></details>
+    <div class="nav" style="margin-top:16px"><button class="ghost" onclick="go(-1)">\u2190 Retour</button><button class="primary" onclick="restart()">Recommencer</button></div>
+    <div id="envoi"></div></div>`;
+  app.innerHTML=h;
+  if(!bilanEnvoye&&window.envoyerBilan){
+    bilanEnvoye=true;
+    const texte=`Anglais \u00b7 Le pr\u00e9t\u00e9rit et les verbes irr\u00e9guliers \u00b7 \u00e9dition 2 : ${got}/${scored.length} trouv\u00e9es (dont ${first} du premier coup)`+(unanswered?`, ${unanswered} non faite(s)`:"")+`. `+(selfMax?`Auto-\u00e9valuation orale : ${selfCount}/${selfMax}. `:"")+(toReview.length?"\u00c0 revoir : "+toReview.join(", ")+".":"Toutes les \u00e9tapes r\u00e9ussies.");
+    window.envoyerBilan({controle:"ali-ang-preterit-e2",piece:"quiz",score:got,total:scored.length,a_revoir:toReview,
+      details:{premier_coup:first,non_faites:unanswered,auto_evaluation:selfCount+"/"+selfMax,par_etape:perStep},texte},document.getElementById('envoi'));
+  } else if(bilanEnvoye){document.getElementById('envoi').innerHTML='<p class="small">Bilan de cette tentative d\u00e9j\u00e0 envoy\u00e9. \u00ab Recommencer \u00bb lance une nouvelle tentative.</p>';}
+}
+function restart(){bilanEnvoye=false;state=fresh();i=0;render();}
+
+document.getElementById('readBtn').addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){alert("La lecture \u00e0 voix haute n'est pas disponible sur cet appareil.");return;}
+  speechSynthesis.cancel(); let text;
+  if(i>=Q.length||Q[i].type==="intro") text=document.getElementById('app').innerText;
+  else{const q=Q[i]; text=q.q+". "+(q.doc?q.doc+". ":"");
+    if(q.choices) text+="R\u00e9ponses possibles : "+q.choices.join(". ");
+    if(q.items&&q.type==="classify") text+="\u00c9l\u00e9ments : "+q.items.map(x=>x[0]).join(". ");
+    if(q.type==="order") text+="\u00c9tiquettes : "+orderShown[i].join(". ");
+    if(q.pairs) text+=q.pairs.map(p=>p[0]).join(". ")+". R\u00e9ponses possibles : "+q.options.join(". ");
+    if(q.criteria) text+=q.criteria.join(". ");}
+  const u=new SpeechSynthesisUtterance(text.replace(/\u2212/g,"moins ")); u.lang=(i<Q.length&&Q[i].lang)||"fr-FR"; u.rate=0.9; speechSynthesis.speak(u);
+});
+render();
+</script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
+<!-- lien-infographie -->
+<style>
+.igbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid #7b4ff2;color:#5a32c8;background:#f3efff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.igov{position:fixed;inset:0;z-index:50;background:#f3f5fb;display:flex;flex-direction:column}
+.igov header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#3048d8;color:#fff;font-weight:600}
+.igov header span{flex:1;font-size:15px;line-height:1.3}
+.igov header button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:#3048d8;cursor:pointer}
+.igov iframe{flex:1;border:0;width:100%;background:#f3f5fb}
+</style>
+<script>
+(function(){
+  var IG="preterit-e2-infographie.html", CFG={"moteur": "etapes", "stepmap": [4, 4, 1], "titres": {"1": "Former le pr\u00e9t\u00e9rit", "2": "La n\u00e9gation", "3": "Les verbes irr\u00e9guliers", "4": "Unit 4 : le vocabulaire"}};
+  function ecran(q){
+    if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
+    if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
+    if(CFG.cat&&CFG.cat[q.cat])return CFG.cat[q.cat];
+    var t=(q.label||"")+" "+(q.q||"");
+    for(var k=0;k<(CFG.mots||[]).length;k++)if(new RegExp(CFG.mots[k][0],"i").test(t))return CFG.mots[k][1];
+    return 0;
+  }
+  function ouvrir(n){
+    var o=document.createElement("div");o.className="igov";
+    o.innerHTML='<header><span>Onglet '+n+' de l\u2019infographie : '+(CFG.titres[n]||"")+'</span><button type="button">\u2715 Revenir \u00e0 la question</button></header><iframe title="Infographie" src="'+IG+'?embed=1#s'+n+'"></iframe>';
+    document.body.appendChild(o);document.body.style.overflow="hidden";
+    o.querySelector("button").addEventListener("click",function(){o.remove();document.body.style.overflow="";});
+  }
+  window.coachIg=function(q,ok,first){
+    if(ok&&first)return;
+    var n=ecran(q);if(!n)return;
+    var box=document.getElementById(CFG.moteur==="etapes"?"fb":"solbox");if(!box)return;
+    var b=document.createElement("button");b.type="button";b.className="igbtn";
+    b.innerHTML="\ud83d\udcd6 Revoir l\u2019onglet "+n+" de l\u2019infographie";
+    b.addEventListener("click",function(){ouvrir(n);});box.appendChild(b);
+  };
+})();
+</script>
+<!-- /lien-infographie -->
+</body>
+</html>
