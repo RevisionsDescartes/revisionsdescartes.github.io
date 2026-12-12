@@ -13,14 +13,6 @@
 },
 "cartes": [
 {
-"id": "d-figure",
-"r": "\u00c0 quoi sert une figure de style ?",
-"v": "\u00c0 rendre un texte plus expressif : cr\u00e9er une image, insister, \u00e9mouvoir, convaincre, amuser.",
-"tags": [
-"def"
-]
-},
-{
 "id": "d-comparaison",
 "r": "Qu'est-ce qu'une comparaison ?",
 "v": "Elle rapproche deux \u00e9l\u00e9ments (compar\u00e9 et comparant) gr\u00e2ce \u00e0 un outil de comparaison.",
@@ -153,15 +145,6 @@
 ]
 },
 {
-"id": "v-asc",
-"r": "Gradation ascendante ou descendante : \u00ab un souffle, une ombre, un rien \u00bb ?",
-"v": "Descendante : on va du plus au moins important.",
-"tags": [
-"analyse"
-],
-"court": "descendante"
-},
-{
 "id": "v-gr-enum",
 "r": "Quelle est la diff\u00e9rence entre une \u00e9num\u00e9ration et une gradation ?",
 "v": "Dans la gradation, les termes sont rang\u00e9s par intensit\u00e9 ; dans l'\u00e9num\u00e9ration, l'ordre ne compte pas.",
@@ -175,27 +158,6 @@
 "v": "1) Je la nomme. 2) Je cite les mots du texte. 3) J'explique son effet.",
 "tags": [
 "analyse"
-]
-},
-{
-"id": "r-1",
-"r": "Quelle figure ? \u00ab Le soleil, tel un roi, r\u00e9gnait sur la plage. \u00bb",
-"v": "Comparaison (outil : tel).",
-"tags": [
-"reco"
-],
-"court": "comparaison"
-},
-{
-"id": "r-2",
-"r": "Quelle figure ? \u00ab La neige est un manteau blanc sur la ville. \u00bb",
-"v": "M\u00e9taphore (pas d'outil : la neige = un manteau).",
-"tags": [
-"reco"
-],
-"court": "m\u00e9taphore",
-"alt": [
-"metaphore"
 ]
 },
 {
@@ -235,27 +197,6 @@
 "court": "gradation"
 },
 {
-"id": "r-7",
-"r": "Quelle figure ? \u00ab Dans son sac : un livre, une pomme, un stylo, une gomme. \u00bb",
-"v": "\u00c9num\u00e9ration (m\u00eame nature, l'ordre ne compte pas).",
-"tags": [
-"reco"
-],
-"court": "\u00e9num\u00e9ration",
-"alt": [
-"enumeration"
-]
-},
-{
-"id": "r-8",
-"r": "Quelle figure ? \u00ab Le vent chantait dans les branches. \u00bb",
-"v": "Personnification (chanter est une action humaine).",
-"tags": [
-"reco"
-],
-"court": "personnification"
-},
-{
 "id": "e-perso",
 "r": "Dans une nouvelle fantastique, \u00e0 quoi sert souvent la personnification ?",
 "v": "\u00c0 rendre inqui\u00e9tants certains objets en les faisant para\u00eetre presque vivants.",
@@ -264,25 +205,9 @@
 ]
 },
 {
-"id": "e-enum",
-"r": "Quel effet produit souvent une \u00e9num\u00e9ration ?",
-"v": "L'abondance, la richesse, l'accumulation.",
-"tags": [
-"effet"
-]
-},
-{
 "id": "e-anaphore",
 "r": "O\u00f9 trouve-t-on souvent l'anaphore, et pourquoi ?",
 "v": "Dans les discours et la po\u00e9sie : pour insister, cr\u00e9er un rythme et convaincre.",
-"tags": [
-"effet"
-]
-},
-{
-"id": "e-grad",
-"r": "Quel effet produit une gradation ascendante ?",
-"v": "Elle montre une intensification (d'un sentiment, d'une action).",
 "tags": [
 "effet"
 ]
