@@ -64,6 +64,15 @@ header p{margin:0;opacity:.85;font-size:.9rem}
 .note{font-size:.82rem;color:var(--muted);margin:18px 0 28px}
 .leg{font-size:.85rem;color:var(--muted);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 @media print{.seg,.tabs,header a.back{display:none}}
+/* Visionneuse (12/12/2026) : le document s'ouvre DANS Coach (pas l'appli Drive, qui demande le compte) */
+.vw{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.vw[hidden]{display:none}
+.vw-h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.vw-h b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.vw-h a,.vw-h button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;font-size:.88rem;font-weight:600;color:var(--brand);text-decoration:none;cursor:pointer}
+.vw-h button.x{color:var(--ink)}
+.vw iframe{flex:1;width:100%;border:0;background:#fff}
+.btn-doc{display:inline-block;margin-top:6px;margin-right:14px;font-size:.9rem;color:var(--brand);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
 </style>
 </head>
 <body>
@@ -79,6 +88,10 @@ header p{margin:0;opacity:.85;font-size:.9rem}
   <div id="vue" aria-live="polite"></div>
   <p class="note">Recopi&#xE9; chaque jour depuis Pronote. Un contr&#xF4;le &#xAB; probable &#xBB; est d&#xE9;duit d'un mot du cahier de textes : &#xE0; v&#xE9;rifier. Un contr&#xF4;le que le prof n'a pas saisi dans Pronote n'appara&#xEE;t pas. Les documents des profs s'ouvrent en lecture seule dans Google Drive.</p>
 </main>
+<div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwT">
+  <div class="vw-h"><button type="button" class="x" id="vwX">&larr; Fermer</button><b id="vwT"></b><a id="vwDl" href="#" rel="noopener">T&#xE9;l&#xE9;charger</a></div>
+  <iframe id="vwF" title="Document" allow="autoplay"></iframe>
+</div>
 <script>
 var COLORS = {francais:"#e2513b",mathematiques:"#2f6fe4","anglais":"#d6336c",arabe:"#0f9b6e","histoire-geo":"#b7791f","sciences-technologie":"#0e9384","physique-chimie":"#7048e8",svt:"#2f9e44",technologie:"#5c677d"};
 var $ = function(id){ return document.getElementById(id); };
@@ -137,11 +150,12 @@ function vEdt(E){
 function vDocs(E){
   var l = E.documents;
   if(!l.length) return '<p class="vide">Aucun document des profs r\u00e9cup\u00e9r\u00e9.</p>';
-  return '<p class="leg">Documents donn\u00e9s par les profs dans Pronote, en lecture seule.</p>' + l.map(function(d){
+  return '<p class="leg">Documents donn\u00e9s par les profs dans Pronote. \u00ab Ouvrir \u00bb les affiche ici, sans compte.</p>' + l.map(function(d){
     return '<div class="it" style="--c:'+(COLORS[d.code]||"#adb5bd")+'"><div class="h"><span class="m">'+esc(d.titre)+'</span>'+
       (d.utilise?'<span class="tag t-fait">Utilis\u00e9 dans Coach</span>':(d.code?'<span class="tag t-new">Pas encore dans une s\u00e9ance</span>':""))+'</div>'+
       '<div class="w">'+esc(d.matiere)+(d.date?' \u00b7 '+esc(jour(d.date,true)):"")+(d.utilise?' \u00b7 s\u00e9ance \u00ab '+esc(d.utilise)+' \u00bb':"")+'</div>'+
-      '<a class="lien" href="'+esc(d.url)+'" target="_blank" rel="noopener">Ouvrir dans Drive &rsaquo;</a></div>';
+      '<button type="button" class="btn-doc" data-doc="'+esc(docId(d.url))+'" data-titre="'+esc(d.titre)+'">Ouvrir &rsaquo;</button>'+
+      '<a class="btn-doc" href="'+esc(dl(d.url))+'" rel="noopener">T\u00e9l\u00e9charger</a></div>';
   }).join("");
 }
 function compte(E, t){
@@ -165,6 +179,18 @@ function render(){
 }
 $("niv").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; st.n=b.getAttribute("data-n"); try{ localStorage.setItem("coach-niveau", st.n); }catch(x){} render(); });
 $("tabs").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; st.t=b.getAttribute("data-t"); render(); });
+function docId(u){ var m = /\/d\/([A-Za-z0-9_-]+)/.exec(u||""); return m ? m[1] : ""; }
+function dl(u){ var i = docId(u); return i ? "https://drive.google.com/uc?export=download&id=" + i : u; }
+function ouvrir(id, titre){
+  $("vwT").textContent = titre; $("vwDl").href = "https://drive.google.com/uc?export=download&id=" + id;
+  $("vwF").src = "https://drive.google.com/file/d/" + id + "/preview"; $("vw").hidden = false; document.body.style.overflow = "hidden";
+  history.pushState({doc:1}, "", location.href);
+}
+function fermer(){ if($("vw").hidden) return; $("vw").hidden = true; $("vwF").src = "about:blank"; document.body.style.overflow = ""; }
+$("vue").addEventListener("click", function(e){ var b = e.target.closest("button[data-doc]"); if(!b || !b.getAttribute("data-doc")) return; ouvrir(b.getAttribute("data-doc"), b.getAttribute("data-titre")); });
+$("vwX").addEventListener("click", function(){ if(history.state && history.state.doc) history.back(); else fermer(); });
+window.addEventListener("popstate", fermer);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("vw").hidden) $("vwX").click(); });
 fetch("pronote.json", {cache:"no-cache"}).then(function(r){ return r.json(); }).then(function(d){ D=d; lire(); render(); })
   .catch(function(){ $("vue").innerHTML = '<p class="vide">Donn\u00e9es Pronote indisponibles pour le moment.</p>'; });
 </script>
