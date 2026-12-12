@@ -448,7 +448,8 @@ function estOuvert(x){ var k = lid(x); return Object.prototype.hasOwnProperty.ca
 function resume(x){
   var ns = []; x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){ ns = ns.concat(BYHREF[p.href] || []); }); });
   ns.sort(function(a,b){ return (b.d+b.h).localeCompare(a.d+a.h); });
-  var nEd = x.l.editions.length, h = '<span>'+(nEd>1 ? nEd+" \u00e9ditions \u00b7 " : "")+"derni\u00e8re le "+esc(fmt(x.last))+'</span>';
+  /* 12/12/2026 (Mamoun) : affichage replie = l'essentiel seulement (plus de \u00ab N editions \u00b7 derniere le ... \u00bb). */
+  var h = "";
   if(estArchive(x)) h += '<span class="passe">'+(x.l.controle_le && x.l.controle_le < aujIso() ? 'Contr\u00f4le pass\u00e9 le '+esc(fmtc(x.l.controle_le)) : 'Archiv\u00e9e')+'</span>';
   else if(isNew(x.last)) h += '<span class="new">Nouveau</span>';
   if(ns.length){ var nv = niv(ns[0]); h += '<span class="score '+nv.cls+'" title="Derni\u00e8re note : '+esc(nv.sens)+'">'+sur20(ns[0])+'/20 \u00b7 '+esc(nv.nom)+'</span>'; }
