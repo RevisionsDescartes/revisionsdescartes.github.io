@@ -1,6 +1,6 @@
 {
  "maj": "2026-12-11T20:52",
- "construit": "2026-12-12T07:45",
+ "construit": "2026-12-12T07:46",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
@@ -564,7 +564,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/1un0XJDKJYZhuT79aDVEKJjngEwBoqmul/view",
-     "utilise": ""
+     "utilise": "A8 \u00b7 Ordres de grandeur"
     },
     {
      "date": "2026-11-20",
