@@ -10,7 +10,7 @@
 (function () {
   "use strict";
   /* Echelle de notation du college (choix de Mamoun 01/12) : part de bonnes reponses -> couleur */
-  var ECH = [[.9, "#1e7b3a", "#fff", "Vert +", "tr\u00e8s bonne ma\u00eetrise"], [.75, "#7cb342", "#16210a", "Vert", "ma\u00eetrise satisfaisante"], [.5, "#f5c518", "#2b2300", "Jaune", "ma\u00eetrise fragile"], [.35, "#e8590c", "#fff", "Orange", "ma\u00eetrise insuffisante"], [0, "#c92a2a", "#fff", "Rouge", "\u00e0 retravailler"]];
+  var ECH = [[.9, "#1e7b3a", "#fff", "Vert +", "tr\u00e8s bonne ma\u00eetrise"], [.65, "#7cb342", "#16210a", "Vert", "ma\u00eetrise satisfaisante"], [.5, "#f5c518", "#2b2300", "Jaune", "ma\u00eetrise fragile"], [.35, "#e8590c", "#fff", "Orange", "ma\u00eetrise insuffisante"], [0, "#c92a2a", "#fff", "Rouge", "\u00e0 retravailler"]];
   function echelle(r) { for (var i = 0; i < ECH.length; i++) if (r + 1e-9 >= ECH[i][0]) return ECH[i]; return ECH[ECH.length - 1]; }
   function sur20(r) { return String(Math.round(r * 200) / 10).replace(".", ","); }
   var app = document.getElementById("app");

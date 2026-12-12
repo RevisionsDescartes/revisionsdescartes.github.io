@@ -373,7 +373,7 @@ function checkOrder(){const q=Q[i],s=state[i];const seq=s.sel||[];if(seq.length<
 function checkSelf(){const q=Q[i],s=state[i];s.sel=q.criteria.map((c,k)=>document.getElementById('c'+k).checked);s.done=true;render();}
 function go(d){window.speechSynthesis&&speechSynthesis.cancel();i=Math.max(0,Math.min(Q.length,i+d));render();window.scrollTo(0,0);}
 
-const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.75,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.65,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
 function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
 function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
 let bilanEnvoye=false;
