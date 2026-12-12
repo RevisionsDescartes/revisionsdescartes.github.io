@@ -101,6 +101,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .card:not(.shut) .sum{display:none}
 .card.shut .crumbs span:nth-child(n+3){display:none}
 .sum .score{font-size:.72rem;padding:1px 8px}
+.sum .scop{display:inline-flex;gap:4px;align-items:center;font-weight:650;color:var(--brand);text-decoration:none;padding:4px 0}
+.sum .scop svg{width:13px;height:13px}
 .card-h .t{min-width:0;flex:1}
 .card-h h3{margin:0;font-size:1.02rem;line-height:1.3}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:.8rem;color:var(--muted)}
@@ -348,6 +350,7 @@ function count(n){ return n+" s\u00e9ance"+(n>1?"s":""); }
 /* ---------- Etat (dans l'adresse, pour partager un lien filtre) ---------- */
 var st = {n:"", m:"", q:""};
 var NOTES, BYHREF = {}, ACT = null, DET = null, COPIES = {};
+var ICOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>';
 function pct(x){ return x.s / x.n; }
 var ECHELLE = [
   {min:.9,  cls:"sc-vp", nom:"Vert +", sens:"tr\u00e8s bonne ma\u00eetrise"},
@@ -449,6 +452,10 @@ function resume(x){
   if(estArchive(x)) h += '<span class="passe">'+(x.l.controle_le && x.l.controle_le < aujIso() ? 'Contr\u00f4le pass\u00e9 le '+esc(fmtc(x.l.controle_le)) : 'Archiv\u00e9e')+'</span>';
   else if(isNew(x.last)) h += '<span class="new">Nouveau</span>';
   if(ns.length){ var nv = niv(ns[0]); h += '<span class="score '+nv.cls+'" title="Derni\u00e8re note : '+esc(nv.sens)+'">'+sur20(ns[0])+'/20 \u00b7 '+esc(nv.nom)+'</span>'; }
+  /* 12/12/2026 (Mamoun) : le lien vers la copie corrigee reste visible quand la seance est repliee. */
+  var cps = []; x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){ if(p.type==="papier") cps = cps.concat(COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []); }); });
+  cps.sort(function(a,b){ return b.d.localeCompare(a.d); });
+  if(cps.length) h += '<a class="scop" href="'+esc(cps[0].f)+'">'+ICOP+'Copie corrig\u00e9e</a>';
   return h;
 }
 function card(x){
@@ -514,7 +521,7 @@ $("levels").addEventListener("click", function(e){ var b=e.target.closest("butto
 $("subjects").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; var m=b.getAttribute("data-m"); st.m = st.m===m ? "" : m; render();
   if(st.m) $("listTitle").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
 $("allSubj").addEventListener("click", function(){ st.m=""; render(); });
-$("list").addEventListener("click", function(e){ var h = e.target.closest(".card-h"); if(h) basculer(h); });
+$("list").addEventListener("click", function(e){ if(e.target.closest("a")) return; var h = e.target.closest(".card-h"); if(h) basculer(h); });
 $("list").addEventListener("keydown", function(e){ var h = e.target.closest(".card-h"); if(h && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); basculer(h); } });
 /* Remplissage auto du navigateur (identifiant enregistre colle dans la recherche) : on l'ignore et on vide le champ. */
 function autoRempli(el){ try{ return el.matches(":autofill"); }catch(e){ try{ return el.matches(":-webkit-autofill"); }catch(e2){ return false; } } }
@@ -551,7 +558,7 @@ setInterval(function(){ if(document.visibilityState==="visible") verifier(); }, 
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") verifier(); });
 fetch("copies.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
   COPIES = {}; ((d && d.format==="coach-copies" && d.copies) || []).forEach(function(c){ (COPIES[c.k] = COPIES[c.k] || []).push(c); });
-  if(NOTES) renderList();
+  renderList();
 }).catch(function(){});
 fetch("notes.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
   NOTES = d && d.format==="coach-notes" ? d : {enfants:{}, notes:[]}; BYHREF = {};
