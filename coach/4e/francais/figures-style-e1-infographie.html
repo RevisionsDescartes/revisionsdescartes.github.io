@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr" data-voix="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../revision.css">
+<title>Infographie &#xB7; Les figures de style</title>
+<style>:root{--c:#e2513b}</style>
+<style>
+.js-story .toc,.js-story .print,.js-story .ptabs:not(.sbar){display:none}
+.js-story .sec.hide-part{display:none!important}
+.js-story body{padding-bottom:84px}
+.js-story.apres:not(.onglets) .head{display:none}
+.js-story .sec{scroll-margin-top:60px}
+.sbar{position:sticky;top:0;z-index:6;display:flex;gap:5px;padding:10px 0 8px;background:var(--bg)}
+.sbar button{flex:1;height:7px;border:0;padding:0;border-radius:99px;background:var(--line);cursor:pointer;position:relative}
+.sbar button::after{content:"";position:absolute;inset:-10px 0}
+.sbar button.vu{background:color-mix(in srgb,var(--s) 55%,var(--line))}
+.sbar button.on{background:var(--s)}
+.scount{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin:-2px 0 8px}
+.snav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);justify-content:center}
+.snav button{font:inherit;font-weight:700;border-radius:14px;padding:11px 16px;cursor:pointer;border:2px solid var(--c);background:var(--paper);color:var(--c);max-width:340px}
+.snav #sNext{flex:1;background:var(--c);color:#fff}
+.snav #sNext.attente{background:var(--paper);color:var(--c)}
+.snav button[disabled]{opacity:.35;cursor:default}
+.eclair{border-radius:12px;padding:6px 12px;background:var(--paper);border:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.eclair>.lab{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;list-style:none;padding:2px 0}
+.eclair>.lab::-webkit-details-marker{display:none}
+.eclair>.lab::after{content:"\25B8";margin-left:auto;transition:transform .2s}
+.eclair[open]>.lab::after{transform:rotate(90deg)}
+.eclair[open]{color:var(--ink);padding-bottom:12px}
+.eclair>.lab svg{width:16px;height:16px}
+.eclair .eq{margin-top:8px}
+.eq+.eq{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--s) 40%,var(--line))}
+.eq>p{margin:0 0 6px;font-weight:600}
+.eo{display:block;width:100%;text-align:left;font:inherit;line-height:1.7;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:5px 0;cursor:pointer}
+.eo.ok{border-color:#1f8a4c;background:color-mix(in srgb,#1f8a4c 14%,var(--paper))}
+.eo.ko{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--paper))}
+.eq.fait .eo{cursor:default}
+.eq.fait .eo:not(.ok):not(.ko){opacity:.55}
+.ex{display:none;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--paper);font-size:.95rem}
+.eq.fait .ex{display:block}
+.ex b.v{color:#1f8a4c}.ex b.x{color:#c0392b}
+.fin .in{text-align:center}
+.fin .big{font-size:2.4rem;font-weight:700;color:var(--c);line-height:1.1}
+.fin .go{display:grid;gap:10px;margin-top:6px}
+.fin .go a{display:block;text-decoration:none;font-weight:700;border-radius:14px;padding:12px;border:2px solid var(--c);color:var(--c);background:var(--paper)}
+.fin .go a.p{background:var(--c);color:#fff}
+.fin ul{text-align:left;margin:4px 0 0;padding-left:20px}
+.fin button.lien{font:inherit;border:0;background:none;color:var(--c);text-decoration:underline;cursor:pointer;padding:0}
+.sbar.ptabs{gap:6px;margin:14px 0 8px;padding:8px 0}
+.sbar.ptabs button{flex:1;min-width:0;height:auto;padding:7px 3px;border-radius:14px;border:2px solid var(--c);background:var(--paper);color:var(--c);font:inherit;font-weight:700;font-size:1rem;line-height:1.15}
+.sbar.ptabs button::after{display:none}
+.sbar.ptabs button:last-child{flex:.6}
+.sbar.ptabs.serre{gap:4px}.sbar.ptabs.serre button{padding:7px 1px}.sbar.ptabs.serre button small{font-size:.66rem;text-overflow:clip}
+.sbar.ptabs button small{display:block;font-weight:500;font-size:.72rem;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar.ptabs button.vu{background:var(--paper)}
+.sbar.ptabs button.on{background:var(--c);color:#fff}
+.onglets .scount{display:none}
+.onglets body{padding-bottom:24px}
+.onglets .snav{position:static;background:none;backdrop-filter:none;border:0;padding:14px 0 0}
+.embed .back,.embed .head,.embed .sbar,.embed .scount,.embed .snav,.embed .eclair,.embed .foot{display:none!important}
+.embed body{padding-bottom:16px}
+.imp{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ecouter[aria-pressed=true]{color:#fff;background:var(--c);border-color:var(--c)}
+.sbar.ptabs button{position:relative}
+.sbar.ptabs button.reussi::before{content:"\2714";position:absolute;top:-7px;right:-5px;width:19px;height:19px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:11px;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.sbar.ptabs.defile{overflow-x:auto;scrollbar-width:none;padding-top:12px}.sbar.ptabs.defile::-webkit-scrollbar{display:none}
+.sbar.ptabs.defile button{flex:0 0 auto;min-width:62px;padding:7px 8px}.sbar.ptabs.defile button small{font-size:.72rem}
+.n6e .sec .in{font-size:1.08rem;line-height:1.75}
+.n6e .eclair{font-size:.95rem}
+.ecouter,.imprimer{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer}
+.ecouter svg,.imprimer svg{width:18px;height:18px}
+.embed .imp{display:none}
+@media print{.sbar,.scount,.snav,.eclair,.fin,.imp,.back,.foot{display:none!important}.js-story .sec.hide-part{display:block!important}
+ .un-onglet .sec.hide-part,.un-onglet .head p,.un-onglet .hero svg{display:none!important}
+ .js-story body{padding:0}.sec{box-shadow:none;break-inside:auto}.sec>header,.box,.pill,.mot,.big-f,.fig{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#n=4e&m=francais">&larr; Retour aux s&eacute;ances</a>
+<header class="head"><div class="hero"><div><div class="kicker">Fran&#xE7;ais &#xB7; 4e &#xB7; Infographie</div><h1>Les figures de style</h1><p>L'essentiel en quatre onglets : rapprocher, rendre humain, insister, amplifier. Contr&#xF4;le le vendredi 18/12.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.18)"/>
+<path d="M30 40h60a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H58l-16 14v-14H30a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z" fill="#fff"/>
+<path d="M44 60l6-10 6 10 6-10 6 10 6-10" stroke="#e2513b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></header>
+<div class="sbar ptabs"><button type="button" style="--s:#1c7ed6">1<small>Image</small></button><button type="button" style="--s:#f76707">2<small>Humain</small></button><button type="button" style="--s:#0ca678">3<small>Insister</small></button><button type="button" style="--s:#d6336c">4<small>Amplifier</small></button><button type="button" aria-label="Bilan">&#x2714;<small>Fin</small></button></div>
+<div class="scount" id="sCount">&Eacute;cran 1<span></span></div>
+<nav class="toc" aria-label="Sommaire"><a href="#s1" style="--s:#1c7ed6"><i>1</i>Comparaison et m&#xE9;taphore</a><a href="#s2" style="--s:#f76707"><i>2</i>La personnification</a><a href="#s3" style="--s:#0ca678"><i>3</i>Insister : &#xE9;num&#xE9;ration, anaphore</a><a href="#s4" style="--s:#d6336c"><i>4</i>Amplifier : gradation, hyperbole</a></nav>
+<div class="ig2">
+<section class="sec" id="s1" style="--s:#1c7ed6"><header><span class="no">1</span><h2>Comparaison et m&#xE9;taphore</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Comparaison : ses yeux brillent comme des etoiles. Compare : ses yeux. Outil : comme. Comparant : des etoiles. Point commun : brillent. Metaphore : ses yeux sont des etoiles, sans outil.">
+<rect width="360" height="230" rx="14" fill="#f8f9fa"/>
+<text x="180" y="22" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1c7ed6">Comparaison</text>
+<rect x="8" y="32" width="78" height="44" rx="10" fill="#1c7ed6"/><text x="47.0" y="52" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">Ses yeux</text><text x="47.0" y="68" font-size="11" text-anchor="middle" fill="#fff">compar&#xE9;</text><rect x="90" y="32" width="90" height="44" rx="10" fill="#0ca678"/><text x="135.0" y="52" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">brillent</text><text x="135.0" y="68" font-size="11" text-anchor="middle" fill="#fff">point commun</text><rect x="184" y="32" width="62" height="44" rx="10" fill="#f76707"/><text x="215.0" y="52" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">comme</text><text x="215.0" y="68" font-size="11" text-anchor="middle" fill="#fff">outil</text><rect x="250" y="32" width="102" height="44" rx="10" fill="#d6336c"/><text x="301.0" y="52" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">des &#xE9;toiles</text><text x="301.0" y="68" font-size="11" text-anchor="middle" fill="#fff">comparant</text>
+<text x="180" y="112" font-size="12.5" text-anchor="middle" font-weight="700" fill="#7048e8">M&#xE9;taphore : pas d'outil</text>
+<rect x="40" y="122" width="90" height="44" rx="10" fill="#1c7ed6"/><text x="85.0" y="142" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">Ses yeux</text><text x="85.0" y="158" font-size="11" text-anchor="middle" fill="#fff">compar&#xE9;</text><rect x="134" y="122" width="60" height="44" rx="10" fill="#868e96"/><text x="164.0" y="149" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">sont</text><rect x="198" y="122" width="120" height="44" rx="10" fill="#d6336c"/><text x="258.0" y="142" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">des &#xE9;toiles</text><text x="258.0" y="158" font-size="11" text-anchor="middle" fill="#fff">comparant</text>
+<text x="180" y="196" font-size="11.5" text-anchor="middle" fill="#495057">Le point commun (briller) est sous-entendu :</text>
+<text x="180" y="213" font-size="11.5" text-anchor="middle" fill="#495057">c'est au lecteur de le trouver.</text>
+</svg></figure><table class="t"><tr><th>Figure</th><th>Outil de comparaison ?</th><th>Exemple</th></tr><tr><td><b style="color:#1c7ed6">Comparaison</b></td><td><b>oui</b> : comme, tel, pareil &#xE0;, semblable &#xE0;, ressembler &#xE0;, on dirait</td><td>Il est rus&#xE9; <b>comme</b> un renard.</td></tr><tr><td><b style="color:#7048e8">M&#xE9;taphore</b></td><td><b>non</b> : image directe</td><td>Ce gar&#xE7;on est <b>un renard</b>.</td></tr></table><div class="box methode"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>M&#xE9;thode</div><p style="margin:0">Je cherche 4 &#xE9;l&#xE9;ments : le <b>compar&#xE9;</b> (ce dont on parle), le <b>comparant</b> (l'image), le <b>point commun</b>, l'<b>outil</b>. Outil pr&#xE9;sent &#x2192; comparaison. Pas d'outil &#x2192; m&#xE9;taphore.</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="1.1"><p>&laquo; La lune, pareille &agrave; une lampe, &eacute;clairait le chemin. &raquo; Quelle figure&nbsp;?</p><button type="button" class="eo">une m&eacute;taphore</button><button type="button" class="eo" data-ok>une comparaison</button><button type="button" class="eo">une personnification</button><div class="ex">Il y a un outil de comparaison : <b>pareille &agrave;</b>. Donc c'est une <b>comparaison</b>.</div></div></details></div></section>
+<section class="sec" id="s2" style="--s:#f76707"><header><span class="no">2</span><h2>La personnification</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Un objet, un animal, une idee ou un element naturel recoit des caracteristiques humaines : il parle, pense, bouge, ressent.">
+<rect width="360" height="150" rx="14" fill="#f8f9fa"/>
+<rect x="10" y="20" width="130" height="44" rx="10" fill="#0ca678"/><text x="75.0" y="40" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">objet, animal,</text><text x="75.0" y="56" font-size="11" text-anchor="middle" fill="#fff">id&#xE9;e, nature&#x2026;</text>
+<path d="M146 42H200" stroke="#495057" stroke-width="3"/><path d="M194 35l9 7-9 7" fill="none" stroke="#495057" stroke-width="3"/>
+<rect x="208" y="20" width="142" height="44" rx="10" fill="#f76707"/><text x="279.0" y="40" font-size="13" text-anchor="middle" font-weight="700" fill="#fff">agit en humain</text><text x="279.0" y="56" font-size="11" text-anchor="middle" fill="#fff">parle, pense, ressent</text>
+<text x="180" y="98" font-size="13" text-anchor="middle" fill="#1d2433">&#xAB; Le vent <tspan font-weight="700" fill="#f76707">hurlait sa col&#xE8;re</tspan> &#xBB;</text>
+<text x="180" y="124" font-size="11.5" text-anchor="middle" fill="#495057">Le vent ne peut pas &#xEA;tre en col&#xE8;re : c'est humain.</text>
+</svg></figure><p style="margin:0">La <b>personnification</b> pr&#xE9;sente un <b>animal</b>, un <b>objet</b>, une <b>id&#xE9;e</b> ou un <b>&#xE9;l&#xE9;ment naturel</b> comme s'il &#xE9;tait un <b>&#xEA;tre humain</b> : paroles, pens&#xE9;es, mouvements, &#xE9;motions.</p><div class="box retenir"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>&#xC0; retenir</div><p style="margin:0">Pour justifier, je rel&#xE8;ve les <b>mots humains</b> : &#xAB; la maison <b>dormait</b> &#xBB;, &#xAB; l'horloge <b>me regardait</b> &#xBB;.</p></div><div class="box mnemo"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Astuce pour retenir</div><p style="margin:0">Effet : rendre la chose <b>vivante</b>. Dans les <b>nouvelles fantastiques</b>, elle rend un objet <b>inqui&#xE9;tant</b>.</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="2.1"><p>&laquo; Les arbres tendaient leurs bras vers le ciel. &raquo; Quelle figure&nbsp;?</p><button type="button" class="eo" data-ok>une personnification</button><button type="button" class="eo">une hyperbole</button><button type="button" class="eo">une comparaison</button><div class="ex">Des arbres n'ont pas de bras : on leur donne un geste <b>humain</b>. C'est une <b>personnification</b>.</div></div></details></div></section>
+<section class="sec" id="s3" style="--s:#0ca678"><header><span class="no">3</span><h2>Insister : &#xE9;num&#xE9;ration, anaphore</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></header><div class="in"><table class="t"><tr><th>Figure</th><th>C'est&#x2026;</th><th>Exemple</th><th>Effet</th></tr><tr><td><b style="color:#0ca678">&#xC9;num&#xE9;ration</b></td><td>une <b>suite</b> de mots ou de groupes de <b>m&#xEA;me nature</b></td><td>Il acheta du pain, des pommes, du fromage et des &#x153;ufs.</td><td>abondance, richesse</td></tr><tr><td><b style="color:#f76707">Anaphore</b></td><td>le <b>m&#xEA;me mot</b> r&#xE9;p&#xE9;t&#xE9; au <b>d&#xE9;but</b> de phrases ou de vers qui se suivent</td><td><b>Il faut</b> agir. <b>Il faut</b> oser. <b>Il faut</b> r&#xE9;ussir.</td><td>insister, convaincre, rythme</td></tr></table><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><p style="margin:0">Anaphore : la r&#xE9;p&#xE9;tition est en <b>d&#xE9;but</b> de phrase ou de vers. Un mot r&#xE9;p&#xE9;t&#xE9; ailleurs n'est pas une anaphore.</p></div><div class="box mnemo"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Astuce pour retenir</div><p style="margin:0">On les trouve dans les <b>discours</b> (pour convaincre) et dans la <b>po&#xE9;sie</b> (pour &#xE9;mouvoir).</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="3.1"><p>&laquo; Nous voulons la paix. Nous voulons le travail. Nous voulons la justice. &raquo; Quelle figure&nbsp;?</p><button type="button" class="eo">une gradation</button><button type="button" class="eo" data-ok>une anaphore</button><button type="button" class="eo">une hyperbole</button><div class="ex">&laquo; Nous voulons &raquo; est r&eacute;p&eacute;t&eacute; au <b>d&eacute;but</b> de chaque phrase : c'est une <b>anaphore</b>.</div></div></details></div></section>
+<section class="sec" id="s4" style="--s:#d6336c"><header><span class="no">4</span><h2>Amplifier : gradation, hyperbole</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Gradation ascendante : content, heureux, ravi, fou de joie, du moins fort au plus fort.">
+<rect width="360" height="160" rx="14" fill="#f8f9fa"/>
+<rect x="20" y="102" width="76" height="28" rx="6" fill="#d6336c" opacity="0.45"/><text x="58" y="96" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d2433">content</text><rect x="102" y="80" width="76" height="50" rx="6" fill="#d6336c" opacity="0.63"/><text x="140" y="74" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d2433">heureux</text><rect x="184" y="58" width="76" height="72" rx="6" fill="#d6336c" opacity="0.81"/><text x="222" y="52" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d2433">ravi</text><rect x="266" y="36" width="76" height="94" rx="6" fill="#d6336c" opacity="0.99"/><text x="304" y="30" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d2433">fou de joie</text>
+<text x="180" y="150" font-size="11.5" text-anchor="middle" fill="#495057">Gradation ascendante : du moins fort au plus fort</text>
+</svg></figure><table class="t"><tr><th>Figure</th><th>C'est&#x2026;</th><th>Exemple</th></tr><tr><td><b style="color:#d6336c">Gradation</b></td><td>des termes rang&#xE9;s par <b>intensit&#xE9;</b> : <b>ascendante</b> (du moins fort au plus fort) ou <b>descendante</b> (l'inverse)</td><td>Je marche, je cours, je vole !</td></tr><tr><td><b style="color:#e03131">Hyperbole</b></td><td>une <b>exag&#xE9;ration</b></td><td>Je te l'ai dit <b>mille fois</b> ! / Je meurs de faim.</td></tr></table><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><p style="margin:0">&#xC9;num&#xE9;ration &#x2260; gradation : dans la gradation, l'<b>ordre</b> compte (l'intensit&#xE9; monte ou descend). Une gradation est une &#xE9;num&#xE9;ration rang&#xE9;e.</p></div><div class="box retenir"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>&#xC0; retenir</div><p style="margin:0">Bien r&#xE9;pondre : je <b>nomme</b> la figure, je <b>cite</b> les mots, j'explique l'<b>effet</b> (insister, &#xE9;mouvoir, convaincre, amuser).</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="4.1"><p>&laquo; Un pas, deux pas, une course, un galop effr&eacute;n&eacute;. &raquo; Quelle figure&nbsp;?</p><button type="button" class="eo" data-ok>une gradation ascendante</button><button type="button" class="eo">une gradation descendante</button><button type="button" class="eo">une m&eacute;taphore</button><div class="ex">Les termes vont du <b>moins fort au plus fort</b> : gradation <b>ascendante</b>.</div></div></details></div></section>
+<section class="sec fin" id="sfin" style="--s:var(--c)"><header><span class="no">&#x2714;</span><h2>C&rsquo;est fait !</h2></header><div class="in"><p style="margin:0">Questions &eacute;clair r&eacute;ussies</p><div class="big">0</div><p class="msg" style="margin:0"></p><div class="go"><a class="p" href="figures-style-e1-flashcards.html">&Eacute;tape 2 : les flashcards</a><a href="figures-style-e1-quiz.html">&Eacute;tape 3 : le quiz</a></div></div></section>
+</div>
+<div class="snav"><button type="button" id="sPrev" aria-label="&Eacute;cran pr&eacute;c&eacute;dent">&larr;</button><button type="button" id="sNext">Suivant &rarr;</button></div>
+<div class="print"><button onclick="window.print()">Imprimer cette fiche</button></div>
+<p class="foot">Synth&egrave;se r&eacute;dig&eacute;e et illustr&eacute;e pour la r&eacute;vision, d&rsquo;apr&egrave;s la le&ccedil;on vue en classe.</p>
+</div>
+<script>
+(function(){
+  var D=document.documentElement; D.classList.add("js-story"); if(document.querySelector(".sbar.ptabs"))D.classList.add("onglets");
+  var EMBED=/[?&]embed=1/.test(location.search)||window.top!==window.self; if(EMBED)D.classList.add("embed");
+  var secs=[].slice.call(document.querySelectorAll(".ig2>.sec")), n=secs.length, cur=0, bar=document.querySelector(".sbar");
+  var bars=[].slice.call(bar.querySelectorAll("button")), cnt=document.getElementById("sCount"), prev=document.getElementById("sPrev"), next=document.getElementById("sNext");
+  var KEY="coach-eclair", PAGE=location.pathname.replace(/^.*\/coach\//,"");
+  function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"{}");return a&&typeof a==="object"?a:{};}catch(e){return {};}}
+  function save(r){try{var a=load();a[PAGE]=r;localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+  var res={}, vu={0:1}, BEST=(load()[PAGE+"#ok"])||{};
+  function coches(){secs.forEach(function(sec,k){var qs=[].slice.call(sec.querySelectorAll(".eq"));
+    if(qs.length&&bars[k])bars[k].classList.toggle("reussi",qs.every(function(q){return BEST[q.dataset.k]===1;}));});}
+  function attente(k){var e=secs[k].querySelector(".eclair");return !!e&&e.querySelectorAll(".eq:not(.fait)").length>0;}
+  function maj(){
+    bars.forEach(function(b,k){b.classList.toggle("on",k===cur);b.classList.toggle("vu",!!vu[k]&&k!==cur);});
+    prev.disabled=cur===0;
+    var last=cur===n-1; next.style.display=last?"none":"";
+    next.textContent=cur===n-2?"Terminer \u2192":"Suivant \u2192";
+    cnt.firstChild.textContent=last?"Fin":"\u00c9cran "+(cur+1)+" / "+(n-1);
+  }
+  function show(k,haut){
+    try{stop();}catch(e){}
+    cur=Math.max(0,Math.min(n-1,k)); vu[cur]=1;
+    secs.forEach(function(s,j){s.classList.toggle("hide-part",j!==cur);});
+    if(cur===n-1)fin();
+    D.classList.toggle("apres",cur>0);
+    if(bar.scrollWidth>bar.clientWidth){var bb=bars[cur];bar.scrollLeft=bb.offsetLeft-bar.offsetLeft-(bar.clientWidth-bb.offsetWidth)/2;}
+    maj(); if(haut!==false)window.scrollTo(0,0);
+    if(haut!==false){try{history.replaceState(null,"",location.pathname+location.search+(cur===n-1?"#fin":"#s"+(cur+1)));}catch(e){}}
+  }
+  bars.forEach(function(b,k){b.addEventListener("click",function(){show(k);});});
+  prev.addEventListener("click",function(){show(cur-1);});
+  next.addEventListener("click",function(){show(cur+1);});
+  document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(cur+1);else if(e.key==="ArrowLeft")show(cur-1);});
+  var x0=null,y0=0;
+  document.addEventListener("touchstart",function(e){if(e.touches.length!==1||e.target.closest(".t,svg,.eclair")){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  document.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dy)<45)show(cur+(dx<0?1:-1));},{passive:true});
+  /* ecoute (synthese vocale du navigateur, 08/12) */
+  var LANG=D.getAttribute("data-voix")||"fr-FR", parle=null;
+  function stop(){try{speechSynthesis.cancel();}catch(e){}if(parle){parle.setAttribute("aria-pressed","false");parle.querySelector("span").textContent="\u00c9couter";parle=null;}}
+  function texte(sec){var t=[sec.querySelector("h2").innerText];
+    [].slice.call(sec.querySelector(".in").children).forEach(function(el){if(!el.matches(".eclair,.imp,.fig,figure,svg,.anim"))t.push(el.innerText);});
+    return t.join(". ").replace(/\s+/g," ").replace(/\u2212\s?/g,"moins ");}
+  [].slice.call(document.querySelectorAll(".ecouter")).forEach(function(b){
+    if(!("speechSynthesis" in window)){b.style.display="none";return;}
+    b.addEventListener("click",function(){
+      if(parle===b){stop();return;} stop();
+      var u=new SpeechSynthesisUtterance(texte(b.closest(".sec"))); u.lang=LANG; u.rate=.95;
+      var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.replace("_","-").indexOf(LANG.slice(0,2))===0;})[0]; if(v)u.voice=v;
+      u.onend=u.onerror=function(){if(parle===b)stop();};
+      parle=b;b.setAttribute("aria-pressed","true");b.querySelector("span").textContent="Arr\u00eater";speechSynthesis.speak(u);});
+  });
+  window.addEventListener("pagehide",stop);
+  /* impression d'un seul onglet (08/12) */
+  [].slice.call(document.querySelectorAll(".imprimer")).forEach(function(b){b.addEventListener("click",function(){
+    D.classList.add("un-onglet");window.print();});});
+  window.addEventListener("afterprint",function(){D.classList.remove("un-onglet");});
+  /* questions eclair */
+  [].slice.call(document.querySelectorAll(".eq")).forEach(function(q){
+    q.querySelectorAll(".eo").forEach(function(o){o.addEventListener("click",function(){
+      if(q.classList.contains("fait"))return;
+      var ok=o.hasAttribute("data-ok"); q.classList.add("fait");
+      o.classList.add(ok?"ok":"ko"); if(!ok)q.querySelector(".eo[data-ok]").classList.add("ok");
+      q.querySelector(".ex").insertAdjacentHTML("afterbegin",ok?'<b class="v">\u2714 Oui !</b> ':'<b class="x">\u2718 Non.</b> ');
+      res[q.dataset.k]=ok?1:0; save(res);
+      if(ok){BEST[q.dataset.k]=1;try{var a=load();a[PAGE+"#ok"]=BEST;localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}coches();}
+      try{window.CoachUsage&&CoachUsage.add(ok?3:1);}catch(e){}
+      maj();
+    });});
+  });
+  function fin(){
+    var tot=document.querySelectorAll(".eq").length, faits=Object.keys(res), bons=faits.filter(function(k){return res[k];}).length;
+    var f=secs[n-1];
+    f.querySelector(".big").textContent=bons+" / "+tot;
+    var ko=[].slice.call(document.querySelectorAll(".eq")).filter(function(q){return q.dataset.k in res&&!res[q.dataset.k];});
+    var sans=tot-faits.length, msg;
+    if(!faits.length)msg="Tu n\u2019as r\u00e9pondu \u00e0 aucune question \u00e9clair. Reviens en arri\u00e8re pour les tenter : c\u2019est le meilleur moyen de retenir.";
+    else if(bons===tot)msg="Parfait : tu as l\u2019essentiel en t\u00eate. Passe aux flashcards puis au quiz.";
+    else msg=(sans?sans+" question(s) sans r\u00e9ponse. ":"")+(ko.length?(D.classList.contains("onglets")?"Relis ces onglets avant le quiz :":"Relis ces \u00e9crans avant le quiz :"):"Passe aux flashcards puis au quiz.");
+    var ul="";
+    if(ko.length){var vus={};ko.forEach(function(q){var s=q.closest(".sec"),k=secs.indexOf(s);if(!vus[k]){vus[k]=1;ul+='<li><button type="button" class="lien" data-go="'+k+'">'+(D.classList.contains("onglets")?"Onglet ":"\u00c9cran ")+(k+1)+" : "+s.querySelector("h2").textContent+"</button></li>";}});ul="<ul>"+ul+"</ul>";}
+    f.querySelector(".msg").innerHTML=msg+ul;
+    [].slice.call(f.querySelectorAll("[data-go]")).forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.go);});});
+  }
+  coches();
+  var m=/^#s(\d+)$/.exec(location.hash), k0=m?(+m[1]-1):(location.hash==="#fin"?n-1:0);
+  if(EMBED){secs.forEach(function(s,j){s.classList.toggle("hide-part",j!==k0);});}
+  else{show(k0,false);window.addEventListener("load",function(){setTimeout(function(){if(window.scrollY<400)window.scrollTo(0,0);},0);});}
+})();
+</script>
+</body>
+</html>

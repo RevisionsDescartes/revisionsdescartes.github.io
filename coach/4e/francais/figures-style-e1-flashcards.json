@@ -1,0 +1,291 @@
+{
+"id": "4e-fr-figures-style-e1",
+"titre": "Les figures de style",
+"controle": "ali-fr-figures-e1",
+"couleur": "#e2513b",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"def": "D\u00e9finitions",
+"analyse": "Analyser",
+"reco": "Reconna\u00eetre",
+"effet": "Effets"
+},
+"cartes": [
+{
+"id": "d-figure",
+"r": "\u00c0 quoi sert une figure de style ?",
+"v": "\u00c0 rendre un texte plus expressif : cr\u00e9er une image, insister, \u00e9mouvoir, convaincre, amuser.",
+"tags": [
+"def"
+]
+},
+{
+"id": "d-comparaison",
+"r": "Qu'est-ce qu'une comparaison ?",
+"v": "Elle rapproche deux \u00e9l\u00e9ments (compar\u00e9 et comparant) gr\u00e2ce \u00e0 un outil de comparaison.",
+"tags": [
+"def"
+],
+"ex": "Il est fort comme un b\u0153uf.",
+"court": "comparaison"
+},
+{
+"id": "d-metaphore",
+"r": "Qu'est-ce qu'une m\u00e9taphore ?",
+"v": "Elle rapproche deux \u00e9l\u00e9ments SANS outil de comparaison : elle donne directement une image.",
+"tags": [
+"def"
+],
+"ex": "Cet homme est un b\u0153uf.",
+"court": "m\u00e9taphore",
+"alt": [
+"metaphore"
+]
+},
+{
+"id": "d-perso",
+"r": "Qu'est-ce qu'une personnification ?",
+"v": "Elle pr\u00e9sente un animal, un objet, une id\u00e9e ou un \u00e9l\u00e9ment naturel comme un \u00eatre humain.",
+"tags": [
+"def"
+],
+"ex": "La mer grondait de col\u00e8re.",
+"court": "personnification"
+},
+{
+"id": "d-enum",
+"r": "Qu'est-ce qu'une \u00e9num\u00e9ration ?",
+"v": "Une suite de mots ou de groupes de mots de m\u00eame nature.",
+"tags": [
+"def"
+],
+"ex": "Il y avait des tables, des chaises, des lampes et des tapis.",
+"court": "\u00e9num\u00e9ration",
+"alt": [
+"enumeration"
+]
+},
+{
+"id": "d-anaphore",
+"r": "Qu'est-ce qu'une anaphore ?",
+"v": "La r\u00e9p\u00e9tition d'un m\u00eame mot ou groupe de mots au D\u00c9BUT de phrases ou de vers qui se suivent.",
+"tags": [
+"def"
+],
+"ex": "Je veux la paix. Je veux le calme. Je veux le silence.",
+"court": "anaphore"
+},
+{
+"id": "d-gradation",
+"r": "Qu'est-ce qu'une gradation ?",
+"v": "Une suite de termes rang\u00e9s du moins fort au plus fort (ascendante) ou du plus fort au moins fort (descendante).",
+"tags": [
+"def"
+],
+"ex": "Il marche, il court, il vole.",
+"court": "gradation"
+},
+{
+"id": "d-hyperbole",
+"r": "Qu'est-ce qu'une hyperbole ?",
+"v": "L'emploi de mots ou de tournures exag\u00e9r\u00e9s.",
+"tags": [
+"def"
+],
+"ex": "J'ai une montagne de devoirs.",
+"court": "hyperbole"
+},
+{
+"id": "v-compare",
+"r": "Dans une comparaison, comment appelle-t-on ce dont on parle ?",
+"v": "Le compar\u00e9.",
+"tags": [
+"analyse"
+],
+"ex": "\u00ab Ses yeux brillent comme des \u00e9toiles \u00bb : le compar\u00e9 est \u00ab ses yeux \u00bb.",
+"court": "compar\u00e9",
+"alt": [
+"compare",
+"le compar\u00e9"
+]
+},
+{
+"id": "v-comparant",
+"r": "Dans une comparaison, comment appelle-t-on l'image \u00e0 laquelle on compare ?",
+"v": "Le comparant.",
+"tags": [
+"analyse"
+],
+"ex": "\u00ab Ses yeux brillent comme des \u00e9toiles \u00bb : le comparant est \u00ab des \u00e9toiles \u00bb.",
+"court": "comparant",
+"alt": [
+"le comparant"
+]
+},
+{
+"id": "v-point",
+"r": "Comment appelle-t-on ce que le compar\u00e9 et le comparant ont en commun ?",
+"v": "Le point commun (exprim\u00e9 ou sous-entendu).",
+"tags": [
+"analyse"
+],
+"ex": "\u00ab Ses yeux brillent comme des \u00e9toiles \u00bb : le point commun est \u00ab briller \u00bb.",
+"court": "point commun",
+"alt": [
+"le point commun"
+]
+},
+{
+"id": "v-outils",
+"r": "Cite quatre outils de comparaison.",
+"v": "comme, tel, pareil \u00e0, semblable \u00e0 (aussi : ressembler \u00e0, on dirait, ainsi que\u2026).",
+"tags": [
+"analyse"
+]
+},
+{
+"id": "v-diff",
+"r": "Quelle est la diff\u00e9rence entre une comparaison et une m\u00e9taphore ?",
+"v": "La comparaison a un outil de comparaison ; la m\u00e9taphore n'en a pas.",
+"tags": [
+"analyse"
+]
+},
+{
+"id": "v-asc",
+"r": "Gradation ascendante ou descendante : \u00ab un souffle, une ombre, un rien \u00bb ?",
+"v": "Descendante : on va du plus au moins important.",
+"tags": [
+"analyse"
+],
+"court": "descendante"
+},
+{
+"id": "v-gr-enum",
+"r": "Quelle est la diff\u00e9rence entre une \u00e9num\u00e9ration et une gradation ?",
+"v": "Dans la gradation, les termes sont rang\u00e9s par intensit\u00e9 ; dans l'\u00e9num\u00e9ration, l'ordre ne compte pas.",
+"tags": [
+"analyse"
+]
+},
+{
+"id": "v-repondre",
+"r": "Pour analyser une figure de style, quelles sont les 3 \u00e9tapes ?",
+"v": "1) Je la nomme. 2) Je cite les mots du texte. 3) J'explique son effet.",
+"tags": [
+"analyse"
+]
+},
+{
+"id": "r-1",
+"r": "Quelle figure ? \u00ab Le soleil, tel un roi, r\u00e9gnait sur la plage. \u00bb",
+"v": "Comparaison (outil : tel).",
+"tags": [
+"reco"
+],
+"court": "comparaison"
+},
+{
+"id": "r-2",
+"r": "Quelle figure ? \u00ab La neige est un manteau blanc sur la ville. \u00bb",
+"v": "M\u00e9taphore (pas d'outil : la neige = un manteau).",
+"tags": [
+"reco"
+],
+"court": "m\u00e9taphore",
+"alt": [
+"metaphore"
+]
+},
+{
+"id": "r-3",
+"r": "Quelle figure ? \u00ab Le vieux fauteuil soupirait quand on s'asseyait. \u00bb",
+"v": "Personnification (un fauteuil ne soupire pas : c'est humain).",
+"tags": [
+"reco"
+],
+"court": "personnification"
+},
+{
+"id": "r-4",
+"r": "Quelle figure ? \u00ab Il pleure des torrents de larmes. \u00bb",
+"v": "Hyperbole (exag\u00e9ration).",
+"tags": [
+"reco"
+],
+"court": "hyperbole"
+},
+{
+"id": "r-5",
+"r": "Quelle figure ? \u00ab Ensemble, nous gagnerons. Ensemble, nous construirons. Ensemble, nous avancerons. \u00bb",
+"v": "Anaphore (\u00ab Ensemble \u00bb r\u00e9p\u00e9t\u00e9 en d\u00e9but de phrase).",
+"tags": [
+"reco"
+],
+"court": "anaphore"
+},
+{
+"id": "r-6",
+"r": "Quelle figure ? \u00ab Il est content, heureux, ravi, fou de joie. \u00bb",
+"v": "Gradation ascendante (du moins fort au plus fort).",
+"tags": [
+"reco"
+],
+"court": "gradation"
+},
+{
+"id": "r-7",
+"r": "Quelle figure ? \u00ab Dans son sac : un livre, une pomme, un stylo, une gomme. \u00bb",
+"v": "\u00c9num\u00e9ration (m\u00eame nature, l'ordre ne compte pas).",
+"tags": [
+"reco"
+],
+"court": "\u00e9num\u00e9ration",
+"alt": [
+"enumeration"
+]
+},
+{
+"id": "r-8",
+"r": "Quelle figure ? \u00ab Le vent chantait dans les branches. \u00bb",
+"v": "Personnification (chanter est une action humaine).",
+"tags": [
+"reco"
+],
+"court": "personnification"
+},
+{
+"id": "e-perso",
+"r": "Dans une nouvelle fantastique, \u00e0 quoi sert souvent la personnification ?",
+"v": "\u00c0 rendre inqui\u00e9tants certains objets en les faisant para\u00eetre presque vivants.",
+"tags": [
+"effet"
+]
+},
+{
+"id": "e-enum",
+"r": "Quel effet produit souvent une \u00e9num\u00e9ration ?",
+"v": "L'abondance, la richesse, l'accumulation.",
+"tags": [
+"effet"
+]
+},
+{
+"id": "e-anaphore",
+"r": "O\u00f9 trouve-t-on souvent l'anaphore, et pourquoi ?",
+"v": "Dans les discours et la po\u00e9sie : pour insister, cr\u00e9er un rythme et convaincre.",
+"tags": [
+"effet"
+]
+},
+{
+"id": "e-grad",
+"r": "Quel effet produit une gradation ascendante ?",
+"v": "Elle montre une intensification (d'un sentiment, d'une action).",
+"tags": [
+"effet"
+]
+}
+]
+}
