@@ -89,7 +89,7 @@ header p{margin:0;opacity:.85;font-size:.9rem}
   <p class="note">Recopi&#xE9; chaque jour depuis Pronote. Un contr&#xF4;le &#xAB; probable &#xBB; est d&#xE9;duit d'un mot du cahier de textes : &#xE0; v&#xE9;rifier. Un contr&#xF4;le que le prof n'a pas saisi dans Pronote n'appara&#xEE;t pas. Les documents des profs s'ouvrent en lecture seule dans Google Drive.</p>
 </main>
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwT">
-  <div class="vw-h"><button type="button" class="x" id="vwX">&larr; Fermer</button><b id="vwT"></b><a id="vwDl" href="#" rel="noopener">T&#xE9;l&#xE9;charger</a></div>
+  <div class="vw-h"><button type="button" class="x" id="vwX">&larr; Fermer</button><b id="vwT"></b></div>
   <iframe id="vwF" title="Document" allow="autoplay"></iframe>
 </div>
 <script>
@@ -154,8 +154,7 @@ function vDocs(E){
     return '<div class="it" style="--c:'+(COLORS[d.code]||"#adb5bd")+'"><div class="h"><span class="m">'+esc(d.titre)+'</span>'+
       (d.utilise?'<span class="tag t-fait">Utilis\u00e9 dans Coach</span>':(d.code?'<span class="tag t-new">Pas encore dans une s\u00e9ance</span>':""))+'</div>'+
       '<div class="w">'+esc(d.matiere)+(d.date?' \u00b7 '+esc(jour(d.date,true)):"")+(d.utilise?' \u00b7 s\u00e9ance \u00ab '+esc(d.utilise)+' \u00bb':"")+'</div>'+
-      '<button type="button" class="btn-doc" data-doc="'+esc(docId(d.url))+'" data-titre="'+esc(d.titre)+'">Ouvrir &rsaquo;</button>'+
-      '<a class="btn-doc" href="'+esc(dl(d.url))+'" rel="noopener">T\u00e9l\u00e9charger</a></div>';
+      '<button type="button" class="btn-doc" data-doc="'+esc(docId(d.url))+'" data-titre="'+esc(d.titre)+'">Ouvrir &rsaquo;</button></div>';
   }).join("");
 }
 function compte(E, t){
@@ -182,7 +181,7 @@ $("tabs").addEventListener("click", function(e){ var b=e.target.closest("button"
 function docId(u){ var m = /\/d\/([A-Za-z0-9_-]+)/.exec(u||""); return m ? m[1] : ""; }
 function dl(u){ var i = docId(u); return i ? "https://drive.google.com/uc?export=download&id=" + i : u; }
 function ouvrir(id, titre){
-  $("vwT").textContent = titre; $("vwDl").href = "https://drive.google.com/uc?export=download&id=" + id;
+  $("vwT").textContent = titre;
   $("vwF").src = "https://drive.google.com/file/d/" + id + "/preview"; $("vw").hidden = false; document.body.style.overflow = "hidden";
   history.pushState({doc:1}, "", location.href);
 }
