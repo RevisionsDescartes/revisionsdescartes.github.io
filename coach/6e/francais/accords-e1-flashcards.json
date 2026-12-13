@@ -1,0 +1,237 @@
+{
+"id": "6e-francais-accords-e1",
+"titre": "Les accords",
+"controle": "omar-fr-accords-e1",
+"couleur": "#e2513b",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"regle": "La r\u00e8gle",
+"plusieurs": "Plusieurs sujets",
+"noyau": "Nom noyau",
+"pieges": "Pi\u00e8ges",
+"pluriel": "Singulier / pluriel"
+},
+"cartes": [
+{
+"id": "regle",
+"r": "Avec quoi le verbe s'accorde-t-il ?",
+"v": "Avec son sujet.",
+"tags": [
+"regle"
+],
+"ex": "Les oiseaux gazouillent.",
+"court": "sujet"
+},
+{
+"id": "question",
+"r": "Quelle question pose-t-on pour trouver le sujet ?",
+"v": "\u00ab Qui est-ce qui \u2026 ? \u00bb (ou \u00ab Qu'est-ce qui \u2026 ? \u00bb)",
+"tags": [
+"regle"
+],
+"ex": "Qui est-ce qui gazouille ? Les oiseaux."
+},
+{
+"id": "pronom",
+"r": "Quel pronom remplace \u00ab les hirondelles \u00bb ?",
+"v": "Elles.",
+"tags": [
+"regle"
+],
+"court": "elles"
+},
+{
+"id": "ent",
+"r": "Terminaison du pr\u00e9sent avec ils / elles ?",
+"v": "-ent (ils chantent).",
+"tags": [
+"regle"
+],
+"ex": "Le -ent ne s'entend pas, mais il s'\u00e9crit.",
+"court": "ent",
+"alt": [
+"-ent"
+]
+},
+{
+"id": "aient",
+"r": "Terminaison de l'imparfait avec ils / elles ?",
+"v": "-aient (ils chantaient).",
+"tags": [
+"regle"
+],
+"court": "aient",
+"alt": [
+"-aient"
+]
+},
+{
+"id": "ait",
+"r": "Terminaison de l'imparfait avec il / elle ?",
+"v": "-ait (il chantait).",
+"tags": [
+"regle"
+],
+"court": "ait",
+"alt": [
+"-ait"
+]
+},
+{
+"id": "nous-vous",
+"r": "Terminaisons avec nous et vous (pr\u00e9sent) ?",
+"v": "nous \u2192 -ons ; vous \u2192 -ez.",
+"tags": [
+"regle"
+],
+"ex": "nous chantons, vous chantez"
+},
+{
+"id": "plusieurs",
+"r": "Le verbe a plusieurs sujets. Il se met\u2026",
+"v": "Au pluriel.",
+"tags": [
+"plusieurs"
+],
+"ex": "Mon fr\u00e8re et ma s\u0153ur partent.",
+"court": "pluriel"
+},
+{
+"id": "et-moi",
+"r": "\u00ab Milo et moi \u00bb = quel pronom ?",
+"v": "Nous.",
+"tags": [
+"plusieurs"
+],
+"ex": "Milo et moi mangerons au restaurant.",
+"court": "nous"
+},
+{
+"id": "et-toi",
+"r": "\u00ab Hida et toi \u00bb = quel pronom ?",
+"v": "Vous.",
+"tags": [
+"plusieurs"
+],
+"ex": "Hida et toi chantiez.",
+"court": "vous"
+},
+{
+"id": "ex-plusieurs",
+"r": "La gr\u00eale et la pluie (ab\u00eemer) les voitures.",
+"v": "ab\u00eement (elles ab\u00eement).",
+"tags": [
+"plusieurs"
+],
+"court": "ab\u00eement",
+"alt": [
+"abiment"
+]
+},
+{
+"id": "ex-toi",
+"r": "Toni et toi (avoir) le dernier mot.",
+"v": "avez (vous avez).",
+"tags": [
+"plusieurs"
+],
+"court": "avez"
+},
+{
+"id": "noyau",
+"r": "Le sujet est un groupe nominal. Quel mot commande le verbe ?",
+"v": "Le nom noyau.",
+"tags": [
+"noyau"
+],
+"ex": "Les chaussures de ma s\u0153ur s\u00e8chent. Noyau : chaussures.",
+"court": "nom noyau",
+"alt": [
+"noyau"
+]
+},
+{
+"id": "ex-noyau",
+"r": "Le chat des voisins (dormir) au soleil.",
+"v": "dort (noyau : chat, singulier).",
+"tags": [
+"noyau"
+],
+"court": "dort"
+},
+{
+"id": "qui",
+"r": "Les odeurs qui (rappeler) des souvenirs.",
+"v": "rappellent (qui = les odeurs, pluriel).",
+"tags": [
+"noyau"
+],
+"court": "rappellent"
+},
+{
+"id": "inverse",
+"r": "O\u00f9 est le sujet ? \u00ab Dans le ciel volent des oies. \u00bb",
+"v": "\u00ab des oies \u00bb, apr\u00e8s le verbe : sujet invers\u00e9.",
+"tags": [
+"pieges"
+],
+"ex": "Qui est-ce qui vole ? Des oies."
+},
+{
+"id": "ex-inverse",
+"r": "\u00c0 la fen\u00eatre (fleurir) de belles plantes. (imparfait)",
+"v": "fleurissaient (sujet : de belles plantes).",
+"tags": [
+"pieges"
+],
+"court": "fleurissaient"
+},
+{
+"id": "pas-sujet",
+"r": "\u00ab Le professeur nous explique la le\u00e7on. \u00bb \u00ab nous \u00bb est-il le sujet ?",
+"v": "Non. Le sujet est \u00ab le professeur \u00bb : il explique.",
+"tags": [
+"pieges"
+]
+},
+{
+"id": "ex-pas-sujet",
+"r": "Les b\u00e2timents nous (\u00e9merveiller).",
+"v": "\u00e9merveillent (sujet : les b\u00e2timents).",
+"tags": [
+"pieges"
+],
+"court": "\u00e9merveillent",
+"alt": [
+"emerveillent"
+]
+},
+{
+"id": "homophone",
+"r": "Tout en haut (briller : brillait / brillaient) la lune.",
+"v": "brillait (sujet : la lune, singulier, plac\u00e9 apr\u00e8s).",
+"tags": [
+"pieges"
+],
+"court": "brillait"
+},
+{
+"id": "gn-pluriel",
+"r": "Mets au pluriel : \u00ab L'enfant \u00e9coute. \u00bb",
+"v": "Les enfants \u00e9coutent.",
+"tags": [
+"pluriel"
+],
+"ex": "Le d\u00e9terminant, le nom et le verbe changent."
+},
+{
+"id": "gn-singulier",
+"r": "Mets au singulier : \u00ab Les passants indiquent le chemin. \u00bb",
+"v": "Le passant indique le chemin.",
+"tags": [
+"pluriel"
+]
+}
+]
+}
