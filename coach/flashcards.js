@@ -6,6 +6,7 @@
      court = reponse courte attendue au clavier, alt = autres reponses acceptees.
    Progression : localStorage "fc2-<id>" sur l'appareil (export/import en fichier).
    Repetition espacee type SM-2 (4 boutons). Modes : Reviser, Apprendre, Ecrire, QCM, Association, Test.
+   Fin d'une seance Reviser : score d'AUTO-EVALUATION envoye au registre (piece "autoeval", 13/12/2026).
    Fichier publie en ASCII (accents en \u), voir outils/ascii_html.py. */
 (function () {
   "use strict";
@@ -418,7 +419,7 @@
     var due = list.filter(isDue), fresh = list.filter(function (c) { return !cs(c).reps; });
     var queue = ahead ? ordered(list) : ordered(due).concat(ordered(fresh));
     if (!queue.length) return reviewEmpty(list);
-    var total = queue.length, done = 0, counts = [0, 0, 0, 0, 0];
+    var total = queue.length, done = 0, counts = [0, 0, 0, 0, 0], first = {}; /* first : 1re auto-evaluation de chaque carte dans cette seance */
     function next() {
       if (!queue.length) return finish();
       var card = queue[0], d = dirFor(card), flipped = false;
@@ -440,7 +441,7 @@
         hint.textContent = "Glisse \u00e0 gauche : \u00e0 revoir \u00b7 \u00e0 droite : bien";
       }
       function rate(g) {
-        counts[g]++; grade(card, g); queue.shift();
+        counts[g]++; if (!first.hasOwnProperty(card.id)) first[card.id] = g; grade(card, g); queue.shift();
         if (g === 1) { queue.splice(Math.min(3, queue.length), 0, card); }
         else done++;
         next();
@@ -463,11 +464,46 @@
         h("div", { class: "fx-recap" }, rec(counts[1], "\u00e0 revoir", "g1"), rec(counts[2], "difficile", "g2"), rec(counts[3], "bien", "g3"), rec(counts[4], "facile", "g4")),
         h("p", null, ok >= total ? "Bravo, les cartes reviendront dans quelques jours." : "Les cartes difficiles reviendront plus t\u00f4t. C\u2019est normal, c\u2019est comme \u00e7a qu\u2019on retient."),
         h("p", { class: "fx-streakline" }, ico("fire", "fire"), " S\u00e9rie : " + streak() + " jour" + (streak() > 1 ? "s" : "")),
+        autoEval(first),
         h("button", { type: "button", class: "fx-btn main", onclick: home }, "Retour au menu"))]);
     }
     function rec(n, l, c) { return h("div", { class: c }, h("b", null, n), h("span", null, l)); }
     next();
   }
+  /* ---------- Auto-evaluation (13/12/2026, choix de Mamoun : option A) ----------
+     A la fin d'une seance \u00ab Reviser \u00bb, chaque carte compte une fois, avec la PREMIERE reponse de l'enfant :
+     Bien / Facile = sue, A revoir / Difficile = a revoir. Score = cartes sues / cartes de la seance, avec l'echelle
+     habituelle, TOUJOURS presente comme une auto-evaluation (ce n'est pas une note corrigee).
+     Envoi automatique au registre (piece "autoeval", total libre dans le Catalogue) si la seance compte au moins AUTO_MIN cartes. */
+  var AUTO_MIN = 5;
+  function autoEval(first) {
+    var ids = Object.keys(first), n = ids.length;
+    if (!n) return null;
+    var byId = {}; DECK.cartes.forEach(function (c) { byId[c.id] = c; });
+    var sues = ids.filter(function (id) { return first[id] >= 3; }).length;
+    var revoir = ids.filter(function (id) { return first[id] < 3 && byId[id]; }).map(function (id) { return byId[id]; });
+    var box = h("div", { class: "fx-auto" });
+    box.style.cssText = "margin:16px auto 6px;max-width:420px;padding:12px 14px;border:2px dashed #868e96;border-radius:14px;text-align:center";
+    if (n < AUTO_MIN) {
+      add(box, [h("b", null, "Auto-\u00e9valuation : " + sues + " / " + n + " carte" + (n > 1 ? "s" : "") + " sue" + (sues > 1 ? "s" : "")),
+        h("p", { class: "fx-muted" }, "S\u00e9ance trop courte (moins de " + AUTO_MIN + " cartes) : ce score n\u2019est pas envoy\u00e9.")]);
+      return box;
+    }
+    var r = sues / n, nv = echelle(r);
+    add(box, [h("div", { style: "font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8" }, "Auto-\u00e9valuation"),
+      h("div", { class: "fx-big", style: "color:inherit" }, sues + " / " + n + " carte" + (n > 1 ? "s" : "") + " sue" + (sues > 1 ? "s" : "")),
+      h("p", null, h("span", { style: "background:" + nv[1] + ";color:" + nv[2] + ";border-radius:999px;padding:3px 12px;font-weight:700" }, nv[3]), " " + nv[4] + " \u00b7 " + sur20(r) + "/20"),
+      h("p", { class: "fx-muted" }, "C\u2019est toi qui as dit si tu savais chaque carte (1re r\u00e9ponse de la s\u00e9ance). Ce n\u2019est pas une note corrig\u00e9e : le quiz et le test v\u00e9rifient vraiment.")]);
+    if (typeof window.envoyerBilan === "function" && DECK.controle) {
+      window.envoyerBilan({ controle: DECK.controle, piece: "autoeval", score: sues, total: n,
+        a_revoir: revoir.map(function (c) { return c.terme || c.r; }),
+        details: { mode: "autoeval", paquet: DECK.id, notes: counts4(first), cartes: n, paquet_total: DECK.cartes.length },
+        texte: "Auto-evaluation des flashcards (declaree par l'enfant, non corrigee) : " + sues + "/" + n + " cartes sues." }, box);
+    }
+    return box;
+  }
+  function counts4(first) { var c = [0, 0, 0, 0]; Object.keys(first).forEach(function (id) { var g = first[id]; if (g >= 1 && g <= 4) c[g - 1]++; }); return c; }
+
   function reviewEmpty(list) {
     clear();
     var next = null; list.forEach(function (c) { var s = cs(c); if (s.reps && (next === null || s.due < next)) next = s.due; });

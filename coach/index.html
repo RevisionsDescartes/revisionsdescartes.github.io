@@ -215,6 +215,8 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .nts .ni{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:.78rem;color:var(--muted)}
 .nts .ni em{font-style:normal;font-size:.74rem}
 .nts .ni .score{font-size:.74rem;padding:1px 7px}
+.nts .ni.auto{border-left:3px dashed var(--muted);padding-left:6px}
+.autotag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px dashed currentColor;border-radius:6px;padding:0 5px;color:var(--muted)}
 .nts .d{font-size:.8rem;color:var(--muted)}
 @media (min-width:640px){
 .acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}
@@ -447,6 +449,7 @@ function lid(x){ return x.n.code+"/"+x.m.code+"/"+x.l.titre; }
 function estOuvert(x){ var k = lid(x); return Object.prototype.hasOwnProperty.call(OUVERT, k) ? !!OUVERT[k] : !!FIRST[k]; }
 function resume(x){
   var ns = []; x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){ ns = ns.concat(BYHREF[p.href] || []); }); });
+  ns = ns.filter(function(y){ return y.t!=="autoeval"; }); /* 13/12/2026 : une auto-evaluation n'est jamais affichee comme la note de la seance */
   ns.sort(function(a,b){ return (b.d+b.h).localeCompare(a.d+a.h); });
   /* 12/12/2026 (Mamoun) : affichage replie = l'essentiel seulement (plus de \u00ab N editions \u00b7 derniere le ... \u00bb). */
   var h = "";
@@ -489,11 +492,25 @@ function basculer(h){
 
 function notesTile(e){
   var items = [];
+  /* 13/12/2026 (Mamoun) : la page de flashcards porte deux sortes de notes : le Test (corrige) et l'AUTO-EVALUATION
+     de fin de seance \u00ab Reviser \u00bb (declaree par l'enfant), toujours signalee comme telle. */
+  var groupes = [];
   e.pieces.forEach(function(p){
-    var ns = BYHREF[p.href] || []; if(!ns.length) return;
+    var all = BYHREF[p.href] || [];
+    var a = all.filter(function(y){ return y.t!=="autoeval"; }), b = all.filter(function(y){ return y.t==="autoeval"; });
+    if(a.length) groupes.push({p:p, ns:a, auto:false});
+    if(b.length) groupes.push({p:p, ns:b, auto:true});
+  });
+  groupes.forEach(function(g){
+    var p = g.p, ns = g.ns;
     var x = ns[0], best = ns.reduce(function(a,b){ return pct(b)>pct(a)?b:a; });
-    var tip = "Derni\u00e8re note le "+fmtc(x.d)+(ns.length>1 ? " \u00b7 "+ns.length+" essais, meilleure "+sfmt(best.s)+"/"+sfmt(best.n) : "");
-    var lab = p.type==="papier" ? "Contr\u00f4le" : (TYPE[p.type]||"Quiz");
+    var tip = (g.auto ? "Auto-\u00e9valuation (d\u00e9clar\u00e9e par l\u2019enfant, non corrig\u00e9e) le " : "Derni\u00e8re note le ")+fmtc(x.d)+(ns.length>1 ? " \u00b7 "+ns.length+(g.auto?" s\u00e9ances":" essais")+", meilleure "+sfmt(best.s)+"/"+sfmt(best.n) : "");
+    if(g.auto){
+      var nva = niv(x);
+      items.push('<span class="ni auto" title="'+esc(tip)+'"><span class="autotag">Auto-\u00e9valuation</span>Flashcards \u00b7 '+sfmt(x.s)+'/'+sfmt(x.n)+' cartes sues<span class="score '+nva.cls+'">'+sur20(x)+'/20 \u00b7 '+esc(nva.nom)+'</span><em>D\u00e9clar\u00e9e par l\u2019enfant, non corrig\u00e9e</em></span>');
+      return;
+    }
+    var lab = p.type==="papier" ? "Contr\u00f4le" : p.type==="flashcards" ? "Test flashcards" : (TYPE[p.type]||"Quiz");
     var nv = niv(x);
     var cl = p.type==="papier" ? (COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []) : [], cp = cl.filter(function(y){ return y.d===x.d; })[0] || cl[0];
     var cop = cp ? '<a class="ncop" href="'+esc(cp.f)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>Voir la copie corrig\u00e9e</a>' : "";
@@ -563,7 +580,7 @@ fetch("copies.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json(
 }).catch(function(){});
 fetch("notes.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
   NOTES = d && d.format==="coach-notes" ? d : {enfants:{}, notes:[]}; BYHREF = {};
-  NOTES.notes.forEach(function(x){ (BYHREF[x.href] = BYHREF[x.href] || []).push(x); });
+  NOTES.notes.forEach(function(x){ var k = String(x.href||"").split("#")[0]; /* 13/12/2026 : auto-evaluation = lien de la page de flashcards + "#autoeval" */ (BYHREF[k] = BYHREF[k] || []).push(x); });
   render();
 }).catch(function(){ NOTES = null; render(); });
 /* ---------- Analyse d'usage (activite.json, 03/12/2026) ----------

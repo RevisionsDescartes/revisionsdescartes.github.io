@@ -87,6 +87,7 @@ main.in{margin-top:-40px;padding-bottom:40px}
 .ep .t{min-width:0;flex:1}
 .ep .t strong{display:block;font-size:.9rem}
 .ep .t small{display:block;font-size:.78rem;color:var(--muted)}
+.autotag{display:inline-block;vertical-align:middle;margin-left:6px;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px dashed currentColor;border-radius:6px;padding:0 5px;color:var(--muted)}
 details.hist{margin:2px 0 6px 42px;font-size:.82rem}
 details.hist summary{cursor:pointer;color:var(--brand);font-weight:600;list-style:none}
 details.hist summary::-webkit-details-marker{display:none}
@@ -175,8 +176,11 @@ var ECHELLE = [
 
 var SITE = "https://revisionsdescartes.github.io/coach/";
 var KIDCOL = {"6e":"var(--l6)","4e":"var(--l4)"};
-var LABEL = {quiz:"Quiz", qcm:"QCM", flashcards:"Flashcards", papier:"Contr\u00f4le \u00e9crit"};
-var ORDRE = {papier:0, quiz:1, qcm:2, flashcards:3};
+var LABEL = {quiz:"Quiz", qcm:"QCM", flashcards:"Test flashcards", autoeval:"Flashcards", papier:"Contr\u00f4le \u00e9crit"};
+var ORDRE = {papier:0, quiz:1, qcm:2, flashcards:3, autoeval:4};
+/* 13/12/2026 (Mamoun) : auto-evaluation des flashcards (fin de seance \u00ab Reviser \u00bb, declaree par l'enfant) : toujours signalee, hors moyenne et hors compte des notes. */
+var TAG_AUTO = '<span class="autotag">Auto-\u00e9valuation</span>';
+function tagAuto(x){ return x && x.t==="autoeval" ? TAG_AUTO : ""; }
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function pct(x){ return x.s / x.n; }
@@ -192,7 +196,7 @@ var COPIES = {};
 var ICOPIE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>';
 function copieLien(k, d, tag){ var l = k && COPIES[k]; if(!l || !l.length) return ""; var c = l.filter(function(y){ return y.d===d; })[0] || l[0];
   return '<a class="copie" href="'+esc(c.f)+'">'+ICOPIE+'Voir la copie corrig\u00e9e</a>'; }
-function edKey(href){ var m = /^(.*-e\d+)-[a-z]+\.html$/.exec(href||""); return m ? m[1] : null; }
+function edKey(href){ var m = /^(.*-e\d+)-[a-z]+\.html$/.exec(String(href||"").split("#")[0]); return m ? m[1] : null; } /* "#autoeval" : auto-evaluation des flashcards (13/12/2026) */
 var lsGet = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 var lsSet = function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
 
@@ -219,7 +223,7 @@ function epreuves(k){
   });
 }
 function moyenne(list){ /* list de notes (derniere par epreuve, hors flashcards) */
-  var xs = list.filter(function(x){ return x.t!=="flashcards"; }); if(!xs.length) return null;
+  var xs = list.filter(function(x){ return x.t!=="flashcards" && x.t!=="autoeval"; }); if(!xs.length) return null;
   var s = 0; xs.forEach(function(x){ s += pct(x); }); return {s:s/xs.length*20, n:20, k:xs.length};
 }
 
@@ -239,6 +243,7 @@ function render(){
   var keys = Object.keys(EDS).filter(function(k){ return EDS[k].n===n; });
   var toutes = []; keys.forEach(function(k){ toutes = toutes.concat(notesDe(k)); });
   toutes.sort(function(a,b){ return (b.d+b.h).localeCompare(a.d+a.h); });
+  var nAuto = toutes.filter(function(x){ return x.t==="autoeval"; }).length, nVraies = toutes.length - nAuto;
   var dernieres = []; keys.forEach(function(k){ epreuves(k).forEach(function(g){ dernieres.push(g.ns[0]); }); });
   var moy = moyenne(dernieres);
   var today = auj();
@@ -247,7 +252,7 @@ function render(){
   /* Chiffres */
   var nm = kidName(n.code);
   $("stats").innerHTML =
-    '<div class="stat"><b>'+(NOTES===undefined?"\u2026":toutes.length)+'</b><span>note'+(toutes.length>1?"s":"")+' relev\u00e9e'+(toutes.length>1?"s":"")+'</span></div>'+
+    '<div class="stat"><b>'+(NOTES===undefined?"\u2026":nVraies)+'</b><span>note'+(nVraies>1?"s":"")+' relev\u00e9e'+(nVraies>1?"s":"")+(nAuto?' (+ '+nAuto+' auto-\u00e9valuation'+(nAuto>1?"s":"")+')':"")+'</span></div>'+
     '<div class="stat"><b>'+(moy?'<span class="score '+niv(moy).cls+'">'+sfmt(Math.round(moy.s*10)/10)+'/20</span>':"\u2014")+'</b><span>moyenne'+(moy?" sur "+moy.k+" \u00e9preuve"+(moy.k>1?"s":""):"")+'</span></div>'+
     '<div class="stat wide"><b>'+(venir.length?esc(dcourt(venir[0].l.controle_le)):"\u2014")+'</b><span>'+(venir.length?"prochain contr\u00f4le \u00b7 "+esc(venir[0].m.nom):"aucun contr\u00f4le annonc\u00e9")+'</span></div>';
 
@@ -264,7 +269,7 @@ function render(){
   $("derniersN").textContent = toutes.length>5 ? "5 sur "+toutes.length : "";
   $("derniers").innerHTML = NOTES===undefined ? '<p class="empty">Chargement des notes\u2026</p>' : NOTES===null ? '<p class="empty">Notes indisponibles pour l\u2019instant (pas de connexion ?).</p>' :
     der.length ? der.map(function(x){ var E = EDS[edKey(x.href)], c = E ? (COLORS[E.m.code]||"#5c677d") : "#5c677d";
-      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small>'+(x.p==="papier"?copieLien(edKey(x.href), x.d):"")+'</span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
+      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+tagAuto(x)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small>'+(x.p==="papier"?copieLien(edKey(x.href), x.d):"")+'</span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
     }).join("") : '<p class="empty">Pas encore de note'+(nm?" pour "+esc(nm):"")+'. Un quiz termin\u00e9 appara\u00eet ici apr\u00e8s la rel\u00e8ve de la nuit (vers 23 h), un contr\u00f4le \u00e9crit d\u00e8s qu\u2019il est corrig\u00e9.</p>';
 
   /* Par matiere */
@@ -286,11 +291,11 @@ function render(){
         var quiz = e.pieces.filter(function(p){ return p.type==="quiz"; })[0];
         var rows = lignes.map(function(g){
           var x = g.ns[0], best = g.ns.length ? g.ns.reduce(function(a,b){ return pct(b)>pct(a)?b:a; }) : null;
-          var sub = x ? "Le "+dcourt(x.d)+(g.ns.length>1?" \u00b7 "+g.ns.length+" essais, meilleure "+sur20(best)+"/20":"")+" \u00b7 "+niv(x).sens : (g.p==="papier" ? "Pas encore corrig\u00e9" : "Pas encore fait");
+          var sub = x ? "Le "+dcourt(x.d)+(g.ns.length>1?" \u00b7 "+g.ns.length+(g.p==="autoeval"?" s\u00e9ances":" essais")+", meilleure "+sur20(best)+"/20":"")+" \u00b7 "+(g.p==="autoeval" ? sfmt(x.s)+" cartes sues sur "+sfmt(x.n)+", d\u00e9clar\u00e9es par l\u2019enfant (non corrig\u00e9)" : niv(x).sens) : (g.p==="papier" ? "Pas encore corrig\u00e9" : "Pas encore fait");
           var right = x ? '<span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span>' : '<span class="score sc-none">\u2014</span>';
           var hist = g.ns.length>1 ? '<details class="hist"><summary>Voir les '+g.ns.length+' essais</summary><ul>'+g.ns.map(function(y){ return '<li>'+chip(y)+'<span>'+sfmt(y.s)+'/'+sfmt(y.n)+' \u00b7 '+esc(dcourt(y.d))+(y.h?" "+esc(y.h.replace(":"," h ")):"")+'</span></li>'; }).join("")+'</ul></details>' : "";
           var cop = (g.p==="papier" && x) ? copieLien(k, x.d) : "";
-          return '<div class="ep"><span class="ai">'+(I[g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+cop+hist;
+          return '<div class="ep"><span class="ai">'+(I[g.t==="autoeval"?"flashcards":g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+(g.p==="autoeval"?TAG_AUTO:"")+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+cop+hist;
         }).join("");
         var links = [];
         if(pap && pap.pdf) links.push('<a href="'+esc(pap.pdf)+'">'+I.pdf+'Sujet en PDF</a>');
