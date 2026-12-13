@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-12T15:58",
- "construit": "2026-12-12T16:37",
+ "maj": "2026-12-13T15:57",
+ "construit": "2026-12-13T21:14",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
@@ -24,7 +24,12 @@
      "code": "mathematiques",
      "fiable": false,
      "detail": "Devoir commun de math\u00e9matiques en 6e\nEnsemble des chapitres vus depuis le d\u00e9but de l'ann\u00e9e abord\u00e9",
-     "seances": []
+     "seances": [
+      {
+       "titre": "R\u00e9vision du devoir commun",
+       "hash": "n=6e&m=mathematiques"
+      }
+     ]
     },
     {
      "date": "2026-12-17",
@@ -33,7 +38,12 @@
      "code": "francais",
      "fiable": false,
      "detail": "\u00c9valuation sur les accords : revoir les r\u00e8gles et les exercices des fiches sur l'accord des noms masculin / f\u00e9minin et singulier / pluriel + l'accord sujet/verbe.",
-     "seances": []
+     "seances": [
+      {
+       "titre": "Les accords",
+       "hash": "n=6e&m=francais"
+      }
+     ]
     }
    ],
    "devoirs": [
@@ -42,7 +52,7 @@
      "matiere": "Anglais",
      "code": "anglais",
      "description": "Homework: exercises 1,2,3 and 4 on page 49",
-     "fait": false,
+     "fait": true,
      "pj": [
       "French Grammar_ Complement Pronouns Infographic.png"
      ],
@@ -71,7 +81,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "description": "Finir les exercices jusqu'au 57 page 72",
-     "fait": false,
+     "fait": true,
      "pj": [
       "6e ------ 3NC - A9 - Liste des exercices.pdf"
      ],
@@ -522,7 +532,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/19UpznYt3OCVXtJObDa4NmUnRAcQF3GRz/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-12-10",
@@ -538,7 +548,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/1CDPovaEAJa79VJlPbe4L_Akyg0iMRtKV/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-11-24",
@@ -554,7 +564,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/1vllgpx6Zojg_BuZ-nHOE4E92iVs3wIY6/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-11-17",
@@ -578,7 +588,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/1DfIH0pSbWNdZhy_z4ihdQt4fo5nXpS7x/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-11-02",
@@ -602,7 +612,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/1yS0YLvQyjq64szlQYXMCHklcAifmju8D/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-10-06",
@@ -634,7 +644,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/16RNWUEOXRqaGWSicU0MfGdzW_SniiAjZ/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-09-22",
@@ -650,7 +660,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/1fl0K57XXrmkPgPh51hgkOekedUkFuzLI/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-09-18",
@@ -658,7 +668,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "url": "https://drive.google.com/file/d/1UTB6lMTfEbpS02kDOPV7mhWoxnvvmkNQ/view",
-     "utilise": ""
+     "utilise": "R\u00e9vision du devoir commun"
     },
     {
      "date": "2026-09-08",
@@ -795,7 +805,7 @@
      "matiere": "Fran\u00e7ais",
      "code": "francais",
      "description": "r\u00e9viser les figures de style manuel pp 291 et 293.",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     },
