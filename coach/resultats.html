@@ -177,8 +177,8 @@ var ECHELLE = [
 
 var SITE = "https://revisionsdescartes.github.io/coach/";
 var KIDCOL = {"6e":"var(--l6)","4e":"var(--l4)"};
-var LABEL = {quiz:"Quiz", qcm:"QCM", flashcards:"Test flashcards", autoeval:"Flashcards", papier:"Contr\u00f4le \u00e9crit"};
-var ORDRE = {papier:0, quiz:1, qcm:2, flashcards:3, autoeval:4};
+var LABEL = {quiz:"Quiz", qcm:"QCM", flashcards:"Test flashcards", autoeval:"Flashcards", papier:"Contr\u00f4le \u00e9crit", chrono:"Chrono 15 min"};  /* chrono : 13/12/2026 */
+var ORDRE = {papier:0, chrono:0.5, quiz:1, qcm:2, flashcards:3, autoeval:4};
 /* 13/12/2026 (Mamoun) : auto-evaluation des flashcards (fin de seance \u00ab Reviser \u00bb, declaree par l'enfant) : toujours signalee, hors moyenne et hors compte des notes. */
 var TAG_AUTO = '<span class="autotag">Auto-\u00e9valuation</span>';
 function tagAuto(x){ return x && x.t==="autoeval" ? TAG_AUTO : ""; }
@@ -270,7 +270,7 @@ function render(){
   $("derniersN").textContent = toutes.length>5 ? "5 sur "+toutes.length : "";
   $("derniers").innerHTML = NOTES===undefined ? '<p class="empty">Chargement des notes\u2026</p>' : NOTES===null ? '<p class="empty">Notes indisponibles pour l\u2019instant (pas de connexion ?).</p>' :
     der.length ? der.map(function(x){ var E = EDS[edKey(x.href)], c = E ? (COLORS[E.m.code]||"#5c677d") : "#5c677d";
-      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+tagAuto(x)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small>'+(x.p==="papier"?copieLien(edKey(x.href), x.d):"")+'</span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
+      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+tagAuto(x)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small>'+((x.p==="papier"||x.p==="chrono")?copieLien(edKey(x.href), x.d):"")+'</span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
     }).join("") : '<p class="empty">Pas encore de note'+(nm?" pour "+esc(nm):"")+'. Un quiz termin\u00e9 appara\u00eet ici apr\u00e8s la rel\u00e8ve de la nuit (vers 23 h), un contr\u00f4le \u00e9crit d\u00e8s qu\u2019il est corrig\u00e9.</p>';
 
   /* Par matiere */
@@ -295,7 +295,7 @@ function render(){
           var sub = x ? "Le "+dcourt(x.d)+(g.ns.length>1?" \u00b7 "+g.ns.length+(g.p==="autoeval"?" s\u00e9ances":" essais")+", meilleure "+sur20(best)+"/20":"")+" \u00b7 "+(g.p==="autoeval" ? sfmt(x.s)+" cartes sues sur "+sfmt(x.n)+", d\u00e9clar\u00e9es par l\u2019enfant (non corrig\u00e9)" : niv(x).sens) : (g.p==="papier" ? "Pas encore corrig\u00e9" : "Pas encore fait");
           var right = x ? '<span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span>' : '<span class="score sc-none">\u2014</span>';
           var hist = g.ns.length>1 ? '<details class="hist"><summary>Voir les '+g.ns.length+' essais</summary><ul>'+g.ns.map(function(y){ return '<li>'+chip(y)+'<span>'+sfmt(y.s)+'/'+sfmt(y.n)+' \u00b7 '+esc(dcourt(y.d))+(y.h?" "+esc(y.h.replace(":"," h ")):"")+'</span></li>'; }).join("")+'</ul></details>' : "";
-          var cop = (g.p==="papier" && x) ? copieLien(k, x.d) : "";
+          var cop = ((g.p==="papier"||g.p==="chrono") && x) ? copieLien(k, x.d) : "";
           return '<div class="ep"><span class="ai">'+(I[g.t==="autoeval"?"flashcards":g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+(g.p==="autoeval"?TAG_AUTO:"")+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+cop+hist;
         }).join("");
         var links = [];

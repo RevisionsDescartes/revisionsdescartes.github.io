@@ -513,7 +513,7 @@ function notesTile(e){
     }
     var lab = p.type==="papier" ? "Contr\u00f4le" : p.type==="chrono" ? "Chrono 15 min" : p.type==="flashcards" ? "Test flashcards" : (TYPE[p.type]||"Quiz");
     var nv = niv(x);
-    var cl = p.type==="papier" ? (COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []) : [], cp = cl.filter(function(y){ return y.d===x.d; })[0] || cl[0];
+    var cl = (p.type==="papier"||p.type==="chrono") ? (COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []) : [], cp = cl.filter(function(y){ return y.d===x.d; })[0] || (p.type==="papier" ? cl[0] : null);  /* chrono (13/12/2026) : copie de la meme date seulement */
     var cop = cp ? '<a class="ncop" href="'+esc(cp.f)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>Voir la copie corrig\u00e9e</a>' : "";
     items.push('<span class="ni" title="'+esc(tip)+'">'+esc(lab)+' \u00b7 '+sfmt(x.s)+'/'+sfmt(x.n)+'<span class="score '+nv.cls+'">'+sur20(x)+'/20 \u00b7 '+esc(nv.nom)+'</span><em>'+esc(nv.sens)+'</em>'+cop+'</span>');
   });
