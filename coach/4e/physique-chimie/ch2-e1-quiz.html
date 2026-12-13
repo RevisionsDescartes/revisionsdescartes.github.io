@@ -102,6 +102,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 </div>
 
 <script src="../../bilan.js"></script>
+<script src="../../erreurs.js"></script>
 <script>
 // ---------- Dessins ----------
 const SVG_DOI_FAUX = '<svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="170" rx="10" fill="#f8f9fa"/><rect x="125" y="64" width="90" height="36" rx="8" fill="#7048e8"/><text x="170" y="87" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Ballon</text><ellipse cx="60" cy="40" rx="42" ry="17" fill="#fff" stroke="#1c7ed6" stroke-width="2.5"/><text x="60" y="45" text-anchor="middle" font-size="12" font-weight="bold">Sol</text><ellipse cx="280" cy="40" rx="42" ry="17" fill="#fff" stroke="#1c7ed6" stroke-width="2.5"/><text x="280" y="45" text-anchor="middle" font-size="12" font-weight="bold">Terre</text><ellipse cx="170" cy="145" rx="46" ry="17" fill="#fff" stroke="#1c7ed6" stroke-width="2.5"/><text x="170" y="150" text-anchor="middle" font-size="12" font-weight="bold">Gardien</text><path d="M96 50L128 68" stroke="#1c7ed6" stroke-width="3" stroke-dasharray="6 5"/><path d="M244 50L212 68" stroke="#1c7ed6" stroke-width="3"/><path d="M170 104V126" stroke="#1c7ed6" stroke-width="3"/><text x="170" y="20" text-anchor="middle" font-size="11" fill="#495057">Diagramme de Sami</text></svg>';
@@ -297,6 +298,7 @@ function hasKw(ans, variants){ // un groupe de mots-cl\u00e9s est-il pr\u00e9sen
 }
 
 // ---------- \u00c9tat ----------
+if(window.CoachErreurs)CoachErreurs.filtrer(Q);
 let i = 0;
 const fresh = ()=>Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null, spell:""}));
 let state = fresh();
@@ -388,7 +390,7 @@ function showFinal(){
   if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
   else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
   else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
-  try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
+  try{window.CoachErreurs&&CoachErreurs.note(q,!s.revealed,!!s.firstTry);}catch(e){}try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
   triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
 }
 function result(ok,msg){

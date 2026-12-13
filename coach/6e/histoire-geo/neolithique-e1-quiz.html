@@ -102,6 +102,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 </div>
 
 <script src="../../bilan.js"></script>
+<script src="../../erreurs.js"></script>
 <script>
 // ---------- Dessins ----------
 const SVG_POP = '<svg viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif"><rect width="340" height="160" rx="10" fill="#f8f9fa"/><path d="M30 130H320M30 130V14" stroke="#495057" stroke-width="2"/><text x="34" y="18" font-size="10" fill="#495057">population</text><text x="250" y="150" font-size="10" fill="#495057">temps</text><rect x="150" y="16" width="90" height="114" fill="#ffe066" opacity=".45"/><text x="195" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#5c3c00">r\u00e9volution</text><text x="195" y="43" text-anchor="middle" font-size="10" font-weight="bold" fill="#5c3c00">n\u00e9olithique</text><path d="M32 118C70 116 110 117 150 112C180 104 210 84 240 66C270 52 295 46 318 42" stroke="#1c7ed6" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="108" font-size="10" fill="#495057">Pal\u00e9olithique</text></svg>';
@@ -304,6 +305,7 @@ function hasKw(ans, variants){ // un groupe de mots-cl\u00e9s est-il pr\u00e9sen
 }
 
 // ---------- \u00c9tat ----------
+if(window.CoachErreurs)CoachErreurs.filtrer(Q);
 let i = 0;
 const fresh = ()=>Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null, spell:""}));
 let state = fresh();
@@ -395,7 +397,7 @@ function showFinal(){
   if(q.type==="selfcheck") feedback("ok",`<b>Bien jou\u00e9 d'avoir expliqu\u00e9.</b> ${esc(q.expl)}`);
   else if(s.revealed) feedback("ko",`<b>${q.type==="mcq"?"Ce n'est pas la bonne r\u00e9ponse.":"Voici la r\u00e9ponse."}</b> ${esc(q.expl)}`);
   else feedback("ok",`<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${s.spell?"(Le mot s'\u00e9crit : <b>"+esc(s.spell)+"</b>.) ":""}${esc(q.expl)}`);
-  try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
+  try{window.CoachErreurs&&CoachErreurs.note(q,!s.revealed,!!s.firstTry);}catch(e){}try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
   triesInfo(); const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
 }
 function result(ok,msg){

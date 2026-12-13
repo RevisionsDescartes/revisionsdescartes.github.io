@@ -86,6 +86,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 </div>
 
 <script src="../../bilan.js"></script>
+<script src="../../erreurs.js"></script>
 <script>
 // ---------- Donn\u00e9es du quiz ----------
 // type: intro | mcq | num | match | selfcheck
@@ -208,6 +209,7 @@ const Q = [
 ];
 
 // ---------- \u00c9tat ----------
+if(window.CoachErreurs)CoachErreurs.filtrer(Q);
 let i = 0;
 let state = Q.map(()=>({tries:0, done:false, firstTry:false, revealed:false, sel:null}));
 
@@ -304,7 +306,7 @@ function showFinal(){
   } else {
     feedback("ok", `<b>${s.firstTry?"Bravo, du premier coup !":"Bravo, tu as trouv\u00e9 !"}</b> ${esc(q.expl)}`);
   }
-  try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
+  try{window.CoachErreurs&&CoachErreurs.note(q,!s.revealed,!!s.firstTry);}catch(e){}try{window.coachIg&&window.coachIg(q,!s.revealed,!!s.firstTry);}catch(e){}
   triesInfo();
   const n=document.getElementById('nextBtn'); if(n) n.disabled=false;
 }

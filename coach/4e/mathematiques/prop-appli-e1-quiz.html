@@ -79,6 +79,7 @@ ul.rev{padding-left:20px}
   </div>
 </main>
 <script src="../../bilan.js"></script>
+<script src="../../erreurs.js"></script>
 <script>
 (function(){
 "use strict";
@@ -307,13 +308,13 @@ function tirage(){
 /* ================= Deroulement ================= */
 const $=id=>document.getElementById(id);
 let QS,i,score,tries,rev,details;
-function start(){QS=tirage();i=0;score=0;rev=[];details=[];$('end').style.display='none';$('quiz').style.display='block';show();}
+function start(){QS=window.CoachErreurs?CoachErreurs.filtrer(tirage(),1):tirage();if(!QS.length)return;i=0;score=0;rev=[];details=[];$('end').style.display='none';$('quiz').style.display='block';show();}
 function done(ok,first){
   const q=QS[i];
   if(ok){score++;}
   if(!ok||!first) rev.push(q.label);
   details.push({c:q.cat,ok:ok?1:0,essais:tries});
-  $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';try{window.coachIg&&window.coachIg(q,ok,first);}catch(e){}
+  $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';try{window.CoachErreurs&&CoachErreurs.note(q,ok,first);}catch(e){}try{window.coachIg&&window.coachIg(q,ok,first);}catch(e){}
   $('next').textContent=i<QS.length-1?'Question suivante \u2192':'Voir mon score';
   $('next').style.display='inline-block';
   $('pts').textContent=score+' pt'+(score>1?'s':'');
