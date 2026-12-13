@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<title>Contr&#xF4;le &#xB7; R&#xE9;vision du devoir commun</title>
+<style>
+@page{size:A4;margin:14mm}
+:root{--ink:#111;--muted:#555;--line:#999}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:11.5pt/1.45 "Segoe UI",Roboto,Arial,sans-serif}
+.page{max-width:182mm;margin:0 auto;padding:8px 12px}
+h1{font-size:16pt;margin:0 0 2px}
+h2{font-size:12.5pt;margin:16px 0 6px;border-bottom:1.5px solid #111;padding-bottom:2px;display:flex;justify-content:space-between}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1.5px solid #111;padding:8px 10px;border-radius:4px}
+.top div{min-width:150px}
+.consignes{font-size:10.5pt;margin:8px 0;padding:6px 10px;border-left:3px solid #111;background:#f3f3f3}
+.q{margin:8px 0 2px}
+.pts-q{float:right;color:var(--muted);font-size:10pt}
+.lines{margin:2px 0 6px}
+.lines div{border-bottom:1px dotted var(--line);height:8.2mm}
+.doc{border:1px solid #111;border-radius:4px;padding:6px 10px;margin:8px 0;break-inside:avoid}
+.doc .t{font-weight:700;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:4px 0;break-inside:avoid}
+th,td{border:1px solid #111;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#eee}
+td.blank{height:15mm}
+svg{display:block;width:100%;height:auto}
+.small{font-size:9.5pt;color:var(--muted)}
+.models{font-size:10pt;border:1px dashed #111;padding:4px 8px;margin:6px 0;border-radius:4px}
+.break{break-before:page}
+.avoid{break-inside:avoid}
+.rep{color:#0b5d1e;font-weight:600}
+.bar{color:#7a3e00;font-size:10pt}
+@media screen{body{background:#e9e9e9}.page{background:#fff;margin:12px auto;padding:14mm;box-shadow:0 1px 6px rgba(0,0,0,.15)}}
+@media screen and (max-width:600px){.page{padding:14px}}
+.mod{font-size:9.5pt;color:#555;font-style:italic}
+.cm{font-family:ui-monospace,Menlo,monospace;font-size:11.5pt}
+</style>
+</head>
+<body>
+<div class="page">
+<a class="retour-seance" href="../../index.html#n=6e&m=mathematiques" style="display:inline-flex;gap:6px;align-items:center;color:#5f6b84;text-decoration:none;font-size:.9rem;margin:0 0 10px">&larr; Retour aux s&eacute;ances</a>
+<style>@media print{.retour-seance{display:none!important}}</style>
+<h1>Contr&#xF4;le de maths &#xB7; 6e</h1>
+<div><strong>R&#xE9;vision du devoir commun : nombres d&#xE9;cimaux et droites</strong></div>
+<div class="top" style="margin-top:8px"><div>Nom : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Date : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</div><div>Heure de d&#xE9;but : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div><div>Heure de fin : &#x2026;&#x2026;&#x2026; h &#x2026;&#x2026;&#x2026;</div></div>
+<div class="consignes"><strong>Dur&#xE9;e conseill&#xE9;e : 45 minutes &#xB7; Not&#xE9; sur 20 &#xB7; Sans calculatrice.</strong> Il te faut : un crayon, une r&#xE8;gle, une &#xE9;querre. &#xC9;cris tes calculs. Fais <strong>tous</strong> les exercices : commence par ceux que tu sais faire.</div>
+<style>
+.sans-imp{margin:10px 0 14px;border:2px solid #2453c9;border-radius:10px;overflow:hidden}
+.sans-imp summary{cursor:pointer;list-style:none;padding:9px 12px;background:#e8eefc;color:#1a3a99;font-weight:700}
+.sans-imp summary::-webkit-details-marker{display:none}
+.sans-imp summary::after{content:" (toucher pour ouvrir)";font-weight:400;font-size:.9em}
+.sans-imp[open] summary::after{content:""}
+.sans-imp .b{padding:8px 14px 10px}
+.sans-imp ol{margin:4px 0;padding-left:20px}
+.sans-imp li{margin:4px 0}
+.sans-imp .ex{font-family:ui-monospace,Consolas,monospace;background:#f3f5f9;padding:1px 5px;border-radius:4px;white-space:nowrap}
+@media print{.sans-imp{display:none}}
+</style>
+<details class="sans-imp">
+  <summary>Pas d'imprimante ? Fais le contr&#xF4;le sur une feuille</summary>
+  <div class="b">
+    <ol>
+      <li><b>Concentr&#xE9;</b> : autres onglets et cahier ferm&#xE9;s. Note l'heure de d&#xE9;but et de fin.</li>
+      <li><b>Num&#xE9;rote</b> chaque r&#xE9;ponse (ex. <span class="ex">2.1</span>) et saute une ligne.</li>
+      <li><b>Sch&#xE9;ma ou tableau</b> : ne recopie rien. &#xC9;cris <span class="ex">l&#xE9;gende 1 : &#x2026;</span> ou une ligne par case. Exercice 6 : fais la figure directement sur ta copie, avec la r&#xE8;gle et l'&#xE9;querre.</li>
+      <li><b>Photos</b> : une par page, droite et nette, pages num&#xE9;rot&#xE9;es. Envoie-les &#xE0; tes parents.</li>
+    </ol>
+  </div>
+</details>
+
+<h2>Exercice 1 &#xB7; Les chiffres d'un nombre d&#xE9;cimal <span>/ 4</span></h2>
+<div class="q"><b>1.1</b> Dans le nombre <b>4 093,527</b> : <span class="pts-q">1,5 pt</span></div><div class="q">a. quel est le chiffre des centi&#xE8;mes ? b. quel est le chiffre des centaines ? c. quel est le nombre de dixi&#xE8;mes ?</div><div class="lines"><div></div><div></div></div><div class="q"><b>1.2</b> &#xC9;cris avec un nombre d&#xE9;cimal : a. 7 + 6/10 + 3/1000 &#xB7; b. 214/100 <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div><div class="q"><b>1.3</b> Qui suis-je ? <span class="pts-q">1,5 pt</span><br>&#xAB; Je suis un nombre d&#xE9;cimal &#xE0; 4 chiffres, sans z&#xE9;ro. Ma partie enti&#xE8;re est 6. Mon chiffre des dixi&#xE8;mes est le double de 2. Mon chiffre des centi&#xE8;mes vaut 1 de plus que mon chiffre des dixi&#xE8;mes. Mon chiffre des milli&#xE8;mes est la moiti&#xE9; de mon chiffre des dixi&#xE8;mes. &#xBB;</div><div class="lines"><div></div><div></div></div><h2>Exercice 2 &#xB7; Comparer et ranger <span>/ 4</span></h2>
+<div class="q"><b>2.1</b> Recopie et compl&#xE8;te avec &lt;, &gt; ou = : <span class="pts-q">2 pts</span></div><div class="q cm">a. 5,8 &#x2026; 5,79 &nbsp; b. 0,40 &#x2026; 0,4 &nbsp; c. 12,05 &#x2026; 12,5 &nbsp; d. 3,099 &#x2026; 3,1</div><div class="lines"><div></div></div><div class="q"><b>2.2</b> Voici les sauts (en m) de cinq &#xE9;l&#xE8;ves au saut en longueur : <span class="cm">5,07 &#xB7; 5,7 &#xB7; 5,17 &#xB7; 4,98 &#xB7; 5,71</span>. Range-les dans l'ordre <b>croissant</b>. <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div><div class="q"><b>2.3</b> Donne un nombre compris entre 2,3 et 2,4. <span class="pts-q">1 pt</span></div><div class="lines"><div></div></div><h2>Exercice 3 &#xB7; Additions et probl&#xE8;me <span>/ 4</span></h2>
+<div class="q"><b>3.1</b> Calcule astucieusement. Montre les regroupements. <span class="pts-q">1 pt</span></div><div class="q cm">A = 27 + 8,6 + 3 + 1,4 &nbsp;&nbsp; B = 5,25 + 18 + 4,75 + 2</div><div class="lines"><div></div><div></div></div><div class="q"><b>3.2</b> Pose et effectue : a. 46,8 + 7,35 &#xB7; b. 30 &#x2212; 12,64 <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div><div></div></div><div class="q"><b>3.3</b> Yasmine veut offrir un jeu &#xE0; 485 dirhams. Ses deux fr&#xE8;res donnent 150 dirhams <b>chacun</b>. Combien Yasmine doit-elle donner ? &#xC9;cris tes calculs et une phrase r&#xE9;ponse. <span class="pts-q">2 pts</span></div><div class="lines"><div></div><div></div><div></div></div><h2>Exercice 4 &#xB7; Ordre de grandeur <span>/ 2</span></h2>
+<div class="q">Karim ach&#xE8;te : poulet 38,90 dh &#xB7; fromage 61,50 dh &#xB7; pain 19,75 dh &#xB7; fruits 80,20 dh. &#xC0; la caisse, on lui annonce <b>300 dh</b>. <b>Sans calculer le total exact</b>, dis si Karim a raison d'&#xEA;tre surpris. Explique. <span class="pts-q">2 pts</span></div><div class="lines"><div></div><div></div><div></div></div><h2>Exercice 5 &#xB7; Multiplier de t&#xEA;te <span>/ 4</span></h2>
+<div class="q"><b>5.1</b> Calcule de t&#xEA;te. &#xC9;cris seulement le r&#xE9;sultat. <span class="pts-q">3 pts</span></div><div class="q cm">a. 4,7 &#xD7; 10 &nbsp; b. 0,36 &#xD7; 100 &nbsp; c. 2,5 &#xD7; 1 000 &nbsp; d. 58 &#xD7; 0,1 &nbsp; e. 7 &#xD7; 0,01 &nbsp; f. 30 &#xD7; 0,5</div><div class="lines"><div></div><div></div></div><div class="q"><b>5.2</b> Calcule astucieusement : a. 4 &#xD7; 8,3 &#xD7; 25 &#xB7; b. 2 &#xD7; 6,7 &#xD7; 5 <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div><h2>Exercice 6 &#xB7; Droites perpendiculaires et parall&#xE8;les <span>/ 2</span></h2>
+<div class="q"><b>6.1</b> Trace une droite (d). Place un point A et un point B, pas sur (d). Avec l'&#xE9;querre, trace la droite (d1) perpendiculaire &#xE0; (d) passant par A, puis la droite (d2) perpendiculaire &#xE0; (d) passant par B. Code les angles droits. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="q"><b>6.2</b> Que peux-tu dire des droites (d1) et (d2) ? Justifie avec une propri&#xE9;t&#xE9;. <span class="pts-q">1 pt</span></div><div class="lines"><div></div><div></div></div>
+</div>
+</body>
+</html>
