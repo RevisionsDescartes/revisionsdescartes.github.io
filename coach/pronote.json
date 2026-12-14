@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-13T15:57",
- "construit": "2026-12-13T21:14",
+ "maj": "2026-12-14T16:59",
+ "construit": "2026-12-14T17:01",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
@@ -10,11 +10,11 @@
    "controles": [
     {
      "date": "2026-12-14",
-     "heure": "",
+     "heure": "10:10",
      "matiere": "Fran\u00e7ais",
      "code": "francais",
      "fiable": false,
-     "detail": "1) Apporter \"Les contes bleus du chat perch\u00e9\".\n2) \u00c9valuation : lire \"Le loup\".",
+     "detail": "1) Apporter \"Les contes bleus du chat perch\u00e9\".\n2) \u00c9valuation : lire \"Le loup\". / S\u00e9quence n\u00b03 : \u00c9tude des \"Contes bleus du chat perch\u00e9\" de Marcel AYM\u00c9 (4) \u2014 \u00c9valuation \u00e9crite en classe sur le conte \"Le loup\".",
      "seances": []
     },
     {
@@ -44,6 +44,15 @@
        "hash": "n=6e&m=francais"
       }
      ]
+    },
+    {
+     "date": "2026-12-17",
+     "heure": "14:00",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "fiable": true,
+     "detail": "expression orale interactive ihki li 7olman",
+     "seances": []
     }
    ],
    "devoirs": [
@@ -98,6 +107,15 @@
     },
     {
      "pour_le": "2026-12-15",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "Apporter \"Les Contes bleus du chat perch\u00e9\"",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-15",
      "matiere": "Musique",
      "code": "",
      "description": "Finalisez la frise chronologique ( \u00e0 colorier)",
@@ -124,6 +142,17 @@
      "fait": false,
      "pj": [],
      "controle": true
+    },
+    {
+     "pour_le": "2026-12-15",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Finir les exercices 16  ; 59  et 15 page 70-72\nFinir Exercice 1 - Fiche (disponible ici)",
+     "fait": false,
+     "pj": [
+      "6e ------ 3NC - A9 - Exercices.pdf"
+     ],
+     "controle": false
     },
     {
      "pour_le": "2026-12-17",
@@ -519,6 +548,14 @@
      "utilise": ""
     },
     {
+     "date": "2026-12-15",
+     "titre": "6e ------ 3NC - A9 - Exercices",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "url": "https://drive.google.com/file/d/17d4Vtt6kWtNqYbgVNPZBHBEDt-3ESQYG/view",
+     "utilise": ""
+    },
+    {
      "date": "2026-12-14",
      "titre": "French Grammar_ Complement Pronouns Infographic",
      "matiere": "Anglais",
@@ -774,7 +811,7 @@
      "matiere": "Musique",
      "code": "",
      "description": "Apprendre 2 couplets et le refrain de la chanson travaill\u00e9 en classe",
-     "fait": false,
+     "fait": true,
      "pj": [
       "Ill think of you"
      ],
@@ -835,6 +872,15 @@
      "fait": false,
      "pj": [],
      "controle": true
+    },
+    {
+     "pour_le": "2026-12-17",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Exercices 6/27 et 60 p.71-75",
+     "fait": false,
+     "pj": [],
+     "controle": false
     },
     {
      "pour_le": "2026-12-18",
@@ -1222,6 +1268,18 @@
     {
      "debut": "2026-12-18T14:00",
      "fin": "2026-12-18T14:55",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "CHAKIR H.",
+     "salle": "TICE 1",
+     "annule": false,
+     "statut": "Cours modifi\u00e9",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2026-12-18T14:00",
+     "fin": "2026-12-18T14:55",
      "matiere": "Technologie",
      "code": "technologie",
      "prof": "ANBARI T.",
@@ -1237,9 +1295,9 @@
      "matiere": "Anglais",
      "code": "anglais",
      "prof": "CHAKIR H.",
-     "salle": "TICE 1",
-     "annule": false,
-     "statut": "Changement de salle",
+     "salle": "A109",
+     "annule": true,
+     "statut": "Cours annul\u00e9",
      "controle": false,
      "sortie": false
     }
