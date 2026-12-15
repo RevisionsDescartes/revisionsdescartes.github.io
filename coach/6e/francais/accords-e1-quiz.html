@@ -108,13 +108,9 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 // (aucun)
 
 // ---------- Donn\u00e9es ----------
-const STEPS = ["La r\u00e8gle", "Plusieurs sujets", "Le nom noyau", "Les pi\u00e8ges", "Singulier, pluriel"];
+const STEPS = ["La r\u00e8gle", "Plusieurs sujets", "Le nom noyau", "Les pi\u00e8ges", "Masculin, f\u00e9minin", "Singulier, pluriel"];
 const Q = [
   {type:"intro", step:0},
-
-  {type:"mcq", step:0, q:"\u00ab Les infirmiers (veiller) les malades. \u00bb Choisis la bonne forme.",
-   choices:["veille","veillent","veilles"], answer:1,
-   expl:"Le sujet \u00ab les infirmiers \u00bb = ils. Donc : ils veillent."},
 
   {type:"match", step:0, q:"Associe chaque sujet au pronom qui le remplace.",
    pairs:[["Les hirondelles","elles"],["Hida et toi","vous"],["Milo et moi","nous"],["La biche","elle"]],
@@ -125,10 +121,6 @@ const Q = [
   {type:"text", step:0, q:"\u00ab Les oiseaux (gazouiller) dans les arbres. \u00bb \u00c9cris le verbe au pr\u00e9sent.",
    ans:["gazouillent"], exact:true, hints:["Les oiseaux = ils. Avec ils, le verbe finit par -ent."],
    expl:"Les oiseaux gazouillent (ils \u2192 -ent)."},
-
-  {type:"text", step:0, q:"\u00ab Hier, mes cousins (jouer) au football. \u00bb \u00c9cris le verbe \u00e0 l'imparfait.",
-   ans:["jouaient"], exact:true, hints:["Imparfait avec ils : -aient."],
-   expl:"Mes cousins = ils. Imparfait : ils jouaient."},
 
   {type:"mcq", step:1, q:"\u00ab Le v\u00e9t\u00e9rinaire et son assistant \u2026 le chien. \u00bb",
    choices:["vaccine","vaccinent"], answer:1,
@@ -141,10 +133,6 @@ const Q = [
   {type:"text", step:1, q:"\u00ab La mouche et l'abeille (voler) dans les airs. \u00bb \u00c9cris le verbe au pr\u00e9sent.",
    ans:["volent"], exact:true, hints:["Combien y a-t-il de sujets ?"],
    expl:"Deux sujets = elles. Elles volent."},
-
-  {type:"mcq", step:1, q:"\u00ab Toni et toi \u2026 toujours le dernier mot. \u00bb",
-   choices:["avons","avez","ont"], answer:1,
-   expl:"Toni et toi = vous. Vous avez."},
 
   {type:"mcq", step:2, q:"\u00ab Les chaussures de ma s\u0153ur \u2026 au soleil. \u00bb",
    choices:["s\u00e8che","s\u00e8chent"], answer:1,
@@ -170,20 +158,44 @@ const Q = [
    ans:["\u00e9merveillent","emerveillent"], exact:true, hints:["\u00ab nous \u00bb n'est pas le sujet. Qui est-ce qui \u00e9merveille ?"],
    expl:"Le sujet est \u00ab les b\u00e2timents \u00bb : ils \u00e9merveillent."},
 
-  {type:"mcq", step:3, q:"\u00ab Tout en haut \u2026 la lune. \u00bb",
-   choices:["brillait","brillaient"], answer:0,
-   expl:"Le sujet est \u00ab la lune \u00bb (singulier), plac\u00e9 apr\u00e8s le verbe. Elle brillait."},
+  {type:"match", step:4, q:"Associe chaque nom masculin \u00e0 son f\u00e9minin.",
+   pairs:[["un cadet","une cadette"],["un boucher","une bouch\u00e8re"],["un comte","une comtesse"],["un oncle","une tante"]],
+   options:["une tante","une comtesse","une cadette","une bouch\u00e8re"], tries:2,
+   hints:["Un des mots change compl\u00e8tement."],
+   expl:"cadet \u2192 cadette (consonne doubl\u00e9e) ; boucher \u2192 bouch\u00e8re (accent) ; comte \u2192 comtesse (-esse) ; oncle \u2192 tante (autre mot)."},
 
-  {type:"text", step:4, q:"Mets la phrase au pluriel : \u00ab Le loup hurlait. \u00bb",
+  {type:"text", step:4, q:"\u00ab Cette \u00e9cuy\u00e8re est (heureux). \u00bb \u00c9cris l'adjectif accord\u00e9.",
+   ans:["heureuse"], exact:true, hints:["-eux devient -euse au f\u00e9minin."],
+   expl:"L'\u00e9cuy\u00e8re : f\u00e9minin. heureux \u2192 heureuse."},
+
+  {type:"mcq", step:4, q:"\u00ab Sa peau est (sec). \u00bb Choisis la bonne forme.",
+   choices:["sec","seche","s\u00e8che","secque"], answer:2,
+   expl:"sec \u2192 s\u00e8che : la fin change et on ajoute un accent."},
+
+  {type:"classify", step:5, labels:["-s","-x","-aux"],
+   q:"Range chaque nom selon la fin de son pluriel.",
+   items:[["hibou",1],["journal",2],["bal",0],["chapeau",1],["landau",0],["travail",2],["d\u00e9tail",0],["genou",1],["m\u00e9tal",2]],
+   hints:["Les 7 en -ou avec x : bijou, caillou, chou, genou, hibou, joujou, pou. -al \u2192 -aux sauf bal, festival\u2026 Landau prend un s."],
+   expl:"-s : bals, landaus, d\u00e9tails. -x : hiboux, chapeaux, genoux. -aux : journaux, travaux, m\u00e9taux."},
+
+  {type:"text", step:5, q:"\u00c9cris le pluriel : \u00ab un cheval \u00bb \u2192 des \u2026",
+   ans:["chevaux"], exact:true, hints:["-al devient -aux."],
+   expl:"Un cheval \u2192 des chevaux."},
+
+  {type:"text", step:5, q:"\u00c9cris le pluriel : \u00ab un caillou \u00bb \u2192 des \u2026",
+   ans:["cailloux"], exact:true, hints:["C'est un des 7 noms en -ou qui prennent un x."],
+   expl:"Un caillou \u2192 des cailloux (bijou, caillou, chou, genou, hibou, joujou, pou)."},
+
+  {type:"text", step:5, q:"Mets la phrase au pluriel : \u00ab Le loup hurlait. \u00bb",
    ans:["Les loups hurlaient.","les loups hurlaient"], exact:true, hints:["Trois mots changent : le d\u00e9terminant, le nom et le verbe."],
    expl:"Les loups hurlaient : les + loups + hurlaient."},
 
-  {type:"multi", step:4, q:"On met au singulier : \u00ab Les passants lui indiquent le chemin. \u00bb Coche les mots qui changent.",
+  {type:"multi", step:5, q:"On met au singulier : \u00ab Les passants lui indiquent le chemin. \u00bb Coche les mots qui changent.",
    choices:["Les","passants","lui","indiquent","le chemin"], good:[0,1,3], tries:2,
    hints:["Il y a 3 mots qui changent. \u00ab lui \u00bb n'est pas le sujet."],
    expl:"Le passant lui indique le chemin. Changent : Les \u2192 Le, passants \u2192 passant, indiquent \u2192 indique."},
 
-  {type:"selfcheck", step:4, q:"\u00c0 l'oral : explique pourquoi on \u00e9crit \u00ab Les chaussures de ma s\u0153ur s\u00e8chent \u00bb.",
+  {type:"selfcheck", step:5, q:"\u00c0 l'oral : explique pourquoi on \u00e9crit \u00ab Les chaussures de ma s\u0153ur s\u00e8chent \u00bb.",
    criteria:["J'ai trouv\u00e9 le sujet : les chaussures de ma s\u0153ur","J'ai dit que le nom noyau est \u00ab chaussures \u00bb","J'ai dit que c'est au pluriel, donc -ent"],
    expl:"Qui est-ce qui s\u00e8che ? Les chaussures de ma s\u0153ur. Le noyau est \u00ab chaussures \u00bb : pluriel. Donc s\u00e8chent."}
 ];
@@ -256,8 +268,8 @@ function render(){
   let h=`<div class="card">`;
   if(q.type==="intro"){
     h+=`<div class="intro">
-      <p><b>Ta mission :</b> bien accorder le verbe avec son sujet.</p>
-      <p>La r\u00e8gle. Plusieurs sujets. Le nom noyau. Les pi\u00e8ges. Singulier et pluriel.</p>
+      <p><b>Ta mission :</b> bien accorder le verbe, les noms et les adjectifs.</p>
+      <p>La r\u00e8gle. Plusieurs sujets. Le nom noyau. Les pi\u00e8ges. Masculin et f\u00e9minin. Singulier et pluriel.</p>
       <p class="small">Dur\u00e9e : environ 15 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
@@ -424,7 +436,7 @@ render();
 </style>
 <script>
 (function(){
-  var IG="accords-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 3, 4, 5], "titres": {"1": "La r\u00e8gle : le sujet commande le verbe", "2": "Plusieurs sujets", "3": "Le sujet est un groupe nominal", "4": "Les pi\u00e8ges", "5": "Singulier ou pluriel : tout change"}};
+  var IG="accords-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 3, 4, 5, 6], "titres": {"1": "La r\u00e8gle : le sujet commande le verbe", "2": "Plusieurs sujets", "3": "Le sujet est un groupe nominal", "4": "Les pi\u00e8ges", "5": "Le masculin et le f\u00e9minin", "6": "Le singulier et le pluriel"}};
   function ecran(q){
     if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
     if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}

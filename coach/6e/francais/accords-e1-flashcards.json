@@ -10,6 +10,7 @@
 "plusieurs": "Plusieurs sujets",
 "noyau": "Nom noyau",
 "pieges": "Pi\u00e8ges",
+"feminin": "Masculin / f\u00e9minin",
 "pluriel": "Singulier / pluriel"
 },
 "cartes": [
@@ -22,15 +23,6 @@
 ],
 "ex": "Les oiseaux gazouillent.",
 "court": "sujet"
-},
-{
-"id": "question",
-"r": "Quelle question pose-t-on pour trouver le sujet ?",
-"v": "\u00ab Qui est-ce qui \u2026 ? \u00bb (ou \u00ab Qu'est-ce qui \u2026 ? \u00bb)",
-"tags": [
-"regle"
-],
-"ex": "Qui est-ce qui gazouille ? Les oiseaux."
 },
 {
 "id": "pronom",
@@ -65,27 +57,6 @@
 "alt": [
 "-aient"
 ]
-},
-{
-"id": "ait",
-"r": "Terminaison de l'imparfait avec il / elle ?",
-"v": "-ait (il chantait).",
-"tags": [
-"regle"
-],
-"court": "ait",
-"alt": [
-"-ait"
-]
-},
-{
-"id": "nous-vous",
-"r": "Terminaisons avec nous et vous (pr\u00e9sent) ?",
-"v": "nous \u2192 -ons ; vous \u2192 -ez.",
-"tags": [
-"regle"
-],
-"ex": "nous chantons, vous chantez"
 },
 {
 "id": "plusieurs",
@@ -128,15 +99,6 @@
 "alt": [
 "abiment"
 ]
-},
-{
-"id": "ex-toi",
-"r": "Toni et toi (avoir) le dernier mot.",
-"v": "avez (vous avez).",
-"tags": [
-"plusieurs"
-],
-"court": "avez"
 },
 {
 "id": "noyau",
@@ -217,6 +179,136 @@
 "court": "brillait"
 },
 {
+"id": "fem-regle",
+"r": "Comment forme-t-on le f\u00e9minin en g\u00e9n\u00e9ral ?",
+"v": "On ajoute -e au masculin.",
+"tags": [
+"feminin"
+],
+"ex": "un voisin \u2192 une voisine ; petit \u2192 petite"
+},
+{
+"id": "fem-double",
+"r": "F\u00e9minin de \u00ab un cadet \u00bb ?",
+"v": "une cadette (on double le t).",
+"tags": [
+"feminin"
+],
+"ex": "muet \u2192 muette",
+"court": "cadette"
+},
+{
+"id": "fem-accent",
+"r": "F\u00e9minin de \u00ab un boucher \u00bb ?",
+"v": "une bouch\u00e8re (on ajoute un accent).",
+"tags": [
+"feminin"
+],
+"ex": "inquiet \u2192 inqui\u00e8te",
+"court": "bouch\u00e8re",
+"alt": [
+"bouchere"
+]
+},
+{
+"id": "fem-mot",
+"r": "F\u00e9minin de \u00ab un oncle \u00bb ? de \u00ab un cheval \u00bb ?",
+"v": "une tante ; une jument (le mot change).",
+"tags": [
+"feminin"
+]
+},
+{
+"id": "fem-eux",
+"r": "F\u00e9minin de \u00ab heureux \u00bb ?",
+"v": "heureuse (-eux \u2192 -euse).",
+"tags": [
+"feminin"
+],
+"ex": "jaloux \u2192 jalouse",
+"court": "heureuse"
+},
+{
+"id": "fem-if",
+"r": "F\u00e9minin de \u00ab d\u00e9cisif \u00bb ?",
+"v": "d\u00e9cisive (-f \u2192 -ve).",
+"tags": [
+"feminin"
+],
+"ex": "craintif \u2192 craintive ; un veuf \u2192 une veuve",
+"court": "d\u00e9cisive",
+"alt": [
+"decisive"
+]
+},
+{
+"id": "fem-sec",
+"r": "F\u00e9minin de \u00ab sec \u00bb ?",
+"v": "s\u00e8che.",
+"tags": [
+"feminin"
+],
+"court": "s\u00e8che",
+"alt": [
+"seche"
+]
+},
+{
+"id": "plur-regle",
+"r": "Comment forme-t-on le pluriel en g\u00e9n\u00e9ral ?",
+"v": "On ajoute -s.",
+"tags": [
+"pluriel"
+],
+"ex": "une table \u2192 des tables"
+},
+{
+"id": "plur-ou",
+"r": "Quels sont les 7 noms en -ou qui prennent -x ?",
+"v": "bijou, caillou, chou, genou, hibou, joujou, pou.",
+"tags": [
+"pluriel"
+],
+"ex": "Les autres : des clous, des trous."
+},
+{
+"id": "plur-eau",
+"r": "Pluriel de \u00ab un g\u00e2teau \u00bb ? de \u00ab un jeu \u00bb ?",
+"v": "des g\u00e2teaux ; des jeux (-eau, -eu \u2192 -x).",
+"tags": [
+"pluriel"
+],
+"ex": "Sauf : landaus, pneus, bleus."
+},
+{
+"id": "plur-al",
+"r": "Pluriel de \u00ab un journal \u00bb ?",
+"v": "des journaux (-al \u2192 -aux).",
+"tags": [
+"pluriel"
+],
+"ex": "Sauf : bals, carnavals, chacals, festivals, r\u00e9citals, r\u00e9gals.",
+"court": "journaux"
+},
+{
+"id": "plur-ail",
+"r": "Pluriel de \u00ab un travail \u00bb ? de \u00ab un d\u00e9tail \u00bb ?",
+"v": "des travaux ; des d\u00e9tails.",
+"tags": [
+"pluriel"
+],
+"ex": "-ail \u2192 -ails, sauf travail, vitrail, \u00e9mail \u2192 -aux."
+},
+{
+"id": "plur-oeil",
+"r": "Pluriel de \u00ab un \u0153il \u00bb ?",
+"v": "des yeux.",
+"tags": [
+"pluriel"
+],
+"court": "yeux"
+},
+{
 "id": "gn-pluriel",
 "r": "Mets au pluriel : \u00ab L'enfant \u00e9coute. \u00bb",
 "v": "Les enfants \u00e9coutent.",
@@ -224,14 +316,6 @@
 "pluriel"
 ],
 "ex": "Le d\u00e9terminant, le nom et le verbe changent."
-},
-{
-"id": "gn-singulier",
-"r": "Mets au singulier : \u00ab Les passants indiquent le chemin. \u00bb",
-"v": "Le passant indique le chemin.",
-"tags": [
-"pluriel"
-]
 }
 ]
 }
