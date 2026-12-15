@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-14T16:59",
- "construit": "2026-12-14T17:01",
+ "maj": "2026-12-15T16:58",
+ "construit": "2026-12-15T17:00",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
@@ -9,21 +9,12 @@
    "classe": "6e4",
    "controles": [
     {
-     "date": "2026-12-14",
-     "heure": "10:10",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "fiable": false,
-     "detail": "1) Apporter \"Les contes bleus du chat perch\u00e9\".\n2) \u00c9valuation : lire \"Le loup\". / S\u00e9quence n\u00b03 : \u00c9tude des \"Contes bleus du chat perch\u00e9\" de Marcel AYM\u00c9 (4) \u2014 \u00c9valuation \u00e9crite en classe sur le conte \"Le loup\".",
-     "seances": []
-    },
-    {
      "date": "2026-12-15",
-     "heure": "",
+     "heure": "13:05",
      "matiere": "Maths",
      "code": "mathematiques",
      "fiable": false,
-     "detail": "Devoir commun de math\u00e9matiques en 6e\nEnsemble des chapitres vus depuis le d\u00e9but de l'ann\u00e9e abord\u00e9",
+     "detail": "Devoir commun de math\u00e9matiques en 6e\nEnsemble des chapitres vus depuis le d\u00e9but de l'ann\u00e9e abord\u00e9 / Devoir commun \u00e0 tous les sixi\u00e8mes - Evaluation 1",
      "seances": [
       {
        "titre": "R\u00e9vision du devoir commun",
@@ -57,46 +48,6 @@
    ],
    "devoirs": [
     {
-     "pour_le": "2026-12-14",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "description": "Homework: exercises 1,2,3 and 4 on page 49",
-     "fait": true,
-     "pj": [
-      "French Grammar_ Complement Pronouns Infographic.png"
-     ],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-14",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "description": "1) Apporter \"Les contes bleus du chat perch\u00e9\".\n2) \u00c9valuation : lire \"Le loup\".",
-     "fait": false,
-     "pj": [],
-     "controle": true
-    },
-    {
-     "pour_le": "2026-12-14",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "description": "G\u00e9ographie : apporter le manuel \u00b0 crayons de couelurs",
-     "fait": false,
-     "pj": [],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-14",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "description": "Finir les exercices jusqu'au 57 page 72",
-     "fait": true,
-     "pj": [
-      "6e ------ 3NC - A9 - Liste des exercices.pdf"
-     ],
-     "controle": false
-    },
-    {
      "pour_le": "2026-12-15",
      "matiere": "Fran\u00e7ais",
      "code": "francais",
@@ -119,7 +70,7 @@
      "matiere": "Musique",
      "code": "",
      "description": "Finalisez la frise chronologique ( \u00e0 colorier)",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     },
@@ -128,7 +79,7 @@
      "matiere": "Musique",
      "code": "",
      "description": "\u00e9crire le cours ci joint",
-     "fait": false,
+     "fait": true,
      "pj": [
       "Shema orchestre.pdf"
      ],
@@ -162,93 +113,20 @@
      "fait": false,
      "pj": [],
      "controle": true
+    },
+    {
+     "pour_le": "2026-12-18",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "description": "Write about your favourite star. Page 49",
+     "fait": false,
+     "pj": [
+      "6eme.png"
+     ],
+     "controle": false
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-14T08:00",
-     "fin": "2026-12-14T08:55",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "MARCIL M.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T09:00",
-     "fin": "2026-12-14T09:55",
-     "matiere": "DNL Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "OUMOUMAD E.",
-     "salle": "A012 INFO COLLEGE (13)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T10:10",
-     "fin": "2026-12-14T11:05",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "prof": "METZ G.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T11:10",
-     "fin": "2026-12-14T12:05",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "prof": "ERRIFI Y.",
-     "salle": "A111",
-     "annule": false,
-     "statut": "Remplacement",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T13:05",
-     "fin": "2026-12-14T13:55",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A008 (1)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T14:00",
-     "fin": "2026-12-14T14:55",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "prof": "KRUCZEK A.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T15:00",
-     "fin": "2026-12-14T15:55",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "prof": "METZ G.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-15T08:00",
      "fin": "2026-12-15T08:55",
@@ -540,11 +418,27 @@
    ],
    "documents": [
     {
+     "date": "2026-12-18",
+     "titre": "6eme",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "url": "https://drive.google.com/file/d/1hWrVULWKlNrOaty4Q48KmZhFbMfVoC1S/view",
+     "utilise": ""
+    },
+    {
      "date": "2026-12-15",
      "titre": "Shema orchestre",
      "matiere": "Musique",
      "code": "",
      "url": "https://drive.google.com/file/d/1EC8gw1yv1G5IlGel5EK88eAjYZzEwMhR/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-15",
+     "titre": "Les Nuances",
+     "matiere": "Musique",
+     "code": "",
+     "url": "https://drive.google.com/file/d/1CYRvkUG2sfAhAUOvKu2nNlPrN2Laf5bk/view",
      "utilise": ""
     },
     {
@@ -722,20 +616,6 @@
    "classe": "4e3",
    "controles": [
     {
-     "date": "2026-12-14",
-     "heure": "12:10",
-     "matiere": "SVT",
-     "code": "svt",
-     "fiable": true,
-     "detail": "Devoir surveill\u00e9 N\u00b03 sur le chapitre 3",
-     "seances": [
-      {
-       "titre": "Ch. 3 \u00b7 Syst\u00e8me nerveux et commande du mouvement",
-       "hash": "n=4e&m=svt"
-      }
-     ]
-    },
-    {
      "date": "2026-12-15",
      "heure": "10:10",
      "matiere": "Physique-chimie",
@@ -748,6 +628,15 @@
        "hash": "n=4e&m=physique-chimie"
       }
      ]
+    },
+    {
+     "date": "2026-12-15",
+     "heure": "12:10",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "fiable": false,
+     "detail": "correction \u00e9valuation de grammaire r\u00e9vision : PSR et accords",
+     "seances": []
     },
     {
      "date": "2026-12-15",
@@ -807,37 +696,6 @@
    ],
    "devoirs": [
     {
-     "pour_le": "2026-12-14",
-     "matiere": "Musique",
-     "code": "",
-     "description": "Apprendre 2 couplets et le refrain de la chanson travaill\u00e9 en classe",
-     "fait": true,
-     "pj": [
-      "Ill think of you"
-     ],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-14",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "description": "Exercices 20 et 24 p.72",
-     "fait": true,
-     "pj": [],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-14",
-     "matiere": "SVT",
-     "code": "svt",
-     "description": "Ci-joint la correction de la question Q4 de l'activit\u00e9 3 et son bilan \u00e0 recopier dans son cahier de cours. Venez avec votre cahier de cours.",
-     "fait": true,
-     "pj": [
-      "Correction Q4 et bilan A3C3T3-4e.pdf"
-     ],
-     "controle": false
-    },
-    {
      "pour_le": "2026-12-15",
      "matiere": "Fran\u00e7ais",
      "code": "francais",
@@ -851,7 +709,7 @@
      "matiere": "Fran\u00e7ais",
      "code": "francais",
      "description": "lire la nouvelle int\u00e9grale  manuel pp 128 \u00e0 131",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     },
@@ -893,78 +751,6 @@
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-14T09:00",
-     "fin": "2026-12-14T09:55",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "BOSSY J.",
-     "salle": "A 016-modulaire",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T10:10",
-     "fin": "2026-12-14T11:05",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "prof": "GLEIZE F.",
-     "salle": "A113",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T11:10",
-     "fin": "2026-12-14T12:05",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A116",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T12:10",
-     "fin": "2026-12-14T13:00",
-     "matiere": "SVT",
-     "code": "svt",
-     "prof": "DIOMANDE V.",
-     "salle": "-A SVT",
-     "annule": false,
-     "statut": "",
-     "controle": true,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T14:00",
-     "fin": "2026-12-14T14:55",
-     "matiere": "Musique",
-     "code": "",
-     "prof": "MESKINE M.",
-     "salle": "-A  AUDITORIUM Salle Rouicha",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-14T15:00",
-     "fin": "2026-12-14T15:55",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A116",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-15T08:00",
      "fin": "2026-12-15T08:55",
@@ -1303,6 +1089,14 @@
     }
    ],
    "documents": [
+    {
+     "date": "2026-12-14",
+     "titre": "Les castrats",
+     "matiere": "Musique",
+     "code": "",
+     "url": "https://drive.google.com/file/d/1nxkfeSUoYG1FoXCjDBSz_UcsNNPReVC7/view",
+     "utilise": ""
+    },
     {
      "date": "2026-12-14",
      "titre": "Correction Q4 et bilan A3C3T3-4e",
