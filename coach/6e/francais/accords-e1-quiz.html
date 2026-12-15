@@ -102,6 +102,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 </div>
 
 <script src="../../bilan.js"></script>
+<script src="../../reprise.js"></script>
 <script src="../../erreurs.js"></script>
 <script>
 // ---------- Dessins ----------
@@ -424,7 +425,33 @@ document.getElementById('readBtn').addEventListener('click',()=>{
 });
 render();
 </script>
-<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
+<script>/* coach-reprise */
+(function(){
+  var R=window.CoachReprise; if(!R||typeof render!=="function"||typeof Q==="undefined")return;
+  R.actif=true;
+  var sig=R.signature(Q), pret=false;
+  function sauver(){
+    if(!pret)return;
+    if(i>=Q.length){R.effacer();return;}
+    R.ecrire(sig,{i:i,state:state,order:(typeof orderShown!=="undefined")?orderShown:null,bilan:(typeof bilanEnvoye!=="undefined")?!!bilanEnvoye:false});
+  }
+  var r0=window.render; window.render=function(){var x=r0.apply(this,arguments);try{sauver();}catch(e){}return x;};
+  try{
+    var d=R.lire(sig);
+    if(d&&d.state&&d.state.length===Q.length&&((d.i|0)>0||d.state.some(function(s){return s&&s.done;}))){
+      state=d.state;
+      if(d.order&&typeof orderShown!=="undefined"&&d.order.length===orderShown.length)d.order.forEach(function(v,k){orderShown[k]=v;});
+      if(typeof bilanEnvoye!=="undefined")bilanEnvoye=!!d.bilan;
+      i=Math.max(0,Math.min(Q.length-1,d.i|0));
+      r0();
+      var sc=(typeof scored!=="undefined")?scored:Q.map(function(q,k){return k;});
+      R.bandeau(sc.filter(function(k){return k<=i;}).length||1,sc.length,function(){if(typeof restart==="function")restart();else location.reload();});
+    }
+  }catch(e){}
+  pret=true;
+})();
+</script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!(window.CoachReprise&&CoachReprise.actif)&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 <!-- lien-infographie -->
 <style>
 .igbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid #7b4ff2;color:#5a32c8;background:#f3efff;border-radius:10px;padding:8px 12px;cursor:pointer}

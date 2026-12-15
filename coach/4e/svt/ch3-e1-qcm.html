@@ -60,6 +60,7 @@ ul.rev{padding-left:20px}
   </div>
 </main>
 <script src="../../bilan.js"></script>
+<script src="../../reprise.js"></script><!-- coach-reprise -->
 <script>
 (function(){
 "use strict";
@@ -76,9 +77,10 @@ const Q=[
 const $=id=>document.getElementById(id);
 let order,i,score,missed,missedQ;
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
-function start(){order=shuffle(Q.map((_,k)=>k));i=0;score=0;missed=[];missedQ=[];$('end').style.display='none';$('quiz').style.display='block';show();}
+if(window.CoachReprise)CoachReprise.actif=true;const SIGQ=window.CoachReprise?CoachReprise.signature(Q):'';const SV=n=>{try{window.CoachReprise&&CoachReprise.ecrire(SIGQ,{order:order,i:n,score:score,missed:missed,missedQ:missedQ});}catch(e){}};
+function start(rep){const CR=window.CoachReprise,D0=(rep===true&&CR)?CR.lire(SIGQ):null;order=shuffle(Q.map((_,k)=>k));i=0;score=0;missed=[];missedQ=[];if(D0&&D0.order&&D0.order.length===Q.length&&(D0.i|0)>0){order=D0.order;i=Math.min(D0.i|0,Q.length);score=D0.score|0;missed=D0.missed||[];missedQ=D0.missedQ||[];if(i>=Q.length){$('quiz').style.display='none';end();return;}CR.bandeau(i+1,Q.length,()=>{start();});}$('end').style.display='none';$('quiz').style.display='block';show();}
 function show(){
-  const q=Q[order[i]];
+  const q=Q[order[i]];SV(i);
   $('count').textContent='Question '+(i+1)+' / '+Q.length;
   $('bar').style.width=(100*i/Q.length)+'%';
   $('q').innerHTML=q.q; $('fb').className='fb'; $('next').style.display='none';
@@ -90,7 +92,7 @@ function show(){
       if(k===q.a){score++; $('fb').className='fb ok'; $('fb').innerHTML='\u2705 Juste. '+q.e;}
       else{b.classList.add('wrong'); missed.push(q.e); missedQ.push(q.q); $('fb').className='fb ko'; $('fb').innerHTML='\u274c Non. '+q.e;}
       $('next').textContent = i<Q.length-1 ? 'Question suivante \u2192' : 'Voir mon score';
-      $('next').style.display='inline-block';
+      $('next').style.display='inline-block';SV(i+1);
     };
     box.append(b);
   });
@@ -99,7 +101,7 @@ $('next').onclick=()=>{ i++; if(i<Q.length) show(); else end(); };
 const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.65,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
 function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
 function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
-function end(){
+function end(){try{window.CoachReprise&&CoachReprise.effacer();}catch(e){}
   $('quiz').style.display='none'; $('end').style.display='block';
   const r=score/8, E=echelle(r);
   $('score').textContent=score+' / 8'; $('score').style.background=E[1]; $('score').style.color=E[2];
@@ -113,9 +115,9 @@ function end(){
   }
 }
 $('again').onclick=start;
-start();
+start(true);
 })();
 </script>
-<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!(window.CoachReprise&&CoachReprise.actif)&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 </body>
 </html>

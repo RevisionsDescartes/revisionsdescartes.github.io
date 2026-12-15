@@ -118,7 +118,7 @@
 <script>
 (function(){
   var D=document.documentElement; D.classList.add("js-story"); if(document.querySelector(".sbar.ptabs"))D.classList.add("onglets");
-  var EMBED=/[?&]embed=1/.test(location.search)||window.top!==window.self; if(EMBED)D.classList.add("embed");
+  var LECON=/[?&]lecon=1/.test(location.search), EMBED=/[?&]embed=1/.test(location.search)||(window.top!==window.self&&!LECON); if(EMBED)D.classList.add("embed"); if(LECON)D.classList.add("dans-quiz");
   var secs=[].slice.call(document.querySelectorAll(".ig2>.sec")), n=secs.length, cur=0, bar=document.querySelector(".sbar");
   var bars=[].slice.call(bar.querySelectorAll("button")), cnt=document.getElementById("sCount"), prev=document.getElementById("sPrev"), next=document.getElementById("sNext");
   var KEY="coach-eclair", PAGE=location.pathname.replace(/^.*\/coach\//,"");

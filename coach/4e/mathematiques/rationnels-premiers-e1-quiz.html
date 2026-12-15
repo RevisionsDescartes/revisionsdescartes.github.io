@@ -79,6 +79,7 @@ ul.rev{padding-left:20px}
   </div>
 </main>
 <script src="../../bilan.js"></script>
+<script src="../../reprise.js"></script><!-- coach-reprise -->
 <script>
 (function(){
 "use strict";
@@ -266,12 +267,13 @@ function tirage(){
 /* ================= Deroulement ================= */
 const $=id=>document.getElementById(id);
 let QS,i,score,tries,rev,details;
-function start(){QS=tirage();i=0;score=0;rev=[];details=[];$('end').style.display='none';$('quiz').style.display='block';show();}
+if(window.CoachReprise)CoachReprise.actif=true;let GR=0;const SV=n=>{try{const CR=window.CoachReprise;if(CR&&QS)CR.ecrire("t",{g:GR,n:QS.length,c:QS.map(x=>x.cat||'').join('|'),i:n,score:score,rev:rev,details:details});}catch(e){}};
+function start(rep){const CR=window.CoachReprise,D0=(rep===true&&CR)?CR.lire("t"):null;GR=D0&&D0.g?D0.g:(CR?CR.nouvelleGraine():0);const TIRE=()=>CR?CR.graine(GR,tirage):tirage();QS=TIRE();i=0;score=0;rev=[];details=[];if(D0&&D0.n===QS.length&&D0.c===QS.map(x=>x.cat||'').join('|')&&(D0.i|0)>0){i=Math.min(D0.i|0,QS.length);score=D0.score|0;rev=D0.rev||[];details=D0.details||[];if(i>=QS.length){$('quiz').style.display='none';end();return;}CR.bandeau(i+1,QS.length,()=>{start();});}$('end').style.display='none';$('quiz').style.display='block';show();}
 function done(ok,first){
   const q=QS[i];
   if(ok){score++;}
   if(!ok||!first) rev.push(q.label);
-  details.push({c:q.cat,ok:ok?1:0,essais:tries});
+  details.push({c:q.cat,ok:ok?1:0,essais:tries});SV(i+1);
   $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';
   $('next').textContent=i<QS.length-1?'Question suivante \u2192':'Voir mon score';
   $('next').style.display='inline-block';
@@ -279,7 +281,7 @@ function done(ok,first){
   $('next').focus();
 }
 function show(){
-  const q=QS[i];tries=0;
+  const q=QS[i];tries=0;SV(i);
   $('count').textContent='Question '+(i+1)+' / '+QS.length;
   $('pts').textContent=score+' pt'+(score>1?'s':'');
   $('bar').style.width=(100*i/QS.length)+'%';
@@ -333,7 +335,7 @@ $('next').onclick=()=>{i++;if(i<QS.length)show();else end();};
 const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.65,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise fragile'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise insuffisante'],[0,'#c92a2a','#fff','Rouge','\u00e0 retravailler']];
 function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
 function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
-function end(){
+function end(){try{window.CoachReprise&&CoachReprise.effacer();}catch(e){}
   $('quiz').style.display='none';$('end').style.display='block';
   const T=QS.length;
   const r=score/T;const E=echelle(r);
@@ -350,9 +352,9 @@ function end(){
 }
 $('again').onclick=start;
 window.__test={tirage,genA,genB,genC,genD1,genD2,genE,G,readFrac,checkIrr};
-start();
+start(true);
 })();
 </script>
-<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!(window.CoachReprise&&CoachReprise.actif)&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
 </body>
 </html>
