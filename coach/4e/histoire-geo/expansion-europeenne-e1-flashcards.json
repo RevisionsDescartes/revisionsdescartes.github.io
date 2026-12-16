@@ -1,0 +1,187 @@
+{
+"id": "4e-hist-expansion-europeenne-e1",
+"titre": "L'expansion europ\u00e9enne",
+"controle": "ali-hist-expansion-e1",
+"couleur": "#b7791f",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"mots": "Vocabulaire",
+"dates": "Dates",
+"systeme": "Le commerce",
+"vie": "Esclaves et r\u00e9sistances"
+},
+"cartes": [
+{
+"id": "m-esclavage",
+"r": "Qu'est-ce que l'esclavage ?",
+"v": "Priver une personne de sa libert\u00e9 et la traiter comme une marchandise, que l'on vend et que l'on fait travailler.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "m-traite",
+"r": "Qu'est-ce que la traite ?",
+"v": "Le commerce et le transport de personnes r\u00e9duites en esclavage.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "m-traite-atl",
+"r": "Qu'est-ce que la traite atlantique ?",
+"v": "Des captifs achet\u00e9s en Afrique contre des marchandises, d\u00e9port\u00e9s en Am\u00e9rique et vendus comme esclaves aux colons europ\u00e9ens.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "m-empire",
+"r": "Qu'est-ce qu'un empire colonial ?",
+"v": "L'ensemble des colonies contr\u00f4l\u00e9es par une m\u00eame m\u00e9tropole.",
+"tags": [
+"mots"
+],
+"court": "empire colonial"
+},
+{
+"id": "m-marronnage",
+"r": "Comment appelle-t-on la fuite d'un esclave hors de la plantation ?",
+"v": "Le marronnage (les fugitifs sont les marrons).",
+"tags": [
+"mots"
+],
+"court": "marronnage",
+"alt": [
+"le marronnage"
+]
+},
+{
+"id": "m-abolition",
+"r": "Qui sont les abolitionnistes ?",
+"v": "Ceux qui veulent supprimer l'esclavage (philosophes, religieux, anciens esclaves) : il est contraire aux droits de l'homme.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "d-millions",
+"r": "Combien d'Africains ont \u00e9t\u00e9 d\u00e9port\u00e9s vers l'Am\u00e9rique par la traite atlantique ?",
+"v": "Plus de 12,5 millions d'hommes, de femmes et d'enfants.",
+"tags": [
+"dates"
+]
+},
+{
+"id": "d-1685",
+"r": "Qu'est-ce que le Code noir (1685) ?",
+"v": "Des lois (1685-1724) qui font de l'esclave un bien que l'on peut acheter et revendre.",
+"tags": [
+"dates"
+]
+},
+{
+"id": "d-1713",
+"r": "Que se passe-t-il en 1713 ?",
+"v": "Le trait\u00e9 d'Utrecht met fin aux guerres entre Europ\u00e9ens ; ils se font ensuite concurrence sur les mers.",
+"tags": [
+"dates"
+]
+},
+{
+"id": "d-1791",
+"r": "Que se passe-t-il le 22 ao\u00fbt 1791 ?",
+"v": "La grande r\u00e9volte des esclaves de Saint-Domingue, pr\u00e9par\u00e9e \u00e0 la c\u00e9r\u00e9monie du Bois-Ca\u00efman (Dutty Boukman, C\u00e9cile Fatiman).",
+"tags": [
+"dates"
+]
+},
+{
+"id": "d-1804",
+"r": "En quelle ann\u00e9e Ha\u00efti devient-elle ind\u00e9pendante ?",
+"v": "Le 1er janvier 1804 : premi\u00e8re r\u00e9publique noire n\u00e9e d'une r\u00e9volte d'esclaves.",
+"tags": [
+"dates"
+],
+"court": "1804"
+},
+{
+"id": "d-abol",
+"r": "Les 3 dates de l'esclavage en France ?",
+"v": "1794 : 1re abolition. 1802 : Napol\u00e9on le r\u00e9tablit. 1848 : abolition d\u00e9finitive (Victor Sch\u0153lcher).",
+"tags": [
+"dates"
+]
+},
+{
+"id": "s-qui",
+"r": "Quels Europ\u00e9ens explorent le monde en premier (XVe si\u00e8cle) ? Et ensuite ?",
+"v": "D'abord les Portugais et les Espagnols ; ensuite les Anglais, les Fran\u00e7ais et les Hollandais.",
+"tags": [
+"systeme"
+]
+},
+{
+"id": "s-pourquoi",
+"r": "Pourquoi les Europ\u00e9ens d\u00e9veloppent-ils la traite ?",
+"v": "Les plantations d'Am\u00e9rique (sucre, caf\u00e9, coton, tabac) ont besoin de beaucoup de main-d'\u0153uvre.",
+"tags": [
+"systeme"
+]
+},
+{
+"id": "s-triangle",
+"r": "Quelles sont les 3 \u00e9tapes du commerce triangulaire ?",
+"v": "1) Europe \u2192 Afrique : armes, tissus, alcool. 2) Afrique \u2192 Am\u00e9rique : les captifs. 3) Am\u00e9rique \u2192 Europe : sucre, caf\u00e9, coton.",
+"tags": [
+"systeme"
+]
+},
+{
+"id": "s-ports",
+"r": "Cite 3 ports europ\u00e9ens enrichis par la traite.",
+"v": "Nantes, Bordeaux, Liverpool.",
+"tags": [
+"systeme"
+]
+},
+{
+"id": "v-passage",
+"r": "Comment s'appelle la travers\u00e9e de l'Atlantique par les captifs ? Comment se passe-t-elle ?",
+"v": "Le \u00ab passage du milieu \u00bb : encha\u00een\u00e9s, entass\u00e9s dans les cales, mal nourris, malades ; beaucoup meurent.",
+"tags": [
+"vie"
+],
+"court": "passage du milieu",
+"alt": [
+"le passage du milieu"
+]
+},
+{
+"id": "v-plantation",
+"r": "Comment vivent les esclaves dans les plantations ?",
+"v": "Travail du lever au coucher du soleil, cases surpeupl\u00e9es, peu de nourriture, fouet et punitions, aucun droit.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "v-resister",
+"r": "Comment les esclaves r\u00e9sistent-ils ?",
+"v": "Ils ralentissent le travail, gardent leur culture, s'enfuient (marronnage), se r\u00e9voltent.",
+"tags": [
+"vie"
+]
+},
+{
+"id": "v-toussaint",
+"r": "Qui est Toussaint Louverture ?",
+"v": "Un ancien esclave, chef de la r\u00e9volte de Saint-Domingue ; arr\u00eat\u00e9 sur ordre de Napol\u00e9on, il meurt en prison en France en 1803.",
+"tags": [
+"vie"
+],
+"court": "Toussaint Louverture"
+}
+]
+}
