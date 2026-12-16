@@ -40,7 +40,7 @@
   var m = location.pathname.match(/\/coach\/((?:[3456]e)\/[a-z0-9-]+\/[a-z0-9-]+-quiz\.html)$/);
   if (m) {
     var PAGE = m[1], session = { n: 0, ok: 0 };
-    var titre = propre(document.title).replace(/^Quiz\s*[\u00b7:-]\s*/i, "");
+    var titre = propre(document.title).replace(/^(Quiz|Je m[\u2019']entra[\u00eei]ne)\s*[\u00b7:-]\s*/i, "");
 
     window.CoachErreurs = {
       mode: MODE,
@@ -90,7 +90,7 @@
       var e = load()[PAGE], r = resume(e, Date.now());
       if (MODE) {
         if (r.n) bandeau("<b>R\u00e9vision de tes erreurs</b> : seulement les questions rat\u00e9es la derni\u00e8re fois. Rien n'est not\u00e9. " +
-          "<a href=\"" + PAGE.split("/").pop() + "\">Quiz complet</a>", "info");
+          "<a href=\"" + PAGE.split("/").pop() + "\">Toutes les questions</a>", "info");
       } else if (r.dues) {
         bandeau("\ud83d\udd01 Tu as <b>" + r.dues + " question" + (r.dues > 1 ? "s" : "") + " rat\u00e9e" + (r.dues > 1 ? "s" : "") + "</b> \u00e0 revoir ici. " +
           "<a href=\"?erreurs=1\">Revoir seulement mes erreurs</a> (2 \u00e0 5 min) ou fais le quiz complet ci-dessous.");
