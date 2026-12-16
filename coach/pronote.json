@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-15T16:58",
- "construit": "2026-12-15T17:00",
+ "maj": "2026-12-16T16:58",
+ "construit": "2026-12-16T17:03",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
@@ -8,20 +8,6 @@
    "prenom": "Omar",
    "classe": "6e4",
    "controles": [
-    {
-     "date": "2026-12-15",
-     "heure": "13:05",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "fiable": false,
-     "detail": "Devoir commun de math\u00e9matiques en 6e\nEnsemble des chapitres vus depuis le d\u00e9but de l'ann\u00e9e abord\u00e9 / Devoir commun \u00e0 tous les sixi\u00e8mes - Evaluation 1",
-     "seances": [
-      {
-       "titre": "R\u00e9vision du devoir commun",
-       "hash": "n=6e&m=mathematiques"
-      }
-     ]
-    },
     {
      "date": "2026-12-17",
      "heure": "",
@@ -48,61 +34,12 @@
    ],
    "devoirs": [
     {
-     "pour_le": "2026-12-15",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "description": "Apporter le manuel.",
+     "pour_le": "2026-12-16",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "description": "G\u00e9ographie : apporter les crayons de couleur",
      "fait": false,
      "pj": [],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-15",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "description": "Apporter \"Les Contes bleus du chat perch\u00e9\"",
-     "fait": false,
-     "pj": [],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-15",
-     "matiere": "Musique",
-     "code": "",
-     "description": "Finalisez la frise chronologique ( \u00e0 colorier)",
-     "fait": true,
-     "pj": [],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-15",
-     "matiere": "Musique",
-     "code": "",
-     "description": "\u00e9crire le cours ci joint",
-     "fait": true,
-     "pj": [
-      "Shema orchestre.pdf"
-     ],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-15",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "description": "Devoir commun de math\u00e9matiques en 6e\nEnsemble des chapitres vus depuis le d\u00e9but de l'ann\u00e9e abord\u00e9",
-     "fait": false,
-     "pj": [],
-     "controle": true
-    },
-    {
-     "pour_le": "2026-12-15",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "description": "Finir les exercices 16  ; 59  et 15 page 70-72\nFinir Exercice 1 - Fiche (disponible ici)",
-     "fait": false,
-     "pj": [
-      "6e ------ 3NC - A9 - Exercices.pdf"
-     ],
      "controle": false
     },
     {
@@ -113,6 +50,15 @@
      "fait": false,
      "pj": [],
      "controle": true
+    },
+    {
+     "pour_le": "2026-12-17",
+     "matiere": "Sciences",
+     "code": "sciences-technologie",
+     "description": "Apporter les ingr\u00e9dients et/ou mat\u00e9riel (voir sur classroom) Apporter aussi si vous le souhaitez des g\u00e2teaux faits maison pour notre gouter de fin d'ann\u00e9e",
+     "fait": false,
+     "pj": [],
+     "controle": false
     },
     {
      "pour_le": "2026-12-18",
@@ -127,102 +73,6 @@
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-15T08:00",
-     "fin": "2026-12-15T08:55",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A008 (1)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T09:00",
-     "fin": "2026-12-15T09:55",
-     "matiere": "Musique",
-     "code": "",
-     "prof": "MESKINE M.",
-     "salle": "-A  AUDITORIUM Salle Rouicha",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T10:10",
-     "fin": "2026-12-15T11:05",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "prof": "ERRIFI Y.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "Remplacement",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T11:10",
-     "fin": "2026-12-15T12:05",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "prof": "METZ G.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T13:05",
-     "fin": "2026-12-15T13:55",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "prof": "KRUCZEK A.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T14:00",
-     "fin": "2026-12-15T14:55",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "prof": "ERRIFI Y.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "Remplacement",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T15:00",
-     "fin": "2026-12-15T15:55",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A008 (1)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T16:10",
-     "fin": "2026-12-15T17:05",
-     "matiere": "Sciences",
-     "code": "sciences-technologie",
-     "prof": "BELBACHIR S.",
-     "salle": "-A SPC",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-16T08:00",
      "fin": "2026-12-16T08:55",
@@ -616,38 +466,6 @@
    "classe": "4e3",
    "controles": [
     {
-     "date": "2026-12-15",
-     "heure": "10:10",
-     "matiere": "Physique-chimie",
-     "code": "physique-chimie",
-     "fiable": true,
-     "detail": "Evaluation Vitesse et mouvements",
-     "seances": [
-      {
-       "titre": "Ch. 3 \u00b7 Vitesse et mouvements",
-       "hash": "n=4e&m=physique-chimie"
-      }
-     ]
-    },
-    {
-     "date": "2026-12-15",
-     "heure": "12:10",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "fiable": false,
-     "detail": "correction \u00e9valuation de grammaire r\u00e9vision : PSR et accords",
-     "seances": []
-    },
-    {
-     "date": "2026-12-15",
-     "heure": "16:10",
-     "matiere": "DNL Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "fiable": true,
-     "detail": "Evaluation \u2014 Les Consignes: Les mobilit\u00e9s humaines et la migration",
-     "seances": []
-    },
-    {
      "date": "2026-12-16",
      "heure": "08:00",
      "matiere": "Anglais",
@@ -696,29 +514,11 @@
    ],
    "devoirs": [
     {
-     "pour_le": "2026-12-15",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "description": "r\u00e9viser les figures de style manuel pp 291 et 293.",
-     "fait": true,
-     "pj": [],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-15",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "description": "lire la nouvelle int\u00e9grale  manuel pp 128 \u00e0 131",
-     "fait": true,
-     "pj": [],
-     "controle": false
-    },
-    {
      "pour_le": "2026-12-16",
      "matiere": "Anglais",
      "code": "anglais",
      "description": "R\u00e9viser toute les le\u00e7ons de la s\u00e9quence \"Funny excuses\", la le\u00e7on sur le pr\u00e9terit et les verbes irr\u00e9guliers. Evaluation de la compr\u00e9hension orale+expression \u00e9crite",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": true
     },
@@ -751,114 +551,6 @@
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-15T08:00",
-     "fin": "2026-12-15T08:55",
-     "matiere": "LCE Anglais",
-     "code": "anglais",
-     "prof": "ABDOULMOULAH A.",
-     "salle": "A115",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T09:00",
-     "fin": "2026-12-15T09:55",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "BOSSY J.",
-     "salle": "A 016-modulaire",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T10:10",
-     "fin": "2026-12-15T11:05",
-     "matiere": "Physique-chimie",
-     "code": "physique-chimie",
-     "prof": "BOUZOUBAA K.",
-     "salle": "-A SPC",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T11:10",
-     "fin": "2026-12-15T12:05",
-     "matiere": "SVT",
-     "code": "svt",
-     "prof": "DIOMANDE V.",
-     "salle": "-A SVT",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T12:10",
-     "fin": "2026-12-15T13:00",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "prof": "BENOMAR A.",
-     "salle": "A117",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T14:00",
-     "fin": "2026-12-15T14:55",
-     "matiere": "Arts plastiques",
-     "code": "",
-     "prof": "MULLER A.",
-     "salle": "Salle ART P - coll\u00e8ge",
-     "annule": true,
-     "statut": "Prof. absent",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T14:00",
-     "fin": "2026-12-15T14:55",
-     "matiere": "Technologie",
-     "code": "technologie",
-     "prof": "ANBARI T.",
-     "salle": "TICE 3",
-     "annule": false,
-     "statut": "Remplacement",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T15:00",
-     "fin": "2026-12-15T15:55",
-     "matiere": "EPS",
-     "code": "",
-     "prof": "CIRECH A.",
-     "salle": "",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-15T16:10",
-     "fin": "2026-12-15T17:05",
-     "matiere": "DNL Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "AHMIMAD Y.",
-     "salle": "A116",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-16T08:00",
      "fin": "2026-12-16T08:55",
@@ -1089,6 +781,22 @@
     }
    ],
    "documents": [
+    {
+     "date": "2026-12-15",
+     "titre": "Correction-A1C4T3 et Bilan-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1wPaoudgsEGy5gWBWsW4LMPaeHwWJ_4Ps/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-15",
+     "titre": "A1C4T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1fCv5TI6cXdzT80_6U-GUbPhB2PMdB0X_/view",
+     "utilise": ""
+    },
     {
      "date": "2026-12-14",
      "titre": "Les castrats",
