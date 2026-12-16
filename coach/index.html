@@ -128,7 +128,8 @@ details.arch .card{box-shadow:none}
 .ed-h{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:8px}
 .ed-h b{color:var(--ink2);font-weight:650}
 .new{font-size:.7rem;font-weight:700;color:#fff;background:#e2513b;padding:1px 7px;border-radius:999px}
-.acts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.acts{display:grid;gap:8px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}  /* 16/12/2026 : tuiles 2 x 2 sur telephone */
+.acts .act.nts{grid-column:1/-1}
 a.act,.act{display:flex;gap:10px;align-items:center;text-decoration:none;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);transition:border-color .12s,background .12s}
 a.act:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--paper))}
 a.act .ai,.act .ai{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);flex:none}
@@ -137,6 +138,14 @@ a.act .at{min-width:0;flex:1}
 a.act strong,.act strong{display:block;font-size:.93rem}
 a.act span.d,.act span.d{display:block;font-size:.8rem;color:var(--muted)}
 a.act .go{color:var(--c);flex:none}
+/* 16/12/2026 : tuiles */
+a.act{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
+a.act .ai{width:40px;height:40px}
+a.act .at{width:100%}
+a.act strong{font-size:1rem;line-height:1.25}
+a.act span.d{margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.act span.d .score{font-size:.78rem;padding:2px 9px}
+a.act .go{display:none}
 .extra{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.84rem}
 .extra a{display:inline-flex;gap:6px;align-items:center;color:var(--brand);text-decoration:none;font-weight:550}
 .extra a:hover{text-decoration:underline}
@@ -220,10 +229,10 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .nts .d{font-size:.8rem;color:var(--muted)}
 @media (min-width:640px){
 .acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}
+.acts .act.nts{grid-column:auto}
 a.act,.act{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
 a.act .at,.act .at{width:100%}
 a.act .go{display:none}
-a.act span.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nts .nl{flex-direction:column;align-items:flex-start}
 }
 
@@ -469,7 +478,8 @@ function card(x){
   var tri = x.l.editions.slice().sort(function(a,b){return b.n-a.n;});
   var edHtml = function(e){
     var acts = e.pieces.map(function(p){
-      return '<a class="act" href="'+esc(p.href)+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong>'+esc(p.titre)+'</strong><span class="d">'+[p.titre.indexOf(TYPE[p.type]||"\u0000")===0?"":TYPE[p.type], p.detail||""].filter(Boolean).map(esc).join(" \u00b7 ")+'</span></span><span class="go">'+I.go+'</span></a>';
+      /* 16/12/2026 (refonte, etape 2) : tuile = icone + nom + UNE ligne d'etat (derniere note, ou cartes sues, ou debut du detail). Detail complet en info-bulle. */
+      return '<a class="act" href="'+esc(p.href)+'" title="'+esc(p.detail||"")+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong>'+esc(p.titre)+'</strong><span class="d">'+etatTuile(p)+'</span></span><span class="go">'+I.go+'</span></a>';
     }).join("") + notesTile(e);
     var extra = [];
     e.pieces.forEach(function(p){ if(p.pdf) extra.push('<a href="'+esc(p.pdf)+'">'+I.pdf+'Sujet en PDF</a>'); });
@@ -492,6 +502,13 @@ function basculer(h){
   OUVERT[art.getAttribute("data-id")] = op; try{ localStorage.setItem("coach-ouvert", JSON.stringify(OUVERT)); }catch(e){}
 }
 
+function etatTuile(p){
+  var all = NOTES ? (BYHREF[p.href] || []) : [];
+  var a = all.filter(function(y){ return y.t!=="autoeval"; }), b = all.filter(function(y){ return y.t==="autoeval"; });
+  if(a.length){ var nv = niv(a[0]); return '<span class="score '+nv.cls+'" title="'+esc(nv.sens)+'">'+sfmt(a[0].s)+'/'+sfmt(a[0].n)+'</span>'; }
+  if(b.length) return esc(sfmt(b[0].s)+'/'+sfmt(b[0].n)+' cartes sues');
+  return esc(String(p.detail||"").split(" \u00b7 ")[0]);
+}
 function notesTile(e){
   var items = [];
   /* 13/12/2026 (Mamoun) : la page de flashcards porte deux sortes de notes : le Test (corrige) et l'AUTO-EVALUATION
