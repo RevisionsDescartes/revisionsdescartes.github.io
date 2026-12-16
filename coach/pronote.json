@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-16T16:58",
- "construit": "2026-12-16T17:03",
+ "maj": "2026-12-16T17:51",
+ "construit": "2026-12-16T21:13",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
@@ -38,7 +38,7 @@
      "matiere": "Histoire-g\u00e9o",
      "code": "histoire-geo",
      "description": "G\u00e9ographie : apporter les crayons de couleur",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     },
@@ -47,7 +47,7 @@
      "matiere": "Fran\u00e7ais",
      "code": "francais",
      "description": "\u00c9valuation sur les accords : revoir les r\u00e8gles et les exercices des fiches sur l'accord des noms masculin / f\u00e9minin et singulier / pluriel + l'accord sujet/verbe.",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": true
     },
@@ -56,7 +56,7 @@
      "matiere": "Sciences",
      "code": "sciences-technologie",
      "description": "Apporter les ingr\u00e9dients et/ou mat\u00e9riel (voir sur classroom) Apporter aussi si vous le souhaitez des g\u00e2teaux faits maison pour notre gouter de fin d'ann\u00e9e",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     },
@@ -486,7 +486,12 @@
      "code": "histoire-geo",
      "fiable": false,
      "detail": "\u00e9valuation Expansion Europ\u00e9ene",
-     "seances": []
+     "seances": [
+      {
+       "titre": "L'expansion europ\u00e9enne",
+       "hash": "n=4e&m=histoire-geo"
+      }
+     ]
     },
     {
      "date": "2026-12-17",
