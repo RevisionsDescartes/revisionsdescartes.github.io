@@ -25,15 +25,6 @@
 "court": "sujet"
 },
 {
-"id": "pronom",
-"r": "Quel pronom remplace \u00ab les hirondelles \u00bb ?",
-"v": "Elles.",
-"tags": [
-"regle"
-],
-"court": "elles"
-},
-{
 "id": "ent",
 "r": "Terminaison du pr\u00e9sent avec ils / elles ?",
 "v": "-ent (ils chantent).",
@@ -89,18 +80,6 @@
 "court": "vous"
 },
 {
-"id": "ex-plusieurs",
-"r": "La gr\u00eale et la pluie (ab\u00eemer) les voitures.",
-"v": "ab\u00eement (elles ab\u00eement).",
-"tags": [
-"plusieurs"
-],
-"court": "ab\u00eement",
-"alt": [
-"abiment"
-]
-},
-{
 "id": "noyau",
 "r": "Le sujet est un groupe nominal. Quel mot commande le verbe ?",
 "v": "Le nom noyau.",
@@ -112,15 +91,6 @@
 "alt": [
 "noyau"
 ]
-},
-{
-"id": "ex-noyau",
-"r": "Le chat des voisins (dormir) au soleil.",
-"v": "dort (noyau : chat, singulier).",
-"tags": [
-"noyau"
-],
-"court": "dort"
 },
 {
 "id": "qui",
@@ -141,42 +111,12 @@
 "ex": "Qui est-ce qui vole ? Des oies."
 },
 {
-"id": "ex-inverse",
-"r": "\u00c0 la fen\u00eatre (fleurir) de belles plantes. (imparfait)",
-"v": "fleurissaient (sujet : de belles plantes).",
-"tags": [
-"pieges"
-],
-"court": "fleurissaient"
-},
-{
 "id": "pas-sujet",
 "r": "\u00ab Le professeur nous explique la le\u00e7on. \u00bb \u00ab nous \u00bb est-il le sujet ?",
 "v": "Non. Le sujet est \u00ab le professeur \u00bb : il explique.",
 "tags": [
 "pieges"
 ]
-},
-{
-"id": "ex-pas-sujet",
-"r": "Les b\u00e2timents nous (\u00e9merveiller).",
-"v": "\u00e9merveillent (sujet : les b\u00e2timents).",
-"tags": [
-"pieges"
-],
-"court": "\u00e9merveillent",
-"alt": [
-"emerveillent"
-]
-},
-{
-"id": "homophone",
-"r": "Tout en haut (briller : brillait / brillaient) la lune.",
-"v": "brillait (sujet : la lune, singulier, plac\u00e9 apr\u00e8s).",
-"tags": [
-"pieges"
-],
-"court": "brillait"
 },
 {
 "id": "fem-regle",
@@ -211,14 +151,6 @@
 ]
 },
 {
-"id": "fem-mot",
-"r": "F\u00e9minin de \u00ab un oncle \u00bb ? de \u00ab un cheval \u00bb ?",
-"v": "une tante ; une jument (le mot change).",
-"tags": [
-"feminin"
-]
-},
-{
 "id": "fem-eux",
 "r": "F\u00e9minin de \u00ab heureux \u00bb ?",
 "v": "heureuse (-eux \u2192 -euse).",
@@ -227,31 +159,6 @@
 ],
 "ex": "jaloux \u2192 jalouse",
 "court": "heureuse"
-},
-{
-"id": "fem-if",
-"r": "F\u00e9minin de \u00ab d\u00e9cisif \u00bb ?",
-"v": "d\u00e9cisive (-f \u2192 -ve).",
-"tags": [
-"feminin"
-],
-"ex": "craintif \u2192 craintive ; un veuf \u2192 une veuve",
-"court": "d\u00e9cisive",
-"alt": [
-"decisive"
-]
-},
-{
-"id": "fem-sec",
-"r": "F\u00e9minin de \u00ab sec \u00bb ?",
-"v": "s\u00e8che.",
-"tags": [
-"feminin"
-],
-"court": "s\u00e8che",
-"alt": [
-"seche"
-]
 },
 {
 "id": "plur-regle",
@@ -298,15 +205,6 @@
 "pluriel"
 ],
 "ex": "-ail \u2192 -ails, sauf travail, vitrail, \u00e9mail \u2192 -aux."
-},
-{
-"id": "plur-oeil",
-"r": "Pluriel de \u00ab un \u0153il \u00bb ?",
-"v": "des yeux.",
-"tags": [
-"pluriel"
-],
-"court": "yeux"
 },
 {
 "id": "gn-pluriel",
