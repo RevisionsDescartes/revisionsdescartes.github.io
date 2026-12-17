@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-16T17:51",
- "construit": "2026-12-16T21:13",
+ "maj": "2026-12-17T17:51",
+ "construit": "2026-12-17T17:53",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
@@ -24,6 +24,15 @@
     },
     {
      "date": "2026-12-17",
+     "heure": "11:10",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "fiable": false,
+     "detail": "Correction + G\u00e9o \u2014 Correction du contr\u00f4le d'Histoire Reprise et fin de la carte",
+     "seances": []
+    },
+    {
+     "date": "2026-12-17",
      "heure": "14:00",
      "matiere": "Arabe",
      "code": "arabe",
@@ -34,15 +43,6 @@
    ],
    "devoirs": [
     {
-     "pour_le": "2026-12-16",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "description": "G\u00e9ographie : apporter les crayons de couleur",
-     "fait": true,
-     "pj": [],
-     "controle": false
-    },
-    {
      "pour_le": "2026-12-17",
      "matiere": "Fran\u00e7ais",
      "code": "francais",
@@ -50,6 +50,17 @@
      "fait": true,
      "pj": [],
      "controle": true
+    },
+    {
+     "pour_le": "2026-12-17",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Finir les exercices 16  ; 59  et 15 page 70-72\nFinir Exercice 1 - Fiche (disponible ici)",
+     "fait": false,
+     "pj": [
+      "6e ------ 3NC - A9 - Exercices.pdf"
+     ],
+     "controle": false
     },
     {
      "pour_le": "2026-12-17",
@@ -70,45 +81,27 @@
       "6eme.png"
      ],
      "controle": false
+    },
+    {
+     "pour_le": "2026-12-18",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Faire les exercices 30 ; 32 ; 37 et 38 page 70-71",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-18",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Pr\u00e9voir de distribuer le cours A10",
+     "fait": false,
+     "pj": [],
+     "controle": false
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-16T08:00",
-     "fin": "2026-12-16T08:55",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A008 (1)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-16T09:00",
-     "fin": "2026-12-16T09:55",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "MARCIL M.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-16T10:10",
-     "fin": "2026-12-16T12:05",
-     "matiere": "EPS",
-     "code": "",
-     "prof": "VALLEE K.",
-     "salle": "",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-17T08:00",
      "fin": "2026-12-17T09:55",
@@ -175,9 +168,9 @@
      "matiere": "Devoirs faits",
      "code": "",
      "prof": "ADIASSE A.",
-     "salle": "Salle Fatima Mernissi",
-     "annule": false,
-     "statut": "Cours modifi\u00e9",
+     "salle": "A 007 (C)",
+     "annule": true,
+     "statut": "Cours annul\u00e9",
      "controle": false,
      "sortie": false
     },
@@ -235,9 +228,9 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "prof": "KRUCZEK A.",
-     "salle": "A010 (3)",
+     "salle": "TICE 2",
      "annule": false,
-     "statut": "",
+     "statut": "Changement de salle",
      "controle": false,
      "sortie": false
     },
@@ -273,6 +266,14 @@
      "matiere": "Anglais",
      "code": "anglais",
      "url": "https://drive.google.com/file/d/1hWrVULWKlNrOaty4Q48KmZhFbMfVoC1S/view",
+     "utilise": ""
+    },
+    {
+     "date": "2026-12-17",
+     "titre": "6e ------ 3NC - A9 - Exercices",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "url": "https://drive.google.com/file/d/1rKxkOB-bPZ_G95ocVJweebx6QcW3NmzS/view",
      "utilise": ""
     },
     {
@@ -466,20 +467,6 @@
    "classe": "4e3",
    "controles": [
     {
-     "date": "2026-12-16",
-     "heure": "08:00",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "fiable": false,
-     "detail": "R\u00e9viser toute les le\u00e7ons de la s\u00e9quence \"Funny excuses\", la le\u00e7on sur le pr\u00e9terit et les verbes irr\u00e9guliers. Evaluation de la compr\u00e9hension orale+expression \u00e9crite / Compr\u00e9hension orale / Test de vocabulaire + pr\u00e9t\u00e9rit",
-     "seances": [
-      {
-       "titre": "Le pr\u00e9t\u00e9rit et les verbes irr\u00e9guliers",
-       "hash": "n=4e&m=anglais"
-      }
-     ]
-    },
-    {
      "date": "2026-12-17",
      "heure": "",
      "matiere": "Histoire-g\u00e9o",
@@ -519,20 +506,11 @@
    ],
    "devoirs": [
     {
-     "pour_le": "2026-12-16",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "description": "R\u00e9viser toute les le\u00e7ons de la s\u00e9quence \"Funny excuses\", la le\u00e7on sur le pr\u00e9terit et les verbes irr\u00e9guliers. Evaluation de la compr\u00e9hension orale+expression \u00e9crite",
-     "fait": true,
-     "pj": [],
-     "controle": true
-    },
-    {
      "pour_le": "2026-12-17",
      "matiere": "Histoire-g\u00e9o",
      "code": "histoire-geo",
      "description": "\u00e9valuation Expansion Europ\u00e9ene",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": true
     },
@@ -541,7 +519,7 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "description": "Exercices 6/27 et 60 p.71-75",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     },
@@ -553,57 +531,18 @@
      "fait": false,
      "pj": [],
      "controle": true
+    },
+    {
+     "pour_le": "2026-12-18",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Exercices 56 et 63 p.74",
+     "fait": false,
+     "pj": [],
+     "controle": false
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-16T08:00",
-     "fin": "2026-12-16T08:55",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "prof": "CHAKIR H.",
-     "salle": "A109",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-16T09:00",
-     "fin": "2026-12-16T09:55",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A116",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-16T10:10",
-     "fin": "2026-12-16T11:05",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "prof": "BENOMAR A.",
-     "salle": "A117",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-16T11:10",
-     "fin": "2026-12-16T12:05",
-     "matiere": "LCE Anglais",
-     "code": "anglais",
-     "prof": "ABDOULMOULAH A.",
-     "salle": "A115",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-17T09:00",
      "fin": "2026-12-17T09:55",
