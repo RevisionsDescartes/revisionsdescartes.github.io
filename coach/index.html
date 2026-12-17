@@ -238,6 +238,7 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .medals .mc{display:flex;gap:14px;font-size:1.05rem;font-weight:750}
 .medals .mc span{white-space:nowrap}
 .medals small{flex-basis:100%;color:var(--muted);font-size:.8rem}
+.medleg{flex-basis:100%;font-size:.88rem}.medleg summary{cursor:pointer;color:var(--brand);font-weight:650}.medleg ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}.medleg .score{font-size:.74rem;padding:1px 8px}
 @media (prefers-color-scheme:dark){.medx{background:#1e2647;color:var(--ink)}}
 @media (min-width:640px){
 .acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}
@@ -560,17 +561,17 @@ function medaille(x){
   var ctrlOk = k.some(function(y){ return r9(y) >= .65; });
   var orOk = best >= .9 && (aCtrl ? ctrlOk : Object.keys(jours90).length >= 2);
   var m = !q.length || !cartesOk ? 0 : orOk ? 3 : best >= .65 ? 2 : 1;
-  var manque = [];
+  var manque = [], VP = '<span class="score sc-vp">Vert +</span>', VE = '<span class="score sc-v">Vert</span>';  /* 17/12 (Mamoun) : en couleurs, jamais en % */
   if(m < 1){ if(!q.length) manque.push("termine \u00ab Je m\u2019entra\u00eene \u00bb"); if(!cartesOk) manque.push("r\u00e9vise toutes les cartes de \u00ab Je retiens \u00bb"+(vues && vues.t ? " ("+vues.v+"/"+vues.t+" vues)" : "")); }
-  else if(m < 2) manque.push("65 % \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb");
-  else if(m < 3){ if(best < .9) manque.push("90 % \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb"); if(aCtrl && !ctrlOk) manque.push("65 % \u00e0 \u00ab Je me teste \u00bb"); if(!aCtrl && best >= .9) manque.push("90 % une 2e fois, un autre jour"); }
+  else if(m < 2) manque.push(VE+" \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb");
+  else if(m < 3){ if(best < .9) manque.push(VP+" \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb"); if(aCtrl && !ctrlOk) manque.push(VE+" \u00e0 \u00ab Je me teste \u00bb"); if(!aCtrl && best >= .9) manque.push(VP+" une 2e fois, un autre jour"); }
   return {m:m, next: m < 3 ? {med:MED[m+1], txt:manque.join(" et ")} : null};
 }
 function badgeMed(x){ var md = medaille(x); return md && md.m ? '<span class="med" title="M\u00e9daille '+MED[md.m].n.toLowerCase()+'">'+MED[md.m].e+' '+MED[md.m].n+'</span>' : ""; }
 function ligneMed(x){
   var md = medaille(x); if(!md) return "";
   var h = md.m ? MED[md.m].e+' <b>M\u00e9daille '+(md.m===3?"d\u2019or":md.m===2?"d\u2019argent":"de bronze")+'.</b> ' : '';
-  if(md.next) h += 'Pour '+(md.m===2?"l\u2019or":md.m===1?"l\u2019argent":"le bronze")+' '+md.next.med.e+' : '+esc(md.next.txt)+'.';
+  if(md.next) h += 'Pour '+(md.m===2?"l\u2019or":md.m===1?"l\u2019argent":"le bronze")+' '+md.next.med.e+' : '+md.next.txt+'.';
   else h += 'Bravo, c\u2019est le maximum !';
   return '<div class="medx">'+h+'</div>';
 }
@@ -583,7 +584,11 @@ function renderMedals(){
   LESSONS.forEach(function(x){ if(x.n.code!==st.n) return; var md = medaille(x); if(md) cpt[md.m]++; });
   if(!(cpt[1]+cpt[2]+cpt[3])){ box.hidden = true; return; }
   box.hidden = false;
-  box.innerHTML = '<h2>'+(prenom ? 'Les m\u00e9dailles de '+esc(prenom) : 'Mes m\u00e9dailles')+'</h2><div class="mc"><span title="Or">'+MED[3].e+' '+cpt[3]+'</span><span title="Argent">'+MED[2].e+' '+cpt[2]+'</span><span title="Bronze">'+MED[1].e+' '+cpt[1]+'</span></div><small>Une m\u00e9daille par s\u00e9ance, gard\u00e9e pour toujours. Bats ton record pour monter !</small>';
+  box.innerHTML = '<h2>'+(prenom ? 'Les m\u00e9dailles de '+esc(prenom) : 'Mes m\u00e9dailles')+'</h2><div class="mc"><span title="Or">'+MED[3].e+' '+cpt[3]+'</span><span title="Argent">'+MED[2].e+' '+cpt[2]+'</span><span title="Bronze">'+MED[1].e+' '+cpt[1]+'</span></div><small>Une m\u00e9daille par s\u00e9ance, gard\u00e9e pour toujours. Bats ton record pour monter !</small>'+
+    '<details class="medleg"><summary>Comment gagner une m\u00e9daille ?</summary><ul>'+
+    '<li>'+MED[1].e+' <b>Bronze</b> : finir \u00ab Je m\u2019entra\u00eene \u00bb et voir toutes les cartes de \u00ab Je retiens \u00bb.</li>'+
+    '<li>'+MED[2].e+' <b>Argent</b> : <span class="score sc-v">Vert</span> \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb.</li>'+
+    '<li>'+MED[3].e+' <b>Or</b> : <span class="score sc-vp">Vert +</span> \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb et <span class="score sc-v">Vert</span> \u00e0 \u00ab Je me teste \u00bb. Sans \u00ab Je me teste \u00bb : <span class="score sc-vp">Vert +</span> deux jours diff\u00e9rents.</li></ul></details>';
 }
 
 function etatTuile(p){
