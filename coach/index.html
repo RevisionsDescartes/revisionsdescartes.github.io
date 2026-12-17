@@ -227,13 +227,28 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .nts .ni.auto{border-left:3px dashed var(--muted);padding-left:6px}
 .autotag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px dashed currentColor;border-radius:6px;padding:0 5px;color:var(--muted)}
 .nts .d{font-size:.8rem;color:var(--muted)}
+/* 17/12/2026 : medailles (metal, jamais les couleurs des notes) et records */
+.med{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:750;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.medx{margin:10px 16px 2px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#eceffd,#f3ecff);font-size:.9rem;color:#2a2f45}
+.medx b{font-weight:750}
+.rec{font-size:.74rem;color:var(--muted);margin-left:6px}
+.medals[hidden]{display:none}
+.medals{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.medals h2{margin:0;font-size:1rem;flex:1 1 auto}
+.medals .mc{display:flex;gap:14px;font-size:1.05rem;font-weight:750}
+.medals .mc span{white-space:nowrap}
+.medals small{flex-basis:100%;color:var(--muted);font-size:.8rem}
+@media (prefers-color-scheme:dark){.medx{background:#1e2647;color:var(--ink)}}
 @media (min-width:640px){
 .acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}
-.acts .act.nts{grid-column:auto}
+.acts .act.nts{grid-column:1/-1}  /* 17/12 : Notes sous les tuiles aussi sur tablette et PC */
+a.act .ai{width:48px;height:48px}a.act .ai svg{width:24px;height:24px}
+a.act strong{font-size:1.1rem}
 a.act,.act{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
 a.act .at,.act .at{width:100%}
 a.act .go{display:none}
-.nts .nl{flex-direction:column;align-items:flex-start}
+.nts .nl{flex-direction:row;flex-wrap:wrap;gap:6px 22px;align-items:flex-start}
+.act.nts{flex-direction:row;align-items:flex-start}
 }
 
 @media (min-width:760px){.hero{padding:30px 0 70px}.brand h1{font-size:1.6rem}}
@@ -284,6 +299,7 @@ a.act .go{display:none}
   <div class="panel">
     <div class="seg" role="group" aria-label="Niveau" id="levels"></div>
   </div>
+  <section class="panel medals" id="medals" hidden aria-live="polite"></section>
   <section class="pn" id="pronote"><a class="pn-logo" id="pnLink" href="pronote.html" aria-label="Pronote : contr&ocirc;les, devoirs, emploi du temps et documents des profs"><img src="pronote-logo.png" alt="Pronote" width="546" height="366"></a></section>
 
   <div class="sec-h"><h2>Mati&#xE8;res</h2><button class="linkbtn" id="allSubj" type="button" hidden>Toutes les mati&#xE8;res</button></div>
@@ -421,7 +437,7 @@ function renderSubjects(){
 }
 
 function renderList(){
-  renderProfil();
+  renderProfil(); renderMedals();
   var q = norm(st.q).trim(), words = q ? q.split(" ") : [];
   var rows = LESSONS.filter(function(x){
     if(st.n && x.n.code!==st.n) return false;
@@ -466,6 +482,7 @@ function resume(x){
   var h = "";
   if(estArchive(x)) h += '<span class="passe">'+(x.l.controle_le && x.l.controle_le < aujIso() ? 'Contr\u00f4le pass\u00e9 le '+esc(fmtc(x.l.controle_le)) : 'Archiv\u00e9e')+'</span>';
   else if(isNew(x.last)) h += '<span class="new">Nouveau</span>';
+  h += badgeMed(x);
   if(ns.length){ var nv = niv(ns[0]); h += '<span class="score '+nv.cls+'" title="Derni\u00e8re note : '+esc(nv.sens)+'">'+sur20(ns[0])+'/20 \u00b7 '+esc(nv.nom)+'</span>'; }
   /* 12/12/2026 (Mamoun) : le lien vers la copie corrigee reste visible quand la seance est repliee. */
   var cps = []; x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){ if(p.type==="papier") cps = cps.concat(COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []); }); });
@@ -486,14 +503,14 @@ function card(x){
     var sup = (e.supports||[]).map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+I.lock+esc(s.titre)+'</a>'; });
     var priv = sup.length ? '<details class="docs"><summary>Documents du cours ('+sup.length+')</summary><div class="extra">'+sup.join("")+'</div><div class="priv">Documents priv\u00e9s : connexion au compte Google de la famille demand\u00e9e.</div></details>' : "";
     return '<div class="ed"><div class="ed-h"><b>\u00c9dition '+e.n+'</b><span>'+fmt(e.iso)+'</span>'+(isNew(e.iso)?'<span class="new">Nouveau</span>':"")+'</div>'+
-      '<div class="acts" style="--k:'+(e.pieces.length+1)+'">'+acts+'</div>'+usagePanel(e)+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
+      '<div class="acts" style="--k:'+e.pieces.length+'">'+acts+'</div>'+usagePanel(e)+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
   };
   /* Editions (12/12/2026) : seule la derniere edition s'affiche ; les precedentes sont repliees, avec leurs notes. */
   var eds = edHtml(tri[0]);
   if(tri.length > 1) eds += '<details class="prev"><summary>\u00c9ditions pr\u00e9c\u00e9dentes ('+(tri.length-1)+')</summary>'+tri.slice(1).map(edHtml).join("")+'</details>';
   var op = estOuvert(x), id = "c"+(++CID);
   return '<article class="card'+(op?"":" shut")+'" data-id="'+esc(lid(x))+'" style="--c:'+c+';--lc:'+levelColor(x.n.code)+'"><div class="card-h" role="button" tabindex="0" aria-expanded="'+op+'" aria-controls="'+id+'"><span class="tile sm">'+(ICONS[x.m.code]||I.quiz)+'</span><div class="t">'+
-    '<h3>'+esc(x.l.titre)+'</h3><div class="crumbs"><span class="pill">'+esc(x.n.code)+'</span><span>'+esc(x.m.nom)+'</span>'+(x.l.meta?'<span>\u00b7 '+esc(x.l.meta)+'</span>':"")+'</div><div class="sum">'+resume(x)+'</div></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="cbody" id="'+id+'"'+(op?"":" hidden")+'>'+eds+'</div></article>';
+    '<h3>'+esc(x.l.titre)+'</h3><div class="crumbs"><span class="pill">'+esc(x.n.code)+'</span><span>'+esc(x.m.nom)+'</span>'+(x.l.meta?'<span>\u00b7 '+esc(x.l.meta)+'</span>':"")+'</div><div class="sum">'+resume(x)+'</div></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="cbody" id="'+id+'"'+(op?"":" hidden")+'>'+ligneMed(x)+eds+'</div></article>';
 }
 var CID = 0;
 function basculer(h){
@@ -502,10 +519,81 @@ function basculer(h){
   OUVERT[art.getAttribute("data-id")] = op; try{ localStorage.setItem("coach-ouvert", JSON.stringify(OUVERT)); }catch(e){}
 }
 
+/* ---------- Medailles et records (17/12/2026, valides par Mamoun ; memes seuils pour les deux) ----------
+   Une medaille par seance, la plus haute gagnee, jamais retiree (calculee a partir de toutes les notes).
+   Bronze : quiz termine + cartes revisees (test ou auto-evaluation) si la seance a des cartes.
+   Argent : + quiz >= 65 %. Or : + quiz >= 90 % ET controle (papier ou chrono) >= 65 % ;
+   sans controle dans la seance : quiz >= 90 % deux jours differents.
+   La fiche \u00ab Je comprends \u00bb n'entre pas dans le calcul : son ouverture n'est pas publique. */
+var MED = [null, {e:"\ud83e\udd49", n:"Bronze"}, {e:"\ud83e\udd48", n:"Argent"}, {e:"\ud83e\udd47", n:"Or"}];
+function r9(x){ return pct(x) + 1e-9; }
+/* Cartes vues : paquet <page>.json (identifiants) + synchro progression/<id>.json (cartes deja revisees, tous appareils). */
+var CARTES = {};
+function chargerCartes(){
+  if(!st.n) return;
+  LESSONS.forEach(function(x){ if(x.n.code!==st.n) return; x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){
+    if(p.type!=="flashcards" || CARTES[p.href]) return;
+    CARTES[p.href] = {t:0, v:0, ok:false};
+    fetch(p.href.replace(/\.html$/, ".json"), {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if(!d || !d.cartes) return null;
+      var ids = d.cartes.map(function(c){ return c.id; }); CARTES[p.href].t = ids.length;
+      return fetch("progression/"+encodeURIComponent(d.id)+".json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(g){
+        var vu = (g && g.cartes) || {}; CARTES[p.href].v = ids.filter(function(i){ return vu[i]; }).length;
+        CARTES[p.href].ok = true; renderList();
+      });
+    }).catch(function(){});
+  }); }); });
+}
+function medaille(x){
+  if(!NOTES) return null;
+  var q = [], c = [], k = [], aQuiz = false, aCartes = false, aCtrl = false, vues = null;
+  x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){
+    var ns = BYHREF[p.href] || [];
+    if(p.type==="quiz"){ aQuiz = true; q = q.concat(ns.filter(function(y){ return y.t!=="autoeval"; })); }
+    else if(p.type==="flashcards"){ aCartes = true; c = c.concat(ns); var cv = CARTES[p.href]; if(cv && cv.ok && cv.t && cv.v >= cv.t) c.push({cartes:1}); else if(cv && cv.ok) vues = cv; }
+    else if(p.type==="papier"||p.type==="chrono"){ aCtrl = true; k = k.concat(ns); }
+  }); });
+  if(!aQuiz) return null;
+  var cartesOk = !aCartes || c.length > 0;
+  var best = q.reduce(function(m,y){ return Math.max(m, r9(y)); }, 0);
+  var jours90 = {}; q.forEach(function(y){ if(r9(y) >= .9) jours90[y.d] = 1; });
+  var ctrlOk = k.some(function(y){ return r9(y) >= .65; });
+  var orOk = best >= .9 && (aCtrl ? ctrlOk : Object.keys(jours90).length >= 2);
+  var m = !q.length || !cartesOk ? 0 : orOk ? 3 : best >= .65 ? 2 : 1;
+  var manque = [];
+  if(m < 1){ if(!q.length) manque.push("termine \u00ab Je m\u2019entra\u00eene \u00bb"); if(!cartesOk) manque.push("r\u00e9vise toutes les cartes de \u00ab Je retiens \u00bb"+(vues && vues.t ? " ("+vues.v+"/"+vues.t+" vues)" : "")); }
+  else if(m < 2) manque.push("65 % \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb");
+  else if(m < 3){ if(best < .9) manque.push("90 % \u00e0 \u00ab Je m\u2019entra\u00eene \u00bb"); if(aCtrl && !ctrlOk) manque.push("65 % \u00e0 \u00ab Je me teste \u00bb"); if(!aCtrl && best >= .9) manque.push("90 % une 2e fois, un autre jour"); }
+  return {m:m, next: m < 3 ? {med:MED[m+1], txt:manque.join(" et ")} : null};
+}
+function badgeMed(x){ var md = medaille(x); return md && md.m ? '<span class="med" title="M\u00e9daille '+MED[md.m].n.toLowerCase()+'">'+MED[md.m].e+' '+MED[md.m].n+'</span>' : ""; }
+function ligneMed(x){
+  var md = medaille(x); if(!md) return "";
+  var h = md.m ? MED[md.m].e+' <b>M\u00e9daille '+(md.m===3?"d\u2019or":md.m===2?"d\u2019argent":"de bronze")+'.</b> ' : '';
+  if(md.next) h += 'Pour '+(md.m===2?"l\u2019or":md.m===1?"l\u2019argent":"le bronze")+' '+md.next.med.e+' : '+esc(md.next.txt)+'.';
+  else h += 'Bravo, c\u2019est le maximum !';
+  return '<div class="medx">'+h+'</div>';
+}
+function renderMedals(){
+  var box = $("medals"); if(!box) return;
+  if(!NOTES || !st.n){ box.hidden = true; return; }
+  chargerCartes();
+  var cpt = [0,0,0,0], prenom = "";
+  Object.keys(NOTES.enfants||{}).forEach(function(k){ if(NOTES.enfants[k].niveau===st.n) prenom = NOTES.enfants[k].prenom; });
+  LESSONS.forEach(function(x){ if(x.n.code!==st.n) return; var md = medaille(x); if(md) cpt[md.m]++; });
+  if(!(cpt[1]+cpt[2]+cpt[3])){ box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = '<h2>'+(prenom ? 'Les m\u00e9dailles de '+esc(prenom) : 'Mes m\u00e9dailles')+'</h2><div class="mc"><span title="Or">'+MED[3].e+' '+cpt[3]+'</span><span title="Argent">'+MED[2].e+' '+cpt[2]+'</span><span title="Bronze">'+MED[1].e+' '+cpt[1]+'</span></div><small>Une m\u00e9daille par s\u00e9ance, gard\u00e9e pour toujours. Bats ton record pour monter !</small>';
+}
+
 function etatTuile(p){
   var all = NOTES ? (BYHREF[p.href] || []) : [];
   var a = all.filter(function(y){ return y.t!=="autoeval"; }), b = all.filter(function(y){ return y.t==="autoeval"; });
-  if(a.length){ var nv = niv(a[0]); return '<span class="score '+nv.cls+'" title="'+esc(nv.sens)+'">'+sfmt(a[0].s)+'/'+sfmt(a[0].n)+'</span>'; }
+  if(a.length){
+    var nv = niv(a[0]), best = a.reduce(function(m,y){ return pct(y) > pct(m) ? y : m; });
+    var rec = a.length > 1 && pct(best) > pct(a[0]) + 1e-9 ? '<span class="rec">record '+sfmt(best.s)+'/'+sfmt(best.n)+'</span>' : (a.length > 1 ? '<span class="rec">\ud83c\udfc6 record</span>' : '');
+    return '<span class="score '+nv.cls+'" title="'+esc(nv.sens)+'">'+sfmt(a[0].s)+'/'+sfmt(a[0].n)+'</span>'+rec;
+  }
   if(b.length) return esc(sfmt(b[0].s)+'/'+sfmt(b[0].n)+' cartes sues');
   return esc(String(p.detail||"").split(" \u00b7 ")[0]);
 }

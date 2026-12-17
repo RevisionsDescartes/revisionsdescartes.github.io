@@ -38,7 +38,39 @@
     return l.join("\n");
   }
 
+  /* Record personnel (17/12/2026, refonte de Coach, etape 3) : en fin de quiz ou de test de cartes,
+     compare la note au meilleur score deja obtenu (notes.json, tous appareils, + cet appareil).
+     Jamais de comparaison avec l'autre enfant. Appareil parent / essai : affiche mais n'enregistre pas. */
+  var RACINE = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/bilan\.js(\?.*)?$/, "") : ""; })();
+  function afficherRecord(bilan, mount) {
+    if (bilan.piece === "autoeval" || !(Number(bilan.total) > 0)) return;
+    var r = Number(bilan.score) / Number(bilan.total), cle = "coach-record:" + location.pathname + ":" + bilan.piece;
+    var page = location.pathname.split("/coach/").pop();
+    var local = null; try { local = JSON.parse(localStorage.getItem(cle) || "null"); } catch (e) {}
+    function montrer(best) {
+      var box = document.createElement("div");
+      box.setAttribute("role", "status");
+      var txt, fond = "background:#eceffd;color:#1d2433";
+      if (!best) txt = "\ud83c\udfc6 Premier essai : " + bilan.score + "/" + bilan.total + ". C\u2019est ton record \u00e0 battre !";
+      else if (r > best.r + 1e-9) { txt = "\ud83c\udfc6 Nouveau record ! " + bilan.score + "/" + bilan.total + " (avant : " + best.s + "/" + best.n + ")."; fond = "background:#fff4d6;color:#4a3500"; }
+      else if (r > best.r - 1e-9) txt = "\ud83c\udfc6 Tu \u00e9gales ton record : " + best.s + "/" + best.n + ".";
+      else txt = "Ton record : " + best.s + "/" + best.n + ". Tu peux le battre la prochaine fois !";
+      box.style.cssText = "margin-top:14px;padding:12px 14px;border-radius:12px;font-size:17px;font-weight:700;line-height:1.4;" + fond;
+      box.textContent = txt;
+      mount.appendChild(box);
+      if (!ESSAI && (!best || r > best.r)) { try { localStorage.setItem(cle, JSON.stringify({ r: r, s: bilan.score, n: bilan.total })); } catch (e) {} }
+    }
+    fetch(RACINE + "notes.json", { cache: "no-cache" }).then(function (x) { return x.ok ? x.json() : null; }).then(function (d) {
+      var best = local;
+      ((d && d.notes) || []).forEach(function (y) {
+        if (String(y.href || "").split("#")[0] === page && y.t === bilan.piece && y.n > 0 && (!best || y.s / y.n > best.r)) best = { r: y.s / y.n, s: y.s, n: y.n };
+      });
+      montrer(best);
+    }).catch(function () { montrer(local); });
+  }
+
   window.envoyerBilan = function (bilan, mount) {
+    try { afficherRecord(bilan, mount); } catch (e) {}
     var texte = texteBilan(bilan);
     var objet = (ESSAI ? "[TEST] coach " : "[COACH] ") + propre(bilan.controle, 80) + " " + propre(bilan.piece, 40) + " " + Number(bilan.score) + "/" + Number(bilan.total);
     var box = document.createElement("div");
