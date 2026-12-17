@@ -392,6 +392,14 @@ function count(n){ return n+" s\u00e9ance"+(n>1?"s":""); }
 /* ---------- Etat (dans l'adresse, pour partager un lien filtre) ---------- */
 var st = {n:"", m:"", q:""};
 var NOTES, BYHREF = {}, ACT = null, DET = null, COPIES = {};
+/* 17/12/2026 (Mamoun, carte) : noms des 4 etats de travail, a l'affichage seulement (analyse_usage.py inchange). */
+var ETATS = [["V\u00e9rifi\u00e9","Je me suis test\u00e9"],["Consolidation","Je m\u2019entra\u00eene"],["Apprentissage","J\u2019ai tout vu"],["D\u00e9couverte","J\u2019ai commenc\u00e9"]];
+function etats(o){
+  if(typeof o === "string") return ETATS.reduce(function(t,e){ return t.replace(new RegExp("(^|[^A-Za-z\u00c0-\u00ff])"+e[0]+"(?![A-Za-z\u00c0-\u00ff])","g"), "$1"+e[1]); }, o);
+  if(Array.isArray(o)) return o.map(etats);
+  if(o && typeof o === "object"){ Object.keys(o).forEach(function(k){ o[k] = etats(o[k]); }); return o; }
+  return o;
+}
 var ICOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>';
 function pct(x){ return x.s / x.n; }
 var ECHELLE = [
@@ -788,14 +796,14 @@ function dechiffrer(code){
 }
 function codeNorm(c){ c = String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,""); return c.length===8 ? c.slice(0,4)+"-"+c.slice(4) : c; }
 function essayerCode(code, err){
-  dechiffrer(codeNorm(code)).then(function(x){ DET = x; try{ localStorage.setItem("coach-code", codeNorm(code)); }catch(e){} renderList(); })
+  dechiffrer(codeNorm(code)).then(function(x){ DET = etats(x); try{ localStorage.setItem("coach-code", codeNorm(code)); }catch(e){} renderList(); })
     .catch(function(){ if(err){ err.hidden = false; err.textContent = "Code incorrect."; } else { try{ localStorage.removeItem("coach-code"); }catch(e){} } });
 }
 document.addEventListener("toggle", function(e){ var d = e.target; if(d.matches && d.matches("details.usage")) UOPEN[d.getAttribute("data-uk")] = d.open; }, true);
 document.addEventListener("click", function(e){ var b = e.target.closest("[data-uopen]"); if(!b) return; var w = b.closest(".ulock"); essayerCode(w.querySelector("[data-ucode]").value, w.querySelector(".uerr")); });
 document.addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target.matches && e.target.matches("[data-ucode]")){ e.preventDefault(); var w = e.target.closest(".ulock"); essayerCode(e.target.value, w.querySelector(".uerr")); } });
 fetch("activite.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-  ACT = d && d.format==="coach-activite" ? d : null; if(!ACT) return;
+  ACT = d && d.format==="coach-activite" ? d : null; if(!ACT) return; ACT.pub = etats(ACT.pub || {});
   renderList(); var c = null; try{ c = localStorage.getItem("coach-code"); }catch(e){} if(c) essayerCode(c, null);
 }).catch(function(){});
 
