@@ -1,82 +1,20 @@
 {
- "maj": "2026-12-17T17:51",
- "construit": "2026-12-17T17:53",
+ "maj": "2026-12-18T17:52",
+ "construit": "2026-12-18T17:53",
  "jours_devoirs": 14,
  "jours_edt": 7,
  "enfants": {
   "6e": {
    "prenom": "Omar",
    "classe": "6e4",
-   "controles": [
-    {
-     "date": "2026-12-17",
-     "heure": "",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "fiable": false,
-     "detail": "\u00c9valuation sur les accords : revoir les r\u00e8gles et les exercices des fiches sur l'accord des noms masculin / f\u00e9minin et singulier / pluriel + l'accord sujet/verbe.",
-     "seances": [
-      {
-       "titre": "Les accords",
-       "hash": "n=6e&m=francais"
-      }
-     ]
-    },
-    {
-     "date": "2026-12-17",
-     "heure": "11:10",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "fiable": false,
-     "detail": "Correction + G\u00e9o \u2014 Correction du contr\u00f4le d'Histoire Reprise et fin de la carte",
-     "seances": []
-    },
-    {
-     "date": "2026-12-17",
-     "heure": "14:00",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "fiable": true,
-     "detail": "expression orale interactive ihki li 7olman",
-     "seances": []
-    }
-   ],
+   "controles": [],
    "devoirs": [
-    {
-     "pour_le": "2026-12-17",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "description": "\u00c9valuation sur les accords : revoir les r\u00e8gles et les exercices des fiches sur l'accord des noms masculin / f\u00e9minin et singulier / pluriel + l'accord sujet/verbe.",
-     "fait": true,
-     "pj": [],
-     "controle": true
-    },
-    {
-     "pour_le": "2026-12-17",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "description": "Finir les exercices 16  ; 59  et 15 page 70-72\nFinir Exercice 1 - Fiche (disponible ici)",
-     "fait": false,
-     "pj": [
-      "6e ------ 3NC - A9 - Exercices.pdf"
-     ],
-     "controle": false
-    },
-    {
-     "pour_le": "2026-12-17",
-     "matiere": "Sciences",
-     "code": "sciences-technologie",
-     "description": "Apporter les ingr\u00e9dients et/ou mat\u00e9riel (voir sur classroom) Apporter aussi si vous le souhaitez des g\u00e2teaux faits maison pour notre gouter de fin d'ann\u00e9e",
-     "fait": true,
-     "pj": [],
-     "controle": false
-    },
     {
      "pour_le": "2026-12-18",
      "matiere": "Anglais",
      "code": "anglais",
      "description": "Write about your favourite star. Page 49",
-     "fait": false,
+     "fait": true,
      "pj": [
       "6eme.png"
      ],
@@ -84,10 +22,19 @@
     },
     {
      "pour_le": "2026-12-18",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "Apporter le manuel.",
+     "fait": true,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2026-12-18",
      "matiere": "Maths",
      "code": "mathematiques",
      "description": "Faire les exercices 30 ; 32 ; 37 et 38 page 70-71",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     },
@@ -96,84 +43,12 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "description": "Pr\u00e9voir de distribuer le cours A10",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-17T08:00",
-     "fin": "2026-12-17T09:55",
-     "matiere": "Sciences",
-     "code": "sciences-technologie",
-     "prof": "BELBACHIR S.",
-     "salle": "-A SPC",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T10:10",
-     "fin": "2026-12-17T11:05",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "prof": "METZ G.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T11:10",
-     "fin": "2026-12-17T12:05",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "MARCIL M.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T13:05",
-     "fin": "2026-12-17T13:55",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "prof": "KRUCZEK A.",
-     "salle": "A010 (3)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T14:00",
-     "fin": "2026-12-17T14:55",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A008 (1)",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T15:00",
-     "fin": "2026-12-17T15:55",
-     "matiere": "Devoirs faits",
-     "code": "",
-     "prof": "ADIASSE A.",
-     "salle": "A 007 (C)",
-     "annule": true,
-     "statut": "Cours annul\u00e9",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-18T08:00",
      "fin": "2026-12-18T09:55",
@@ -467,68 +342,36 @@
    "classe": "4e3",
    "controles": [
     {
-     "date": "2026-12-17",
-     "heure": "",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "fiable": false,
-     "detail": "\u00e9valuation Expansion Europ\u00e9ene",
-     "seances": [
-      {
-       "titre": "L'expansion europ\u00e9enne",
-       "hash": "n=4e&m=histoire-geo"
-      }
-     ]
-    },
-    {
-     "date": "2026-12-17",
-     "heure": "11:10",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "fiable": true,
-     "detail": "Expression \u00e9crite",
-     "seances": []
-    },
-    {
      "date": "2026-12-18",
-     "heure": "",
+     "heure": "08:00",
      "matiere": "Fran\u00e7ais",
      "code": "francais",
      "fiable": false,
-     "detail": "\u00e9valuation sur les figures de style : apprendre le\u00e7ons manuel p p. 291 et 293",
+     "detail": "\u00e9valuation sur les figures de style : apprendre le\u00e7ons manuel p p. 291 et 293 / r\u00e9vision PSR et accords \u00e9valuation sur les figures de style ( 10mn)",
      "seances": [
       {
        "titre": "Les figures de style",
        "hash": "n=4e&m=francais"
       }
      ]
+    },
+    {
+     "date": "2026-12-18",
+     "heure": "09:00",
+     "matiere": "Physique-chimie",
+     "code": "physique-chimie",
+     "fiable": false,
+     "detail": "Remise des copies d'\u00e9valuation",
+     "seances": []
     }
    ],
    "devoirs": [
-    {
-     "pour_le": "2026-12-17",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "description": "\u00e9valuation Expansion Europ\u00e9ene",
-     "fait": true,
-     "pj": [],
-     "controle": true
-    },
-    {
-     "pour_le": "2026-12-17",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "description": "Exercices 6/27 et 60 p.71-75",
-     "fait": true,
-     "pj": [],
-     "controle": false
-    },
     {
      "pour_le": "2026-12-18",
      "matiere": "Fran\u00e7ais",
      "code": "francais",
      "description": "\u00e9valuation sur les figures de style : apprendre le\u00e7ons manuel p p. 291 et 293",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": true
     },
@@ -537,96 +380,12 @@
      "matiere": "Maths",
      "code": "mathematiques",
      "description": "Exercices 56 et 63 p.74",
-     "fait": false,
+     "fait": true,
      "pj": [],
      "controle": false
     }
    ],
    "edt": [
-    {
-     "debut": "2026-12-17T09:00",
-     "fin": "2026-12-17T09:55",
-     "matiere": "Histoire-g\u00e9o",
-     "code": "histoire-geo",
-     "prof": "BOSSY J.",
-     "salle": "A112",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T10:10",
-     "fin": "2026-12-17T11:05",
-     "matiere": "Arabe",
-     "code": "arabe",
-     "prof": "CHAOUKI M.",
-     "salle": "A116",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T11:10",
-     "fin": "2026-12-17T12:05",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "prof": "CHAKIR H.",
-     "salle": "A111",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T13:05",
-     "fin": "2026-12-17T13:55",
-     "matiere": "Maths",
-     "code": "mathematiques",
-     "prof": "GLEIZE F.",
-     "salle": "A218",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T14:00",
-     "fin": "2026-12-17T14:55",
-     "matiere": "Anglais",
-     "code": "anglais",
-     "prof": "CHAKIR H.",
-     "salle": "TICE 1",
-     "annule": false,
-     "statut": "Changement de salle",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T15:00",
-     "fin": "2026-12-17T15:55",
-     "matiere": "Fran\u00e7ais",
-     "code": "francais",
-     "prof": "BENOMAR A.",
-     "salle": "A116",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
-    {
-     "debut": "2026-12-17T16:10",
-     "fin": "2026-12-17T18:00",
-     "matiere": "EPS",
-     "code": "",
-     "prof": "CIRECH A.",
-     "salle": "",
-     "annule": false,
-     "statut": "",
-     "controle": false,
-     "sortie": false
-    },
     {
      "debut": "2026-12-18T08:00",
      "fin": "2026-12-18T08:55",
