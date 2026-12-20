@@ -1,16 +1,91 @@
 {
- "maj": "2026-12-19T15:58",
- "construit": "2026-12-19T15:59",
- "jours_devoirs": 14,
+ "maj": "2026-12-20T09:58",
+ "construit": "2026-12-20T10:00",
+ "jours_devoirs": 21,
  "jours_edt": 7,
  "enfants": {
   "6e": {
    "prenom": "Omar",
    "classe": "6e4",
-   "controles": [],
-   "devoirs": [],
+   "controles": [
+    {
+     "date": "2027-01-04",
+     "heure": "",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "fiable": false,
+     "detail": "1) Apporter \"Les Contes bleus du chat perch\u00e9\"\n2) Lire les 3 nouvelles : \"Le canard et la panth\u00e8re\", \"L'\u00e2ne et le cheval\" et \"Les cygnes\".\n3) Sur une feuille de classeur, pour chacune des 3 histoires, ",
+     "seances": []
+    }
+   ],
+   "devoirs": [
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "1) Apporter \"Les Contes bleus du chat perch\u00e9\"\n2) Lire les 3 nouvelles : \"Le canard et la panth\u00e8re\", \"L'\u00e2ne et le cheval\" et \"Les cygnes\".\n3) Sur une feuille de classeur, pour chacune des 3 histoires, d\u00e9terminer le sch\u00e9ma narratif (situation initiale, \u00e9l\u00e9ment perturbateur, p\u00e9rip\u00e9ties, r\u00e9solution et situation finale) en vue d'une \u00e9valuation.",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "description": "G\u00e9ographie : apporter le manuel",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Musique",
+     "code": "",
+     "description": "Connaitre les 2 couplets et 2 refrains d'Autre Monde de T\u00e9l\u00e9phone",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Musique",
+     "code": "",
+     "description": "\u00e9crire le cours ci joint",
+     "fait": false,
+     "pj": [
+      "Les Nuances.pdf"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Musique",
+     "code": "",
+     "description": "Ranger vos lutins dans un ordre chronologique",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-05",
+     "matiere": "Sciences",
+     "code": "sciences-technologie",
+     "description": "pour pr\u00e9parer le prochain chapitre faire l 'activit\u00e9 1 page50 51 (questions 1,2, 3 et 5) Avant de faire l'activit\u00e9 noter sur le cahier CHAPITRE 5 LES MELANGES",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    }
+   ],
    "edt": [],
    "documents": [
+    {
+     "date": "2027-01-04",
+     "titre": "Les Nuances",
+     "matiere": "Musique",
+     "code": "",
+     "url": "https://drive.google.com/file/d/1xI78UP994zb9lOnDD1Pyzym2PeOINevr/view",
+     "utilise": ""
+    },
     {
      "date": "2026-12-18",
      "titre": "6eme",
@@ -216,10 +291,124 @@
   "4e": {
    "prenom": "Ali",
    "classe": "4e3",
-   "controles": [],
-   "devoirs": [],
+   "controles": [
+    {
+     "date": "2027-01-07",
+     "heure": "",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "fiable": false,
+     "detail": "Test 3: R\u00e9viser chap.5",
+     "seances": []
+    }
+   ],
+   "devoirs": [
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "description": "projet de lecture : pr\u00e9sentation nouvelle r\u00e9aliste \" critique litt\u00e9raire\" ( m\u00e9thode donn\u00e9e et expliqu\u00e9e en classe )",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Musique",
+     "code": "",
+     "description": "Commencez \u00e0 travailler sur vos projets de groupe autour de la cr\u00e9ation d'un body percussion d'une minute ( Voir classroom, je vous ai envoyer des vid\u00e9os pour vous aider dans votre travail.)",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Musique",
+     "code": "",
+     "description": "\u00e9crire le cours sur les castrats et ranger votre lutin.",
+     "fait": true,
+     "pj": [
+      "Les castrats.pdf"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "Musique",
+     "code": "",
+     "description": "R\u00e9visez la chanson 2 couplets et le refrain \"I'll think of you\"",
+     "fait": false,
+     "pj": [
+      "I'll think of you"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "SVT",
+     "code": "svt",
+     "description": "Ci-joint la fiche de l'activit\u00e9 1, sa correction et son bilan. Travail \u00e0 faire: Recopier la correction de la Q2 le bilan dans votre cahier de cours.",
+     "fait": false,
+     "pj": [
+      "A1C4T3-4e.pdf",
+      "Correction-A1C4T3 et Bilan-4e.pdf"
+     ],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-04",
+     "matiere": "SVT",
+     "code": "svt",
+     "description": "Venez avec votre manuel de SVT \u00e0 la s\u00e9ance du cours du 05 janvier",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-05",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Exercices 5.3/5.4 et 5.5 + 64 p.75",
+     "fait": false,
+     "pj": [],
+     "controle": false
+    },
+    {
+     "pour_le": "2027-01-07",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "description": "Test 3: R\u00e9viser chap.5",
+     "fait": false,
+     "pj": [],
+     "controle": true
+    }
+   ],
    "edt": [],
    "documents": [
+    {
+     "date": "2027-01-04",
+     "titre": "Les castrats",
+     "matiere": "Musique",
+     "code": "",
+     "url": "https://drive.google.com/file/d/1Agljdzsr-stWLWtZPveWJvqMyR8rIfCR/view",
+     "utilise": ""
+    },
+    {
+     "date": "2027-01-04",
+     "titre": "Correction-A1C4T3 et Bilan-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1ZpaAhRITgL072wFIhiUJJG3H1UvD8ile/view",
+     "utilise": ""
+    },
+    {
+     "date": "2027-01-04",
+     "titre": "A1C4T3-4e",
+     "matiere": "SVT",
+     "code": "svt",
+     "url": "https://drive.google.com/file/d/1BlTk9Svu0QVJSmEuAE4_3xHCSJPct4Aq/view",
+     "utilise": ""
+    },
     {
      "date": "2026-12-15",
      "titre": "Correction-A1C4T3 et Bilan-4e",
