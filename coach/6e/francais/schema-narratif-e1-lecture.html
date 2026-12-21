@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../revision.css">
+<title>Carnet de lecture &#xB7; Le sch&#xE9;ma narratif</title>
+<style>:root{--c:#e2513b}</style>
+<style>
+.cx{display:grid;gap:14px;margin-top:14px}
+.info{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.info ul{margin:6px 0 0;padding-left:1.2em}
+.pb{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;width:0;background:#1f8a4c;transition:width .3s}
+.hist{border:1px solid var(--line);border-radius:20px;background:var(--paper);overflow:hidden}
+.hist>h2{margin:0;padding:12px 16px;background:var(--k);color:#fff;font-size:1.12rem;display:flex;gap:10px;align-items:center}.hist>h2 small{margin-left:auto;font-weight:500;font-size:.82rem;white-space:nowrap}
+.et{border-top:1px solid var(--line)}
+.et>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:12px}.et>summary::-webkit-details-marker{display:none}
+.et .ro{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--k);color:var(--k);display:grid;place-items:center;font-weight:700}
+.et.ok .ro{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.et .ti b{display:block;line-height:1.3}.et .ti small{color:var(--muted)}
+.et .ch{margin-left:auto;color:var(--muted);transition:transform .2s}.et[open] .ch{transform:rotate(90deg)}
+.bd{padding:2px 16px 18px;display:grid;gap:12px;font-size:1.05rem;line-height:1.7}.bd p{margin:0}
+.pt{border-left:4px solid var(--k);padding:4px 0 4px 12px}.pt>b:first-child{display:block;color:var(--k)}
+@media (prefers-color-scheme:dark){.pt>b:first-child{color:color-mix(in srgb,var(--k) 55%,#fff)}}
+.pt ul,.pt ol{margin:4px 0 0;padding-left:1.2em}
+.lire{background:color-mix(in srgb,var(--k) 12%,var(--paper));border-radius:14px;padding:12px 14px}.lire b.g{font-size:1.25rem}
+.qq{border:1px solid var(--line);border-radius:14px;padding:10px 12px}.qq>p{font-weight:600}
+.op{display:block;width:100%;text-align:left;font:inherit;line-height:1.5;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0 0;cursor:pointer}
+.op.ok{border-color:#1f8a4c;background:color-mix(in srgb,#1f8a4c 14%,var(--paper))}.op.ko{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--paper))}
+.qq>.ex{margin-top:8px;font-size:.98rem;font-weight:400}
+.bt{display:flex;gap:10px;flex-wrap:wrap}.bt button,.bt a{font:inherit;font-weight:700;border-radius:14px;padding:11px 16px;cursor:pointer;border:2px solid var(--k);background:var(--paper);color:var(--ink);text-decoration:none}
+.bt .fin{flex:1;background:#1f8a4c;border-color:#1f8a4c;color:#fff}.bt .fin[disabled]{opacity:.45;cursor:default}
+.gr td:first-child{white-space:nowrap}.gr b.k{display:inline-block;min-width:2.3em;text-align:center;color:#fff;border-radius:8px;padding:0 .35em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#n=6e&m=francais">&larr; Retour aux s&eacute;ances</a>
+<header class="head"><div class="kicker">Fran&#xE7;ais &#xB7; 6e &#xB7; Je lis les 3 histoires</div><h1>Mon carnet de lecture</h1><p>Les Contes bleus du chat perch&#xE9;, de Marcel Aym&#xE9;. 9 petites lectures, 3 sch&#xE9;mas &#xE0; &#xE9;crire, avant le lundi 4 janvier.</p></header>
+<div class="cx">
+<div class="info"><div id="av"></div><div class="pb"><i id="avb"></i></div>
+<ul><li>Prends <b>ton livre</b> : le texte n'est pas sur cette page.</li><li>Une lecture par jour, environ 8 pages.</li><li>Tu peux lire &#xE0; voix haute avec quelqu'un.</li><li>Vendredi 25 et vendredi 1er : pause.</li></ul></div>
+<div class="info" id="bravo" hidden><b>Bravo, tu as tout lu et tout &#xE9;crit !</b> Dimanche 3 janvier : fais le <a href="schema-narratif-e1-quiz.html">quiz</a>, puis le <a href="schema-narratif-e1-sujet.html">contr&#xF4;le</a>.</div>
+<div class="cx" id="carnet" style="margin-top:0"></div>
+</div>
+<p class="foot">Questions r&#xE9;dig&#xE9;es pour la r&#xE9;vision. Le texte des histoires se lit dans le livre.</p>
+</div>
+<script>
+(function(){
+  var H=[{"titre": "Le canard et la panth\u00e8re", "c": "#1c7ed6", "e": "\ud83e\udd86", "p": "p. 83 \u00e0 106", "etapes": [{"t": "lecture", "jour": "mardi 22", "pages": "83 \u00e0 89", "debut": "", "arret": "\u00ab \u2026 qu'il ne reverrait plus son ami. \u00bb", "avant": "Regarde le titre. Comment un canard peut-il rencontrer une panth\u00e8re ?", "mots": [["borgne", "qui ne voit que d'un \u0153il"], ["un canasson, une rosse", "un mauvais cheval (mots m\u00e9chants)"], ["un caprice", "une envie soudaine"]], "qs": [["Que veulent faire les parents du vieux cheval ?", ["Le soigner", "Le vendre \u00e0 la boucherie", "L'offrir \u00e0 l'oncle Alfred"], 1, "Ils le trouvent trop vieux. Relis p. 86."], ["Pourquoi les petites disent-elles au canard de partir vite ?", ["Les parents pensent \u00e0 le manger dimanche", "Il fait trop de bruit", "Il doit aller \u00e0 l'\u00e9cole"], 0, "Ce n'est pas \u00e9crit : il faut le deviner. L'oncle Alfred vient d\u00e9jeuner, et le canard est bien gros\u2026 Relis p. 88."], ["Qu'apprend le canard avant son d\u00e9part ?", ["La cuisine", "Le calcul", "La g\u00e9ographie"], 2, "Il apprend les fleuves, les villes, les pays."]], "oral": "Que d\u00e9cide le canard, et pourquoi ?", "note": "Qui sont les personnages ? O\u00f9 sont-ils ? Quel est le probl\u00e8me du cheval ?", "n": 1}, {"t": "lecture", "jour": "mercredi 23", "pages": "89 \u00e0 98", "debut": "\u00ab Le canard partit d'un bon pas\u2026 \u00bb", "arret": "\u00ab \u2026 les canards ne sont pas mieux trait\u00e9s qu'ailleurs\u2026 \u00bb", "avant": "Le canard part seul. \u00c0 ton avis, comment va-t-il revenir ?", "mots": [["un fauve", "un grand f\u00e9lin sauvage : lion, tigre, panth\u00e8re"], ["ronchonner", "se plaindre \u00e0 voix basse"], ["jouer aux barres", "un ancien jeu de course entre deux \u00e9quipes"]], "qs": [["Comment le canard a-t-il \u00e9vit\u00e9 d'\u00eatre mang\u00e9 ?", ["Il s'est envol\u00e9", "Il a parl\u00e9 de g\u00e9ographie \u00e0 la panth\u00e8re", "Il s'est cach\u00e9 dans l'eau"], 1, "Elle voulait tout savoir. Ils sont devenus amis. Relis p. 90-91."], ["Que fait la panth\u00e8re aux parents ?", ["Elle leur fait peur, pour sauver le cheval", "Elle leur demande \u00e0 manger", "Elle les chasse de la ferme"], 0, "Le cheval n'ira pas \u00e0 la boucherie. Relis p. 92-93."], ["Comment est ensuite la vie \u00e0 la ferme ?", ["Triste et silencieuse", "Dangereuse pour les b\u00eates", "Joyeuse : m\u00eame les parents jouent"], 2, "Les parents deviennent les plus joueurs de tous !"]], "oral": "Qu'est-ce qui change \u00e0 la ferme quand la panth\u00e8re arrive ?", "note": "Quelles actions de la panth\u00e8re sont les plus importantes ? Garde-en deux.", "n": 2}, {"t": "lecture", "jour": "jeudi 24", "pages": "98 \u00e0 106", "debut": "\u00ab Un matin de bonne heure, le cochon\u2026 \u00bb", "arret": "La fin de l'histoire.", "avant": "Tout va bien \u00e0 la ferme. Cela va-t-il durer ? (La fin est un peu triste.)", "mots": [["un marcassin", "le petit du sanglier"], ["languir", "s'ennuyer et perdre ses forces"], ["engourdi", "qui bouge mal \u00e0 cause du froid"]], "qs": [["Qui dispara\u00eet un matin ?", ["Le cochon", "Le vieux cheval", "Le veau"], 0, "La veille, il s'\u00e9tait disput\u00e9 avec la panth\u00e8re. Relis p. 98-99."], ["Sait-on avec certitude ce qui lui est arriv\u00e9 ?", ["Oui, il est parti en voyage", "Non, l'histoire laisse un doute", "Oui, il a \u00e9t\u00e9 vendu"], 1, "Personne ne l'a vu. Cherche des indices p. 99-101, puis relis la derni\u00e8re page."], ["Pourquoi la panth\u00e8re ne peut-elle plus rentrer ?", ["Elle s'est perdue dans la for\u00eat", "Les parents l'ont chass\u00e9e", "Le froid et la neige l'ont engourdie"], 2, "Elle vient d'un pays chaud. Relis p. 104-105."]], "oral": "Comment se termine l'histoire pour la panth\u00e8re ?", "note": "Compare le d\u00e9but et la fin. Qu'est-ce qui a chang\u00e9 ?", "n": 3}, {"t": "schema", "jour": "samedi 26", "aide": ["Plusieurs \u00e9v\u00e9nements changent la vie de la ferme. Choisis celui qui d\u00e9clenche l'histoire. Explique ton choix.", "Ne confonds pas ce qui arrive au <b>canard<\/b>, au <b>cheval<\/b> et \u00e0 la <b>panth\u00e8re<\/b>.", "La fin est-elle heureuse, triste, ou un peu des deux ?"]}]}, {"titre": "L'\u00e2ne et le cheval", "c": "#0ca678", "e": "\ud83d\udc34", "p": "p. 129 \u00e0 152", "etapes": [{"t": "lecture", "jour": "dimanche 27", "pages": "129 \u00e0 137", "debut": "", "arret": "\u00ab \u2026 d'ils ne savaient quelle faute. \u00bb", "avant": "Et toi, en quel animal voudrais-tu te changer ? Pourquoi ?", "mots": [["un percheron", "un grand cheval de travail, tr\u00e8s fort"], ["un \u00e2non", "un petit \u00e2ne"], ["un r\u00e2telier", "un support o\u00f9 l'on met le foin"]], "qs": [["Que souhaitent les deux s\u0153urs avant de dormir ?", ["Marinette : un \u00e2ne. Delphine : un cheval", "Marinette : un cheval. Delphine : un \u00e2ne", "Toutes les deux : un cheval"], 1, "Un cheval blanc et un \u00e2ne gris. Relis p. 129."], ["O\u00f9 les parents les installent-ils ?", ["Dans leur chambre", "Dans la cuisine", "\u00c0 l'\u00e9curie"], 2, "La chambre est trop petite pour ces grandes b\u00eates."], ["Au bout d'un mois, que font les parents ?", ["Ils font moins attention \u00e0 elles", "Ils appellent un m\u00e9decin", "Ils les cachent"], 0, "Ils s'habituent. Le p\u00e8re devient m\u00eame dur. Relis p. 135-136."]], "oral": "Qu'est-ce qui est arriv\u00e9 aux deux s\u0153urs pendant la nuit ?", "note": "Comment \u00e9tait la vie juste avant la nuit ? Et le matin ?", "n": 4}, {"t": "lecture", "jour": "lundi 28", "pages": "137 \u00e0 144", "debut": "\u00ab Un dimanche apr\u00e8s-midi\u2026 \u00bb", "arret": "\u00ab \u2026 l'\u00e2non reniflait de toutes ses forces. \u00bb", "avant": "Les parents vont-ils dire la v\u00e9rit\u00e9 \u00e0 l'oncle Alfred ?", "mots": [["atteler", "attacher un animal \u00e0 une voiture pour qu'il la tire"], ["une carne", "un mauvais cheval (mot m\u00e9chant)"], ["harass\u00e9", "tr\u00e8s, tr\u00e8s fatigu\u00e9"]], "qs": [["Que disent les parents \u00e0 l'oncle Alfred ?", ["Les petites dorment", "Les petites sont devenues des animaux", "Les petites sont chez leur tante Jeanne"], 2, "Ils mentent. Relis p. 137."], ["Quel est le travail de l'\u00e2ne ?", ["Porter les l\u00e9gumes au march\u00e9", "Tirer la voiture", "Garder les moutons"], 0, "C'est le cheval qui tire la voiture. Relis p. 139."], ["Qu'est-ce qui est le plus dur pour les deux s\u0153urs ?", ["Ne plus aller \u00e0 l'\u00e9cole", "\u00catre s\u00e9par\u00e9es toute la journ\u00e9e", "Dormir sur la paille"], 1, "Avant, elles ne se quittaient jamais. Relis p. 142-143."]], "oral": "Comment les parents traitent-ils l'\u00e2ne et le cheval ?", "note": "Qu'est-ce qui devient de plus en plus dur ? Garde deux ou trois actions.", "n": 5}, {"t": "lecture", "jour": "mardi 29", "pages": "144 \u00e0 152", "debut": "\u00ab Un dimanche matin, les parents firent entrer\u2026 \u00bb", "arret": "La fin de l'histoire.", "avant": "Les deux s\u0153urs vont-elles redevenir des petites filles ? Comment ?", "mots": [["la margelle", "le bord du puits"], ["feindre", "faire semblant"], ["docile", "qui ob\u00e9it facilement"]], "qs": [["Pourquoi le cheval boite-t-il devant l'acheteur ?", ["Il s'est bless\u00e9", "Il fait semblant, pour ne pas \u00eatre vendu", "Il est trop vieux"], 1, "C'est le chat qui lui a donn\u00e9 ce conseil. Relis p. 146."], ["Apr\u00e8s plusieurs mois, que deviennent leurs souvenirs ?", ["Ils oublient presque leur vie d'avant", "Ils se rappellent tout", "Ils \u00e9crivent leur histoire"], 0, "Ils ne jouent m\u00eame plus \u00e0 la poup\u00e9e. Relis p. 149-150."], ["Au retour \u00e0 l'\u00e9cole, comment se passe la premi\u00e8re journ\u00e9e ?", ["Tr\u00e8s bien", "Elles restent \u00e0 la maison", "Mal : dix mauvais points chacune"], 2, "Elles ne savent presque plus se servir de leurs mains. Relis p. 151."]], "oral": "Que d\u00e9couvre le p\u00e8re un matin, et que ressent-il ?", "note": "Que se passe-t-il le dernier matin \u00e0 l'\u00e9curie ? Et apr\u00e8s ?", "n": 6}, {"t": "schema", "jour": "mercredi 30 (avant la lecture 7)", "aide": ["Compare la <b>premi\u00e8re nuit<\/b> et le <b>dernier matin<\/b>.", "Le d\u00e9but est tr\u00e8s court : quelques lignes suffisent pour la situation initiale.", "Il y a beaucoup de petites actions. Garde celles qui montrent comment les parents <b>changent<\/b>."]}]}, {"titre": "Les cygnes", "c": "#7048e8", "e": "\ud83e\udda2", "p": "p. 183 \u00e0 204", "etapes": [{"t": "lecture", "jour": "mercredi 30", "pages": "183 \u00e0 190", "debut": "", "arret": "\u00ab \u2026 l'\u00e9motion les rendait silencieux. \u00bb", "avant": "Les parents donnent une r\u00e8gle avant de partir. Cherche laquelle.", "mots": [["un caneton", "le petit du canard"], ["un orphelin", "un enfant qui n'a plus ses parents"], ["un radeau", "un bateau plat, fait de branches"]], "qs": [["Qu'est-ce que les parents interdisent ?", ["De traverser la route", "De jouer dans le pr\u00e9", "De parler aux animaux"], 0, "\u00ab Gare \u00e0 vous \u00bb si vous la traversez ! Relis p. 183."], ["Pourquoi le petit chien va-t-il au rendez-vous ?", ["Pour jouer", "Pour retrouver son ma\u00eetre", "Pour trouver une famille"], 2, "C'est le rendez-vous des enfants perdus. Relis p. 185-186."], ["Pourquoi les cygnes emm\u00e8nent-ils les petites sur l'\u00eele ?", ["Elles l'ont demand\u00e9", "Ils les prennent pour des enfants perdues", "Ils veulent leur apprendre \u00e0 nager"], 1, "Ils ne les laissent pas s'expliquer. Relis p. 188-189."]], "oral": "Pourquoi Delphine et Marinette sont-elles all\u00e9es si loin ?", "note": "Quelle est la r\u00e8gle ? Que font les petites ?", "n": 7}, {"t": "lecture", "jour": "jeudi 31", "pages": "190 \u00e0 197", "debut": "\u00ab \u00c0 l'autre bout de l'\u00eele\u2026 \u00bb", "arret": "\u00ab Effray\u00e9es, Delphine et Marinette se mirent \u00e0 pleurer. \u00bb", "avant": "Les petites sont sur l'\u00eele. Comment peuvent-elles rentrer ?", "mots": [["une estrade", "une petite sc\u00e8ne, plus haute que le sol"], ["vocif\u00e9rer", "crier avec col\u00e8re"], ["\u00e9bahi", "tr\u00e8s \u00e9tonn\u00e9"]], "qs": [["Pourquoi le vieux cygne r\u00e9pond-il \u00e0 c\u00f4t\u00e9 ?", ["Il est m\u00e9chant", "Il entend mal", "Il dort"], 1, "Il est \u00ab un peu dur d'oreille \u00bb. Relis p. 191."], ["Qui adopte finalement les deux petites ?", ["La tortue", "Le renard", "Les cygnes"], 2, "La tortue voulait bien, mais elle est trop petite et trop lente. Relis p. 194-195."], ["Pourquoi se mettent-elles \u00e0 pleurer ?", ["Il est tard : les parents vont rentrer", "Elles ont peur de l'eau", "Le petit chien est parti"], 0, "Le soleil descend. Elles vont \u00eatre grond\u00e9es. Relis p. 197."]], "oral": "Pourquoi les petites ne peuvent-elles pas partir de l'\u00eele ?", "note": "Que se passe-t-il sur l'\u00eele ? Garde deux actions.", "n": 8}, {"t": "lecture", "jour": "samedi 2", "pages": "197 \u00e0 204", "debut": "\u00ab En voyant les larmes, le vieux cygne\u2026 \u00bb", "arret": "La fin de l'histoire.", "avant": "Qui va aider les petites ? Arriveront-elles avant les parents ?", "mots": [["un bief", "un petit canal"], ["ext\u00e9nu\u00e9", "\u00e0 bout de forces"], ["un lambin", "quelqu'un de lent"]], "qs": [["Comment le vieux cygne entend-il enfin Delphine ?", ["Elle \u00e9crit sur le sable", "Il met son bec dans l'eau", "Elle crie tr\u00e8s fort"], 1, "Sur l'eau, il entend tout. Relis p. 197."], ["Que font les douze cygnes sur la route ?", ["Ils dansent, pour retarder les parents", "Ils attaquent les parents", "Ils portent les paniers"], 0, "Il faut gagner du temps ! Relis p. 203."], ["Pourquoi les parents s'\u00e9loignent-ils de la maison ?", ["Ils cherchent leurs filles", "Ils ont perdu un panier", "Ils suivent un chant tr\u00e8s beau"], 2, "C'est le chant du vieux cygne. On dit que les cygnes chantent avant de mourir. Relis p. 204."]], "oral": "Comment le vieux cygne aide-t-il les petites jusqu'au bout ?", "note": "Les petites sont-elles grond\u00e9es ? Comment sont les parents \u00e0 la fin ?", "n": 9}, {"t": "schema", "jour": "samedi 2 (apr\u00e8s la lecture 9)", "aide": ["Repense \u00e0 la <b>r\u00e8gle<\/b> des parents, au tout d\u00e9but.", "Le retour vers la maison contient beaucoup d'actions. Regroupe-les.", "Relis la toute derni\u00e8re phrase des parents. Qu'est-ce qui a chang\u00e9 chez eux ?"]}]}], KEY="coach-carnet", ESSAI=/[?&]test=1\b/.test(location.search);
+  var PAGE=location.pathname.replace(/^.*\/coach\//,""), tout={}, st;
+  try{tout=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){tout={};}
+  st=(!ESSAI&&tout[PAGE])||{}; st.f=st.f||{}; st.q=st.q||{};
+  function save(){st.n=nbLect();if(ESSAI)return;try{tout[PAGE]=st;localStorage.setItem(KEY,JSON.stringify(tout));}catch(e){}}
+  function nbLect(){var n=0;H.forEach(function(h,a){h.etapes.forEach(function(e,b){if(e.t==="lecture"&&st.f[a+"."+b])n++;});});return n;}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  var CODES=[["SI","Situation initiale","#1c7ed6","Au d\u00e9but, \u2026"],["EP","\u00c9l\u00e9ment perturbateur","#e03131","Mais un jour, \u2026"],["P","P\u00e9rip\u00e9ties (P1, P2, P3\u2026)","#e8590c","D'abord\u2026 Puis\u2026 Enfin\u2026"],["R","R\u00e9solution","#7048e8","Finalement, \u2026"],["SF","Situation finale","#2f9e44","D\u00e9sormais, \u2026"]];
+  function pt(t,h){return '<div class="pt"><b>'+t+'</b>'+h+'</div>';}
+  function lecture(e,id){
+    return '<div class="lire" data-voix>\ud83d\udcd6 <b class="g">Lis les pages '+esc(e.pages)+'</b>'+(e.debut?'<br>Commence \u00e0 : '+esc(e.debut):'')+'<br>Arr\u00eate-toi \u00e0 : '+esc(e.arret)+'</div>'+
+      pt("Avant de lire",'<p>'+esc(e.avant)+'</p>')+
+      pt("Mots difficiles",'<ul>'+e.mots.map(function(m){return '<li><b>'+esc(m[0])+'</b> : '+esc(m[1])+'.</li>';}).join("")+'</ul>')+
+      pt("Apr\u00e8s la lecture",'<p>R\u00e9ponds. Un seul essai par question.</p>')+
+      e.qs.map(function(q,k){return '<div class="qq" data-q="'+id+'.'+k+'"><p>'+esc(q[0])+'</p>'+q[1].map(function(o,j){return '<button type="button" class="op" data-o="'+j+'">'+esc(o)+'</button>';}).join("")+'<p class="ex" hidden></p></div>';}).join("")+
+      pt("\u00c0 l'oral, en une phrase",'<p>'+esc(e.oral)+'</p>')+
+      pt("Sur ton brouillon",'<p>Note 2 ou 3 mots, pas plus. '+esc(e.note)+'</p>')+
+      '<div class="bt"><button type="button" class="ec">\ud83d\udd0a \u00c9couter</button><button type="button" class="fin" data-f="'+id+'"></button></div>';
+  }
+  function schema(e,id,h){
+    return pt("Ton travail",'<p>Prends une <b>feuille de classeur</b>. \u00c9cris le titre : \u00ab '+esc(h.titre)+' \u00bb. Puis \u00e9cris les 5 \u00e9tapes, une phrase par \u00e9tape.</p>')+
+      '<table class="t gr"><tr><th>\u00c9tape</th><th>Pour commencer ta phrase</th></tr>'+CODES.map(function(c){return '<tr><td><b class="k" style="background:'+c[2]+'">'+c[0]+'</b></td><td>'+c[1]+'<br><i>\u00ab '+c[3]+' \u00bb</i></td></tr>';}).join("")+'</table>'+
+      pt("Pour t'aider",'<ul>'+e.aide.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>')+
+      pt("Je v\u00e9rifie",'<ul><li>J\'ai \u00e9crit les 5 \u00e9tapes, dans l\'ordre.</li><li>J\'ai 3 \u00e0 5 p\u00e9rip\u00e9ties, num\u00e9rot\u00e9es.</li><li>La situation finale dit ce qui a <b>chang\u00e9</b>.</li><li>J\'ai relu ma feuille.</li></ul>')+
+      '<p>Ensuite, donne une <b>photo</b> de ta feuille \u00e0 tes parents. Elle sera corrig\u00e9e.</p>'+
+      '<div class="bt"><a href="schema-narratif-e1-infographie.html#s6">Revoir ma m\u00e9thode</a><button type="button" class="ec">\ud83d\udd0a \u00c9couter</button><button type="button" class="fin" data-f="'+id+'"></button></div>';
+  }
+  var box=document.getElementById("carnet");
+  box.innerHTML=H.map(function(h,a){return '<section class="hist" style="--k:'+h.c+'"><h2><span aria-hidden="true">'+h.e+'</span>'+esc(h.titre)+'<small>'+esc(h.p)+'</small></h2>'+h.etapes.map(function(e,b){
+    var id=a+"."+b, L=e.t==="lecture";
+    return '<details class="et" data-id="'+id+'"><summary><span class="ro">'+(L?e.n:"\u270e")+'</span><span class="ti"><b>'+(L?"Lecture "+e.n+" \u00b7 p. "+esc(e.pages):"J'\u00e9cris le sch\u00e9ma narratif")+'</b><small>'+esc(e.jour)+'</small></span><span class="ch" aria-hidden="true">\u25b8</span></summary><div class="bd">'+(L?lecture(e,id):schema(e,id,h))+'</div></details>';}).join("")+'</section>';}).join("");
+  function get(id){var p=id.split(".");return H[p[0]].etapes[p[1]];}
+  function montreQ(el){
+    var k=el.getAttribute("data-q"), v=st.q[k]; if(v===undefined)return;
+    var p=k.split("."), q=H[p[0]].etapes[p[1]].qs[p[2]];
+    el.querySelectorAll(".op").forEach(function(b,j){b.disabled=true;if(j===q[2])b.classList.add("ok");else if(j===v)b.classList.add("ko");});
+    var x=el.querySelector(".ex");x.hidden=false;x.innerHTML='<b>'+(v===q[2]?"Oui !":"Pas tout \u00e0 fait.")+'</b> '+esc(v===q[2]?q[3].replace(/ ?Relis p\. [0-9-]+\.$/,""):q[3]);
+  }
+  function maj(){
+    var n=nbLect(), s=0, prem=null;
+    box.querySelectorAll(".et").forEach(function(d){
+      var id=d.getAttribute("data-id"), ok=!!st.f[id], e=get(id), f=d.querySelector(".fin");
+      d.classList.toggle("ok",ok); d.querySelector(".ro").textContent=ok?"\u2713":(e.t==="lecture"?e.n:"\u270e");
+      if(ok&&e.t==="schema")s++; if(!ok&&!prem)prem=d;
+      var pret=e.t==="schema"||e.qs.every(function(q,k){return st.q[id+"."+k]!==undefined;});
+      f.disabled=!ok&&!pret; f.textContent=ok?"\u2713 Fait":(e.t==="schema"?"J'ai \u00e9crit mon sch\u00e9ma":(pret?"J'ai fini cette lecture":"R\u00e9ponds aux 3 questions"));
+    });
+    document.getElementById("av").innerHTML="<b>"+n+" / 9</b> lectures \u00b7 <b>"+s+" / 3</b> sch\u00e9mas \u00e9crits";
+    document.getElementById("avb").style.width=Math.round((n+s)/12*100)+"%";
+    document.getElementById("bravo").hidden=n+s<12;
+    return prem;
+  }
+  box.querySelectorAll(".qq").forEach(montreQ);
+  var p=maj(); if(p)p.open=true;
+  function stop(){try{speechSynthesis.cancel();}catch(e){}box.querySelectorAll(".ec").forEach(function(b){b.textContent="\ud83d\udd0a \u00c9couter";});}
+  box.addEventListener("click",function(ev){
+    var o=ev.target.closest(".op"), f=ev.target.closest(".fin"), ec=ev.target.closest(".ec");
+    if(o){var el=o.closest(".qq"),k=el.getAttribute("data-q");if(st.q[k]!==undefined)return;st.q[k]=+o.getAttribute("data-o");montreQ(el);save();maj();
+      var z=k.split(".");try{CoachUsage.add(st.q[k]===H[z[0]].etapes[z[1]].qs[z[2]][2]?3:1);}catch(e){}}
+    if(f){var id=f.getAttribute("data-f");if(st.f[id])delete st.f[id];else st.f[id]=Date.now();save();var nx=maj();
+      if(st.f[id]){stop();var d=f.closest(".et");d.open=false;if(nx)d.scrollIntoView({block:"center"});}}
+    if(ec){if(!("speechSynthesis" in window))return;var on=ec.textContent.indexOf("Arr")>=0;stop();if(on)return;
+      var u=new SpeechSynthesisUtterance([].slice.call(ec.closest(".bd").children).filter(function(x){return !x.matches(".bt");}).map(function(x){return x.innerText;}).join(". ").replace(/[\ud83d\udcd6\u2026]/gu," ").replace(/p\. /g,"page "));
+      u.lang="fr-FR";u.rate=.92;u.onend=stop;ec.textContent="\u25a0 Arr\u00eater";speechSynthesis.speak(u);}
+  });
+  window.addEventListener("pagehide",stop);
+})();
+</script>
+</body>
+</html>

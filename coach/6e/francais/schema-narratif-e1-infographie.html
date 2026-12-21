@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr" class="n6e" data-voix="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../revision.css">
+<title>Je comprends &#xB7; Le sch&#xE9;ma narratif</title>
+<style>:root{--c:#e2513b}</style>
+<style>
+.js-story .toc,.js-story .print,.js-story .ptabs:not(.sbar){display:none}
+.js-story .sec.hide-part{display:none!important}
+.js-story body{padding-bottom:84px}
+.js-story.apres:not(.onglets) .head{display:none}
+.js-story .sec{scroll-margin-top:60px}
+.sbar{position:sticky;top:0;z-index:6;display:flex;gap:5px;padding:10px 0 8px;background:var(--bg)}
+.sbar button{flex:1;height:7px;border:0;padding:0;border-radius:99px;background:var(--line);cursor:pointer;position:relative}
+.sbar button::after{content:"";position:absolute;inset:-10px 0}
+.sbar button.vu{background:color-mix(in srgb,var(--s) 55%,var(--line))}
+.sbar button.on{background:var(--s)}
+.scount{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin:-2px 0 8px}
+.snav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);justify-content:center}
+.snav button{font:inherit;font-weight:700;border-radius:14px;padding:11px 16px;cursor:pointer;border:2px solid var(--c);background:var(--paper);color:var(--c);max-width:340px}
+.snav #sNext{flex:1;background:var(--c);color:#fff}
+.snav #sNext.attente{background:var(--paper);color:var(--c)}
+.snav button[disabled]{opacity:.35;cursor:default}
+.eclair{border-radius:12px;padding:6px 12px;background:var(--paper);border:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.eclair>.lab{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;list-style:none;padding:2px 0}
+.eclair>.lab::-webkit-details-marker{display:none}
+.eclair>.lab::after{content:"\25B8";margin-left:auto;transition:transform .2s}
+.eclair[open]>.lab::after{transform:rotate(90deg)}
+.eclair[open]{color:var(--ink);padding-bottom:12px}
+.eclair>.lab svg{width:16px;height:16px}
+.eclair .eq{margin-top:8px}
+.eq+.eq{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--s) 40%,var(--line))}
+.eq>p{margin:0 0 6px;font-weight:600}
+.eo{display:block;width:100%;text-align:left;font:inherit;line-height:1.7;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:5px 0;cursor:pointer}
+.eo.ok{border-color:#1f8a4c;background:color-mix(in srgb,#1f8a4c 14%,var(--paper))}
+.eo.ko{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--paper))}
+.eq.fait .eo{cursor:default}
+.eq.fait .eo:not(.ok):not(.ko){opacity:.55}
+.ex{display:none;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--paper);font-size:.95rem}
+.eq.fait .ex{display:block}
+.ex b.v{color:#1f8a4c}.ex b.x{color:#c0392b}
+.fin .in{text-align:center}
+.fin .big{font-size:2.4rem;font-weight:700;color:var(--c);line-height:1.1}
+.fin .go{display:grid;gap:10px;margin-top:6px}
+.fin .go a{display:block;text-decoration:none;font-weight:700;border-radius:14px;padding:12px;border:2px solid var(--c);color:var(--c);background:var(--paper)}
+.fin .go a.p{background:var(--c);color:#fff}
+.fin ul{text-align:left;margin:4px 0 0;padding-left:20px}
+.fin button.lien{font:inherit;border:0;background:none;color:var(--c);text-decoration:underline;cursor:pointer;padding:0}
+.sbar.ptabs{gap:6px;margin:14px 0 8px;padding:8px 0}
+.sbar.ptabs button{flex:1;min-width:0;height:auto;padding:7px 3px;border-radius:14px;border:2px solid var(--c);background:var(--paper);color:var(--c);font:inherit;font-weight:700;font-size:1rem;line-height:1.15}
+.sbar.ptabs button::after{display:none}
+.sbar.ptabs button:last-child{flex:.6}
+.sbar.ptabs.serre{gap:4px}.sbar.ptabs.serre button{padding:7px 1px}.sbar.ptabs.serre button small{font-size:.66rem;text-overflow:clip}
+.sbar.ptabs button small{display:block;font-weight:500;font-size:.72rem;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar.ptabs button.vu{background:var(--paper)}
+.sbar.ptabs button.on{background:var(--c);color:#fff}
+.onglets .scount{display:none}
+.onglets body{padding-bottom:24px}
+.onglets .snav{position:static;background:none;backdrop-filter:none;border:0;padding:14px 0 0}
+.embed .back,.embed .head,.embed .sbar,.embed .scount,.embed .snav,.embed .eclair,.embed .foot{display:none!important}
+.embed body{padding-bottom:16px}
+.imp{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ecouter[aria-pressed=true]{color:#fff;background:var(--c);border-color:var(--c)}
+.sbar.ptabs button{position:relative}
+.sbar.ptabs button.reussi::before{content:"\2714";position:absolute;top:-7px;right:-5px;width:19px;height:19px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:11px;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.sbar.ptabs.defile{overflow-x:auto;scrollbar-width:none;padding-top:12px}.sbar.ptabs.defile::-webkit-scrollbar{display:none}
+.sbar.ptabs.defile button{flex:0 0 auto;min-width:62px;padding:7px 8px}.sbar.ptabs.defile button small{font-size:.72rem}
+.n6e .sec .in{font-size:1.08rem;line-height:1.75}
+.n6e .eclair{font-size:.95rem}
+.ecouter,.imprimer{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer}
+.ecouter svg,.imprimer svg{width:18px;height:18px}
+.embed .imp{display:none}
+@media print{.sbar,.scount,.snav,.eclair,.fin,.imp,.back,.foot{display:none!important}.js-story .sec.hide-part{display:block!important}
+ .un-onglet .sec.hide-part,.un-onglet .head p,.un-onglet .hero svg{display:none!important}
+ .js-story body{padding:0}.sec{box-shadow:none;break-inside:auto}.sec>header,.box,.pill,.mot,.big-f,.fig{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>.box.retenir{--b:#2f9e44}.box.piege{--b:#e03131}.box.methode{--b:#1c7ed6}.box.mnemo{--b:#f59f00}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#n=6e&m=francais">&larr; Retour aux s&eacute;ances</a>
+<header class="head"><div class="hero"><div><div class="kicker">Fran&#xE7;ais &#xB7; 6e &#xB7; Je comprends la le&#xE7;on</div><h1>Le sch&#xE9;ma narratif</h1><p>Les 5 &#xE9;tapes d'une histoire, en six onglets courts. &#xC9;valuation pr&#xE9;vue le lundi 4 janvier.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.18)"/>
+<path d="M14 88h20l10-22 16-26 16 26 10 22h20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff"><circle cx="20" cy="88" r="7"/><circle cx="38" cy="80" r="7"/><circle cx="60" cy="40" r="7"/><circle cx="82" cy="80" r="7"/><circle cx="102" cy="88" r="7"/></g></svg></div></header>
+<div class="sbar ptabs serre"><button type="button" style="--s:#e2513b">1<small>5 &#xE9;tapes</small></button><button type="button" style="--s:#1c7ed6">2<small>D&#xE9;but</small></button><button type="button" style="--s:#e8590c">3<small>Fin</small></button><button type="button" style="--s:#0ca678">4<small>D&#xE9;luge</small></button><button type="button" style="--s:#7048e8">5<small>&#xC9;l&#xE9;phant</small></button><button type="button" style="--s:#2f9e44">6<small>M&#xE9;thode</small></button><button type="button" aria-label="Bilan">&#x2714;<small>Fin</small></button></div>
+<div class="scount" id="sCount">&Eacute;cran 1<span></span></div>
+<nav class="toc" aria-label="Sommaire"><a href="#s1" style="--s:#e2513b"><i>1</i>Les 5 &#xE9;tapes d'une histoire</a><a href="#s2" style="--s:#1c7ed6"><i>2</i>Le d&#xE9;but : SI et EP</a><a href="#s3" style="--s:#e8590c"><i>3</i>L'action et la fin : P, R, SF</a><a href="#s4" style="--s:#0ca678"><i>4</i>Exemple 1 : le D&#xE9;luge</a><a href="#s5" style="--s:#7048e8"><i>5</i>Exemple 2 : L'&#xE9;l&#xE9;phant</a><a href="#s6" style="--s:#2f9e44"><i>6</i>Ma m&#xE9;thode pour trouver les &#xE9;tapes</a></nav>
+<div class="ig2">
+<section class="sec" id="s1" style="--s:#e2513b"><header><span class="no">1</span><h2>Les 5 &#xE9;tapes d'une histoire</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6-9 3 4 3-6 6 11z"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 215" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Une montagne en cinq etapes : situation initiale en bas a gauche, element perturbateur au debut de la montee, peripeties au sommet, resolution dans la descente, situation finale en bas a droite.">
+<rect width="360" height="215" rx="14" fill="#f8f9fa"/>
+<path d="M10 172H78L116 118 150 74 180 52 210 74 244 118 282 172H350V205H10z" fill="#e9ecef"/>
+<path d="M10 172H78L116 118 150 74 180 52 210 74 244 118 282 172H350" fill="none" stroke="#adb5bd" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="38" cy="154" r="18" fill="#1c7ed6" stroke="#fff" stroke-width="3"/><text x="38" y="159" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">SI</text><text x="38" y="188" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">Situation</text><text x="38" y="201" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">initiale</text>
+<circle cx="100" cy="122" r="18" fill="#e03131" stroke="#fff" stroke-width="3"/><text x="100" y="127" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">EP</text><text x="100" y="76" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">&#xC9;l&#xE9;ment</text><text x="100" y="89" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">perturbateur</text>
+<circle cx="180" cy="50" r="18" fill="#e8590c" stroke="#fff" stroke-width="3"/><text x="180" y="55" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">P</text><text x="180" y="24" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">P&#xE9;rip&#xE9;ties</text>
+<circle cx="260" cy="122" r="18" fill="#7048e8" stroke="#fff" stroke-width="3"/><text x="260" y="127" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">R</text><text x="260" y="94" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">R&#xE9;solution</text>
+<circle cx="322" cy="154" r="18" fill="#2f9e44" stroke="#fff" stroke-width="3"/><text x="322" y="159" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">SF</text><text x="322" y="188" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">Situation</text><text x="322" y="201" font-size="11.5" font-weight="600" text-anchor="middle" fill="#343a40">finale</text>
+<text x="180" y="120" font-size="11.5" text-anchor="middle" fill="#495057">les actions</text><text x="180" y="134" font-size="11.5" text-anchor="middle" fill="#495057">s'encha&#xEE;nent</text>
+</svg></figure><p style="margin:0">Beaucoup d'histoires suivent le m&#xEA;me chemin. Il a <b>5 &#xE9;tapes</b>.</p><table class="t"><tr><th>&#xC9;tape</th><th>Ce qui se passe</th></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#1c7ed6;color:#fff;border-radius:8px;padding:0 .35em">SI</b></td><td>Tout est calme.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e03131;color:#fff;border-radius:8px;padding:0 .35em">EP</b></td><td>Un &#xE9;v&#xE9;nement change tout.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e8590c;color:#fff;border-radius:8px;padding:0 .35em">P</b></td><td>Les actions s'encha&#xEE;nent.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#7048e8;color:#fff;border-radius:8px;padding:0 .35em">R</b></td><td>L'action se termine.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#2f9e44;color:#fff;border-radius:8px;padding:0 .35em">SF</b></td><td>Un nouvel ordre s'installe.</td></tr></table><div class="box retenir"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>&#xC0; retenir</div><p style="margin:0">L'ordre ne change pas : SI &#x2192; EP &#x2192; P &#x2192; R &#x2192; SF.</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="1.1"><p>Que veut dire EP&nbsp;?</p><button type="button" class="eo" data-ok>&#xC9;l&#xE9;ment perturbateur</button><button type="button" class="eo">&#xC9;tape principale</button><button type="button" class="eo">&#xC9;poque pass&#xE9;e</button><div class="ex">EP = <b>&#xE9;l&#xE9;ment perturbateur</b> : l'&#xE9;v&#xE9;nement qui change tout.</div></div></details></div></section>
+<section class="sec" id="s2" style="--s:#1c7ed6"><header><span class="no">2</span><h2>Le d&#xE9;but : SI et EP</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Avant : d'habitude, imparfait. Puis soudain : passe simple.">
+<rect width="360" height="120" rx="14" fill="#f8f9fa"/>
+<rect x="12" y="22" width="150" height="76" rx="12" fill="#1c7ed6"/><text x="87" y="46" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">SI &#xB7; c'est calme</text>
+<text x="87" y="68" font-size="12.5" text-anchor="middle" fill="#fff">L&#xE9;o p&#xEA;chait</text><text x="87" y="86" font-size="11.5" text-anchor="middle" fill="#fff">imparfait</text>
+<path d="M184 34l-14 28h14l-8 26 22-34h-14l10-20z" fill="#f59f00"/>
+<rect x="204" y="22" width="144" height="76" rx="12" fill="#e03131"/><text x="276" y="46" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">EP &#xB7; soudain !</text>
+<text x="276" y="68" font-size="12.5" text-anchor="middle" fill="#fff">le pont s'&#xE9;croula</text><text x="276" y="86" font-size="11.5" text-anchor="middle" fill="#fff">pass&#xE9; simple</text></svg></figure><p style="margin:0"><b style="display:inline-block;min-width:2.3em;text-align:center;background:#1c7ed6;color:#fff;border-radius:8px;padding:0 .35em">SI</b> <b>La situation initiale</b> donne 4 informations :</p><ul style="margin:0;padding-left:1.2em"><li>les <b>personnages</b> : qui ?</li><li>le <b>lieu</b> : o&#xF9; ?</li><li>l'<b>&#xE9;poque</b> : quand ?</li><li>les <b>circonstances</b> : que se passe-t-il d'habitude ?</li></ul><p style="margin:0"><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e03131;color:#fff;border-radius:8px;padding:0 .35em">EP</b> <b>L'&#xE9;l&#xE9;ment perturbateur</b> d&#xE9;clenche l'action.</p><ul style="margin:0;padding-left:1.2em"><li>Le temps passe souvent au <b>pass&#xE9; simple</b>.</li><li>Mots &#xE0; rep&#xE9;rer : <b>quand, soudain, tout &#xE0; coup</b>&#x2026;</li></ul><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><p style="margin:0">L'&#xE9;l&#xE9;ment perturbateur, c'est <b>un seul</b> &#xE9;v&#xE9;nement. Demande-toi : &#xAB; Sans lui, y aurait-il une histoire ? &#xBB;</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="2.1"><p>&#xAB; Tout &#xE0; coup, une temp&#xEA;te &#xE9;clata. &#xBB; C'est plut&#xF4;t&#x2026;</p><button type="button" class="eo">la situation initiale</button><button type="button" class="eo" data-ok>l'&#xE9;l&#xE9;ment perturbateur</button><div class="ex">&#xAB; Tout &#xE0; coup &#xBB; + pass&#xE9; simple : c'est l'<b>&#xE9;l&#xE9;ment perturbateur</b>.</div></div></details></div></section>
+<section class="sec" id="s3" style="--s:#e8590c"><header><span class="no">3</span><h2>L'action et la fin : P, R, SF</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></header><div class="in"><p style="margin:0"><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e8590c;color:#fff;border-radius:8px;padding:0 .35em">P</b> <b>Les p&#xE9;rip&#xE9;ties</b> sont les actions qui s'encha&#xEE;nent.</p><ul style="margin:0;padding-left:1.2em"><li>Il y en a souvent <b>plusieurs</b>.</li><li>Je les num&#xE9;rote : P1, P2, P3&#x2026;</li><li>Elles sont souvent au <b>pass&#xE9; simple</b>.</li></ul><p style="margin:0"><b style="display:inline-block;min-width:2.3em;text-align:center;background:#7048e8;color:#fff;border-radius:8px;padding:0 .35em">R</b> <b>La r&#xE9;solution</b> est la fin de l'action.</p><ul style="margin:0;padding-left:1.2em"><li>Elle conclut les p&#xE9;rip&#xE9;ties.</li><li>Le probl&#xE8;me s'arr&#xEA;te.</li></ul><p style="margin:0"><b style="display:inline-block;min-width:2.3em;text-align:center;background:#2f9e44;color:#fff;border-radius:8px;padding:0 .35em">SF</b> <b>La situation finale</b> termine le r&#xE9;cit.</p><ul style="margin:0;padding-left:1.2em"><li>C'est un <b>nouvel ordre</b>.</li><li>Il peut &#xEA;tre <b>bon</b> ou <b>mauvais</b>.</li></ul><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><ul style="margin:0;padding-left:1.2em"><li><b>R&#xE9;solution</b> : ce qui arr&#xEA;te le probl&#xE8;me.</li><li><b>Situation finale</b> : comment on vit apr&#xE8;s.</li></ul></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="3.1"><p>La situation finale est-elle toujours heureuse&nbsp;?</p><button type="button" class="eo">Oui, toujours</button><button type="button" class="eo" data-ok>Non, elle peut &#xEA;tre mauvaise</button><div class="ex">Le nouvel ordre peut &#xEA;tre <b>bon ou mauvais</b>.</div></div></details></div></section>
+<section class="sec" id="s4" style="--s:#0ca678"><header><span class="no">4</span><h2>Exemple 1 : le D&#xE9;luge</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 2 6 2 9 0s6-2 9 0M5 13h14l-2 3H7zM12 5v8"/></svg></header><div class="in"><p style="margin:0">Tu connais d&#xE9;j&#xE0; cette histoire : <b>le D&#xE9;luge</b>. Voici le sch&#xE9;ma de ton cahier.</p><table class="t"><tr><th>&#xC9;tape</th><th>Le D&#xE9;luge</th></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#1c7ed6;color:#fff;border-radius:8px;padding:0 .35em">SI</b></td><td>Les hommes sont nombreux mais m&#xE9;chants.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e03131;color:#fff;border-radius:8px;padding:0 .35em">EP</b></td><td>Dieu d&#xE9;cide d'inonder le monde. Il veut sauver No&#xE9;, sa famille et un couple de chaque animal.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e8590c;color:#fff;border-radius:8px;padding:0 .35em">P</b></td><td>1. No&#xE9; construit l'arche.<br>2. Il pleut 40 jours et 40 nuits.<br>3. Ils restent 5 mois sur l'eau.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#7048e8;color:#fff;border-radius:8px;padding:0 .35em">R</b></td><td>Gr&#xE2;ce aux oiseaux, ils savent qu'ils peuvent descendre.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#2f9e44;color:#fff;border-radius:8px;padding:0 .35em">SF</b></td><td>Tout est rentr&#xE9; dans l'ordre. Dieu fait une nouvelle alliance avec les hommes.</td></tr></table><div class="box retenir"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>&#xC0; retenir</div><p style="margin:0">Regarde : <b>une phrase courte</b> suffit pour chaque &#xE9;tape.</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="4.1"><p>Dans le D&#xE9;luge, &#xAB; il pleut 40 jours et 40 nuits &#xBB; est&#x2026;</p><button type="button" class="eo" data-ok>une p&#xE9;rip&#xE9;tie</button><button type="button" class="eo">la r&#xE9;solution</button><button type="button" class="eo">la situation finale</button><div class="ex">C'est une action au milieu du r&#xE9;cit : une <b>p&#xE9;rip&#xE9;tie</b>.</div></div></details></div></section>
+<section class="sec" id="s5" style="--s:#7048e8"><header><span class="no">5</span><h2>Exemple 2 : L'&#xE9;l&#xE9;phant</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6M9 13h6"/></svg></header><div class="in"><p style="margin:0">&#xAB; <b>L'&#xE9;l&#xE9;phant</b> &#xBB; de Marcel Aym&#xE9;, d'apr&#xE8;s ta feuille.</p><table class="t"><tr><th>&#xC9;tape</th><th>L'&#xE9;l&#xE9;phant</th></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#1c7ed6;color:#fff;border-radius:8px;padding:0 .35em">SI</b></td><td>Il pleut tr&#xE8;s fort. Delphine et Marinette restent seules &#xE0; la ferme.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e03131;color:#fff;border-radius:8px;padding:0 .35em">EP</b></td><td>Elles d&#xE9;cident de jouer &#xE0; l'arche de No&#xE9;.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e8590c;color:#fff;border-radius:8px;padding:0 .35em">P</b></td><td>1. Les animaux entrent dans la cuisine.<br>2. La poule blanche joue l'&#xE9;l&#xE9;phant.<br>3. Elle devient un vrai &#xE9;l&#xE9;phant !<br>4. Elle ne passe plus la porte.<br>5. Les parents rentrent.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#7048e8;color:#fff;border-radius:8px;padding:0 .35em">R</b></td><td>Les parents ouvrent la porte. La poule est sous l'horloge.</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#2f9e44;color:#fff;border-radius:8px;padding:0 .35em">SF</b></td><td>L'&#xE9;l&#xE9;phant est redevenu une poule blanche.</td></tr></table><div class="box retenir"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>&#xC0; retenir</div><p style="margin:0">C'est un <b>conte</b> : il y a des choses extraordinaires, qui n'existent pas dans la vraie vie.</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="5.1"><p>Pourquoi &#xAB; L'&#xE9;l&#xE9;phant &#xBB; est-il un conte&nbsp;?</p><button type="button" class="eo">Il y a des parents</button><button type="button" class="eo" data-ok>Une poule devient un &#xE9;l&#xE9;phant</button><button type="button" class="eo">Il pleut</button><div class="ex">C'est <b>extraordinaire</b> : cela n'existe pas dans la vraie vie.</div></div></details></div></section>
+<section class="sec" id="s6" style="--s:#2f9e44"><header><span class="no">6</span><h2>Ma m&#xE9;thode pour trouver les &#xE9;tapes</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></header><div class="in"><p style="margin:0">Pour chaque histoire, r&#xE9;ponds &#xE0; <b>5 questions</b>.</p><table class="t"><tr><th>&#xC9;tape</th><th>Ma question</th><th>Ma phrase</th></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#1c7ed6;color:#fff;border-radius:8px;padding:0 .35em">SI</b></td><td>Qui ? O&#xF9; ? Quand ? Comment est la vie au d&#xE9;but ?</td><td>&#xAB; Au d&#xE9;but,&nbsp;&#x2026;&nbsp;&#xBB;</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e03131;color:#fff;border-radius:8px;padding:0 .35em">EP</b></td><td>Quel &#xE9;v&#xE9;nement change tout ?</td><td>&#xAB; Mais un jour,&nbsp;&#x2026;&nbsp;&#xBB;</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#e8590c;color:#fff;border-radius:8px;padding:0 .35em">P</b></td><td>Que se passe-t-il ensuite ?</td><td>&#xAB; D'abord&#x2026; Puis&#x2026; Enfin&#x2026;&nbsp;&#xBB;</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#7048e8;color:#fff;border-radius:8px;padding:0 .35em">R</b></td><td>Qu'est-ce qui met fin &#xE0; l'action ?</td><td>&#xAB; Finalement,&nbsp;&#x2026;&nbsp;&#xBB;</td></tr><tr><td><b style="display:inline-block;min-width:2.3em;text-align:center;background:#2f9e44;color:#fff;border-radius:8px;padding:0 .35em">SF</b></td><td>Comment vit-on &#xE0; la fin ? Qu'est-ce qui a chang&#xE9; ?</td><td>&#xAB; D&#xE9;sormais,&nbsp;&#x2026;&nbsp;&#xBB;</td></tr></table><div class="box methode"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>M&#xE9;thode</div><ol style="margin:0;padding-left:1.2em"><li>Je cherche d'abord la <b>fin</b> et le <b>d&#xE9;but</b>. Je compare.</li><li>Je cherche ce qui a tout d&#xE9;clench&#xE9;.</li><li>Je garde 3 &#xE0; 5 p&#xE9;rip&#xE9;ties, <b>les plus importantes</b>.</li><li>J'&#xE9;cris une phrase par &#xE9;tape.</li></ol></div><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><p style="margin:0">Ne raconte pas tous les d&#xE9;tails. Test : si je l'enl&#xE8;ve, l'histoire tient-elle encore ?</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="6.1"><p>Combien de phrases pour chaque &#xE9;tape&nbsp;?</p><button type="button" class="eo">Une page enti&#xE8;re</button><button type="button" class="eo" data-ok>Une phrase courte</button><div class="ex"><b>Une phrase courte</b> suffit. Pour les p&#xE9;rip&#xE9;ties : une phrase par action.</div></div></details></div></section>
+<section class="sec fin" id="sfin" style="--s:var(--c)"><header><span class="no">&#x2714;</span><h2>C&rsquo;est fait !</h2></header><div class="in"><p style="margin:0">Questions &eacute;clair r&eacute;ussies</p><div class="big">0</div><p class="msg" style="margin:0"></p><div class="go"><a class="p" href="schema-narratif-e1-flashcards.html">&Eacute;tape 2 : les flashcards</a><a href="schema-narratif-e1-quiz.html">&Eacute;tape 3 : le quiz</a></div></div></section>
+</div>
+<div class="snav"><button type="button" id="sPrev" aria-label="&Eacute;cran pr&eacute;c&eacute;dent">&larr;</button><button type="button" id="sNext">Suivant &rarr;</button></div>
+<div class="print"><button onclick="window.print()">Imprimer cette fiche</button></div>
+<p class="legende" style="margin:14px 4px 0;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px">Couleurs : <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2f9e44;margin-right:4px"></i>&agrave; retenir</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e03131;margin-right:4px"></i>pi&egrave;ge</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#1c7ed6;margin-right:4px"></i>m&eacute;thode</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f59f00;margin-right:4px"></i>astuce</span></p>
+<p class="foot">Synth&egrave;se r&eacute;dig&eacute;e et illustr&eacute;e pour la r&eacute;vision, d&rsquo;apr&egrave;s la le&ccedil;on vue en classe.</p>
+</div>
+<script>
+(function(){
+  var D=document.documentElement; D.classList.add("js-story"); if(document.querySelector(".sbar.ptabs"))D.classList.add("onglets");
+  var LECON=/[?&]lecon=1/.test(location.search), EMBED=/[?&]embed=1/.test(location.search)||(window.top!==window.self&&!LECON); if(EMBED)D.classList.add("embed"); if(LECON)D.classList.add("dans-quiz");
+  var secs=[].slice.call(document.querySelectorAll(".ig2>.sec")), n=secs.length, cur=0, bar=document.querySelector(".sbar");
+  var bars=[].slice.call(bar.querySelectorAll("button")), cnt=document.getElementById("sCount"), prev=document.getElementById("sPrev"), next=document.getElementById("sNext");
+  var KEY="coach-eclair", PAGE=location.pathname.replace(/^.*\/coach\//,"");
+  function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"{}");return a&&typeof a==="object"?a:{};}catch(e){return {};}}
+  function save(r){try{var a=load();a[PAGE]=r;localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+  var res={}, vu={0:1}, BEST=(load()[PAGE+"#ok"])||{};
+  function coches(){secs.forEach(function(sec,k){var qs=[].slice.call(sec.querySelectorAll(".eq"));
+    if(qs.length&&bars[k])bars[k].classList.toggle("reussi",qs.every(function(q){return BEST[q.dataset.k]===1;}));});}
+  function attente(k){var e=secs[k].querySelector(".eclair");return !!e&&e.querySelectorAll(".eq:not(.fait)").length>0;}
+  function maj(){
+    bars.forEach(function(b,k){b.classList.toggle("on",k===cur);b.classList.toggle("vu",!!vu[k]&&k!==cur);});
+    prev.disabled=cur===0;
+    var last=cur===n-1; next.style.display=last?"none":"";
+    next.textContent=cur===n-2?"Terminer \u2192":"Suivant \u2192";
+    cnt.firstChild.textContent=last?"Fin":"\u00c9cran "+(cur+1)+" / "+(n-1);
+  }
+  function show(k,haut){
+    try{stop();}catch(e){}
+    cur=Math.max(0,Math.min(n-1,k)); vu[cur]=1;
+    secs.forEach(function(s,j){s.classList.toggle("hide-part",j!==cur);});
+    if(cur===n-1)fin();
+    D.classList.toggle("apres",cur>0);
+    if(bar.scrollWidth>bar.clientWidth){var bb=bars[cur];bar.scrollLeft=bb.offsetLeft-bar.offsetLeft-(bar.clientWidth-bb.offsetWidth)/2;}
+    maj(); if(haut!==false)window.scrollTo(0,0);
+    if(haut!==false){try{history.replaceState(null,"",location.pathname+location.search+(cur===n-1?"#fin":"#s"+(cur+1)));}catch(e){}}
+  }
+  bars.forEach(function(b,k){b.addEventListener("click",function(){show(k);});});
+  prev.addEventListener("click",function(){show(cur-1);});
+  next.addEventListener("click",function(){show(cur+1);});
+  document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(cur+1);else if(e.key==="ArrowLeft")show(cur-1);});
+  var x0=null,y0=0;
+  document.addEventListener("touchstart",function(e){if(e.touches.length!==1||e.target.closest(".t,svg,.eclair")){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  document.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dy)<45)show(cur+(dx<0?1:-1));},{passive:true});
+  /* ecoute (synthese vocale du navigateur, 08/12) */
+  var LANG=D.getAttribute("data-voix")||"fr-FR", parle=null;
+  function stop(){try{speechSynthesis.cancel();}catch(e){}if(parle){parle.setAttribute("aria-pressed","false");parle.querySelector("span").textContent="\u00c9couter";parle=null;}}
+  function texte(sec){var t=[sec.querySelector("h2").innerText];
+    [].slice.call(sec.querySelector(".in").children).forEach(function(el){if(!el.matches(".eclair,.imp,.fig,figure,svg,.anim"))t.push(el.innerText);});
+    return t.join(". ").replace(/\s+/g," ").replace(/\u2212\s?/g,"moins ");}
+  [].slice.call(document.querySelectorAll(".ecouter")).forEach(function(b){
+    if(!("speechSynthesis" in window)){b.style.display="none";return;}
+    b.addEventListener("click",function(){
+      if(parle===b){stop();return;} stop();
+      var u=new SpeechSynthesisUtterance(texte(b.closest(".sec"))); u.lang=LANG; u.rate=.95;
+      var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.replace("_","-").indexOf(LANG.slice(0,2))===0;})[0]; if(v)u.voice=v;
+      u.onend=u.onerror=function(){if(parle===b)stop();};
+      parle=b;b.setAttribute("aria-pressed","true");b.querySelector("span").textContent="Arr\u00eater";speechSynthesis.speak(u);});
+  });
+  window.addEventListener("pagehide",stop);
+  /* impression d'un seul onglet (08/12) */
+  [].slice.call(document.querySelectorAll(".imprimer")).forEach(function(b){b.addEventListener("click",function(){
+    D.classList.add("un-onglet");window.print();});});
+  window.addEventListener("afterprint",function(){D.classList.remove("un-onglet");});
+  /* questions eclair */
+  [].slice.call(document.querySelectorAll(".eq")).forEach(function(q){
+    q.querySelectorAll(".eo").forEach(function(o){o.addEventListener("click",function(){
+      if(q.classList.contains("fait"))return;
+      var ok=o.hasAttribute("data-ok"); q.classList.add("fait");
+      o.classList.add(ok?"ok":"ko"); if(!ok)q.querySelector(".eo[data-ok]").classList.add("ok");
+      q.querySelector(".ex").insertAdjacentHTML("afterbegin",ok?'<b class="v">\u2714 Oui !</b> ':'<b class="x">\u2718 Non.</b> ');
+      res[q.dataset.k]=ok?1:0; save(res);
+      if(ok){BEST[q.dataset.k]=1;try{var a=load();a[PAGE+"#ok"]=BEST;localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}coches();}
+      try{window.CoachUsage&&CoachUsage.add(ok?3:1);}catch(e){}
+      maj();
+    });});
+  });
+  function fin(){
+    var tot=document.querySelectorAll(".eq").length, faits=Object.keys(res), bons=faits.filter(function(k){return res[k];}).length;
+    var f=secs[n-1];
+    f.querySelector(".big").textContent=bons+" / "+tot;
+    var ko=[].slice.call(document.querySelectorAll(".eq")).filter(function(q){return q.dataset.k in res&&!res[q.dataset.k];});
+    var sans=tot-faits.length, msg;
+    if(!faits.length)msg="Tu n\u2019as r\u00e9pondu \u00e0 aucune question \u00e9clair. Reviens en arri\u00e8re pour les tenter : c\u2019est le meilleur moyen de retenir.";
+    else if(bons===tot)msg="Parfait : tu as l\u2019essentiel en t\u00eate. Passe aux flashcards puis au quiz.";
+    else msg=(sans?sans+" question(s) sans r\u00e9ponse. ":"")+(ko.length?(D.classList.contains("onglets")?"Relis ces onglets avant le quiz :":"Relis ces \u00e9crans avant le quiz :"):"Passe aux flashcards puis au quiz.");
+    var ul="";
+    if(ko.length){var vus={};ko.forEach(function(q){var s=q.closest(".sec"),k=secs.indexOf(s);if(!vus[k]){vus[k]=1;ul+='<li><button type="button" class="lien" data-go="'+k+'">'+(D.classList.contains("onglets")?"Onglet ":"\u00c9cran ")+(k+1)+" : "+s.querySelector("h2").textContent+"</button></li>";}});ul="<ul>"+ul+"</ul>";}
+    f.querySelector(".msg").innerHTML=msg+ul;
+    [].slice.call(f.querySelectorAll("[data-go]")).forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.go);});});
+  }
+  coches();
+  var m=/^#s(\d+)$/.exec(location.hash), k0=m?(+m[1]-1):(location.hash==="#fin"?n-1:0);
+  if(EMBED){secs.forEach(function(s,j){s.classList.toggle("hide-part",j!==k0);});}
+  else{show(k0,false);window.addEventListener("load",function(){setTimeout(function(){if(window.scrollY<400)window.scrollTo(0,0);},0);});}
+})();
+</script>
+</body>
+</html>

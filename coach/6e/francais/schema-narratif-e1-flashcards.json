@@ -1,0 +1,149 @@
+{
+"id": "6e-francais-schema-narratif-e1",
+"titre": "Le sch\u00e9ma narratif",
+"controle": "omar-fr-schema-e1",
+"couleur": "#e2513b",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"etapes": "Les 5 \u00e9tapes",
+"indices": "Les indices"
+},
+"cartes": [
+{
+"id": "ordre",
+"r": "Cite les 5 \u00e9tapes dans l'ordre.",
+"v": "Situation initiale, \u00e9l\u00e9ment perturbateur, p\u00e9rip\u00e9ties, r\u00e9solution, situation finale.",
+"tags": [
+"etapes"
+],
+"ex": "SI \u2192 EP \u2192 P \u2192 R \u2192 SF"
+},
+{
+"id": "si",
+"r": "Quelle \u00e9tape pr\u00e9sente le d\u00e9but, quand tout est calme ?",
+"v": "La situation initiale (SI).",
+"tags": [
+"etapes"
+],
+"court": "situation initiale",
+"alt": [
+"la situation initiale",
+"SI"
+]
+},
+{
+"id": "si-infos",
+"r": "Quelles sont les 4 informations de la situation initiale ?",
+"v": "Les personnages, le lieu, l'\u00e9poque, les circonstances.",
+"tags": [
+"indices"
+],
+"ex": "Qui ? O\u00f9 ? Quand ? Que se passe-t-il ?"
+},
+{
+"id": "si-temps",
+"r": "Quel temps domine dans la situation initiale ?",
+"v": "L'imparfait.",
+"tags": [
+"indices"
+],
+"ex": "L\u00e9o p\u00eachait au bord de l'eau.",
+"court": "imparfait",
+"alt": [
+"l'imparfait"
+]
+},
+{
+"id": "ep",
+"r": "Quel \u00e9v\u00e9nement d\u00e9clenche l'action ?",
+"v": "L'\u00e9l\u00e9ment perturbateur (EP).",
+"tags": [
+"etapes"
+],
+"court": "\u00e9l\u00e9ment perturbateur",
+"alt": [
+"l'\u00e9l\u00e9ment perturbateur",
+"EP"
+]
+},
+{
+"id": "ep-mots",
+"r": "Quels mots annoncent souvent l'\u00e9l\u00e9ment perturbateur ?",
+"v": "Quand, soudain, tout \u00e0 coup\u2026",
+"tags": [
+"indices"
+],
+"ex": "Soudain, le pont s'\u00e9croula."
+},
+{
+"id": "p",
+"r": "Comment appelle-t-on les actions qui s'encha\u00eenent ?",
+"v": "Les p\u00e9rip\u00e9ties (P1, P2, P3\u2026).",
+"tags": [
+"etapes"
+],
+"court": "p\u00e9rip\u00e9ties",
+"alt": [
+"les p\u00e9rip\u00e9ties",
+"peripeties"
+]
+},
+{
+"id": "p-temps",
+"r": "Quel temps trouve-t-on souvent dans les p\u00e9rip\u00e9ties ?",
+"v": "Le pass\u00e9 simple.",
+"tags": [
+"indices"
+],
+"ex": "Il courut, il tomba, il se releva.",
+"court": "pass\u00e9 simple",
+"alt": [
+"le pass\u00e9 simple"
+]
+},
+{
+"id": "r",
+"r": "Quelle \u00e9tape correspond \u00e0 la fin de l'action ?",
+"v": "La r\u00e9solution (R).",
+"tags": [
+"etapes"
+],
+"ex": "Elle conclut les p\u00e9rip\u00e9ties.",
+"court": "r\u00e9solution",
+"alt": [
+"la r\u00e9solution"
+]
+},
+{
+"id": "sf",
+"r": "Quelle \u00e9tape installe un nouvel ordre, bon ou mauvais ?",
+"v": "La situation finale (SF).",
+"tags": [
+"etapes"
+],
+"court": "situation finale",
+"alt": [
+"la situation finale",
+"SF"
+]
+},
+{
+"id": "r-sf",
+"r": "Quelle diff\u00e9rence entre r\u00e9solution et situation finale ?",
+"v": "R\u00e9solution : le probl\u00e8me s'arr\u00eate. Situation finale : comment on vit apr\u00e8s.",
+"tags": [
+"indices"
+]
+},
+{
+"id": "conte",
+"r": "Pourquoi \u00ab L'\u00e9l\u00e9phant \u00bb est-il un conte ?",
+"v": "Il y a des choses extraordinaires, qui n'existent pas dans la vraie vie.",
+"tags": [
+"indices"
+],
+"ex": "Une poule devient un \u00e9l\u00e9phant."
+}
+]
+}
