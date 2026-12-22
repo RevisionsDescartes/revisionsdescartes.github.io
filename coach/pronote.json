@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-21T17:51",
- "construit": "2026-12-21T17:53",
+ "maj": "2026-12-22T17:52",
+ "construit": "2026-12-22T17:54",
  "jours_devoirs": 21,
  "jours_edt": 7,
  "enfants": {
@@ -15,7 +15,12 @@
      "code": "francais",
      "fiable": false,
      "detail": "1) Apporter \"Les Contes bleus du chat perch\u00e9\"\n2) Lire les 3 nouvelles : \"Le canard et la panth\u00e8re\", \"L'\u00e2ne et le cheval\" et \"Les cygnes\".\n3) Sur une feuille de classeur, pour chacune des 3 histoires, ",
-     "seances": []
+     "seances": [
+      {
+       "titre": "Le sch\u00e9ma narratif",
+       "hash": "n=6e&m=francais"
+      }
+     ]
     }
    ],
    "devoirs": [
@@ -316,7 +321,7 @@
      "pour_le": "2027-01-04",
      "matiere": "Musique",
      "code": "",
-     "description": "Commencez \u00e0 travailler sur vos projets de groupe autour de la cr\u00e9ation d'un body percussion d'une minute ( Voir classroom, je vous ai envoyer des vid\u00e9os pour vous aider dans votre travail.)",
+     "description": "Commencez \u00e0 travailler sur vos projets de groupe autour de la cr\u00e9ation d'un body percussion d'une minute ( Voir classroom, je vous ai envoy\u00e9 des vid\u00e9os pour vous aider dans votre travail.)",
      "fait": false,
      "pj": [],
      "controle": false
