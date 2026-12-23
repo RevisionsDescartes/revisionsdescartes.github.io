@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../revision.css">
+<title>Je me teste &#xB7; La Parure (oral)</title>
+<style>:root{--c:#e2513b}</style>
+<style>
+.cx{display:grid;gap:14px;margin-top:14px}
+.bl{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.bl h2{margin:0 0 8px;font-size:1.15rem}.bl p{margin:0 0 8px}.bl ul,.bl ol{margin:4px 0 0;padding-left:1.25em}
+.b1{font:inherit;font-weight:700;border-radius:14px;padding:11px 16px;cursor:pointer;border:2px solid var(--c);background:var(--paper);color:var(--ink);text-decoration:none;display:inline-block}
+.b1.p{background:#c23a26;border-color:#c23a26;color:#fff}.bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tps{font-size:3.2rem;font-weight:700;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+.now{text-align:center;border-radius:14px;padding:10px 12px;color:#fff;background:#495057;min-height:4.6em}.now b{display:block;font-size:1.1rem}
+.ba{display:flex;gap:4px;margin:12px 0 4px}.ba i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.ba i u{display:block;height:100%;width:0}
+.res{font-weight:600;text-align:center;margin-top:8px!important}
+.qt{border-left:4px solid var(--c);padding:4px 0 4px 12px;margin-top:10px}.qt summary{cursor:pointer;color:var(--muted);font-size:.92rem}
+.cr{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.cr>span{flex:1;min-width:0}
+.cr select{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px;flex:none}
+.gt{font-weight:700;margin:12px 0 2px!important}.tot{font-size:2rem;font-weight:700;text-align:center;margin:10px 0 0!important}
+.pas{display:inline-block;color:#fff;border-radius:99px;padding:3px 12px;font-weight:700}
+@media print{.bts,.ch,.tir{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#n=4e&m=francais">&larr; Retour aux s&eacute;ances</a>
+<header class="head"><div class="kicker">Fran&#xE7;ais &#xB7; 4e &#xB7; Je me teste (oral)</div><h1>Mon expos&#xE9; sur La Parure</h1><p>4 &#xE0; 5 minutes devant quelqu'un, avec des notes, sans lire. Not&#xE9; sur 20.</p></header>
+<div class="cx">
+<section class="bl"><h2>1. Je pr&#xE9;pare ma fiche</h2><p>Une page de <b>mots-cl&#xE9;s</b> &#xE0; remplir &#xE0; la main, en suivant les 4 &#xE9;tapes du prof.</p>
+<ul><li>Sans imprimante : prends une feuille et fais 4 cadres, un par &#xE9;tape.</li><li>Pr&#xE9;pare tes <b>3 objets</b> (objets, dessins ou photos).</li></ul>
+<div class="bts"><a class="b1 p" href="la-parure-e1-sujet.pdf">Ma fiche &#xE0; imprimer (PDF)</a><a class="b1" href="la-parure-e1-infographie.html#s3">Revoir la le&#xE7;on</a></div></section>
+<section class="bl"><h2>2. Je m'entra&#xEE;ne avec le chronom&#xE8;tre</h2><p>L&#xE8;ve-toi et parle &#xE0; voix haute. Le cadre t'indique l'&#xE9;tape o&#xF9; tu devrais &#xEA;tre.</p>
+<div class="tps" id="tps" role="timer">0:00</div><div class="ba" id="ba" aria-hidden="true"></div><div class="now" id="now"></div><p class="res" id="res" role="status"></p>
+<div class="bts ch"><button type="button" class="b1 p" id="go">D&#xE9;marrer</button><button type="button" class="b1" id="fin" hidden>J'ai termin&#xE9;</button></div></section>
+<section class="bl"><h2>3. Je r&#xE9;ponds aux questions</h2><p>Comme la classe et le prof le feront. R&#xE9;ponds &#xE0; voix haute, en 2 ou 3 phrases.</p><div id="qs" aria-live="polite"></div>
+<div class="bts tir"><button type="button" class="b1" id="tir">Tirer 3 questions</button></div></section>
+<section class="bl"><h2>4. L'adulte qui &#xE9;coute met la note</h2><p>Fais l'expos&#xE9; en entier devant lui. Demi-points possibles. Un objet montr&#xE9; sans &#xAB; parce que &#xBB; vaut la moiti&#xE9;.</p>
+<p class="gt">&#xC9;tape 1 &#xB7; Pr&#xE9;senter <small>/ 4</small></p><label class="cr"><span>Titre, auteur et 2 rep&#xE8;res sur sa vie</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Mathilde pr&#xE9;sent&#xE9;e (qui elle est, ce qu'elle veut)</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Situation de d&#xE9;part claire</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Probl&#xE8;me bien identifi&#xE9;&#xA0;: la perte du collier</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><p class="gt">&#xC9;tape 2 &#xB7; Les 3 objets <small>/ 6</small></p><label class="cr"><span>Objet 1 (personnage)&#xA0;: montr&#xE9; et expliqu&#xE9; avec le texte</span><select><option value="">note</option><option value="2">2 / 2</option><option value="1.5">1,5 / 2</option><option value="1">1 / 2</option><option value="0.5">0,5 / 2</option><option value="0">0 / 2</option></select></label><label class="cr"><span>Objet 2 (probl&#xE8;me)&#xA0;: montr&#xE9; et expliqu&#xE9; avec le texte</span><select><option value="">note</option><option value="2">2 / 2</option><option value="1.5">1,5 / 2</option><option value="1">1 / 2</option><option value="0.5">0,5 / 2</option><option value="0">0 / 2</option></select></label><label class="cr"><span>Objet 3 (fin)&#xA0;: montr&#xE9; et expliqu&#xE9; avec le texte</span><select><option value="">note</option><option value="2">2 / 2</option><option value="1.5">1,5 / 2</option><option value="1">1 / 2</option><option value="0.5">0,5 / 2</option><option value="0">0 / 2</option></select></label><p class="gt">&#xC9;tape 3 &#xB7; D&#xE9;fendre <small>/ 4</small></p><label class="cr"><span>Passage marquant + pourquoi</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Personnage et sentiment + pourquoi</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Avis sur la nouvelle + pourquoi</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Surprise, choc ou r&#xE9;flexion + pourquoi</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><p class="gt">&#xC9;tape 4 &#xB7; Convaincre <small>/ 2</small></p><label class="cr"><span>Premier argument avec un exemple</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Deuxi&#xE8;me argument, diff&#xE9;rent du premier</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><p class="gt">L'oral <small>/ 4</small></p><label class="cr"><span>Dur&#xE9;e entre 4 et 5 minutes</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Ne lit pas sa fiche</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>Voix claire, regarde le public</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><label class="cr"><span>R&#xE9;pond &#xE0; 3 questions tir&#xE9;es au sort</span><select><option value="">note</option><option value="1">1 / 1</option><option value="0.5">0,5 / 1</option><option value="0">0 / 1</option></select></label><p class="tot" id="tot"></p><p style="text-align:center" id="pas"></p>
+<p>La note n'est pas envoy&#xE9;e automatiquement : l'adulte la note et la transmet.</p></section>
+</div>
+<p class="foot">Consignes d'apr&#xE8;s le cahier (projet de lecture). La grille de notation est celle de Coach, pas celle du prof. Pages cit&#xE9;es : celles du PDF de la nouvelle.</p>
+</div>
+<script>
+(function(){
+  var E=[["\u00c9tape 1\u00a0: pr\u00e9senter", "titre, auteur, sa vie, Mathilde, la situation de d\u00e9part, le probl\u00e8me", 75, "#1c7ed6"], ["\u00c9tape 2\u00a0: mes 3 objets", "je montre, je dis pourquoi, je cite un moment du texte", 75, "#c2410c"], ["\u00c9tape 3\u00a0: d\u00e9fendre", "passage marquant, personnage, mon avis, ce qui m'a surpris", 75, "#2b8a3e"], ["\u00c9tape 4\u00a0: convaincre", "2 arguments, puis ma derni\u00e8re phrase", 45, "#7048e8"]],Q=[["Pourquoi as-tu choisi cette nouvelle\u00a0?", "C'est ton avis\u00a0: donne une vraie raison."], ["Pourquoi dit-on que c'est une nouvelle r\u00e9aliste\u00a0?", "Le\u00e7on, onglet 1."], ["Qui \u00e9tait Maupassant\u00a0? Qu'a-t-il \u00e9crit d'autre\u00a0?", "Le\u00e7on, onglet 1. Dans la liste du prof\u00a0: Boule de Suif, Aux champs."], ["Pourquoi les Loisel n'ont-ils pas dit la v\u00e9rit\u00e9\u00a0?", "Relis p.\u00a06 (la lettre) et p.\u00a07 (\u00ab\u00a0une voleuse\u00a0\u00bb)."], ["Est-ce que Mathilde est responsable de son malheur\u00a0?", "Ton avis. Cherche un argument pour et un argument contre."], ["Comment Mathilde change-t-elle entre le d\u00e9but et la fin\u00a0?", "Compare p.\u00a02 et p.\u00a08."], ["Que penses-tu de M. Loisel\u00a0?", "Relis p.\u00a04 (le fusil), p.\u00a06 (il cherche toute la nuit), p.\u00a07 (son h\u00e9ritage)."], ["Mme Forestier aurait-elle d\u00fb pr\u00e9venir que le collier \u00e9tait faux\u00a0?", "Ton avis. Relis p.\u00a05 et p.\u00a09."], ["Que se passe-t-il apr\u00e8s la derni\u00e8re phrase, \u00e0 ton avis\u00a0?", "Maupassant ne le dit pas\u00a0: imagine, et justifie."], ["Pourquoi la nouvelle s'appelle-t-elle \u00ab\u00a0La Parure\u00a0\u00bb\u00a0?", "Une parure\u00a0: un bijou, mais aussi ce qui sert \u00e0 para\u00eetre plus beau."], ["Cette histoire pourrait-elle arriver aujourd'hui\u00a0?", "Ton avis, avec un exemple de notre \u00e9poque."], ["Si tu pouvais changer la fin, que ferais-tu\u00a0?", "Ton avis\u00a0: dis ce que cela changerait au message."]],$=function(i){return document.getElementById(i);};
+  var t=0,h=null,base=0,TOT=270,MAX=360,lock=null;
+  $("ba").innerHTML=E.map(function(e){return '<i style="flex:'+e[2]+'"><u style="background:'+e[3]+'"></u></i>';}).join("");
+  var us=[].slice.call($("ba").querySelectorAll("u"));
+  function f(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+  function maj(){
+    $("tps").textContent=f(t);
+    var a=0,k=-1;E.forEach(function(e,i){var d=Math.max(0,Math.min(e[2],t-a));us[i].style.width=(d/e[2]*100)+"%";if(k<0&&t<a+e[2])k=i;a+=e[2];});
+    var n=$("now");
+    if(!h&&!t){n.style.background="#495057";n.innerHTML="<b>Pr\u00eat ?</b>Prends ta fiche et tes 3 objets, puis d\u00e9marre.";}
+    else if(k>=0){n.style.background=E[k][3];n.innerHTML="<b>"+E[k][0]+"</b>"+E[k][1];}
+    else if(t<300){n.style.background="#2b8a3e";n.innerHTML="<b>Conclus</b>Tu es dans le bon temps.";}
+    else{n.style.background="#c92a2a";n.innerHTML="<b>5 minutes d\u00e9pass\u00e9es</b>Termine ta phrase et conclus.";}
+  }
+  function libere(){try{lock&&lock.release();}catch(e){}lock=null;}
+  function stop(){clearInterval(h);h=null;libere();$("go").textContent=t?"Reprendre":"D\u00e9marrer";$("fin").hidden=!t;}
+  $("go").addEventListener("click",function(){
+    if(h){stop();maj();return;}
+    base=Date.now()-t*1000;$("res").textContent="";$("fin").hidden=false;$("go").textContent="Pause";
+    try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(l){if(h)lock=l;else l.release();}).catch(function(){});}catch(e){}
+    h=setInterval(function(){t=Math.floor((Date.now()-base)/1000);if(t>=MAX){t=MAX;finir();}maj();},250);maj();
+  });
+  function finir(){
+    if(!t)return;var d=t;stop();
+    $("res").textContent="Dur\u00e9e : "+f(d)+". "+(d<240?"Trop court : il manque "+f(240-d)+". D\u00e9veloppe les \u00ab parce que \u00bb des \u00e9tapes 2 et 3.":d<=300?"Parfait, entre 4 et 5 minutes !":"Trop long : raccourcis l'\u00e9tape 1, puis recommence.");
+    t=0;$("go").textContent="Recommencer";$("fin").hidden=true;maj();
+  }
+  $("fin").addEventListener("click",finir);
+  var reste=[];
+  $("tir").addEventListener("click",function(){
+    var o=[];while(o.length<3){if(!reste.length)reste=Q.map(function(_,i){return i;});var x=reste.splice(Math.floor(Math.random()*reste.length),1)[0];if(o.indexOf(x)<0)o.push(x);}
+    $("qs").innerHTML=o.map(function(i,n){return '<div class="qt"><b>'+(n+1)+". "+Q[i][0]+"</b><details><summary>O\u00f9 trouver de quoi r\u00e9pondre ?</summary>"+Q[i][1]+"</details></div>";}).join("");
+    $("tir").textContent="Tirer 3 autres questions";
+  });
+  var S=[].slice.call(document.querySelectorAll(".cr select"));
+  function total(){
+    var faits=S.filter(function(s){return s.value!=="";}),n=faits.reduce(function(a,s){return a+ +s.value;},0);
+    if(faits.length<S.length){$("tot").innerHTML=String(n).replace(".",",")+' <small>/ 20</small>';$("pas").innerHTML="Encore "+(S.length-faits.length)+" crit\u00e8re(s) \u00e0 noter.";return;}
+    var r=n/20,L=r>=.9?["Vert +","tr\u00e8s bonne ma\u00eetrise","#1e7b3a","#fff"]:r>=.65?["Vert","ma\u00eetrise satisfaisante","#7cb342","#111"]:r>=.5?["Jaune","ma\u00eetrise en cours d\u2019acquisition","#f5c518","#111"]:r>=.35?["Orange","ma\u00eetrise fragile","#e8590c","#fff"]:["Rouge","ma\u00eetrise insuffisante","#c92a2a","#fff"];
+    $("tot").innerHTML=String(n).replace(".",",")+' <small>/ 20</small>';
+    $("pas").innerHTML='<span class="pas" style="background:'+L[2]+';color:'+L[3]+'">'+L[0]+"</span> "+L[1];
+  }
+  S.forEach(function(s){s.addEventListener("change",total);});total();maj();
+})();
+</script>
+</body>
+</html>
