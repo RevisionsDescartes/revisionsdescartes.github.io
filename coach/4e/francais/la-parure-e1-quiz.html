@@ -111,86 +111,86 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 // (aucun)
 
 // ---------- Donn\u00e9es ----------
-const STEPS = ["L'auteur et le genre", "L'histoire", "Personnages et sens", "Pr\u00e9parer l'oral"];
+const STEPS = ["Chercher et comprendre", "As-tu bien lu ?", "Les d\u00e9tails du texte", "Pr\u00e9parer l'oral"];
 const Q = [
   {type:"intro", step:0},
 
-  {type:"mcq", step:0, q:"Quand Maupassant a-t-il v\u00e9cu ?",
-   choices:["1750 \u2013 1793","1802 \u2013 1885","1850 \u2013 1893","1901 \u2013 1944"], answer:2,
-   expl:"1850-1893 : c'est un auteur du XIXe si\u00e8cle. Il meurt \u00e0 42 ans."},
+  {type:"mcq", step:0, q:"Qu'est-ce qu'une nouvelle ?",
+   choices:["Un article de journal","Un r\u00e9cit court avec peu de personnages","Un long roman en plusieurs tomes","Une pi\u00e8ce de th\u00e9\u00e2tre"], answer:1,
+   expl:"Un r\u00e9cit court, qui se termine souvent par une chute."},
 
-  {type:"text", step:0, q:"Quel \u00e9crivain c\u00e9l\u00e8bre a \u00e9t\u00e9 le ma\u00eetre de Maupassant ? (son nom)",
-   ans:["Flaubert","Gustave Flaubert"], hints:["Il est aussi dans la liste du prof, avec \u00ab Un c\u0153ur simple \u00bb."],
-   expl:"Gustave Flaubert, un ami de sa m\u00e8re."},
+  {type:"mcq", step:0, q:"Que veut dire \u00ab r\u00e9aliste \u00bb pour un r\u00e9cit ?",
+   choices:["L'histoire est arriv\u00e9e pour de vrai","Il montre la soci\u00e9t\u00e9 de l'\u00e9poque telle qu'elle est","Il finit toujours mal","Il contient des photos"], answer:1,
+   expl:"L'histoire est invent\u00e9e, mais les lieux, les m\u00e9tiers et l'argent ressemblent \u00e0 la vraie vie. \u00c0 toi de trouver des preuves dans \u00ab La Parure \u00bb."},
 
-  {type:"multi", step:0, q:"Coche ce qui fait de \u00ab La Parure \u00bb une nouvelle r\u00e9aliste.",
-   choices:["Des lieux vrais de Paris","Un objet magique","Le m\u00e9tier d'un petit employ\u00e9","Des sommes d'argent pr\u00e9cises","Un fant\u00f4me"], good:[0,2,3], tries:2,
-   hints:["Il y a 3 bonnes r\u00e9ponses. R\u00e9aliste = qui ressemble \u00e0 la vraie vie."],
-   expl:"Les Champs-\u00c9lys\u00e9es ou la rue des Martyrs, le minist\u00e8re, les prix en francs : tout ressemble \u00e0 la vraie vie de l'\u00e9poque."},
+  {type:"multi", step:0, q:"O\u00f9 chercher des informations s\u00fbres pour la biographie de l'auteur ?",
+   choices:["La pr\u00e9sentation au d\u00e9but du livre","Un commentaire sous une vid\u00e9o","Une encyclop\u00e9die","Le site de la BnF","La premi\u00e8re phrase trouv\u00e9e, sans v\u00e9rifier"], good:[0,2,3], tries:2,
+   hints:["Il y a 3 bonnes r\u00e9ponses. Une source s\u00fbre dit qui l'a \u00e9crite."],
+   expl:"Compare au moins deux sources, puis garde 3 ou 4 informations utiles."},
 
-  {type:"mcq", step:1, q:"Au d\u00e9but de la nouvelle, pourquoi Mathilde est-elle malheureuse ?",
-   choices:["Elle est malade","Elle se sent faite pour le luxe et vit modestement","Son mari la traite mal","Elle n'a plus de maison"], answer:1,
-   expl:"\u00ab Elle souffrait sans cesse, se sentant n\u00e9e pour toutes les d\u00e9licatesses et tous les luxes. \u00bb (p. 2)"},
-
-  {type:"order", step:1, q:"Remets les \u00e9v\u00e9nements dans l'ordre de l'histoire.",
-   items:["L'invitation au minist\u00e8re","Le pr\u00eat du collier","Le bal","La perte du collier","Les dix ans de dettes"], tries:2,
-   hints:["Elle emprunte le collier pour aller au bal."],
-   expl:"Invitation \u2192 pr\u00eat \u2192 bal \u2192 perte \u2192 dix ans de dettes. Ensuite vient la r\u00e9v\u00e9lation."},
+  {type:"mcq", step:1, q:"Que voulait acheter M. Loisel avec l'argent qu'il donne pour la robe ?",
+   choices:["Une montre","Un fusil de chasse","Un cheval","Des livres"], answer:1,
+   expl:"Il gardait cette somme \u00ab pour acheter un fusil \u00bb (p. 4)."},
 
   {type:"mcq", step:1, q:"Comment Mathilde r\u00e9agit-elle d'abord \u00e0 l'invitation ?",
    choices:["Elle saute de joie","Elle la jette avec d\u00e9pit : elle n'a rien \u00e0 se mettre","Elle la donne \u00e0 son amie","Elle la cache \u00e0 son mari"], answer:1,
    expl:"Son mari l'esp\u00e9rait \u00ab ravie \u00bb. Elle jette l'invitation \u00ab avec d\u00e9pit \u00bb (p. 3)."},
 
-  {type:"mcq", step:1, q:"Que font les Loisel quand ils ne retrouvent pas le collier ?",
-   choices:["Ils disent la v\u00e9rit\u00e9 \u00e0 Mme Forestier","Ils quittent Paris","Ils le remplacent en secret et s'endettent","Ils accusent le cocher de vol"], answer:2,
-   expl:"Ils \u00e9crivent que la fermeture est cass\u00e9e, pour gagner du temps, puis ach\u00e8tent un collier semblable (p. 6-7)."},
+  {type:"mcq", step:1, q:"Mathilde n'a aucun bijou pour la f\u00eate. Que lui propose d'abord son mari ?",
+   choices:["D'en acheter un","De rester \u00e0 la maison","De mettre des fleurs naturelles","De vendre un meuble"], answer:2,
+   expl:"\u00ab Tu mettras des fleurs naturelles. C'est tr\u00e8s chic en cette saison-ci. \u00bb (p. 4)"},
 
-  {type:"match", step:1, q:"Associe chaque somme \u00e0 ce qu'elle repr\u00e9sente.",
-   pairs:[["400 francs","la robe"],["36 000 francs","le collier de remplacement"],["18 000 francs","l'h\u00e9ritage de M. Loisel"],["500 francs au plus","le collier pr\u00eat\u00e9"]],
-   options:["la robe","le collier pr\u00eat\u00e9","le collier de remplacement","l'h\u00e9ritage de M. Loisel"], tries:2,
-   hints:["L'h\u00e9ritage paie exactement la moiti\u00e9 du collier de remplacement."],
-   expl:"Robe : 400. Remplacement : 36 000, dont 18 000 d'h\u00e9ritage. Collier pr\u00eat\u00e9 : 500 au plus, donc 72 fois moins cher !"},
+  {type:"match", step:1, q:"Associe chaque mot du texte \u00e0 son sens.",
+   pairs:[["une dot","les biens apport\u00e9s par une femme qui se marie"],["un commis","un petit employ\u00e9 de bureau"],["un \u00e9crin","une bo\u00eete \u00e0 bijou"],["une mansarde","un logement sous les toits"]],
+   options:["un logement sous les toits","les biens apport\u00e9s par une femme qui se marie","une bo\u00eete \u00e0 bijou","un petit employ\u00e9 de bureau"], tries:2,
+   hints:["Relis la phrase o\u00f9 tu as rencontr\u00e9 le mot."],
+   expl:"Ces mots t'aident \u00e0 comprendre l'\u00e9poque et le niveau de vie des personnages."},
 
-  {type:"classify", step:2, labels:["Avant la perte","Apr\u00e8s la perte"],
-   q:"Range chaque d\u00e9tail sur Mathilde : avant ou apr\u00e8s la perte du collier ?",
-   items:[["Une bonne fait le m\u00e9nage.",0],["Elle a les mains rouges.",1],["Elle habite une mansarde.",1],["Elle danse avec ivresse.",0],["Elle marchande sou \u00e0 sou.",1],["Elle r\u00eave de grands salons.",0]],
-   hints:["Apr\u00e8s la perte, il faut \u00e9conomiser sur tout."],
-   expl:"Avant : la bonne, les r\u00eaves de salons, la danse. Apr\u00e8s : la mansarde, les mains rouges, le marchandage."},
+  {type:"classify", step:2, labels:["Vrai","Faux"],
+   q:"Range chaque d\u00e9tail : vrai ou faux dans la nouvelle ?",
+   items:[["Mme Forestier est une camarade de couvent de Mathilde.",0],["M. Loisel aime p\u00eacher le dimanche.",1],["Les Loisel habitent rue des Martyrs.",0],["Mathilde quitte la f\u00eate vers minuit.",1],["Une petite Bretonne fait leur m\u00e9nage au d\u00e9but.",0],["Les Loisel rentrent de la f\u00eate dans leur propre voiture.",1]],
+   hints:["Les r\u00e9ponses sont entre la page 2 et la page 5."],
+   expl:"M. Loisel pr\u00e9f\u00e8re la chasse ; ils partent vers quatre heures du matin ; ils rentrent dans un vieux coup\u00e9 trouv\u00e9 sur le quai."},
 
-  {type:"mcq", step:2, q:"Pourquoi Mme Forestier ne reconna\u00eet-elle pas Mathilde aux Champs-\u00c9lys\u00e9es ?",
-   choices:["Elle fait semblant","Dix ans de travail l'ont vieillie et chang\u00e9e","Mathilde porte un masque","Il fait nuit"], answer:1,
-   expl:"\u00ab Mme Loisel semblait vieille, maintenant. \u00bb Mme Forestier, elle, est \u00ab toujours jeune, toujours belle \u00bb (p. 8)."},
+  {type:"mcq", step:2, q:"Pendant la f\u00eate, que fait M. Loisel depuis minuit ?",
+   choices:["Il danse avec sa femme","Il dort dans un petit salon","Il joue aux cartes","Il parle avec le ministre"], answer:1,
+   expl:"Il \u00ab dormait dans un petit salon d\u00e9sert avec trois autres messieurs \u00bb (p. 5)."},
 
   {type:"text", step:2, q:"Comment appelle-t-on la fin inattendue d'une nouvelle ? (un seul mot)",
    ans:["chute","la chute","une chute"], hints:["C'est aussi ce qui arrive quand on tombe."],
-   expl:"La chute. Ici : le collier \u00e9tait faux."},
+   expl:"La chute. Relis la derni\u00e8re page : que change-t-elle \u00e0 toute l'histoire ?"},
 
-  {type:"mcq", step:2, q:"Pourquoi cette fin est-elle cruelle ?",
-   choices:["Mme Forestier garde l'argent expr\u00e8s","Les Loisel ont sacrifi\u00e9 dix ans pour un bijou sans grande valeur","M. Loisel meurt","Mathilde perd un second collier"], answer:1,
-   expl:"S'ils avaient dit la v\u00e9rit\u00e9, ils auraient eu 500 francs \u00e0 payer, pas 36 000. C'est ce qu'on appelle une fin ironique."},
+  {type:"mcq", step:2, q:"Chez Mme Forestier, dans quoi Mathilde d\u00e9couvre-t-elle le bijou qui lui pla\u00eet ?",
+   choices:["Un coffre en bois","Une bo\u00eete de satin noir","Un sac de velours rouge","Un tiroir secret"], answer:1,
+   expl:"\u00ab Tout \u00e0 coup elle d\u00e9couvrit, dans une bo\u00eete de satin noir, une superbe rivi\u00e8re de diamants \u00bb (p. 5)."},
 
   {type:"classify", step:3, labels:["Note utile","Phrase \u00e0 \u00e9viter"],
-   q:"Ta fiche : range chaque ligne.",
-   items:[["Mathilde : jolie, r\u00eave de luxe (p. 2)",0],["Je vais maintenant vous pr\u00e9senter le personnage principal qui s'appelle Mathilde Loisel.",1],["Prix : 36 000 F \u2192 10 ans",0],["Ce que j'ai ressenti en lisant ce passage, c'est beaucoup de tristesse pour elle.",1]],
+   q:"Un \u00e9l\u00e8ve pr\u00e9pare un expos\u00e9 sur \u00ab Le Petit Chaperon rouge \u00bb. Range chaque ligne de sa fiche.",
+   items:[["Fillette : confiante, d\u00e9sob\u00e9it",0],["Je vais maintenant vous pr\u00e9senter le personnage principal de cette histoire.",1],["Loup : ruse, bonnet, lit",0],["Ce que j'ai ressenti en lisant ce passage, c'est beaucoup de tristesse pour elle.",1]],
    hints:["Une note = des mots-cl\u00e9s. La lecture est interdite."],
    expl:"Les mots-cl\u00e9s t'aident \u00e0 parler. Les phrases enti\u00e8res te poussent \u00e0 lire."},
 
   {type:"mcq", step:3, q:"Quelle r\u00e9ponse d\u00e9fend le mieux un avis ?",
-   choices:["\u00ab J'ai bien aim\u00e9. \u00bb","\u00ab C'est une nouvelle de Maupassant, elle est connue. \u00bb","\u00ab M. Loisel m'a touch\u00e9 parce qu'il renonce \u00e0 son fusil pour offrir la robe. \u00bb","\u00ab Elle fait huit pages. \u00bb"], answer:2,
-   expl:"Avis + parce que + moment du texte. (Garde la formule, mais trouve ton propre exemple !)"},
+   choices:["\u00ab J'ai bien aim\u00e9. \u00bb","\u00ab C'est un conte de Perrault, il est connu. \u00bb","\u00ab Le loup m'a fait peur parce qu'il se d\u00e9guise pour tromper la fillette. \u00bb","\u00ab Il fait trois pages. \u00bb"], answer:2,
+   expl:"Avis + parce que + moment du texte. Garde la formule pour parler de ta nouvelle."},
 
   {type:"multi", step:3, q:"Coche les r\u00e8gles donn\u00e9es par le prof pour l'expos\u00e9.",
    choices:["Dur\u00e9e de 4 \u00e0 5 minutes","Lire sa fiche \u00e0 voix haute","Expliquer le choix des 3 objets","Au moins 2 arguments pour convaincre","R\u00e9citer la nouvelle par c\u0153ur"], good:[0,2,3], tries:2,
    hints:["Il y a 3 bonnes r\u00e9ponses."],
    expl:"4 \u00e0 5 minutes, objets expliqu\u00e9s, au moins 2 arguments. La lecture de la fiche est interdite."},
 
-  {type:"mcq", step:3, q:"Un \u00e9l\u00e8ve demande : \u00ab Pourquoi Mathilde n'a-t-elle pas dit la v\u00e9rit\u00e9 ? \u00bb Quel passage peux-tu citer ?",
-   choices:["\u00ab Ne l'aurait-elle pas prise pour une voleuse ? \u00bb (p. 7)","\u00ab Ah ! le bon pot-au-feu ! \u00bb (p. 2)","\u00ab Tu mettras des fleurs naturelles. \u00bb (p. 4)","\u00ab Le ministre la remarqua. \u00bb (p. 5)"], answer:0,
-   expl:"Elle a peur du jugement de son amie : on pourrait la prendre pour une voleuse."},
+  {type:"order", step:3, q:"Remets les \u00e9tapes de pr\u00e9paration dans l'ordre.",
+   items:["Lire toute la nouvelle","Noter mes id\u00e9es et des passages","Choisir mes 3 objets","\u00c9crire ma fiche en mots-cl\u00e9s","M'entra\u00eener avec le chronom\u00e8tre"], tries:2,
+   hints:["On ne peut pas choisir un objet sans avoir pris de notes."],
+   expl:"Lire, noter, choisir, \u00e9crire la fiche, puis s'entra\u00eener \u00e0 voix haute."},
+
+  {type:"mcq", step:3, q:"Un camarade te pose une question et tu ne sais pas r\u00e9pondre. Que fais-tu ?",
+   choices:["J'invente une r\u00e9ponse","Je dis que je ne sais pas, puis je m'appuie sur le texte","Je me tais","Je relis toute ma fiche"], answer:1,
+   expl:"Rester honn\u00eate et revenir au texte montre que tu connais la nouvelle."},
 
   {type:"selfcheck", step:3, q:"\u00c0 l'oral : r\u00e9sume \u00ab La Parure \u00bb en 30 secondes, sans regarder tes notes.",
-   criteria:["J'ai nomm\u00e9 Mathilde Loisel et dit ce qu'elle veut","J'ai expliqu\u00e9 le probl\u00e8me : la perte du collier pr\u00eat\u00e9","J'ai dit les cons\u00e9quences : dettes et dix ans de travail","J'ai parl\u00e9 avec mes mots, sans r\u00e9citer"],
-   expl:"Tu peux t'aider de l'onglet 2 de la le\u00e7on (les 6 moments), puis recommencer."}
+   criteria:["J'ai nomm\u00e9 le personnage principal et dit ce qu'il veut","J'ai expliqu\u00e9 le probl\u00e8me qui bouleverse l'histoire","J'ai dit les cons\u00e9quences pour les personnages","J'ai parl\u00e9 avec mes mots, sans r\u00e9citer"],
+   expl:"Relis tes notes de l'\u00e9tape 1 et le texte, puis recommence."}
 ];
 
 // ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
@@ -261,8 +261,8 @@ function render(){
   let h=`<div class="card">`;
   if(q.type==="intro"){
     h+=`<div class="intro">
-      <p><b>Ta mission :</b> v\u00e9rifier que tu connais assez la nouvelle pour en parler et r\u00e9pondre aux questions de la classe.</p>
-      <p>L'auteur, l'histoire, les personnages, puis les r\u00e8gles de l'expos\u00e9. Lis d'abord toute la nouvelle.</p>
+      <p><b>Ta mission :</b> v\u00e9rifier que tu as bien lu la nouvelle.</p>
+      <p><b>\u00c0 faire en dernier</b> : lis toute la nouvelle et remplis d'abord l'\u00e9tape 1 de ta fiche, avec tes mots.</p>
       <p class="small">Dur\u00e9e : environ 12 minutes. Les r\u00e9ponses \u00e0 \u00e9crire ont 3 essais ; les questions \u00e0 choix n'ont qu'un essai. Tu peux faire lire chaque question avec \ud83d\udd0a.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
@@ -455,7 +455,7 @@ render();
 </style>
 <script>
 (function(){
-  var IG="la-parure-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 2, 6], "titres": {"1": "L\u2019auteur et le genre", "2": "\u00c9tape 1 : l\u2019histoire", "6": "R\u00e9ussir l\u2019oral"}};
+  var IG="la-parure-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 2, 6], "titres": {"1": "Enqu\u00eate sur l\u2019auteur", "2": "\u00c9tape 1 : l\u2019histoire", "6": "R\u00e9ussir l\u2019oral"}};
   function ecran(q){
     if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
     if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}

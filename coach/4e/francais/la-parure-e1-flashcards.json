@@ -6,58 +6,11 @@
 "lang": "fr-FR",
 "test_total": 10,
 "tags": {
-"auteur": "L'auteur",
-"genre": "Le genre",
-"histoire": "L'histoire",
-"mots": "Vocabulaire",
+"genre": "Le r\u00e9cit",
+"mots": "Mots du texte",
 "oral": "L'oral"
 },
 "cartes": [
-{
-"id": "a-dates",
-"r": "En quelles ann\u00e9es Maupassant est-il n\u00e9 et mort ?",
-"v": "N\u00e9 en 1850 en Normandie, mort en 1893 \u00e0 Paris, \u00e0 42 ans.",
-"tags": [
-"auteur"
-]
-},
-{
-"id": "a-maitre",
-"r": "Quel \u00e9crivain a \u00e9t\u00e9 le ma\u00eetre de Maupassant ?",
-"v": "Gustave Flaubert, un ami de sa m\u00e8re.",
-"tags": [
-"auteur"
-],
-"court": "Flaubert",
-"alt": [
-"Gustave Flaubert"
-]
-},
-{
-"id": "a-metier",
-"r": "Quel m\u00e9tier Maupassant faisait-il avant de vivre de ses livres ?",
-"v": "Employ\u00e9 de minist\u00e8re, comme M. Loisel.",
-"tags": [
-"auteur"
-]
-},
-{
-"id": "a-succes",
-"r": "Quelle nouvelle a rendu Maupassant c\u00e9l\u00e8bre en 1880 ?",
-"v": "\u00ab Boule de Suif \u00bb.",
-"tags": [
-"auteur"
-],
-"court": "Boule de Suif"
-},
-{
-"id": "a-parution",
-"r": "Quand et o\u00f9 \u00ab La Parure \u00bb a-t-elle paru pour la premi\u00e8re fois ?",
-"v": "En f\u00e9vrier 1884, dans le journal Le Gaulois.",
-"tags": [
-"auteur"
-]
-},
 {
 "id": "g-nouvelle",
 "r": "Qu'est-ce qu'une nouvelle ?",
@@ -67,106 +20,105 @@
 ]
 },
 {
-"id": "g-realiste",
-"r": "Pourquoi dit-on que \u00ab La Parure \u00bb est une nouvelle r\u00e9aliste ?",
-"v": "Elle montre la soci\u00e9t\u00e9 de l'\u00e9poque telle qu'elle est : un petit employ\u00e9, l'argent, de vrais lieux de Paris.",
+"id": "g-realisme",
+"r": "Que veut dire \u00ab r\u00e9aliste \u00bb pour un r\u00e9cit ?",
+"v": "Il montre la soci\u00e9t\u00e9 de l'\u00e9poque telle qu'elle est : lieux, m\u00e9tiers, argent, vie de tous les jours.",
 "tags": [
 "genre"
 ]
 },
 {
 "id": "g-chute",
-"r": "Qu'est-ce que la chute d'une nouvelle ?",
-"v": "Une fin inattendue qui change le sens de toute l'histoire.",
+"r": "Comment appelle-t-on la fin inattendue d'une nouvelle ?",
+"v": "La chute. Elle change souvent le sens de toute l'histoire.",
 "tags": [
 "genre"
-],
-"court": "chute",
-"alt": [
-"la chute"
 ]
 },
 {
-"id": "p-mathilde",
-"r": "Qui est le personnage principal, et de quoi r\u00eave-t-il ?",
-"v": "Mathilde Loisel. Elle r\u00eave de luxe et veut \u00eatre admir\u00e9e.",
+"id": "g-depart",
+"r": "Qu'est-ce que la situation de d\u00e9part d'un r\u00e9cit ?",
+"v": "La vie des personnages avant que tout change : qui, o\u00f9, comment.",
 "tags": [
-"histoire"
+"genre"
 ]
 },
 {
-"id": "p-loisel",
-"r": "Qui est M. Loisel ?",
-"v": "Le mari de Mathilde, petit commis au minist\u00e8re de l'Instruction publique.",
+"id": "g-probleme",
+"r": "Comment reconna\u00eetre le probl\u00e8me qui bouleverse un r\u00e9cit ?",
+"v": "Apr\u00e8s lui, la vie d'avant n'est plus possible : les personnages doivent r\u00e9agir.",
 "tags": [
-"histoire"
+"genre"
 ]
 },
 {
-"id": "p-forestier",
-"r": "Qui est Mme Forestier ?",
-"v": "L'amie riche de Mathilde (Jeanne). Elle lui pr\u00eate le collier.",
+"id": "v-parure",
+"r": "Qu'est-ce qu'une parure ?",
+"v": "Un ensemble de bijoux, et plus largement ce qui sert \u00e0 se faire beau.",
 "tags": [
-"histoire"
+"mots"
 ]
 },
 {
-"id": "h-depart",
-"r": "Quelle est la situation de d\u00e9part ?",
-"v": "Mathilde m\u00e8ne une vie modeste et se sent malheureuse, car elle se croit n\u00e9e pour le luxe.",
+"id": "v-dot",
+"r": "Au XIXe si\u00e8cle, qu'est-ce qu'une dot ?",
+"v": "L'argent ou les biens qu'une femme apporte en se mariant.",
 "tags": [
-"histoire"
+"mots"
 ]
 },
 {
-"id": "h-chasse",
-"r": "\u00c0 quoi M. Loisel r\u00e9servait-il les 400 francs de la robe ?",
-"v": "\u00c0 acheter un fusil de chasse.",
+"id": "v-commis",
+"r": "Qu'est-ce qu'un commis de minist\u00e8re ?",
+"v": "Un petit employ\u00e9 de bureau de l'\u00c9tat.",
 "tags": [
-"histoire"
+"mots"
 ]
 },
 {
-"id": "h-probleme",
-"r": "Quel probl\u00e8me bouleverse l'histoire ?",
-"v": "Apr\u00e8s le bal, Mathilde s'aper\u00e7oit qu'elle a perdu le collier pr\u00eat\u00e9.",
+"id": "v-depit",
+"r": "Que veut dire \u00ab avec d\u00e9pit \u00bb ?",
+"v": "Avec d\u00e9ception et un peu de col\u00e8re.",
 "tags": [
-"histoire"
-]
-},
-{
-"id": "h-prix",
-"r": "Combien co\u00fbte le collier de remplacement ?",
-"v": "36 000 francs : 18 000 francs d'h\u00e9ritage, le reste emprunt\u00e9.",
-"tags": [
-"histoire"
-],
-"court": "36 000 francs",
-"alt": [
-"36000",
-"36 000"
-]
-},
-{
-"id": "h-dixans",
-"r": "Combien de temps les Loisel remboursent-ils, et comment vivent-ils ?",
-"v": "Dix ans. Plus de bonne, une mansarde, de gros travaux ; le mari travaille aussi la nuit.",
-"tags": [
-"histoire"
-]
-},
-{
-"id": "h-chute",
-"r": "Quelle est la chute de \u00ab La Parure \u00bb ?",
-"v": "Le collier pr\u00eat\u00e9 \u00e9tait faux : il valait au plus 500 francs.",
-"tags": [
-"histoire"
+"mots"
 ]
 },
 {
 "id": "v-riviere",
 "r": "Qu'est-ce qu'une \u00ab rivi\u00e8re de diamants \u00bb ?",
 "v": "Un collier de diamants.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "v-ecrin",
+"r": "Qu'est-ce qu'un \u00e9crin ?",
+"v": "Une bo\u00eete faite pour ranger un bijou.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "v-mansarde",
+"r": "Qu'est-ce qu'une mansarde ?",
+"v": "Un petit logement sous les toits.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "v-besognes",
+"r": "Que sont des \u00ab besognes \u00bb ?",
+"v": "Des travaux, souvent p\u00e9nibles.",
+"tags": [
+"mots"
+]
+},
+{
+"id": "v-usurier",
+"r": "Qu'est-ce qu'un usurier ?",
+"v": "Quelqu'un qui pr\u00eate de l'argent avec des int\u00e9r\u00eats beaucoup trop \u00e9lev\u00e9s.",
 "tags": [
 "mots"
 ]
@@ -183,6 +135,38 @@
 "id": "o-regles",
 "r": "Quelles sont les 3 r\u00e8gles de l'oral ?",
 "v": "Durer 4 \u00e0 5 minutes, utiliser des notes sans les lire, r\u00e9pondre aux questions.",
+"tags": [
+"oral"
+]
+},
+{
+"id": "o-objet-dire",
+"r": "Quels sont les 3 temps pour pr\u00e9senter un objet ?",
+"v": "\u00ab J'ai choisi\u2026 \u00bb, \u00ab parce que\u2026 \u00bb, \u00ab dans le texte\u2026 \u00bb.",
+"tags": [
+"oral"
+]
+},
+{
+"id": "o-avis",
+"r": "Que contient un avis complet ?",
+"v": "Mon avis, un \u00ab parce que \u00bb et un moment du texte.",
+"tags": [
+"oral"
+]
+},
+{
+"id": "o-argument",
+"r": "Que faut-il ajouter \u00e0 une id\u00e9e pour convaincre ?",
+"v": "Une preuve tir\u00e9e du texte, puis ce que cela apporte \u00e0 ceux qui \u00e9coutent.",
+"tags": [
+"oral"
+]
+},
+{
+"id": "o-question",
+"r": "Que r\u00e9pondre \u00e0 une question quand on ne sait pas ?",
+"v": "Le dire honn\u00eatement, puis s'appuyer sur ce qu'on sait du texte.",
 "tags": [
 "oral"
 ]
