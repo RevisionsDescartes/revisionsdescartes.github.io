@@ -369,7 +369,7 @@ function show(){
       if(r.ok){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ok';$('fb').innerHTML='\u2705 Juste'+(tries>1?' (au '+tries+'<sup>e</sup> essai).':' du premier coup.');done(true,tries===1);return;}
       if(tries>=3){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ko';$('fb').innerHTML='\u274c Trois essais. '+(r.msg||'')+' Lis bien la correction.';done(false,false);return;}
       $('fb').className='fb ko';$('fb').innerHTML='\u274c Essai '+tries+'/3. '+(r.msg||'Ce n\u2019est pas \u00e7a.')+' R\u00e9essaie.';inp.select();};
-    ok.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+    ok.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
     setTimeout(()=>inp.focus(),50);
   }
 }
