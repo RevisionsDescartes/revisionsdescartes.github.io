@@ -1,0 +1,199 @@
+{
+"id": "4e-maths-multdiv-e1",
+"titre": "Multiplier, diviser des nombres rationnels",
+"controle": "ali-maths-multdiv-e1",
+"couleur": "#2f6fe4",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"mul": "Multiplier",
+"inv": "Inverse",
+"div": "Diviser",
+"enc": "Encha\u00eener",
+"pb": "Probl\u00e8mes"
+},
+"cartes": [
+{
+"id": "mul-regle",
+"r": "Comment multiplie-t-on deux fractions ?",
+"v": "On multiplie les num\u00e9rateurs entre eux et les d\u00e9nominateurs entre eux.",
+"tags": [
+"mul"
+]
+},
+{
+"id": "mul-signe",
+"r": "Quel est le signe d'un produit de deux nombres de signes contraires ? de m\u00eame signe ?",
+"v": "Signes contraires : produit n\u00e9gatif. M\u00eame signe : produit positif. (Pareil pour un quotient.)",
+"tags": [
+"mul"
+]
+},
+{
+"id": "mul-simpl",
+"r": "Que fait-on avant d'effectuer les produits, pour garder de petits nombres ?",
+"v": "On simplifie : on barre les facteurs communs au num\u00e9rateur et au d\u00e9nominateur.",
+"tags": [
+"mul"
+]
+},
+{
+"id": "mul-calc1",
+"r": "Calcule 5/6 \u00d7 9/10.",
+"v": "(5 \u00d7 3 \u00d7 3) / (2 \u00d7 3 \u00d7 2 \u00d7 5) = 3/4.",
+"tags": [
+"mul"
+],
+"court": "3/4"
+},
+{
+"id": "mul-calc2",
+"r": "Calcule \u22128 \u00d7 3/4.",
+"v": "\u2212(8 \u00d7 3)/4 = \u221224/4 = \u22126.",
+"tags": [
+"mul"
+],
+"court": "-6",
+"alt": [
+"\u22126"
+]
+},
+{
+"id": "mul-denom",
+"r": "Faut-il un d\u00e9nominateur commun pour multiplier deux fractions ?",
+"v": "Non. Il sert seulement pour additionner et soustraire.",
+"tags": [
+"mul"
+],
+"court": "non"
+},
+{
+"id": "inv-def",
+"r": "Qu'est-ce que l'inverse d'un nombre non nul ?",
+"v": "Le nombre qui, multipli\u00e9 par lui, donne 1. L'inverse de a/b est b/a.",
+"tags": [
+"inv"
+],
+"terme": "Inverse d'un nombre"
+},
+{
+"id": "inv-neg",
+"r": "Quel est l'inverse de \u22123/8 ?",
+"v": "\u22128/3 : l'inverse garde le signe. V\u00e9rification : (\u22123/8) \u00d7 (\u22128/3) = 1.",
+"tags": [
+"inv"
+],
+"court": "-8/3",
+"alt": [
+"\u22128/3",
+"8/-3"
+]
+},
+{
+"id": "inv-dec",
+"r": "Quel est l'inverse de 0,5 ?",
+"v": "2, car 0,5 \u00d7 2 = 1.",
+"tags": [
+"inv"
+],
+"court": "2"
+},
+{
+"id": "inv-opp",
+"r": "Quelle est la diff\u00e9rence entre l'oppos\u00e9 et l'inverse de 6 ?",
+"v": "Oppos\u00e9 : \u22126 (la somme fait 0). Inverse : 1/6 (le produit fait 1).",
+"tags": [
+"inv"
+]
+},
+{
+"id": "div-regle",
+"r": "Comment divise-t-on par une fraction ?",
+"v": "On multiplie par son inverse : la premi\u00e8re fraction ne change pas, la deuxi\u00e8me se retourne.",
+"tags": [
+"div"
+]
+},
+{
+"id": "div-calc1",
+"r": "Calcule 3/7 \u00f7 9/14.",
+"v": "3/7 \u00d7 14/9 = 2/3.",
+"tags": [
+"div"
+],
+"court": "2/3"
+},
+{
+"id": "div-calc2",
+"r": "Calcule 4/5 \u00f7 (\u22128).",
+"v": "4/5 \u00d7 (\u22121/8) = \u22121/10.",
+"tags": [
+"div"
+],
+"court": "-1/10",
+"alt": [
+"\u22121/10"
+]
+},
+{
+"id": "div-trait",
+"r": "Que veut dire un grand trait de fraction, avec un calcul au num\u00e9rateur ou au d\u00e9nominateur ?",
+"v": "Une division avec des parenth\u00e8ses : (calcul du haut) \u00f7 (calcul du bas).",
+"tags": [
+"div"
+]
+},
+{
+"id": "enc-ordre",
+"r": "Dans quel ordre fait-on les op\u00e9rations ?",
+"v": "1. Les parenth\u00e8ses. 2. Les \u00d7 et \u00f7. 3. Les + et \u2212.",
+"tags": [
+"enc"
+]
+},
+{
+"id": "enc-calc",
+"r": "Calcule 1/2 + 3/2 \u00d7 1/3.",
+"v": "D'abord 3/2 \u00d7 1/3 = 1/2, puis 1/2 + 1/2 = 1.",
+"tags": [
+"enc"
+],
+"court": "1"
+},
+{
+"id": "enc-phrase",
+"r": "\u00ab Le quotient de la somme de a et b par c \u00bb : quelle expression ?",
+"v": "(a + b) \u00f7 c. Le premier mot donne la derni\u00e8re op\u00e9ration \u00e0 faire.",
+"tags": [
+"enc"
+]
+},
+{
+"id": "pb-de",
+"r": "Comment calcule-t-on une fraction d'une quantit\u00e9 ? Exemple : 3/8 de 40.",
+"v": "On multiplie : 3/8 \u00d7 40 = 15.",
+"tags": [
+"pb"
+],
+"court": "15"
+},
+{
+"id": "pb-reste",
+"r": "On a utilis\u00e9 4/9 d'un tout. Quelle fraction reste-t-il ?",
+"v": "1 \u2212 4/9 = 9/9 \u2212 4/9 = 5/9.",
+"tags": [
+"pb"
+],
+"court": "5/9"
+},
+{
+"id": "pb-dureste",
+"r": "On prend 1/3, puis la moiti\u00e9 du reste. Quelle fraction du tout a-t-on prise la deuxi\u00e8me fois ?",
+"v": "Le reste est 2/3. La moiti\u00e9 du reste : 1/2 \u00d7 2/3 = 1/3 du tout.",
+"tags": [
+"pb"
+],
+"court": "1/3"
+}
+]
+}

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<title>Multiplier, diviser des nombres rationnels &#xB7; entra&#xEE;nement</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1d2433;--muted:#5b6578;--line:#dde3ec;--accent:#2f6fde;--ok:#1f8a4c;--ok-soft:#e5f5eb;--ko:#c0392b;--ko-soft:#fbeaea;--hint:#fff4e0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0 4px}
+.lead{color:var(--muted);margin:0 0 12px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.count{font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.bar{height:6px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{font-size:13px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.q{font-weight:600;margin:4px 0 12px;line-height:2}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 2px;font-weight:600}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;margin:8px 0;font-size:16px;cursor:pointer;color:var(--ink);line-height:1.9}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.ans{flex:1;min-width:150px;font-size:19px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit}
+input.ans:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.keys{display:flex;gap:6px;margin:8px 0 0;flex-wrap:wrap}
+.key{border:1.5px solid var(--line);background:#f3f5f9;border-radius:8px;min-width:44px;padding:6px 10px;font-size:18px;cursor:pointer;color:var(--ink)}
+.ord{display:flex;gap:8px;margin:6px 0}
+.ord .key{min-width:64px;font-weight:700}
+.ord .key:disabled{opacity:.35}
+.picked{font-size:20px;font-weight:700;min-height:30px;margin:6px 0}
+.ex{font-size:14px;color:var(--muted);margin-top:6px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px;display:none;line-height:1.9}
+.fb.ok{display:block;background:var(--ok-soft);color:#11502c}
+.fb.ko{display:block;background:var(--ko-soft);color:#7a1f16}
+.fb.hint{display:block;background:var(--hint);color:#5a3b00}
+.sol{margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:#f3f6fd;font-size:15.5px;line-height:2}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer;margin-top:12px}
+.btn.sec{background:#e9edf3;color:var(--ink)}
+.score{font-size:30px;font-weight:700;border-radius:12px;padding:10px 14px;display:inline-block;color:#fff}
+ul.rev{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<a class="retour-seance" href="../../index.html#n=4e&m=mathematiques" style="display:inline-flex;gap:6px;align-items:center;color:#5f6b84;text-decoration:none;font-size:.9rem;margin:0 0 10px">&larr; Retour aux s&eacute;ances</a>
+<style>@media print{.retour-seance{display:none!important}}</style>
+  <h1>&#x2716;&#xFE0F; Multiplier, diviser des nombres rationnels</h1>
+  <p class="lead">Test 3 : produits, inverses, quotients, priorit&#xE9;s et probl&#xE8;mes. <strong>15 questions tir&#xE9;es au hasard</strong> dans une grande banque : chaque essai est diff&#xE9;rent. Sans cahier, avec une feuille de brouillon. Quand tu dois &#xE9;crire une r&#xE9;ponse, tu as <strong>3 essais</strong>. Pour un choix, <strong>un seul</strong>.</p>
+  <div class="card" id="quiz">
+    <div class="count"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="tag" id="tag"></div>
+    <div class="q" id="q"></div>
+    <div id="zone"></div>
+    <div class="fb" id="fb"></div>
+    <div id="solbox"></div>
+    <button class="btn" id="next" style="display:none">Question suivante &#x2192;</button>
+  </div>
+  <div class="card" id="end" style="display:none">
+    <div class="score" id="score"></div>
+    <p id="niv" style="margin:10px 0 0"></p>
+    <p id="msg"></p>
+    <div id="revbox"></div>
+    <div id="envoi"></div>
+    <button class="btn" id="again">&#x21BA; Nouveau tirage</button>
+  </div>
+</main>
+<script src="../../bilan.js"></script>
+<script src="../../reprise.js"></script><!-- coach-reprise -->
+<script src="../../erreurs.js"></script>
+<script>
+(function(){
+"use strict";
+/* ================= Outils numeriques ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+function isPrime(n){if(n<2)return false;for(let p=2;p*p<=n;p++)if(n%p===0)return false;return true;}
+function spf(n){for(let p=2;p*p<=n;p++)if(n%p===0)return p;return n;}
+function factors(n){const f=[];let p=2;while(n>1){while(n%p===0){f.push(p);n/=p;}p++;}return f;}
+function red(n,d){if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return [n/g,d/g];}
+const M='\u2212'; /* signe moins */
+function num(n){return n<0?M+(-n):String(n);}
+/* fraction affichee (n/d), d>0 ; d===1 -> entier */
+function F(n,d){if(d<0){n=-n;d=-d;}if(d===1)return num(n);const s=n<0?M:'';return s+'<span class="fr"><span>'+Math.abs(n)+'</span><span>'+d+'</span></span>';}
+function Fp(n,d){return n<0?'('+F(n,d)+')':F(n,d);} /* entre parentheses si negatif */
+function pw(f){/* tableau de facteurs -> 2\u00b2 \u00d7 3 \u00d7 7 */const c={};f.forEach(p=>c[p]=(c[p]||0)+1);const sup={2:'\u00b2',3:'\u00b3',4:'\u2074',5:'\u2075',6:'\u2076',7:'\u2077'};return Object.keys(c).map(Number).sort((a,b)=>a-b).map(p=>p+(c[p]>1?sup[c[p]]:'')).join(' \u00d7 ');}
+const PRIMES=[];for(let n=2;n<=211;n++)if(isPrime(n))PRIMES.push(n);
+
+/* lecture d'une reponse fraction ou entier */
+function norm(s){return String(s).replace(/[\u2212\u2013\u2014]/g,'-').replace(/\s+/g,'');}
+function readFrac(s){
+  s=norm(s);
+  if(/[,.]/.test(s)) return {err:'Pas de nombre \u00e0 virgule dans une fraction : \u00e9cris des nombres entiers (ton professeur l\u2019a not\u00e9 au test 2).'};
+  const m=s.match(/^(-?\d+)(?:\/(-?\d+))?$/);
+  if(!m) return {err:'\u00c9cris un entier ou une fraction, par exemple 3/4 ou -5/8.'};
+  const n=+m[1], d=m[2]===undefined?1:+m[2];
+  if(d===0) return {err:'Le d\u00e9nominateur ne peut pas \u00eatre 0.'};
+  return {n:d<0?-n:n,d:Math.abs(d)};
+}
+/* verifie une fraction attendue sous forme irreductible */
+function checkIrr(s,en,ed){
+  const r=readFrac(s); if(r.err) return {fmt:r.err};
+  if(r.n*ed!==en*r.d) return {ok:false};
+  if(gcd(r.n,r.d)!==1) return {ok:false,msg:'C\u2019est bien \u00e9gal, mais ce n\u2019est pas simplifi\u00e9 au maximum : '+F(r.n,r.d)+' se simplifie encore par '+gcd(r.n,r.d)+'.'};
+  return {ok:true};
+}
+
+/* ================= Generateurs de questions : multiplier, diviser des rationnels (26/12/2026) =================
+   t.ans = [n,d] attendu ; t.expr = le calcul de l'enonce (relu par multdiv_verif.js, independant du generateur). */
+const mulF=(a,b)=>red(a[0]*b[0],a[1]*b[1]),invF=a=>red(a[1],a[0]),divF=(a,b)=>mulF(a,invF(b)),addF=(a,b)=>red(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),negF=a=>[-a[0],a[1]],subF=(a,b)=>addF(a,negF(b));
+const D1=a=>F(a[0],a[1]),D2=a=>Fp(a[0],a[1]),E=a=>'('+a[0]+'/'+a[1]+')',eqF=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+function rf(nm,dm,neg){let n,d;do{d=R(2,dm);n=R(1,nm);}while(gcd(n,d)!==1||n===d);return [neg&&Math.random()<neg?-n:n,d];}
+const txt=s=>s.replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,'$1/$2');
+const EXF='<br><span class="ex">Fraction simplifi\u00e9e ou entier. Exemples : 3/4 ou -5.</span>';
+function fracQ(o){return {cat:o.cat,label:o.label,kind:'input',keys:['/','\u2212'],q:o.q+EXF,sol:o.sol,t:{ans:o.ans,expr:o.expr},
+  check(s){const r=checkIrr(s,o.ans[0],o.ans[1]);if(r.ok||r.fmt||r.msg)return r;
+    const g=readFrac(s),v=red(g.n,g.d);if(eqF(v,negF(o.ans)))return {ok:false,msg:'La valeur est bonne, pas le signe. Compte les facteurs n\u00e9gatifs.'};
+    for(const e of (o.err||[]))if(eqF(v,e[0]))return {ok:false,msg:e[1]};return {ok:false,msg:o.hint};}};}
+const lisible=(a,m)=>Math.abs(a[0])<=m&&a[1]<=m;
+
+/* M1. Produit avec simplification */
+function genM1(){let a,b,r;do{a=rf(15,15);b=rf(15,15);r=mulF(a,b);}while(gcd(a[0],b[1])*gcd(b[0],a[1])<3||!lisible(r,40)||r[1]===1);
+  return fracQ({cat:'Multiplier',label:txt(D1(a)+' \u00d7 '+D1(b)),q:'Calcule : '+D1(a)+' \u00d7 '+D1(b),ans:r,expr:E(a)+'*'+E(b),hint:'Num\u00e9rateur \u00d7 num\u00e9rateur, d\u00e9nominateur \u00d7 d\u00e9nominateur. Simplifie avant.',
+    err:[[divF(a,b),'Tu as divis\u00e9. Ici, on ne retourne aucune fraction.'],[red(a[0]+b[0],a[1]+b[1]),'Tu as additionn\u00e9. Ici, il faut multiplier.']],
+    sol:D1(a)+' \u00d7 '+D1(b)+' = '+'<span class="fr"><span>'+a[0]+' \u00d7 '+b[0]+'</span><span>'+a[1]+' \u00d7 '+b[1]+'</span></span> = <b>'+D1(r)+'</b> (on simplifie par '+gcd(a[0]*b[0],a[1]*b[1])+').'});}
+/* M2. Produit avec signes */
+function genM2(){let a,b,r;do{a=rf(12,12,.7);b=rf(12,12,.7);r=mulF(a,b);}while((a[0]>0&&b[0]>0)||gcd(a[0]*b[0],a[1]*b[1])<2||!lisible(r,40));
+  return fracQ({cat:'Multiplier',label:txt(D1(a)+' \u00d7 '+D2(b)),q:'Calcule : '+D1(a)+' \u00d7 '+D2(b),ans:r,expr:E(a)+'*'+E(b),hint:'D\u2019abord le signe, ensuite les nombres.',
+    sol:(a[0]*b[0]<0?'Signes contraires : le produit est n\u00e9gatif. ':'Deux n\u00e9gatifs : le produit est positif. ')+D1(a)+' \u00d7 '+D2(b)+' = <b>'+D1(r)+'</b>.'});}
+/* M3. Entier x fraction */
+function genM3(){let n,b,r;do{n=pick([-1,1])*R(2,12);b=rf(9,12,.4);r=mulF([n,1],b);}while(gcd(n,b[1])<2||!lisible(r,60));
+  return fracQ({cat:'Multiplier',label:txt(num(n)+' \u00d7 '+D2(b)),q:'Calcule : '+num(n)+' \u00d7 '+D2(b),ans:r,expr:E([n,1])+'*'+E(b),hint:'\u00c9cris l\u2019entier sur 1 : seul le num\u00e9rateur est multipli\u00e9.',
+    err:[[red(n*b[0],n*b[1]),'Tu as multipli\u00e9 le haut ET le bas : la fraction n\u2019a pas chang\u00e9. L\u2019entier s\u2019\u00e9crit sur 1.']],
+    sol:num(n)+' = '+(n<0?M:'')+'<span class="fr"><span>'+Math.abs(n)+'</span><span>1</span></span>, donc on multiplie seulement le num\u00e9rateur. R\u00e9sultat : <b>'+D1(r)+'</b>.'});}
+/* I1. Inverse */
+function genI1(){let a=pick([()=>rf(9,11,.6),()=>[pick([-1,1])*R(2,12),1],()=>rf(9,11,.6)])();const r=invF(a);
+  return fracQ({cat:'Inverse',label:'Inverse de '+txt(D1(a)),q:'Donne l\u2019inverse de '+D1(a)+'.',ans:r,expr:'(1/1)/'+E(a),hint:'Le produit du nombre et de son inverse doit faire 1.',
+    err:[[negF(a),'\u00c7a, c\u2019est l\u2019oppos\u00e9. L\u2019inverse \u00e9change le haut et le bas.'],[a,'C\u2019est le nombre lui-m\u00eame.']],
+    sol:'L\u2019inverse de '+D1(a)+' est <b>'+D1(r)+'</b>, car '+D1(a)+' \u00d7 '+D2(r)+' = 1. Le signe ne change pas.'});}
+/* I2. Inverse / oppose (QCM) */
+function genI2(){const t=R(0,3);
+  if(t===0){const a=rf(9,11);return {cat:'Inverse',label:'Oppos\u00e9 ou inverse de '+txt(D1(a)),kind:'choice',opts:['l\u2019oppos\u00e9 de '+D1(a),'l\u2019inverse de '+D1(a),'ni l\u2019un ni l\u2019autre'],a:0,q:'Le nombre '+D1(negF(a))+' est\u2026',sol:D1(a)+' + '+D2(negF(a))+' = 0 : c\u2019est l\u2019<b>oppos\u00e9</b>. L\u2019inverse serait '+D1(invF(a))+'.'};}
+  if(t===1){const c=pick([['0,25','4'],['0,1','10'],['0,2','5'],['0,01','100']]);return {cat:'Inverse',label:'Inverse de '+c[0],kind:'choice',opts:[c[1],M+c[0],M+c[1],'0,'+c[1]],a:0,q:'L\u2019inverse de '+c[0]+' est\u2026',sol:c[0]+' \u00d7 '+c[1]+' = 1, donc l\u2019inverse est <b>'+c[1]+'</b>.'};}
+  if(t===2){return {cat:'Inverse',label:'Diviser par 0,1',kind:'choice',opts:['multiplier par 10','diviser par 10','multiplier par 0,1','soustraire 0,1'],a:0,q:'Diviser par 0,1 revient \u00e0\u2026',sol:'L\u2019inverse de 0,1 est 10 : on multiplie par <b>10</b>.'};}
+  const a=rf(9,11);return {cat:'Inverse',label:'Quels nombres sont inverses ?',kind:'choice',opts:[D1(a)+' et '+D1(invF(a)),D1(a)+' et '+D1(negF(a)),D1(a)+' et '+D1(negF(invF(a)))],a:0,q:'Quels sont les deux nombres inverses l\u2019un de l\u2019autre ?',sol:'Leur produit doit faire 1 : <b>'+D1(a)+' \u00d7 '+D1(invF(a))+' = 1</b>. Les deux autres produits sont n\u00e9gatifs.'};}
+/* D1. Quotient de fractions */
+function genD1(){let a,b,r;do{a=rf(12,12,.4);b=rf(12,12,.4);r=divF(a,b);}while(gcd(a[0]*b[1],a[1]*b[0])<2||!lisible(r,40)||eqF(a,b));
+  return fracQ({cat:'Diviser',label:txt(D1(a)+' \u00f7 '+D2(b)),q:'Calcule : '+D1(a)+' \u00f7 '+D2(b),ans:r,expr:E(a)+'/'+E(b),hint:'Garde la premi\u00e8re fraction, multiplie par l\u2019inverse de la deuxi\u00e8me.',
+    err:[[mulF(a,b),'Tu as multipli\u00e9 sans retourner la deuxi\u00e8me fraction.'],[divF(b,a),'Tu as retourn\u00e9 la premi\u00e8re fraction. C\u2019est la deuxi\u00e8me qu\u2019il faut retourner.']],
+    sol:D1(a)+' \u00f7 '+D2(b)+' = '+D1(a)+' \u00d7 '+D2(invF(b))+' = <b>'+D1(r)+'</b>.'});}
+/* D2. Grand trait de fraction : entier en haut ou en bas */
+function genD2(){let a,n,r;const haut=Math.random()<.5;do{a=rf(12,12,.3);n=pick([-1,1,1])*R(2,12);r=haut?divF([n,1],a):divF(a,[n,1]);}while(gcd(n,a[0])<2||!lisible(r,60));
+  const e=haut?num(n)+' \u00f7 '+D2(a):D1(a)+' \u00f7 '+(n<0?'('+num(n)+')':n);
+  const G='<span class="fr" style="font-size:1.05em"><span style="border-bottom-width:3px">'+(haut?num(n):D1(a))+'</span><span>'+(haut?D1(a):num(n))+'</span></span>';
+  return fracQ({cat:'Diviser',label:txt(e),q:'Calcule (le grand trait est le plus \u00e9pais) : '+G,ans:r,expr:(haut?E([n,1])+'/'+E(a):E(a)+'/'+E([n,1])),hint:'Le grand trait est une division : '+e+'.',
+    err:[[haut?divF(a,[n,1]):divF([n,1],a),'Tu as divis\u00e9 dans le mauvais sens : c\u2019est le haut \u00f7 le bas.'],[mulF(a,[n,1]),'Tu as multipli\u00e9. Le grand trait est une division.']],
+    sol:'C\u2019est '+e+' = '+(haut?num(n)+' \u00d7 '+D2(invF(a)):D1(a)+' \u00d7 '+D2(invF([n,1])))+' = <b>'+D1(r)+'</b>.'});}
+/* P1. Priorites : a +/- b x c */
+function genP1(){let a,b,c,p,r;const plus=Math.random()<.45,op=plus?' + ':' \u2212 ',f=plus?addF:subF;do{a=rf(9,9,.4);b=rf(9,9);c=rf(9,9,.35);p=mulF(b,c);r=f(a,p);}while(gcd(b[0]*c[0],b[1]*c[1])<2||lcm(a[1],p[1])>24||!lisible(r,30)||r[0]===0);
+  const e=D1(a)+op+D1(b)+' \u00d7 '+D2(c);
+  return fracQ({cat:'Encha\u00eener',label:txt(e),q:'Calcule : '+e,ans:r,expr:E(a)+(plus?'+':'-')+E(b)+'*'+E(c),hint:'La multiplication d\u2019abord, puis l\u2019'+(plus?'addition':'autre op\u00e9ration')+' avec un d\u00e9nominateur commun.',
+    err:[[mulF(f(a,b),c),'Tu as calcul\u00e9 de gauche \u00e0 droite. La multiplication est prioritaire.']],
+    sol:'D\u2019abord '+D1(b)+' \u00d7 '+D2(c)+' = '+D1(p)+'. Ensuite '+D1(a)+op+D2(p)+' = <b>'+D1(r)+'</b>.'});}
+/* P2. Quotient de deux parentheses */
+function genP2(){let n,a,m,b,u,v,r,s1,s2;do{n=R(1,4);m=R(1,5);a=rf(5,8);b=rf(5,8);s1=Math.random()<.5;s2=Math.random()<.5;u=(s1?addF:subF)([n,1],a);v=(s2?addF:subF)([m,1],b);if(!u[0]||!v[0])continue;r=divF(u,v);}while(!u[0]||!v[0]||v[1]===1||u[0]<0||v[0]<0||gcd(u[0]*v[1],u[1]*v[0])<2||!lisible(r,30));
+  const p1=n+(s1?' + ':' \u2212 ')+D1(a),p2=m+(s2?' + ':' \u2212 ')+D1(b);
+  return fracQ({cat:'Encha\u00eener',label:txt('('+p1+') \u00f7 ('+p2+')'),q:'Calcule : ('+p1+') \u00f7 ('+p2+')',ans:r,expr:'('+E([n,1])+(s1?'+':'-')+E(a)+')/('+E([m,1])+(s2?'+':'-')+E(b)+')',hint:'Calcule chaque parenth\u00e8se, puis multiplie par l\u2019inverse de la deuxi\u00e8me.',
+    err:[[mulF(u,v),'Les parenth\u00e8ses sont justes, mais tu as multipli\u00e9 au lieu de diviser.']],
+    sol:p1+' = '+D1(u)+' et '+p2+' = '+D1(v)+'. Puis '+D1(u)+' \u00f7 '+D1(v)+' = '+D1(u)+' \u00d7 '+D1(invF(v))+' = <b>'+D1(r)+'</b>.'});}
+/* E1. Expression litterale (autres formes que l'exercice a rendre) */
+function genE1(){let a,b,c,x,r;const t=R(0,1);do{a=rf(7,8,.5);b=rf(9,9,.4);c=rf(9,9,.4);x=t?divF(b,c):mulF(b,c);r=t?subF(a,x):subF(x,a);}while(gcd(t?b[0]*c[1]:b[0]*c[0],t?b[1]*c[0]:b[1]*c[1])<2||lcm(a[1],x[1])>24||!lisible(r,30)||!r[0]);
+  const ex=t?'a \u2212 b \u00f7 c':'bc \u2212 a',e=t?D1(a)+' \u2212 '+D2(b)+' \u00f7 '+D2(c):D1(b)+' \u00d7 '+D2(c)+' \u2212 '+D2(a);
+  return fracQ({cat:'Encha\u00eener',label:'E = '+ex+' avec a = '+txt(D1(a))+', b = '+txt(D1(b))+', c = '+txt(D1(c)),q:'Calcule E = '+ex+' pour a = '+D1(a)+' ; b = '+D1(b)+' ; c = '+D1(c)+'.',ans:r,expr:t?E(a)+'-'+E(b)+'/'+E(c):E(b)+'*'+E(c)+'-'+E(a),
+    hint:'Remplace chaque lettre (avec des parenth\u00e8ses si le nombre est n\u00e9gatif), puis '+(t?'divise':'multiplie')+' avant de soustraire.',
+    sol:'E = '+e+' = '+(t?D1(a)+' \u2212 '+D2(x):D1(x)+' \u2212 '+D2(a))+' = <b>'+D1(r)+'</b>.'});}
+/* T1. Traduire une phrase (QCM) */
+function genT1(){const a=rf(7,7),b=rf(7,7),c=rf(7,7),A=D1(a),B=D1(b),C=D1(c);const L=pick([
+  ['Le produit de la diff\u00e9rence de '+A+' et '+B+' par '+C,'('+A+' \u2212 '+B+') \u00d7 '+C,A+' \u2212 '+B+' \u00d7 '+C,'('+A+' + '+B+') \u00d7 '+C],
+  ['La diff\u00e9rence de '+A+' et du produit de '+B+' par '+C,A+' \u2212 '+B+' \u00d7 '+C,'('+A+' \u2212 '+B+') \u00d7 '+C,A+' \u00d7 '+B+' \u2212 '+C],
+  ['Le quotient de '+A+' par la somme de '+B+' et '+C,A+' \u00f7 ('+B+' + '+C+')',A+' \u00f7 '+B+' + '+C,'('+A+' + '+B+') \u00f7 '+C],
+  ['La somme de '+A+' et du produit de '+B+' par '+C,A+' + '+B+' \u00d7 '+C,'('+A+' + '+B+') \u00d7 '+C,A+' \u00d7 '+B+' + '+C]]);
+  return {cat:'Encha\u00eener',label:'Traduire : '+txt(L[0]),kind:'choice',opts:L.slice(1),a:0,q:'\u00ab '+L[0]+' \u00bb s\u2019\u00e9crit\u2026',sol:'Le premier mot (\u00ab '+L[0].split(' ')[1]+' \u00bb) donne la <b>derni\u00e8re</b> op\u00e9ration \u00e0 faire : <b>'+L[1]+'</b>.'};}
+/* F1. Fraction d'une quantite */
+function nb(o){return {cat:'Probl\u00e8mes',label:o.label,kind:'input',q:o.q,sol:o.sol,t:{ans:[o.ans,1],expr:o.expr},check(s){const m=norm(s).match(/^(\d+)[a-z\u00e0-\u00ff]*$/i);if(!m)return {fmt:'\u00c9cris un nombre entier, par exemple 36.'};
+  const x=+m[1];if(x===o.ans)return {ok:true};for(const e of o.err||[])if(x===e[0])return {ok:false,msg:e[1]};return {ok:false,msg:o.hint};}};}
+function genF1(){let a,T;do{a=rf(7,9);T=R(3,30)*a[1];}while(a[0]>=a[1]||T>200);const v=T*a[0]/a[1];
+  const q=pick(['Un club compte '+T+' adh\u00e9rents. '+D1(a)+' d\u2019entre eux ont moins de 15 ans. Combien d\u2019adh\u00e9rents ont <b>15 ans ou plus</b> ?','Un parking a '+T+' places. '+D1(a)+' sont occup\u00e9es. Combien de places sont <b>libres</b> ?','Un film dure '+T+' min. J\u2019en ai vu '+D1(a)+'. Combien de minutes <b>reste-t-il</b> \u00e0 voir ?']);
+  return nb({label:txt(D1(a))+' de '+T+', puis le reste',q,ans:T-v,expr:'('+T+'/1)*((1/1)-'+E(a)+')',hint:'Calcule '+D1(a)+' \u00d7 '+T+', puis enl\u00e8ve-le du total.',err:v===T-v?[]:[[v,'\u00c7a, c\u2019est la partie donn\u00e9e dans l\u2019\u00e9nonc\u00e9. On demande l\u2019autre partie.']],
+    sol:D1(a)+' \u00d7 '+T+' = '+v+', puis '+T+' \u2212 '+v+' = <b>'+(T-v)+'</b>. Ou bien : '+D1(subF([1,1],a))+' \u00d7 '+T+' = '+(T-v)+'.'});}
+/* F2. Fraction du reste, en nombre (autres contextes que l'avion a rendre) */
+function genF2(){let a,b,T;do{a=rf(4,6);b=rf(4,6);T=R(2,14)*a[1]*b[1];}while(a[0]>=a[1]||b[0]>=b[1]||T>400||(T===240&&a[1]===3));const r1=T-T*a[0]/a[1],v=r1*b[0]/b[1],r2=r1-v;
+  const q=pick(['Une boulangerie a cuit '+T+' pains. Le matin, elle en vend '+D1(a)+'. L\u2019apr\u00e8s-midi, elle vend '+D1(b)+' <b>des pains restants</b>. Combien de pains reste-t-il le soir ?','Nour a '+T+' dh. Elle d\u00e9pense '+D1(a)+' de cette somme, puis '+D1(b)+' <b>de ce qui reste</b>. Combien de dirhams lui reste-t-il ?','Un r\u00e9servoir contient '+T+' L d\u2019eau. On utilise '+D1(a)+' de l\u2019eau lundi, puis '+D1(b)+' <b>du reste</b> mardi. Combien de litres reste-t-il ?']);
+  const faux=T-T*a[0]/a[1]-T*b[0]/b[1];
+  return nb({label:T+' : '+txt(D1(a))+', puis '+txt(D1(b))+' du reste',q,ans:r2,expr:'('+T+'/1)*((1/1)-'+E(a)+')*((1/1)-'+E(b)+')',hint:'\u00c9tape 1 : combien reste-t-il apr\u00e8s la premi\u00e8re fois ? \u00c9tape 2 : prends '+D1(b)+' de CE reste.',
+    err:[[r1,'C\u2019est ce qui reste apr\u00e8s la premi\u00e8re \u00e9tape. Il y en a une deuxi\u00e8me.'],[faux,'Tu as pris '+D1(b)+' du total. C\u2019est '+D1(b)+' du RESTE.'],[v,'C\u2019est la part prise la deuxi\u00e8me fois. On demande ce qui reste \u00e0 la fin.']].filter(e=>e[0]!==r2),
+    sol:'Apr\u00e8s la 1<sup>re</sup> \u00e9tape : '+T+' \u00d7 '+D1(subF([1,1],a))+' = '+r1+'. Ensuite '+D1(b)+' \u00d7 '+r1+' = '+v+'. Il reste '+r1+' \u2212 '+v+' = <b>'+r2+'</b>.'});}
+/* F3. Fraction du tout */
+function genF3(){let a,b,r;const t=R(0,1);do{a=rf(5,8);b=rf(5,8);r=t?subF([1,1],addF(a,b)):mulF(b,subF([1,1],a));}while(a[0]>=a[1]||b[0]>=b[1]||(t&&(r[0]<=0||lcm(a[1],b[1])>30||a[1]===b[1]))||!lisible(r,40)||(eqF(a,[2,5])&&eqF(b,[1,6]))||(eqF(b,[2,5])&&eqF(a,[1,6])));
+  if(t)return fracQ({cat:'Probl\u00e8mes',label:'Le reste apr\u00e8s '+txt(D1(a))+' et '+txt(D1(b)),q:'Dans un jardin, '+D1(a)+' de la surface est en pelouse, '+D1(b)+' est en potager et le reste est en fleurs. Quelle fraction du jardin est en fleurs ?',ans:r,expr:'(1/1)-'+E(a)+'-'+E(b),hint:'Le tout vaut 1. Enl\u00e8ve les deux fractions.',err:[[addF(a,b),'C\u2019est la pelouse et le potager ensemble. Il faut encore faire 1 \u2212 \u2026']],
+    sol:'1 \u2212 '+D1(a)+' \u2212 '+D1(b)+' = <b>'+D1(r)+'</b>.'});
+  return fracQ({cat:'Probl\u00e8mes',label:txt(D1(b))+' du reste apr\u00e8s '+txt(D1(a)),q:'Adam a peint '+D1(a)+' d\u2019un mur samedi. Dimanche, il peint '+D1(b)+' <b>de ce qui reste</b>. Quelle fraction du mur entier peint-il dimanche ?',ans:r,expr:E(b)+'*((1/1)-'+E(a)+')',hint:'Le reste est 1 \u2212 '+D1(a)+'. Prendre '+D1(b)+' du reste, c\u2019est multiplier.',err:[[mulF(a,b),'Tu as pris '+D1(b)+' de la partie d\u00e9j\u00e0 peinte. Il faut le reste.'],[b,'C\u2019est '+D1(b)+' du reste, pas du mur entier.']],
+    sol:'Reste : 1 \u2212 '+D1(a)+' = '+D1(subF([1,1],a))+'. Dimanche : '+D1(b)+' \u00d7 '+D1(subF([1,1],a))+' = <b>'+D1(r)+'</b> du mur.'});}
+/* GQ. Cours (QCM) */
+const GQ=[
+ {c:'Multiplier',q:'Pour multiplier deux fractions, il faut d\u2019abord les mettre au m\u00eame d\u00e9nominateur.',o:['Faux','Vrai'],e:'Faux : le d\u00e9nominateur commun sert pour + et \u2212. Pour \u00d7, on multiplie en haut et en bas.'},
+ {c:'Diviser',q:'Diviser par un nombre non nul revient \u00e0\u2026',o:['multiplier par son inverse','multiplier par son oppos\u00e9','diviser par son inverse','soustraire son inverse'],e:'Diviser par un nombre, c\u2019est multiplier par son inverse.'},
+ {c:'Inverse',q:'Deux nombres sont inverses quand\u2026',o:['leur produit vaut 1','leur somme vaut 0','leur produit vaut \u22121','leur somme vaut 1'],e:'Produit = 1 : inverses. Somme = 0 : oppos\u00e9s.'},
+ {c:'Inverse',q:'Quel nombre n\u2019a pas d\u2019inverse ?',o:['0','1','\u22121','0,5'],e:'0 multipli\u00e9 par n\u2019importe quel nombre donne 0, jamais 1.'},
+ {c:'Multiplier',q:'Le produit de deux nombres n\u00e9gatifs est\u2026',o:['positif','n\u00e9gatif','\u00e7a d\u00e9pend des nombres'],e:'M\u00eame signe : produit positif.'},
+ {c:'Probl\u00e8mes',q:'\u00ab Les trois quarts des deux tiers \u00bb se calcule avec\u2026',o:['une multiplication','une addition','une division','une soustraction'],e:'Prendre une fraction d\u2019une fraction, c\u2019est multiplier.'}
+];
+function genGQ(){const g=pick(GQ);return {cat:g.c,label:g.q.slice(0,90),kind:'choice',opts:g.o,a:0,q:g.q,sol:g.e};}
+/* ================= Tirage ================= */
+const GENS=[genGQ,genM1,genM2,genM3,genI1,genI2,genD1,genD2,genP1,genP2,genE1,genT1,genF1,genF2,genF3];
+function tirage(){return GENS.map(g=>g());}
+
+/* ================= Deroulement ================= */
+const $=id=>document.getElementById(id);
+let QS,i,score,tries,rev,details;
+if(window.CoachReprise)CoachReprise.actif=true;let GR=0;const SV=n=>{try{const CR=window.CoachReprise;if(CR&&QS)CR.ecrire("t",{g:GR,n:QS.length,c:QS.map(x=>x.cat||'').join('|'),i:n,score:score,rev:rev,details:details});}catch(e){}};
+function start(rep){const CR=window.CoachReprise,D0=(rep===true&&CR)?CR.lire("t"):null;GR=D0&&D0.g?D0.g:(CR?CR.nouvelleGraine():0);const TIRE=()=>CR?CR.graine(GR,tirage):tirage();QS=window.CoachErreurs?CoachErreurs.filtrer(TIRE(),1):TIRE();if(!QS.length)return;i=0;score=0;rev=[];details=[];if(D0&&D0.n===QS.length&&D0.c===QS.map(x=>x.cat||'').join('|')&&(D0.i|0)>0){i=Math.min(D0.i|0,QS.length);score=D0.score|0;rev=D0.rev||[];details=D0.details||[];if(i>=QS.length){$('quiz').style.display='none';end();return;}CR.bandeau(i+1,QS.length,()=>{start();});}$('end').style.display='none';$('quiz').style.display='block';show();}
+function done(ok,first){
+  const q=QS[i];
+  if(ok){score++;}
+  if(!ok||!first) rev.push(q.label);
+  details.push({c:q.cat,ok:ok?1:0,essais:tries});SV(i+1);
+  $('solbox').innerHTML='<div class="sol"><b>Correction :</b><br>'+q.sol+'</div>';try{window.CoachErreurs&&CoachErreurs.note(q,ok,first);}catch(e){}try{window.coachIg&&window.coachIg(q,ok,first);}catch(e){}
+  $('next').textContent=i<QS.length-1?'Question suivante \u2192':'Voir mon score';
+  $('next').style.display='inline-block';
+  $('pts').textContent=score+' pt'+(score>1?'s':'');
+  $('next').focus();
+}
+function show(){
+  const q=QS[i];tries=0;SV(i);
+  $('count').textContent='Question '+(i+1)+' / '+QS.length;
+  $('pts').textContent=score+' pt'+(score>1?'s':'');
+  $('bar').style.width=(100*i/QS.length)+'%';
+  $('tag').textContent=q.cat;
+  $('q').innerHTML=q.q;$('fb').className='fb';$('fb').innerHTML='';$('solbox').innerHTML='';$('next').style.display='none';
+  const z=$('zone');z.innerHTML='';
+  if(q.kind==='choice'){
+    shuffle(q.opts.map((_,k)=>k)).forEach(k=>{
+      const b=document.createElement('button');b.className='opt';b.type='button';b.innerHTML=q.opts[k];b.dataset.k=k;
+      b.onclick=()=>{tries=1;z.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('right');});
+        if(k===q.a){$('fb').className='fb ok';$('fb').innerHTML='\u2705 Juste.';done(true,true);}
+        else{b.classList.add('wrong');$('fb').className='fb ko';$('fb').innerHTML='\u274c Non.';done(false,true);}};
+      z.append(b);});
+  }else if(q.kind==='order'){
+    let seq=[];
+    const pk=document.createElement('div');pk.className='picked';pk.textContent='\u2026';
+    const row=document.createElement('div');row.className='ord';
+    const btns={};
+    q.items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=it.l;btns[it.l]=b;
+      b.onclick=()=>{seq.push(it.l);b.disabled=true;pk.textContent=seq.join(' < ');val.disabled=seq.length<3;};row.append(b);});
+    const ctl=document.createElement('div');ctl.className='row';
+    const clr=document.createElement('button');clr.type='button';clr.className='btn sec';clr.textContent='Effacer';
+    const val=document.createElement('button');val.type='button';val.className='btn';val.textContent='Valider';val.disabled=true;
+    clr.onclick=()=>{seq=[];pk.textContent='\u2026';Object.values(btns).forEach(b=>b.disabled=false);val.disabled=true;};
+    val.onclick=()=>{tries=1;clr.disabled=val.disabled=true;Object.values(btns).forEach(b=>b.disabled=true);
+      const ok=seq.join('')===q.answer;
+      $('fb').className='fb '+(ok?'ok':'ko');$('fb').innerHTML=ok?'\u2705 Juste.':'\u274c Non. Le bon ordre est '+q.answer.split('').join(' &lt; ')+'.';done(ok,true);};
+    const ex=document.createElement('div');ex.className='ex';ex.textContent='Touche les lettres du plus petit au plus grand, puis Valider (un seul essai).';
+    ctl.append(clr,val);z.append(row,pk,ctl,ex);
+  }else{
+    const row=document.createElement('div');row.className='row';
+    const inp=document.createElement('input');inp.className='ans';inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label','Ta r\u00e9ponse');
+    const ok=document.createElement('button');ok.type='button';ok.className='btn';ok.style.marginTop='0';ok.textContent='V\u00e9rifier';
+    row.append(inp,ok);z.append(row);
+    if(q.keys){const kk=document.createElement('div');kk.className='keys';
+      q.keys.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=c;
+        b.onclick=()=>{const ins=c==='\u2212'?'-':(c==='\u00d7'?'\u00d7':c);const s=inp.selectionStart==null?inp.value.length:inp.selectionStart;
+          inp.value=inp.value.slice(0,s)+ins+inp.value.slice(inp.selectionEnd==null?s:inp.selectionEnd);inp.focus();inp.setSelectionRange(s+ins.length,s+ins.length);};kk.append(b);});
+      z.append(kk);}
+    const go=()=>{if(!inp.value.trim())return;const r=q.check(inp.value);
+      if(r.fmt){$('fb').className='fb hint';$('fb').innerHTML='\u270f\ufe0f '+r.fmt;return;}
+      tries++;
+      if(r.ok){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ok';$('fb').innerHTML='\u2705 Juste'+(tries>1?' (au '+tries+'<sup>e</sup> essai).':' du premier coup.');done(true,tries===1);return;}
+      if(tries>=3){inp.disabled=ok.disabled=true;z.querySelectorAll('.key').forEach(b=>b.disabled=true);$('fb').className='fb ko';$('fb').innerHTML='\u274c Trois essais. '+(r.msg||'')+' Lis bien la correction.';done(false,false);return;}
+      $('fb').className='fb ko';$('fb').innerHTML='\u274c Essai '+tries+'/3. '+(r.msg||'Ce n\u2019est pas \u00e7a.')+' R\u00e9essaie.';inp.select();};
+    ok.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+    setTimeout(()=>inp.focus(),50);
+  }
+}
+$('next').onclick=()=>{i++;if(i<QS.length)show();else end();};
+const ECH=[[.9,'#1e7b3a','#fff','Vert +','tr\u00e8s bonne ma\u00eetrise'],[.65,'#7cb342','#16210a','Vert','ma\u00eetrise satisfaisante'],[.5,'#f5c518','#2b2300','Jaune','ma\u00eetrise en cours d\u2019acquisition'],[.35,'#e8590c','#fff','Orange','ma\u00eetrise fragile'],[0,'#c92a2a','#fff','Rouge','ma\u00eetrise insuffisante']];
+function echelle(r){return ECH.find(e=>r+1e-9>=e[0]);}
+function sur20(r){return String(Math.round(r*200)/10).replace('.',',');}
+function end(){try{window.CoachReprise&&CoachReprise.effacer();}catch(e){}
+  $('quiz').style.display='none';$('end').style.display='block';
+  const T=QS.length;
+  const r=score/T;const E=echelle(r);
+  $('score').textContent=score+' / '+T;$('score').style.background=E[1];$('score').style.color=E[2];
+  $('niv').innerHTML='<span style="background:'+E[1]+';color:'+E[2]+';border-radius:999px;padding:3px 12px;font-weight:700">'+E[3]+'</span> '+E[4]+' \u00b7 '+sur20(r)+'/20';
+  $('msg').innerHTML=r>=0.85?'Solide. Passe au contr\u00f4le \u00e9crit : c\u2019est lui qui compte, avec la r\u00e9daction.':'Relis les corrections ci-dessous, puis refais un nouveau tirage avant le contr\u00f4le \u00e9crit.';
+  $('revbox').innerHTML=rev.length?'<strong>\u00c0 revoir (rat\u00e9 ou r\u00e9ussi apr\u00e8s plusieurs essais) :</strong><ul class="rev">'+rev.map(m=>'<li>'+m+'</li>').join('')+'</ul>':'';
+  const env=$('envoi');env.innerHTML='';
+  if(window.envoyerBilan){
+    const parCat={};details.forEach(d=>{parCat[d.c]=parCat[d.c]||[0,0];parCat[d.c][0]+=d.ok;parCat[d.c][1]++;});
+    const texte='Maths 4e \u00b7 Multiplier, diviser des nombres rationnels \u00b7 \u00e9dition 1 \u00b7 entra\u00eenement \u00e9cran : '+score+'/'+T+'. Par th\u00e8me : '+Object.keys(parCat).map(c=>c+' '+parCat[c][0]+'/'+parCat[c][1]).join(' ; ')+'.';
+    window.envoyerBilan({controle:'ali-maths-multdiv-e1',piece:'quiz',score:score,total:T,a_revoir:rev,details:details,texte:texte},env);
+  }
+}
+$('again').onclick=start;
+window.__test={tirage,GENS,readFrac};
+start(true);
+})();
+</script>
+<script>/* coach-quitter */(function(){var go=0;function fini(){var x=document.getElementById("envoi");return !!(x&&x.offsetParent!==null);}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="index.html#n="]');if(a){if(go&&!fini()&&!(window.CoachReprise&&CoachReprise.actif)&&!confirm("Quitter le quiz ? Tes r\u00e9ponses seront perdues."))e.preventDefault();return;}if(e.target.closest&&e.target.closest("button,input,select,label"))go=1;},true);document.addEventListener("input",function(){go=1;},true);})();</script>
+<!-- lien-infographie -->
+<style>
+.igbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:inherit;font-size:15px;font-weight:600;border:1.5px solid #7b4ff2;color:#5a32c8;background:#f3efff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.igov{position:fixed;inset:0;z-index:50;background:#f3f5fb;display:flex;flex-direction:column}
+.igov header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#3048d8;color:#fff;font-weight:600}
+.igov header span{flex:1;font-size:15px;line-height:1.3}
+.igov header button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:#fff;color:#3048d8;cursor:pointer}
+.igov iframe{flex:1;border:0;width:100%;background:#f3f5fb}
+</style>
+<script>
+(function(){
+  var IG="mult-div-e1-infographie.html", CFG={"cat": {"Multiplier": 1, "Inverse": 2, "Diviser": 2, "Encha\u00eener": 3, "Probl\u00e8mes": 4}, "mots": [], "titres": {"1": "Multiplier", "2": "Inverse et division", "3": "Encha\u00eener", "4": "Probl\u00e8mes"}};
+  function ecran(q){
+    if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
+    if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}
+    if(CFG.cat&&CFG.cat[q.cat])return CFG.cat[q.cat];
+    var t=(q.label||"")+" "+(q.q||"");
+    for(var k=0;k<(CFG.mots||[]).length;k++)if(new RegExp(CFG.mots[k][0],"i").test(t))return CFG.mots[k][1];
+    return 0;
+  }
+  function ouvrir(n){
+    var o=document.createElement("div");o.className="igov";
+    o.innerHTML='<header><span>Onglet '+n+' de l\u2019infographie : '+(CFG.titres[n]||"")+'</span><button type="button">\u2715 Revenir \u00e0 la question</button></header><iframe title="Je comprends" src="'+IG+'?embed=1#s'+n+'"></iframe>';
+    document.body.appendChild(o);document.body.style.overflow="hidden";
+    o.querySelector("button").addEventListener("click",function(){o.remove();document.body.style.overflow="";});
+  }
+  window.coachIg=function(q,ok,first){
+    if(ok&&first)return;
+    var n=ecran(q);if(!n)return;
+    var box=document.getElementById(CFG.moteur==="etapes"?"fb":"solbox");if(!box)return;
+    var b=document.createElement("button");b.type="button";b.className="igbtn";
+    b.innerHTML="\ud83d\udcd6 Revoir l\u2019onglet "+n+" de l\u2019infographie";
+    b.addEventListener("click",function(){ouvrir(n);});box.appendChild(b);
+  };
+})();
+</script>
+<!-- /lien-infographie -->
+</body>
+</html>
