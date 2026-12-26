@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-26T09:57",
- "construit": "2026-12-26T09:59",
+ "maj": "2026-12-26T15:58",
+ "construit": "2026-12-26T16:00",
  "jours_devoirs": 21,
  "jours_edt": 7,
  "enfants": {
@@ -56,7 +56,7 @@
      "matiere": "Musique",
      "code": "",
      "description": "\u00e9crire le cours ci joint",
-     "fait": false,
+     "fait": true,
      "pj": [
       "Les Nuances.pdf"
      ],
