@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-25T17:51",
- "construit": "2026-12-25T17:53",
+ "maj": "2026-12-26T09:57",
+ "construit": "2026-12-26T09:59",
  "jours_devoirs": 21,
  "jours_edt": 7,
  "enfants": {
@@ -304,7 +304,12 @@
      "code": "mathematiques",
      "fiable": false,
      "detail": "Test 3: R\u00e9viser chap.5",
-     "seances": []
+     "seances": [
+      {
+       "titre": "Multiplier, diviser des nombres rationnels",
+       "hash": "n=4e&m=mathematiques"
+      }
+     ]
     }
    ],
    "devoirs": [
