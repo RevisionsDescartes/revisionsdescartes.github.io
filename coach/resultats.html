@@ -18,8 +18,8 @@
    Corrig&#xE9; d'un contr&#xF4;le &#xE9;crit : publi&#xE9; SEULEMENT apr&#xE8;s le contr&#xF4;le, quand la note papier est inscrite
    (champ "corrige" ajout&#xE9; au catalogue &#xE0; ce moment-l&#xE0; ; la page exige en plus une note papier dans notes.json). */
 :root{
-  --bg:#f3f5fb; --paper:#fff; --ink:#111a2e; --ink2:#3a4560; --muted:#67728a; --line:#e3e7f0; --line2:#eef1f7;
-  --brand:#3048d8; --brand2:#7b4ff2; --brand-soft:#eceffd; --l6:#0e9384; --l4:#6d4ae0; --par:#b45309; --par-soft:#fdf3e3;
+  --bg:#f3f5fb; --paper:#fff; --ink:#111a2e; --ink2:#3a4560; --muted:#606a81; --line:#e3e7f0; --line2:#eef1f7;
+  --brand:#3048d8; --brand2:#7b4ff2; --brand-soft:#eceffd; --l6:#0c8174; --l4:#6d4ae0; --par:#b45309; --par-soft:#fdf3e3;
   --r:16px; --shadow:0 1px 2px rgba(17,26,46,.04),0 8px 24px -12px rgba(17,26,46,.18);
 }
 @media (prefers-color-scheme:dark){:root{
@@ -51,7 +51,7 @@ main.in{margin-top:-40px;padding-bottom:40px}
 .stat{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
 .stat b{display:block;font-size:1.25rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .stat span{font-size:.78rem;color:var(--muted)}
-.stat .score{font-size:.95rem;margin-top:2px;display:inline-block}
+.stat .score{font-size:.95rem;color:var(--sf,#fff);margin-top:2px;display:inline-block}
 @media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat.wide{grid-column:1/-1}}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 2px 10px}
 .sec-h h2{margin:0;font-size:1.05rem}
@@ -64,10 +64,10 @@ main.in{margin-top:-40px;padding-bottom:40px}
 .tile{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
 .tile svg{width:21px;height:21px}
 .jj{flex:none;text-align:center;font-weight:750;font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
-.jj.soon{background:#e2513b;color:#fff}
+.jj.soon{background:#c94835;color:#fff}
 .empty{color:var(--muted);font-size:.9rem;margin:0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px}
 .score{flex:none;font-size:.8rem;font-weight:750;padding:3px 9px;border-radius:999px;color:var(--sf,#fff);background:var(--sc);white-space:nowrap}
-.sc-vp{--sc:#1e7b3a}.sc-v{--sc:#7cb342;--sf:#16210a}.sc-j{--sc:#f5c518;--sf:#2b2300}.sc-o{--sc:#e8590c}.sc-r{--sc:#c92a2a}
+.sc-vp{--sc:#1e7b3a}.sc-v{--sc:#7cb342;--sf:#16210a}.sc-j{--sc:#f5c518;--sf:#2b2300}.sc-o{--sc:#e8590c;--sf:#2a1000}.sc-r{--sc:#c92a2a}
 .sc-none{--sc:var(--line2);--sf:var(--muted)}
 .nb{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right}
 .nb .raw{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}

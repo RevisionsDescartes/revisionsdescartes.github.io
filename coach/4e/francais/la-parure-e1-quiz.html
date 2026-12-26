@@ -15,7 +15,7 @@
 <style>
 :root{
   --bg:#f6f7fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6675; --line:#d9dee7;
-  --accent:#e2513b; --accent-soft:#fdecea; --ok:#1d8a4b; --ok-soft:#e3f5ea;
+  --accent:#c94835; --accent-soft:#fdecea; --ok:#1d8a4b; --ok-soft:#e3f5ea;
   --ko:#c2410c; --ko-soft:#fdeee5; --hint:#8a6d00; --hint-soft:#fff6d6; --sel:#1c7ed6; --sel-soft:#e7f1ff;
 }
 @media (prefers-color-scheme: dark){
@@ -72,6 +72,7 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--l
 .seq:empty::after{content:"Touche les &#xE9;tiquettes dans le bon ordre";color:var(--muted);font-size:.85em;padding:4px}
 .primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;min-height:48px}
 .primary:disabled{opacity:.4;cursor:default}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .primary{color:#141821}}
 .ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:10px 16px;min-height:48px}
 .fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
 .fb.ok{display:block;background:var(--ok-soft);border-left:5px solid var(--ok)}
