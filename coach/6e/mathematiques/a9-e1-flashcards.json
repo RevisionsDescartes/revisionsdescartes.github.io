@@ -1,0 +1,207 @@
+{
+"id": "6e-maths-a9-e1",
+"titre": "Multiplier astucieusement",
+"controle": "omar-maths-a9-e1",
+"couleur": "#3048d8",
+"lang": "fr-FR",
+"test_total": 10,
+"tags": {
+"dix": "\u00d7 10, 100, 1 000",
+"zero": "\u00d7 0,1 ; 0,01",
+"astuces": "Astuces",
+"regrouper": "Regrouper"
+},
+"cartes": [
+{
+"id": "x10",
+"r": "\u00d7 10 : le chiffre des unit\u00e9s devient\u2026",
+"v": "Le chiffre des dizaines.",
+"tags": [
+"dix"
+],
+"ex": "6,25 \u00d7 10 = 62,5",
+"court": "le chiffre des dizaines",
+"alt": [
+"dizaines",
+"des dizaines",
+"les dizaines"
+]
+},
+{
+"id": "x100",
+"r": "\u00d7 100 : le chiffre des unit\u00e9s devient\u2026",
+"v": "Le chiffre des centaines.",
+"tags": [
+"dix"
+],
+"ex": "6,25 \u00d7 100 = 625",
+"court": "le chiffre des centaines",
+"alt": [
+"centaines",
+"des centaines",
+"les centaines"
+]
+},
+{
+"id": "c209",
+"r": "2,09 \u00d7 100 = ?",
+"v": "209",
+"tags": [
+"dix"
+]
+},
+{
+"id": "c7400",
+"r": "7,4 \u00d7 1 000 = ?",
+"v": "7 400",
+"tags": [
+"dix"
+],
+"ex": "Je compl\u00e8te avec des z\u00e9ros.",
+"court": "7400",
+"alt": [
+"7 400"
+]
+},
+{
+"id": "x01",
+"r": "\u00d7 0,1 : le chiffre des unit\u00e9s devient\u2026",
+"v": "Le chiffre des dixi\u00e8mes.",
+"tags": [
+"zero"
+],
+"ex": "47 \u00d7 0,1 = 4,7",
+"court": "le chiffre des dixi\u00e8mes",
+"alt": [
+"dixi\u00e8mes",
+"des dixi\u00e8mes",
+"les dixi\u00e8mes"
+]
+},
+{
+"id": "x001",
+"r": "\u00d7 0,01 : le chiffre des unit\u00e9s devient\u2026",
+"v": "Le chiffre des centi\u00e8mes.",
+"tags": [
+"zero"
+],
+"ex": "47 \u00d7 0,01 = 0,47",
+"court": "le chiffre des centi\u00e8mes",
+"alt": [
+"centi\u00e8mes",
+"des centi\u00e8mes",
+"les centi\u00e8mes"
+]
+},
+{
+"id": "c53",
+"r": "53 \u00d7 0,1 = ?",
+"v": "5,3",
+"tags": [
+"zero"
+]
+},
+{
+"id": "c0082",
+"r": "8,2 \u00d7 0,01 = ?",
+"v": "0,082",
+"tags": [
+"zero"
+]
+},
+{
+"id": "grand",
+"r": "Multiplier rend-il toujours un nombre plus grand ?",
+"v": "Non. Exemple : 60 \u00d7 0,5 = 30.",
+"tags": [
+"zero"
+],
+"court": "non"
+},
+{
+"id": "x4",
+"r": "Quelle astuce pour \u00d7 4 ?",
+"v": "Le double du double.",
+"tags": [
+"astuces"
+],
+"ex": "32 \u2192 64 \u2192 128"
+},
+{
+"id": "x5",
+"r": "Quelle astuce pour \u00d7 5 ?",
+"v": "La moiti\u00e9, puis \u00d7 10.",
+"tags": [
+"astuces"
+],
+"ex": "46 \u2192 23 \u2192 230"
+},
+{
+"id": "x50",
+"r": "Quelle astuce pour \u00d7 50 ?",
+"v": "La moiti\u00e9, puis \u00d7 100.",
+"tags": [
+"astuces"
+],
+"ex": "28 \u2192 14 \u2192 1 400"
+},
+{
+"id": "x05",
+"r": "Quelle astuce pour \u00d7 0,5 ?",
+"v": "La moiti\u00e9.",
+"tags": [
+"astuces"
+],
+"ex": "90 \u00d7 0,5 = 45",
+"court": "la moiti\u00e9",
+"alt": [
+"moiti\u00e9",
+"prendre la moiti\u00e9",
+"diviser par 2"
+]
+},
+{
+"id": "x02",
+"r": "Quelle astuce pour \u00d7 0,2 ?",
+"v": "Le double, puis \u00d7 0,1.",
+"tags": [
+"astuces"
+],
+"ex": "35 \u2192 70 \u2192 7"
+},
+{
+"id": "amis",
+"r": "Compl\u00e8te : 4 \u00d7 25 = ? et 8 \u00d7 125 = ?",
+"v": "4 \u00d7 25 = 100 et 8 \u00d7 125 = 1 000.",
+"tags": [
+"regrouper"
+]
+},
+{
+"id": "ordre",
+"r": "Dans une suite de multiplications, que peut-on faire ?",
+"v": "Changer l'ordre des nombres et les regrouper autrement.",
+"tags": [
+"regrouper"
+]
+},
+{
+"id": "c470",
+"r": "Calcule malin : 2 \u00d7 4,7 \u00d7 50",
+"v": "2 \u00d7 50 = 100, puis 100 \u00d7 4,7 = 470.",
+"tags": [
+"regrouper"
+],
+"court": "470"
+},
+{
+"id": "c0024",
+"r": "Calcule malin : 0,4 \u00d7 0,06",
+"v": "4 \u00d7 6 = 24 et 0,1 \u00d7 0,01 = 0,001. Donc 0,024.",
+"tags": [
+"regrouper"
+],
+"court": "0,024"
+}
+]
+}
