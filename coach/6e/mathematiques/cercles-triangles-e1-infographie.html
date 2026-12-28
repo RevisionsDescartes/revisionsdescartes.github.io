@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr" class="n6e" data-voix="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#3048d8">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../../sw.js").catch(function(){});});}</script>
+<script src="../../usage.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../revision.css">
+<title>Je comprends &#xB7; Cercles, disques et triangles</title>
+<style>:root{--c:#3048d8}</style>
+<style>
+.js-story .toc,.js-story .print,.js-story .ptabs:not(.sbar){display:none}
+.js-story .sec.hide-part{display:none!important}
+.js-story body{padding-bottom:84px}
+.js-story.apres:not(.onglets) .head{display:none}
+.js-story .sec{scroll-margin-top:60px}
+.sbar{position:sticky;top:0;z-index:6;display:flex;gap:5px;padding:10px 0 8px;background:var(--bg)}
+.sbar button{flex:1;height:7px;border:0;padding:0;border-radius:99px;background:var(--line);cursor:pointer;position:relative}
+.sbar button::after{content:"";position:absolute;inset:-10px 0}
+.sbar button.vu{background:color-mix(in srgb,var(--s) 55%,var(--line))}
+.sbar button.on{background:var(--s)}
+.scount{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin:-2px 0 8px}
+.snav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);justify-content:center}
+.snav button{font:inherit;font-weight:700;border-radius:14px;padding:11px 16px;cursor:pointer;border:2px solid var(--c);background:var(--paper);color:var(--c);max-width:340px}
+.snav #sNext{flex:1;background:var(--c);color:#fff}
+.snav #sNext.attente{background:var(--paper);color:var(--c)}
+.snav button[disabled]{opacity:.35;cursor:default}
+.eclair{border-radius:12px;padding:6px 12px;background:var(--paper);border:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.eclair>.lab{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;list-style:none;padding:2px 0}
+.eclair>.lab::-webkit-details-marker{display:none}
+.eclair>.lab::after{content:"\25B8";margin-left:auto;transition:transform .2s}
+.eclair[open]>.lab::after{transform:rotate(90deg)}
+.eclair[open]{color:var(--ink);padding-bottom:12px}
+.eclair>.lab svg{width:16px;height:16px}
+.eclair .eq{margin-top:8px}
+.eq+.eq{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--s) 40%,var(--line))}
+.eq>p{margin:0 0 6px;font-weight:600}
+.eo{display:block;width:100%;text-align:left;font:inherit;line-height:1.7;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:5px 0;cursor:pointer}
+.eo.ok{border-color:#1f8a4c;background:color-mix(in srgb,#1f8a4c 14%,var(--paper))}
+.eo.ko{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--paper))}
+.eq.fait .eo{cursor:default}
+.eq.fait .eo:not(.ok):not(.ko){opacity:.55}
+.ex{display:none;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--paper);font-size:.95rem}
+.eq.fait .ex{display:block}
+.ex b.v{color:#1f8a4c}.ex b.x{color:#c0392b}
+.fin .in{text-align:center}
+.fin .big{font-size:2.4rem;font-weight:700;color:var(--c);line-height:1.1}
+.fin .go{display:grid;gap:10px;margin-top:6px}
+.fin .go a{display:block;text-decoration:none;font-weight:700;border-radius:14px;padding:12px;border:2px solid var(--c);color:var(--c);background:var(--paper)}
+.fin .go a.p{background:var(--c);color:#fff}
+.fin ul{text-align:left;margin:4px 0 0;padding-left:20px}
+.fin button.lien{font:inherit;border:0;background:none;color:var(--c);text-decoration:underline;cursor:pointer;padding:0}
+.sbar.ptabs{gap:6px;margin:14px 0 8px;padding:8px 0}
+.sbar.ptabs button{flex:1;min-width:0;height:auto;padding:7px 3px;border-radius:14px;border:2px solid var(--c);background:var(--paper);color:var(--c);font:inherit;font-weight:700;font-size:1rem;line-height:1.15}
+.sbar.ptabs button::after{display:none}
+.sbar.ptabs button:last-child{flex:.6}
+.sbar.ptabs.serre{gap:4px}.sbar.ptabs.serre button{padding:7px 1px}.sbar.ptabs.serre button small{font-size:.66rem;text-overflow:clip}
+.sbar.ptabs button small{display:block;font-weight:500;font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar.ptabs button.vu{background:var(--paper)}
+.sbar.ptabs button.on{background:var(--c);color:#fff}
+.onglets .scount{display:none}
+.onglets body{padding-bottom:24px}
+.onglets .snav{position:static;background:none;backdrop-filter:none;border:0;padding:14px 0 0}
+.embed .back,.embed .head,.embed .sbar,.embed .scount,.embed .snav,.embed .eclair,.embed .foot{display:none!important}
+.embed body{padding-bottom:16px}
+.imp{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ecouter[aria-pressed=true]{color:#fff;background:var(--c);border-color:var(--c)}
+.sbar.ptabs button{position:relative}
+.sbar.ptabs button.reussi::before{content:"\2714";position:absolute;top:-7px;right:-5px;width:19px;height:19px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:11px;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.sbar.ptabs.defile{overflow-x:auto;scrollbar-width:none;padding-top:12px}.sbar.ptabs.defile::-webkit-scrollbar{display:none}
+.sbar.ptabs.defile button{flex:0 0 auto;min-width:62px;padding:7px 8px}.sbar.ptabs.defile button small{font-size:.72rem}
+.n6e .sec .in{font-size:1.08rem;line-height:1.75}
+.n6e .eclair{font-size:.95rem}
+.ecouter,.imprimer{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer}
+.ecouter svg,.imprimer svg{width:18px;height:18px}
+.embed .imp{display:none}
+@media print{.sbar,.scount,.snav,.eclair,.fin,.imp,.back,.foot{display:none!important}.js-story .sec.hide-part{display:block!important}
+ .un-onglet .sec.hide-part,.un-onglet .head p,.un-onglet .hero svg{display:none!important}
+ .js-story body{padding:0}.sec{box-shadow:none;break-inside:auto}.sec>header,.box,.pill,.mot,.big-f,.fig{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>.box.retenir{--b:#2f9e44}.box.piege{--b:#e03131}.box.methode{--b:#1c7ed6}.box.mnemo{--b:#f59f00}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#n=6e&m=mathematiques">&larr; Retour aux s&eacute;ances</a>
+<header class="head"><div class="hero"><div><div class="kicker">Maths &#xB7; 6e &#xB7; G&#xE9;om&#xE9;trie A5 et A6 &#xB7; Je comprends la le&#xE7;on</div><h1>Cercles, disques et triangles</h1><p>Cinq onglets : les mots, le compas et les codages.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.18)"/>
+<circle cx="60" cy="60" r="36" fill="none" stroke="#fff" stroke-width="6"/><path d="M60 24L91 78H29Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div></header>
+<div class="sbar ptabs serre defile"><button type="button" style="--s:#1c7ed6">1<small>Cercle</small></button><button type="button" style="--s:#0ca678">2<small>Disque</small></button><button type="button" style="--s:#d6336c">3<small>Compas</small></button><button type="button" style="--s:#f76707">4<small>Triangles</small></button><button type="button" style="--s:#7048e8">5<small>Codages</small></button><button type="button" aria-label="Bilan">&#x2714;<small>Fin</small></button></div>
+<div class="scount" id="sCount">&Eacute;cran 1<span></span></div>
+<nav class="toc" aria-label="Sommaire"><a href="#s1" style="--s:#1c7ed6"><i>1</i>Le cercle et ses mots</a><a href="#s2" style="--s:#0ca678"><i>2</i>M&#xEA;me distance, disque</a><a href="#s3" style="--s:#d6336c"><i>3</i>Construire un triangle</a><a href="#s4" style="--s:#f76707"><i>4</i>Les triangles particuliers</a><a href="#s5" style="--s:#7048e8"><i>5</i>Lire une figure cod&#xE9;e</a></nav>
+<div class="ig2">
+<section class="sec" id="s1" style="--s:#1c7ed6"><header><span class="no">1</span><h2>Le cercle et ses mots</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l6-6"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Cercle de centre O : [OA] est un rayon, [BC] un diametre, [EF] une corde."><rect width="360" height="230" rx="14" fill="#f8f9fa"/><circle cx="180.0" cy="115.0" r="84.0" stroke="#1d2433" stroke-width="2.5" fill="none"/><path d="M101.1 143.7L258.9 86.3" stroke="#e8590c" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M180.0 115.0L219.4 40.8" stroke="#1c7ed6" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M151.3 193.9L242.4 171.2" stroke="#d6336c" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M176.0 111.0l8 8M184.0 111.0l-8 8" stroke="#1d2433" stroke-width="2" fill="none"/><text x="226.5" y="32.6" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">A</text><text x="87.0" y="153.9" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">B</text><text x="273.0" y="86.1" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">C</text><text x="146.1" y="213.0" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">E</text><text x="253.6" y="186.2" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">F</text><text x="184.0" y="135.0" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">O</text><text x="20.0" y="26.0" font-size="13" text-anchor="start" font-weight="700" fill="#1c7ed6">rayon [OA]</text><path d="M96.0 24.0L196.7 77.9" stroke="#1c7ed6" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-dasharray="3 3"/><text x="10.0" y="205.0" font-size="13" text-anchor="start" font-weight="700" fill="#e8590c">diam&#xE8;tre [BC]</text><path d="M62.0 190.0L140.5 132.4" stroke="#e8590c" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-dasharray="3 3"/><text x="350.0" y="214.0" font-size="13" text-anchor="end" font-weight="700" fill="#d6336c">corde [EF]</text><path d="M272.0 208.0L200.8 184.6" stroke="#d6336c" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-dasharray="3 3"/></svg></figure><table class="t"><tr><th>Mot</th><th>C'est quoi ?</th></tr><tr><td><b style="color:color-mix(in srgb,#1c7ed6 75%,var(--ink))">rayon</b></td><td>du <b>centre</b> au cercle</td></tr><tr><td><b style="color:color-mix(in srgb,#d6336c 75%,var(--ink))">corde</b></td><td>relie <b>deux points</b> du cercle</td></tr><tr><td><b style="color:color-mix(in srgb,#e8590c 75%,var(--ink))">diam&#xE8;tre</b></td><td>une corde qui passe par le <b>centre</b></td></tr><tr><td><b>arc</b></td><td>un morceau du cercle</td></tr></table><div class="box retenir"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>&#xC0; retenir</div><p style="margin:0"><b>diam&#xE8;tre = 2 &#xD7; rayon</b><br>Rayon 3&#xA0;cm &#x2192; diam&#xE8;tre 6&#xA0;cm.</p></div><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><ul style="margin:0;padding-left:1.2em"><li>[OA] avec crochets : le <b>segment</b>.</li><li>OA sans crochets : la <b>longueur</b>.</li></ul></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="1.1"><p>Un cercle a un rayon de 4&#xA0;cm. Son diam&#xE8;tre mesure&#x2026;</p><button type="button" class="eo">2&#xA0;cm</button><button type="button" class="eo">4&#xA0;cm</button><button type="button" class="eo" data-ok>8&#xA0;cm</button><div class="ex">diam&#xE8;tre = 2 &#xD7; rayon = 2 &#xD7; 4 = <b>8&#xA0;cm</b>.</div></div></details></div></section>
+<section class="sec" id="s2" style="--s:#0ca678"><header><span class="no">2</span><h2>M&#xEA;me distance, disque</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="A gauche, un cercle avec OM = ON. A droite, un disque : A est dedans, B est dehors."><rect width="360" height="200" rx="14" fill="#f8f9fa"/><circle cx="92.0" cy="92.0" r="62.0" stroke="#1d2433" stroke-width="2.5" fill="none"/><path d="M92.0 92.0L113.2 33.7" stroke="#1c7ed6" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M92.0 92.0L153.1 102.8" stroke="#1c7ed6" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M107.6 66.8L97.6 58.9" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M119.5 102.9L125.5 91.8" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M88.0 88.0l8 8M96.0 88.0l-8 8" stroke="#1d2433" stroke-width="2" fill="none"/><text x="82.0" y="110.0" font-size="14" text-anchor="middle" font-weight="700" fill="#1d2433">O</text><text x="118.3" y="24.6" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">M</text><text x="167.8" y="110.4" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">N</text><text x="92.0" y="182.0" font-size="13" text-anchor="middle" font-weight="700" fill="#1c7ed6">Cercle : OM = ON</text><circle cx="268.0" cy="92.0" r="62.0" stroke="#099268" stroke-width="2.5" fill="#c3fae8"/><path d="M264.0 88.0l8 8M272.0 88.0l-8 8" stroke="#1d2433" stroke-width="2" fill="none"/><text x="272.0" y="112.0" font-size="14" text-anchor="middle" font-weight="700" fill="#1d2433">O</text><path d="M235.5 64.1l8 8M243.5 64.1l-8 8" stroke="#099268" stroke-width="2" fill="none"/><text x="227.5" y="69.1" font-size="14" text-anchor="middle" font-weight="700" fill="#099268">A</text><path d="M327.5 38.4l8 8M335.5 38.4l-8 8" stroke="#e03131" stroke-width="2" fill="none"/><text x="344.5" y="46.4" font-size="14" text-anchor="middle" font-weight="700" fill="#e03131">B</text><text x="268.0" y="182.0" font-size="13" text-anchor="middle" font-weight="700" fill="#099268">Disque : le rond plein</text></svg></figure><div class="box retenir"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>&#xC0; retenir</div><ul style="margin:0;padding-left:1.2em"><li><b>Cercle</b> : tous ses points sont &#xE0; la <b>m&#xEA;me distance</b> du centre.</li><li>Si OM = ON, alors M et N sont sur un <b>m&#xEA;me cercle</b> de centre O.</li><li><b>Disque</b> : le cercle <b>et</b> son int&#xE9;rieur.</li></ul></div><div class="box methode"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>M&#xE9;thode</div><ul style="margin:0;padding-left:1.2em"><li>Le disque a un rayon de 2&#xA0;cm.</li><li>OA = 1,2&#xA0;cm &lt; 2&#xA0;cm : A est <b>dedans</b>.</li><li>OB = 2,6&#xA0;cm &gt; 2&#xA0;cm : B est <b>dehors</b>.</li></ul></div><div class="box mnemo"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Astuce pour retenir</div><ul style="margin:0;padding-left:1.2em"><li><b>On sait que</b> M et N sont sur un cercle de centre O.</li><li><b>Or</b> les points d'un cercle sont &#xE0; la m&#xEA;me distance du centre.</li><li><b>Donc</b> OM = ON.</li></ul></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="2.1"><p>Disque de centre O, rayon 5&#xA0;cm. OE = 5,1&#xA0;cm. E est-il dans le disque&nbsp;?</p><button type="button" class="eo">Oui</button><button type="button" class="eo" data-ok>Non</button><div class="ex">5,1 &gt; 5 : E est <b>dehors</b>.</div></div></details></div></section>
+<section class="sec" id="s3" style="--s:#d6336c"><header><span class="no">3</span><h2>Construire un triangle</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 16M12 4l6 16M8 14h8"/></svg></header><div class="in"><div class="anim" data-txt="&#xC0; la r&#xE8;gle, je trace [AB] : 6&#xA0;cm.|Compas : pointe sur A, &#xE9;cart 5&#xA0;cm. Je trace un arc.|Compas : pointe sur B, &#xE9;cart 4&#xA0;cm. Je trace un arc.|Les arcs se coupent en C. Je trace [AC] et [BC]."><div class="anim-tete"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Animation : AB = 6&#xA0;cm, AC = 5&#xA0;cm, BC = 4&#xA0;cm</span></div><div class="anim-vue"><svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Construction au compas du triangle ABC : AB = 6&#xA0;cm, AC = 5&#xA0;cm, BC = 4&#xA0;cm."><rect width="360" height="230" rx="14" fill="#f8f9fa"/><g class="pas"><path d="M80.0 180.0L272.0 180.0" stroke="#1c7ed6" stroke-width="3" stroke-linecap="round" fill="none"/><text x="65.8" y="189.8" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">A</text><text x="285.9" y="190.6" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">B</text><text x="176.0" y="200.0" font-size="12" text-anchor="middle" font-weight="700" fill="#1c7ed6">6&#xA0;cm</text></g><g class="pas"><path d="M229.0 121.6A160.0 160.0 0 0 0 156.6 39.5" stroke="#e8590c" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/><circle class="pt" cx="80.0" cy="180.0" r="5" fill="#e8590c"/></g><g class="pas"><path d="M240.5 55.9A128.0 128.0 0 0 0 168.1 105.2" stroke="#d6336c" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/><circle class="pt" cx="272.0" cy="180.0" r="5" fill="#d6336c"/></g><g class="pas"><path d="M80.0 180.0L200.0 74.2" stroke="#1d2433" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M272.0 180.0L200.0 74.2" stroke="#1d2433" stroke-width="3" stroke-linecap="round" fill="none"/><text x="204.0" y="61.6" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">C</text><text x="115.9" y="122.4" font-size="12" text-anchor="middle" font-weight="700" fill="#e8590c">5&#xA0;cm</text><text x="260.6" y="123.7" font-size="12" text-anchor="middle" font-weight="700" fill="#d6336c">4&#xA0;cm</text></g></svg></div><p class="anim-txt" aria-live="polite">Appuie sur <b>Suivant</b> pour avancer pas &agrave; pas.</p><div class="anim-btns"><button type="button" class="anim-rej">&#x21BA; Rejouer</button><span class="anim-n">0 / 4</span><button type="button" class="anim-suiv">Suivant &#x25B8;</button></div></div><div class="box methode"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>M&#xE9;thode</div><ul style="margin:0;padding-left:1.2em"><li>D'abord, je fais une <b>figure &#xE0; main lev&#xE9;e</b>.</li><li>J'&#xE9;cris les longueurs dessus.</li><li>Ensuite, je construis avec la r&#xE8;gle et le compas.</li></ul></div><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><ul style="margin:0;padding-left:1.2em"><li>AC = 5&#xA0;cm : la pointe est sur <b>A</b>.</li><li>BC = 4&#xA0;cm : la pointe est sur <b>B</b>.</li><li>Je n'efface pas les arcs.</li></ul></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="3.1"><p>Je veux BC = 7&#xA0;cm. [AB] est trac&#xE9;. O&#xF9; mettre la pointe du compas&nbsp;?</p><button type="button" class="eo">Sur A</button><button type="button" class="eo" data-ok>Sur B</button><button type="button" class="eo">Au milieu</button><div class="ex">La longueur BC part de <b>B</b>. &#xC9;cart : 7&#xA0;cm.</div></div></details></div></section>
+<section class="sec" id="s4" style="--s:#f76707"><header><span class="no">4</span><h2>Les triangles particuliers</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/></svg></header><div class="in"><figure class="fig" style="margin:0"><svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Triangle rectangle avec un angle droit ; triangle isocele avec deux cotes egaux ; triangle equilateral avec trois cotes egaux."><rect width="360" height="170" rx="14" fill="#f8f9fa"/><path d="M30.0 120.0L30.0 40.0L105.0 120.0Z" stroke="#1c7ed6" stroke-width="2.5" stroke-linejoin="round" fill="#d0ebff"/><path d="M30.0 108.0l12.0 0.0l-0.0 12.0" stroke="#1c7ed6" stroke-width="2" fill="none"/><text x="66.0" y="150.0" font-size="13" text-anchor="middle" font-weight="700" fill="#1c7ed6">rectangle</text><path d="M142.0 120.0L202.0 120.0L172.0 28.8Z" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round" fill="#ffe8cc"/><path d="M162.1 78.2L151.9 70.6" stroke="#e8590c" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M193.3 74.4L180.7 74.4" stroke="#e8590c" stroke-width="2" stroke-linecap="round" fill="none"/><text x="172.0" y="150.0" font-size="13" text-anchor="middle" font-weight="700" fill="#e8590c">isoc&#xE8;le</text><path d="M254.0 120.0L336.0 120.0L295.0 49.0Z" stroke="#099268" stroke-width="2.5" stroke-linejoin="round" fill="#c3fae8"/><path d="M293.0 126.0L297.0 114.0" stroke="#099268" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M321.7 83.2L309.3 85.8" stroke="#099268" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M278.7 89.2L270.3 79.8" stroke="#099268" stroke-width="2" stroke-linecap="round" fill="none"/><text x="295.0" y="150.0" font-size="13" text-anchor="middle" font-weight="700" fill="#099268">&#xE9;quilat&#xE9;ral</text></svg></figure><table class="t"><tr><th>Triangle</th><th>Il a&#x2026;</th></tr><tr><td><b style="color:color-mix(in srgb,#1c7ed6 75%,var(--ink))">rectangle</b></td><td>un <b>angle droit</b></td></tr><tr><td><b style="color:color-mix(in srgb,#e8590c 75%,var(--ink))">isoc&#xE8;le</b></td><td><b>2</b> c&#xF4;t&#xE9;s de m&#xEA;me longueur</td></tr><tr><td><b style="color:color-mix(in srgb,#099268 75%,var(--ink))">&#xE9;quilat&#xE9;ral</b></td><td><b>3</b> c&#xF4;t&#xE9;s de m&#xEA;me longueur</td></tr><tr><td><b>quelconque</b></td><td>rien de tout &#xE7;a</td></tr></table><figure class="fig" style="margin:0"><svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Triangle KLM isocele en K : K est le sommet principal, [LM] est la base."><rect width="360" height="150" rx="14" fill="#f8f9fa"/><path d="M130.0 118.0L218.4 118.0L174.2 37.5Z" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round" fill="#fff4e6"/><path d="M130.0 118.0L218.4 118.0" stroke="#7048e8" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M156.4 82.4L147.8 73.1" stroke="#e8590c" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M202.5 76.6L190.1 78.9" stroke="#e8590c" stroke-width="2" stroke-linecap="round" fill="none"/><text x="116.0" y="124.0" font-size="14" text-anchor="middle" font-weight="700" fill="#1d2433">L</text><text x="232.4" y="124.0" font-size="14" text-anchor="middle" font-weight="700" fill="#1d2433">M</text><text x="158.2" y="41.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1d2433">K</text><text x="190.2" y="41.5" font-size="12" text-anchor="start" font-weight="700" fill="#e8590c">sommet principal</text><text x="174.2" y="140.0" font-size="12" text-anchor="middle" font-weight="700" fill="#7048e8">base [LM]</text></svg><figcaption>KLM est <b>isoc&#xE8;le en K</b> : KL = KM.</figcaption></figure><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="4.1"><p>Un triangle avec 3 c&#xF4;t&#xE9;s &#xE9;gaux est&#x2026;</p><button type="button" class="eo">rectangle</button><button type="button" class="eo">quelconque</button><button type="button" class="eo" data-ok>&#xE9;quilat&#xE9;ral</button><div class="ex">&#xC9;qui-lat&#xE9;ral : c&#xF4;t&#xE9;s <b>&#xE9;gaux</b>.</div></div></details></div></section>
+<section class="sec" id="s5" style="--s:#7048e8"><header><span class="no">5</span><h2>Lire une figure cod&#xE9;e</h2><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></header><div class="in"><table class="t"><tr><th>Je vois&#x2026;</th><th>&#xC7;a veut dire&#x2026;</th></tr><tr><td>petit carr&#xE9;</td><td>angle <b>droit</b></td></tr><tr><td>m&#xEA;mes petits traits</td><td><b>m&#xEA;me longueur</b></td></tr><tr><td>aucun codage</td><td>je ne peux <b>rien</b> dire</td></tr></table><figure class="fig" style="margin:0"><svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" font-family="Lexend,system-ui,sans-serif" role="img" aria-label="Figures a main levee du triangle TUV isocele en T. Fausse : les traits sont sur [UT] et [UV]. Juste : les traits sont sur [TU] et [TV]."><rect width="360" height="190" rx="14" fill="#f8f9fa"/><path d="M38.0 128.0C65.0 130.7 92.0 125.3 128.0 128.0" stroke="#1d2433" stroke-width="2.2" fill="none"/><path d="M128.0 128.0C118.9 99.3 96.6 77.3 83.0 39.8" stroke="#1d2433" stroke-width="2.2" fill="none"/><path d="M83.0 39.8C66.0 64.5 59.5 94.5 38.0 128.0" stroke="#1d2433" stroke-width="2.2" fill="none"/><path d="M63.8 90.6L54.9 81.6" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M66.1 86.2L57.2 77.2" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M78.5 134.0L82.5 122.0" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M83.5 134.0L87.5 122.0" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><text x="25.4" y="141.2" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">U</text><text x="140.6" y="141.2" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">V</text><text x="83.0" y="29.8" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">T</text><text x="40.4" y="75.8" font-size="12" text-anchor="middle" font-weight="700" fill="#1d2433">6&#xA0;cm</text><text x="83.0" y="149.0" font-size="12" text-anchor="middle" font-weight="700" fill="#1d2433">4&#xA0;cm</text><path d="M226.0 128.0C253.0 130.7 280.0 125.3 316.0 128.0" stroke="#1d2433" stroke-width="2.2" fill="none"/><path d="M316.0 128.0C306.9 99.3 284.6 77.3 271.0 39.8" stroke="#1d2433" stroke-width="2.2" fill="none"/><path d="M271.0 39.8C254.0 64.5 247.5 94.5 226.0 128.0" stroke="#1d2433" stroke-width="2.2" fill="none"/><path d="M251.8 90.6L242.9 81.6" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M254.1 86.2L245.2 77.2" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M300.9 85.2L288.4 87.1" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M298.6 80.7L286.1 82.6" stroke="#1c7ed6" stroke-width="2" stroke-linecap="round" fill="none"/><text x="213.4" y="141.2" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">U</text><text x="328.6" y="141.2" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">V</text><text x="271.0" y="29.8" font-size="15" text-anchor="middle" font-weight="700" fill="#1d2433">T</text><text x="228.4" y="75.8" font-size="12" text-anchor="middle" font-weight="700" fill="#1d2433">6&#xA0;cm</text><text x="271.0" y="149.0" font-size="12" text-anchor="middle" font-weight="700" fill="#1d2433">4&#xA0;cm</text><path d="M180.0 14.0L180.0 176.0" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/><text x="84.0" y="176.0" font-size="14" text-anchor="middle" font-weight="700" fill="#e03131">&#x2717; Faux</text><text x="272.0" y="176.0" font-size="14" text-anchor="middle" font-weight="700" fill="#099268">&#x2713; Juste</text></svg><figcaption>&#xAB; TUV est isoc&#xE8;le en T, TU = 6&#xA0;cm, UV = 4&#xA0;cm. &#xBB;</figcaption></figure><div class="box methode"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>M&#xE9;thode</div><ul style="margin:0;padding-left:1.2em"><li>Isoc&#xE8;le en T : le sommet principal est <b>T</b>.</li><li>Les c&#xF4;t&#xE9;s &#xE9;gaux <b>partent de T</b> : [TU] et [TV].</li><li>Je mets les m&#xEA;mes traits sur ces deux c&#xF4;t&#xE9;s.</li><li>Donc TV = 6&#xA0;cm aussi.</li></ul></div><div class="box piege"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Pi&#xE8;ge</div><p style="margin:0">Je ne me fie pas &#xE0; mes yeux. Je regarde les <b>codages</b>.</p></div><div class="imp"><button type="button" class="ecouter" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>&Eacute;couter</span></button><button type="button" class="imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer cet onglet</button></div><details class="eclair"><summary class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>V&eacute;rifie-toi</summary><div class="eq" data-k="5.1"><p>PQR est isoc&#xE8;le en Q. Quels c&#xF4;t&#xE9;s sont &#xE9;gaux&nbsp;?</p><button type="button" class="eo" data-ok>[QP] et [QR]</button><button type="button" class="eo">[PQ] et [PR]</button><button type="button" class="eo">[RP] et [RQ]</button><div class="ex">Ils partent du sommet principal <b>Q</b>.</div></div></details></div></section>
+<section class="sec fin" id="sfin" style="--s:var(--c)"><header><span class="no">&#x2714;</span><h2>C&rsquo;est fait !</h2></header><div class="in"><p style="margin:0">Questions &eacute;clair r&eacute;ussies</p><div class="big">0</div><p class="msg" style="margin:0"></p><div class="go"><a class="p" href="cercles-triangles-e1-flashcards.html">&Eacute;tape 2 : les flashcards</a><a href="cercles-triangles-e1-quiz.html">&Eacute;tape 3 : le quiz</a></div></div></section>
+</div>
+<div class="snav"><button type="button" id="sPrev" aria-label="&Eacute;cran pr&eacute;c&eacute;dent">&larr;</button><button type="button" id="sNext">Suivant &rarr;</button></div>
+<div class="print"><button onclick="window.print()">Imprimer cette fiche</button></div>
+<p class="legende" style="margin:14px 4px 0;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px">Couleurs : <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2f9e44;margin-right:4px"></i>&agrave; retenir</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e03131;margin-right:4px"></i>pi&egrave;ge</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#1c7ed6;margin-right:4px"></i>m&eacute;thode</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f59f00;margin-right:4px"></i>astuce</span></p>
+<p class="foot">Synth&egrave;se r&eacute;dig&eacute;e et illustr&eacute;e pour la r&eacute;vision, d&rsquo;apr&egrave;s la le&ccedil;on vue en classe.</p>
+</div>
+<style>
+.anim{border:2.5px solid var(--s,var(--c));border-radius:18px;background:color-mix(in srgb,var(--s,var(--c)) 6%,var(--paper));padding:0 0 12px;overflow:hidden}
+.anim-tete{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--s,var(--c));color:#fff;font-weight:700;font-size:.95rem}
+.anim-tete svg{width:18px;height:18px}
+.anim-vue{padding:10px 12px 0}.anim-vue svg{display:block;width:100%;height:auto;border-radius:12px}
+.anim .pas{opacity:0;transition:opacity .5s}
+.anim .pas.on{opacity:1}
+.anim .pas .barre{transform:scaleX(0);transform-box:fill-box;transform-origin:left center;transition:transform 1s ease-out}
+.anim .pas.on .barre{transform:scaleX(1)}
+.anim .pas.cur .pt{animation:pouls 1s ease-in-out 2;transform-box:fill-box;transform-origin:center}
+@keyframes pouls{50%{transform:scale(1.5)}}
+.anim-txt{margin:8px 12px 0;min-height:3.2em;font-weight:600}
+.anim-btns{display:flex;align-items:center;gap:10px;margin:6px 12px 0}
+.anim-btns .anim-n{flex:1;text-align:center;color:var(--muted);font-size:.9rem}
+.anim-btns button{font:inherit;font-weight:700;border-radius:12px;padding:8px 14px;cursor:pointer;border:2px solid var(--s,var(--c));background:var(--paper);color:var(--s,var(--c))}
+.anim-btns .anim-suiv{background:var(--s,var(--c));color:#fff}
+.anim-btns button[disabled]{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){.anim *{transition:none!important;animation:none!important}}
+@media print{.anim .pas{opacity:1!important}.anim .pas .barre{transform:none!important}.anim-btns,.anim-txt{display:none!important}}
+</style>
+<script>
+(function(){[].slice.call(document.querySelectorAll(".anim")).forEach(function(a){
+  var pas=[].slice.call(a.querySelectorAll(".pas")),T=a.getAttribute("data-txt").split("|"),n=0,
+      txt=a.querySelector(".anim-txt"),num=a.querySelector(".anim-n"),suiv=a.querySelector(".anim-suiv"),rej=a.querySelector(".anim-rej"),t0=txt.innerHTML;
+  function maj(){pas.forEach(function(p,k){p.classList.toggle("on",k<n);p.classList.toggle("cur",k===n-1);});
+    num.textContent=n+" / "+pas.length;suiv.disabled=n>=pas.length;suiv.textContent=n>=pas.length?"Fini !":"Suivant \u25B8";
+    if(n)txt.textContent=T[n-1];else txt.innerHTML=t0;}
+  suiv.addEventListener("click",function(){if(n<pas.length){n++;maj();}});
+  rej.addEventListener("click",function(){n=0;maj();});
+  maj();});})();
+</script>
+<script>
+(function(){
+  var D=document.documentElement; D.classList.add("js-story"); if(document.querySelector(".sbar.ptabs"))D.classList.add("onglets");
+  var LECON=/[?&]lecon=1/.test(location.search), EMBED=/[?&]embed=1/.test(location.search)||(window.top!==window.self&&!LECON); if(EMBED)D.classList.add("embed"); if(LECON)D.classList.add("dans-quiz");
+  var secs=[].slice.call(document.querySelectorAll(".ig2>.sec")), n=secs.length, cur=0, bar=document.querySelector(".sbar");
+  var bars=[].slice.call(bar.querySelectorAll("button")), cnt=document.getElementById("sCount"), prev=document.getElementById("sPrev"), next=document.getElementById("sNext");
+  var KEY="coach-eclair", PAGE=location.pathname.replace(/^.*\/coach\//,"");
+  function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"{}");return a&&typeof a==="object"?a:{};}catch(e){return {};}}
+  function save(r){try{var a=load();a[PAGE]=r;localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+  var res={}, vu={0:1}, BEST=(load()[PAGE+"#ok"])||{};
+  function coches(){secs.forEach(function(sec,k){var qs=[].slice.call(sec.querySelectorAll(".eq"));
+    if(qs.length&&bars[k])bars[k].classList.toggle("reussi",qs.every(function(q){return BEST[q.dataset.k]===1;}));});}
+  function attente(k){var e=secs[k].querySelector(".eclair");return !!e&&e.querySelectorAll(".eq:not(.fait)").length>0;}
+  function maj(){
+    bars.forEach(function(b,k){b.classList.toggle("on",k===cur);b.classList.toggle("vu",!!vu[k]&&k!==cur);});
+    prev.disabled=cur===0;
+    var last=cur===n-1; next.style.display=last?"none":"";
+    next.textContent=cur===n-2?"Terminer \u2192":"Suivant \u2192";
+    cnt.firstChild.textContent=last?"Fin":"\u00c9cran "+(cur+1)+" / "+(n-1);
+  }
+  function show(k,haut){
+    try{stop();}catch(e){}
+    cur=Math.max(0,Math.min(n-1,k)); vu[cur]=1;
+    secs.forEach(function(s,j){s.classList.toggle("hide-part",j!==cur);});
+    if(cur===n-1)fin();
+    D.classList.toggle("apres",cur>0);
+    if(bar.scrollWidth>bar.clientWidth){var bb=bars[cur];bar.scrollLeft=bb.offsetLeft-bar.offsetLeft-(bar.clientWidth-bb.offsetWidth)/2;}
+    maj(); if(haut!==false)window.scrollTo(0,0);
+    if(haut!==false){try{history.replaceState(null,"",location.pathname+location.search+(cur===n-1?"#fin":"#s"+(cur+1)));}catch(e){}}
+  }
+  bars.forEach(function(b,k){b.addEventListener("click",function(){show(k);});});
+  prev.addEventListener("click",function(){show(cur-1);});
+  next.addEventListener("click",function(){show(cur+1);});
+  document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(cur+1);else if(e.key==="ArrowLeft")show(cur-1);});
+  var x0=null,y0=0;
+  document.addEventListener("touchstart",function(e){if(e.touches.length!==1||e.target.closest(".t,svg,.eclair")){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  document.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dy)<45)show(cur+(dx<0?1:-1));},{passive:true});
+  /* ecoute (synthese vocale du navigateur, 08/12) */
+  var LANG=D.getAttribute("data-voix")||"fr-FR", parle=null;
+  function stop(){try{speechSynthesis.cancel();}catch(e){}if(parle){parle.setAttribute("aria-pressed","false");parle.querySelector("span").textContent="\u00c9couter";parle=null;}}
+  function texte(sec){var t=[sec.querySelector("h2").innerText];
+    [].slice.call(sec.querySelector(".in").children).forEach(function(el){if(!el.matches(".eclair,.imp,.fig,figure,svg,.anim"))t.push(el.innerText);});
+    return t.join(". ").replace(/\s+/g," ").replace(/\u2212\s?/g,"moins ");}
+  [].slice.call(document.querySelectorAll(".ecouter")).forEach(function(b){
+    if(!("speechSynthesis" in window)){b.style.display="none";return;}
+    b.addEventListener("click",function(){
+      if(parle===b){stop();return;} stop();
+      var u=new SpeechSynthesisUtterance(texte(b.closest(".sec"))); u.lang=LANG; u.rate=.95;
+      var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.replace("_","-").indexOf(LANG.slice(0,2))===0;})[0]; if(v)u.voice=v;
+      u.onend=u.onerror=function(){if(parle===b)stop();};
+      parle=b;b.setAttribute("aria-pressed","true");b.querySelector("span").textContent="Arr\u00eater";speechSynthesis.speak(u);});
+  });
+  window.addEventListener("pagehide",stop);
+  /* impression d'un seul onglet (08/12) */
+  [].slice.call(document.querySelectorAll(".imprimer")).forEach(function(b){b.addEventListener("click",function(){
+    D.classList.add("un-onglet");window.print();});});
+  window.addEventListener("afterprint",function(){D.classList.remove("un-onglet");});
+  /* questions eclair */
+  [].slice.call(document.querySelectorAll(".eq")).forEach(function(q){
+    q.querySelectorAll(".eo").forEach(function(o){o.addEventListener("click",function(){
+      if(q.classList.contains("fait"))return;
+      var ok=o.hasAttribute("data-ok"); q.classList.add("fait");
+      o.classList.add(ok?"ok":"ko"); if(!ok)q.querySelector(".eo[data-ok]").classList.add("ok");
+      q.querySelector(".ex").insertAdjacentHTML("afterbegin",ok?'<b class="v">\u2714 Oui !</b> ':'<b class="x">\u2718 Non.</b> ');
+      res[q.dataset.k]=ok?1:0; save(res);
+      if(ok){BEST[q.dataset.k]=1;try{var a=load();a[PAGE+"#ok"]=BEST;localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}coches();}
+      try{window.CoachUsage&&CoachUsage.add(ok?3:1);}catch(e){}
+      maj();
+    });});
+  });
+  function fin(){
+    var tot=document.querySelectorAll(".eq").length, faits=Object.keys(res), bons=faits.filter(function(k){return res[k];}).length;
+    var f=secs[n-1];
+    f.querySelector(".big").textContent=bons+" / "+tot;
+    var ko=[].slice.call(document.querySelectorAll(".eq")).filter(function(q){return q.dataset.k in res&&!res[q.dataset.k];});
+    var sans=tot-faits.length, msg;
+    if(!faits.length)msg="Tu n\u2019as r\u00e9pondu \u00e0 aucune question \u00e9clair. Reviens en arri\u00e8re pour les tenter : c\u2019est le meilleur moyen de retenir.";
+    else if(bons===tot)msg="Parfait : tu as l\u2019essentiel en t\u00eate. Passe aux flashcards puis au quiz.";
+    else msg=(sans?sans+" question(s) sans r\u00e9ponse. ":"")+(ko.length?(D.classList.contains("onglets")?"Relis ces onglets avant le quiz :":"Relis ces \u00e9crans avant le quiz :"):"Passe aux flashcards puis au quiz.");
+    var ul="";
+    if(ko.length){var vus={};ko.forEach(function(q){var s=q.closest(".sec"),k=secs.indexOf(s);if(!vus[k]){vus[k]=1;ul+='<li><button type="button" class="lien" data-go="'+k+'">'+(D.classList.contains("onglets")?"Onglet ":"\u00c9cran ")+(k+1)+" : "+s.querySelector("h2").textContent+"</button></li>";}});ul="<ul>"+ul+"</ul>";}
+    f.querySelector(".msg").innerHTML=msg+ul;
+    [].slice.call(f.querySelectorAll("[data-go]")).forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.go);});});
+  }
+  coches();
+  var m=/^#s(\d+)$/.exec(location.hash), k0=m?(+m[1]-1):(location.hash==="#fin"?n-1:0);
+  if(EMBED){secs.forEach(function(s,j){s.classList.toggle("hide-part",j!==k0);});}
+  else{show(k0,false);window.addEventListener("load",function(){setTimeout(function(){if(window.scrollY<400)window.scrollTo(0,0);},0);});}
+})();
+</script>
+</body>
+</html>
