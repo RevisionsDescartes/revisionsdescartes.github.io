@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15191f" media="(prefers-color-scheme: dark)">
+<title>Mes dossiers</title>
+<!-- Coquille publique, sans aucune donnée : tout le contenu vient d'un dépôt GitHub privé, ouvert avec le jeton gardé sur l'appareil. Voir stockage.js. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sans-acces">
+
+<header class="tete">
+  <div class="cadre">
+    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#1c2530"/><path d="M8.5 21a8.5 8.5 0 0 1 17 0z" fill="#e0b45f"/><path d="M5 21h24M10 25h14M13.500 28.500h7" stroke="#e0b45f" stroke-width="1.700" stroke-linecap="round"/></svg>
+    <h1>Mes dossiers</h1>
+    <nav class="onglets" aria-label="Vues">
+      <a href="#echeances" data-vue="echeances"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Échéances</a>
+      <a href="#organismes" data-vue="organismes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2.500h10V19H3z"/></svg>Dossiers</a>
+      <a href="#pieces" data-vue="pieces"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Pièces</a>
+      <a href="#journal" data-vue="journal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6zM4 8h3M4 12h3M4 16h3M10.500 8h5M10.500 12h5"/></svg>Journal</a>
+      <a href="#chiffres" data-vue="chiffres"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg>Repères</a>
+    </nav>
+    <button class="bouton plein" id="ajouter" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Action</span></button>
+  </div>
+</header>
+
+<main class="cadre">
+  <div id="alerte" role="alert"></div>
+  <div id="contenu" aria-busy="true"><p class="attente">Chargement de tes dossiers…</p></div>
+  <footer class="pied-page">
+    <span id="synchro" role="status">Connexion…</span>
+    <div>
+      <button class="bouton nu" id="tout-imprimer" type="button">Version à imprimer</button>
+      <button class="bouton nu" id="ouvrir-reglages" type="button">Réglages</button>
+    </div>
+  </footer>
+</main>
+
+<div id="message" role="status"></div>
+
+<dialog id="editeur" aria-labelledby="titre-editeur"></dialog>
+
+<dialog id="reglages" aria-labelledby="titre-reglages"></dialog>
+
+<script src="stockage.js"></script>
+<script src="appli.js"></script>
+</body>
+</html>
