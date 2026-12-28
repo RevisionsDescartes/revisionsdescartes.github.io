@@ -1,4 +1,4 @@
-/* Interface de l'appli « Mes dossiers ». Les données passent toujours en texte, jamais en HTML. */
+/* Interface de l'appli « Démarches ». Les données passent toujours en texte, jamais en HTML. */
 {
 const $ = s => document.querySelector(s);
 const NB = '\u00a0';
@@ -93,9 +93,10 @@ const dansCombien = date => {
 
 /* ---------- État ---------- */
 const COLLECTIONS = Stockage.COLLECTIONS;
+const NOM = 'Démarches';
 const VUES = ['echeances', 'organismes', 'pieces', 'journal', 'chiffres'];
 const PRIORITES = ['haute', 'moyenne', 'basse'];
-/* Les parties (filtres du haut) et le titre viennent des données : reglages/appli = { titre, volets:[{ id, nom, commun }] } */
+/* Les parties (filtres du haut) et le titre des versions à imprimer viennent des données : reglages/appli = { titre, volets:[{ id, nom, commun }] } */
 const reglages = () => etat.reglages.get('appli') || {};
 const volets = () => (Array.isArray(reglages().volets) ? reglages().volets : []).filter(v => v?.id && v?.nom);
 const filtres = () => volets().filter(v => !v.commun);
@@ -404,7 +405,7 @@ function rendre() {
 function dessiner() {
   if (!db) return; // l'écran de connexion ou de code est affiché
   const zone = $('#contenu'), cle = zone.contains(document.activeElement) ? document.activeElement.dataset.cle : '', bouton = $('#ajouter');
-  $('h1').textContent = reglages().titre || 'Mes dossiers';
+  $('h1').textContent = NOM;
   document.querySelectorAll('.onglets a').forEach(a => a.dataset.vue === vue ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   bouton.disabled = !charge; bouton.lastElementChild.textContent = ajout()[1]; bouton.setAttribute('aria-label', ajout()[2]);
   if (!charge) return;
@@ -607,7 +608,7 @@ const P = v => { const l = points(v); return l.length ? `<ul>${l.map(([nom, t]) 
 const tableau = (classe, tetes, lignes) => lignes.length ? `<table class="${classe}"><thead><tr>${tetes.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${lignes.map(l => `<tr>${l.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
 const CASE = '<span class="case"></span>';
 function aImprimer(id) {
-  const un = id && { ...etat.organismes.get(id), id }, titre = un ? un.nom : reglages().titre || 'Mes dossiers', ici = d => !un || d.organisme === id;
+  const un = id && { ...etat.organismes.get(id), id }, titre = un ? un.nom : reglages().titre || NOM, ici = d => !un || d.organisme === id;
   const actions = ts => tableau('actions', ['', 'Action', 'Fait le, récépissé, remarque'], ts.map(t => [CASE,
     `<b>${T(t.titre)}</b><br><small>${T([!un && nomOrganisme(t), fenetre(t), t.priorite === 'haute' && 'priorité haute'].filter(Boolean).join(' · '))}</small>${P(t.infos)}`, '']));
   const tablePieces = ps => tableau('pieces', ['', 'Nb', 'Document', '', 'À remettre à'], ps.map(p => [p.fait ? '<span class="case">✓</span>' : CASE, T(p.nombre),
@@ -680,7 +681,7 @@ const saisir = (id, nom, attrs, aide) => h('div', { class:'champ' }, h('label', 
 function porte(...contenu) {
   db = null; charge = false;
   document.body.classList.add('sans-acces');
-  $('h1').textContent = 'Mes dossiers'; $('#alerte').replaceChildren();
+  $('h1').textContent = NOM; $('#alerte').replaceChildren();
   $('#contenu').removeAttribute('aria-busy');
   $('#contenu').replaceChildren(h('div', { class:'porte' }, contenu));
   scrollTo(0, 0);
@@ -791,7 +792,7 @@ function ouvrirReglages() {
       h('section', { class:'reglage' }, h('h3', {}, 'Application'), installerIci('Pour l\'installer : menu du navigateur, puis « Ajouter à l\'écran d\'accueil » ou « Installer ».')),
       h('section', { class:'reglage' }, h('h3', {}, 'Synchronisation'), h('p', {}, fr([etatSynchro(i), heure && `dernière fois à ${heure}`, i.attente && `${i.attente} changement${s(i.attente)} à envoyer`].filter(Boolean).join(' · '))),
         h('p', {}, `Dépôt privé${NB}: ${i.depot}`), h('div', { class:'outils' }, h('button', { class:'bouton', type:'button', onclick:() => { panneau.close(); porteConnexion(); } }, 'Changer le jeton'),
-          h('button', { class:'bouton', type:'button', onclick:() => { telecharger(`Mes dossiers ${aujourdhui()}.json`, Stockage.exporter(), 'application/json'); panneau.close(); dire('Copie enregistrée dans tes téléchargements'); } }, 'Exporter une copie')), vide && choisirFichier('Importer mes dossiers', importer), refus),
+          h('button', { class:'bouton', type:'button', onclick:() => { telecharger(`${NOM} ${aujourdhui()}.json`, Stockage.exporter(), 'application/json'); panneau.close(); dire('Copie enregistrée dans tes téléchargements'); } }, 'Exporter une copie')), vide && choisirFichier('Importer mes dossiers', importer), refus),
       h('section', { class:'reglage' }, h('h3', {}, "Code d'ouverture"), h('p', {}, i.protege ? "Un code protège cet appareil. L'appli se verrouille aussi après cinq minutes sans l'utiliser." : "Aucun code ici : toute personne qui ouvre l'appli sur cet appareil lit tes dossiers."), code, erreur,
         h('div', { class:'outils' }, garder, i.protege && h('button', { class:'bouton', type:'button', onclick:() => { panneau.close(); verrouiller(); } }, icone('cadenas'), 'Verrouiller'))),
       h('section', { class:'reglage' }, h('h3', {}, 'Cet appareil'), quitterAppareil))));

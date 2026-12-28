@@ -1,4 +1,4 @@
-/* Stockage de l'appli « Mes dossiers ».
+/* Stockage de l'appli « Démarches ».
    Les données sont dans un seul fichier, donnees.json, d'un dépôt GitHub PRIVÉ. Rien de personnel dans ce code : il est public.
    Sur l'appareil : le jeton, une copie des données et les changements pas encore envoyés (chiffrés si un code protège l'appareil).
 

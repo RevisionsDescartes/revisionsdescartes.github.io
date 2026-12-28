@@ -1,8 +1,8 @@
-/* Coquille de l'appli « Mes dossiers », disponible hors connexion.
+/* Coquille de l'appli « Démarches », disponible hors connexion.
    Réseau d'abord (3 secondes au plus), sinon la copie en cache. Seuls les fichiers de ce dossier passent ici :
    les échanges avec GitHub (données, jeton) ne sont jamais mis en cache. */
-const CACHE = 'mes-dossiers-v1';
-const FICHIERS = ['./', 'style.css', 'stockage.js', 'appli.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'mes-dossiers-v2';
+const FICHIERS = ['./', 'style.css', 'stockage.js', 'appli.js', 'manifest.webmanifest', 'demarches-192.png', 'demarches-512.png'];
 const BASE = new URL('./', self.location).pathname;
 
 self.addEventListener('install', e => e.waitUntil(

@@ -1,7 +1,7 @@
 {
   "id": "/apps/mes-dossiers/",
-  "name": "Mes dossiers",
-  "short_name": "Dossiers",
+  "name": "Démarches",
+  "short_name": "Démarches",
   "description": "Suivi de démarches : échéances, dossiers, pièces et journal.",
   "lang": "fr",
   "dir": "ltr",
@@ -16,19 +16,19 @@
   ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "demarches-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "demarches-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "demarches-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
