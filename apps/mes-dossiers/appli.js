@@ -744,7 +744,7 @@ function porteVide() {
   const erreur = h('p', { class:'erreur', role:'alert' });
   const importer = brut => Stockage.importer(brut).then(n => { entrer(); dire(`${n} fiches importées`); }).catch(e => { erreur.textContent = fr(motif(e)); });
   porte(h('h2', {}, 'Connecté. Il reste à remplir le dépôt'), h('p', { class:'chapo' }, 'À faire une seule fois, sur un seul appareil.'),
-    h('section', { class:'etape' }, h('p', {}, 'Choisis le fichier de tes dossiers (il finit par « .json »), en général dans tes téléchargements.'), erreur, choisirFichier('Importer mes dossiers', importer)),
+    h('section', { class:'etape' }, h('p', {}, 'Choisis le fichier de tes dossiers (il finit par « .json »), dans ton Drive ou dans tes téléchargements.'), erreur, choisirFichier('Importer mes dossiers', importer)),
     h('button', { class:'bouton nu', type:'button', onclick:() => importer('{}') }, 'Commencer avec des dossiers vides'));
 }
 
