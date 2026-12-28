@@ -701,26 +701,28 @@ function porteConnexion() {
   const depot = saisir('c-depot', 'Dépôt', { type:'text', value:infos.depot || DEPOT });
   const jeton = saisir('c-jeton', 'Jeton de cet appareil', { type:'password', placeholder:'github_pat_…' });
   const code = saisir('c-code', "Code d'ouverture (facultatif)", { type:'password', inputmode:'numeric' }, "Demandé à chaque ouverture. À mettre sur un appareil partagé : sans lui, qui ouvre l'appli lit tout.");
-  const nomDepot = () => depot.querySelector('input').value.trim() || DEPOT;
+  const nomDepot = () => depot.querySelector('input').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/(\.git)?\/*$/, '') || DEPOT;
+  const nomme = h('b', {}), choix = h('li', {});
   const creerJeton = lien('#', 'Créer le jeton sur GitHub'), bouton = h('button', { class:'bouton plein large', type:'button' }, 'Connecter cet appareil');
   const viser = () => {
     const [compte, nom = ''] = nomDepot().split('/');
+    nomme.textContent = nomDepot(); choix.textContent = fr(`Dans « Repository access », choisis « Only select repositories », puis « ${nom} ».`);
     creerJeton.href = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name:`Mes dossiers ${maintenant.getDate()}-${maintenant.getMonth() + 1} ${maintenant.getHours()}h${deux(maintenant.getMinutes())}`,
       description:`Lecture et écriture de ${nom} depuis un appareil`, target_name:compte, expires_in:'366', contents:'write' });
   };
   viser(); depot.addEventListener('input', viser);
   bouton.onclick = agir(bouton, erreur, async () => {
     const v = id => $(`#${id}`).value, c = v('c-code').trim();
-    const situation = await Stockage.connecter({ depot:v('c-depot'), jeton:v('c-jeton'), code:c });
+    const situation = await Stockage.connecter({ depot:v('c-depot'), jeton:v('c-jeton'), code:c }).catch(e => { autre.open ||= ['nom', 'introuvable', 'public'].includes(e?.code); throw e; });
     situation === 'vide' ? porteVide() : entrer();
   });
+  /* Le dépôt existe déjà : son nom est rangé en bas, pour ne laisser qu'un seul bouton vers GitHub */
+  const autre = h('details', { class:'depot' }, h('summary', {}, fr('Dépôt : '), nomme), depot, h('small', {}, "Tes données y sont rangées, visibles par toi seul. Ne change ce nom que si tu utilises un autre dépôt privé."));
   porte(h('h2', {}, 'Connecte cet appareil'), h('p', { class:'chapo' }, 'À faire une seule fois par appareil.'), installerIci(),
-    h('section', { class:'etape' }, h('h3', {}, 'Ton dépôt privé'), h('p', {}, 'Tes données y sont rangées, visibles par toi seul.'), depot,
-      !infos.depot && lien(`https://github.com/new?${new URLSearchParams({ owner:DEPOT.split('/')[0], name:DEPOT.split('/')[1], visibility:'private' })}`, 'Créer le dépôt sur GitHub')),
-    h('section', { class:'etape' }, h('h3', {}, 'Le jeton'), h('ol', {}, h('li', {}, 'Appuie sur le bouton : la page GitHub est préremplie.'),
-      h('li', {}, fr('Dans « Repository access », choisis « Only select repositories », puis ton dépôt.')), h('li', {}, fr('Appuie sur « Generate token », copie le jeton, reviens le coller ici.'))), creerJeton, jeton,
+    h('section', { class:'etape' }, h('h3', {}, 'Le jeton'), h('ol', {}, h('li', {}, 'Appuie sur le bouton : la page GitHub est préremplie.'), choix,
+      h('li', {}, fr('Appuie sur « Generate token », copie le jeton, reviens le coller ici.'))), creerJeton, jeton,
       h('small', {}, 'Il reste sur cet appareil. Ne le colle nulle part ailleurs, pas même dans une conversation.')),
-    h('section', { class:'etape' }, code), erreur, bouton);
+    h('section', { class:'etape' }, code), erreur, bouton, autre);
 }
 
 function porteCode() {
@@ -745,7 +747,7 @@ function porteVide() {
   const importer = brut => Stockage.importer(brut).then(n => { entrer(); dire(`${n} fiches importées`); }).catch(e => { erreur.textContent = fr(motif(e)); });
   porte(h('h2', {}, 'Connecté. Il reste à remplir le dépôt'), h('p', { class:'chapo' }, 'À faire une seule fois, sur un seul appareil.'),
     h('section', { class:'etape' }, h('p', {}, 'Choisis le fichier de tes dossiers (il finit par « .json »), dans ton Drive ou dans tes téléchargements.'), erreur, choisirFichier('Importer mes dossiers', importer)),
-    h('button', { class:'bouton nu', type:'button', onclick:() => importer('{}') }, 'Commencer avec des dossiers vides'));
+    h('details', { class:'depot' }, h('summary', {}, "Je n'ai pas de fichier"), h('button', { class:'bouton', type:'button', onclick:() => importer('{}') }, 'Commencer avec des dossiers vides')));
 }
 
 /* ---------- Installation ---------- */
@@ -767,7 +769,10 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const panneau = $('#reglages');
 const etatSynchro = i => ({ ok:'Synchronisé', envoi:'Envoi en cours', connexion:'Connexion…', 'hors-ligne':'Hors connexion', attente:'Nouvel essai bientôt', bloque:motif(i) })[i.mode] || '';
 function ouvrirReglages() {
-  const i = Stockage.infos(), erreur = h('p', { class:'erreur', role:'alert' });
+  const i = Stockage.infos(), erreur = h('p', { class:'erreur', role:'alert' }), refus = h('p', { class:'erreur', role:'alert' });
+  /* Rien encore dans l'appli : l'import reste possible d'ici */
+  const vide = charge && COLLECTIONS.every(c => c === 'reglages' || !etat[c].size);
+  const importer = brut => Stockage.importer(brut).then(n => { panneau.close(); dire(`${n} fiches importées`); }).catch(e => { refus.textContent = fr(motif(e)); });
   const heure = i.quand ? new Date(i.quand).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }) : '';
   const code = saisir('r-code', i.protege ? "Nouveau code (vide pour l'enlever)" : 'Nouveau code', { type:'password', inputmode:'numeric' });
   const garder = h('button', { class:'bouton', type:'button' }, i.protege ? 'Changer le code' : 'Protéger par ce code');
@@ -786,7 +791,7 @@ function ouvrirReglages() {
       h('section', { class:'reglage' }, h('h3', {}, 'Application'), installerIci('Pour l\'installer : menu du navigateur, puis « Ajouter à l\'écran d\'accueil » ou « Installer ».')),
       h('section', { class:'reglage' }, h('h3', {}, 'Synchronisation'), h('p', {}, fr([etatSynchro(i), heure && `dernière fois à ${heure}`, i.attente && `${i.attente} changement${s(i.attente)} à envoyer`].filter(Boolean).join(' · '))),
         h('p', {}, `Dépôt privé${NB}: ${i.depot}`), h('div', { class:'outils' }, h('button', { class:'bouton', type:'button', onclick:() => { panneau.close(); porteConnexion(); } }, 'Changer le jeton'),
-          h('button', { class:'bouton', type:'button', onclick:() => { telecharger(`Mes dossiers ${aujourdhui()}.json`, Stockage.exporter(), 'application/json'); panneau.close(); dire('Copie enregistrée dans tes téléchargements'); } }, 'Exporter une copie'))),
+          h('button', { class:'bouton', type:'button', onclick:() => { telecharger(`Mes dossiers ${aujourdhui()}.json`, Stockage.exporter(), 'application/json'); panneau.close(); dire('Copie enregistrée dans tes téléchargements'); } }, 'Exporter une copie')), vide && choisirFichier('Importer mes dossiers', importer), refus),
       h('section', { class:'reglage' }, h('h3', {}, "Code d'ouverture"), h('p', {}, i.protege ? "Un code protège cet appareil. L'appli se verrouille aussi après cinq minutes sans l'utiliser." : "Aucun code ici : toute personne qui ouvre l'appli sur cet appareil lit tes dossiers."), code, erreur,
         h('div', { class:'outils' }, garder, i.protege && h('button', { class:'bouton', type:'button', onclick:() => { panneau.close(); verrouiller(); } }, icone('cadenas'), 'Verrouiller'))),
       h('section', { class:'reglage' }, h('h3', {}, 'Cet appareil'), quitterAppareil))));

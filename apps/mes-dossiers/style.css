@@ -261,6 +261,10 @@ dialog::backdrop{background:rgb(12 16 22/.55)}
 .sans-acces .onglets,.sans-acces #ajouter,.sans-acces .pied-page{display:none}
 .sans-acces{padding-bottom:32px}
 .porte{max-width:560px;margin:22px auto 0;display:grid;gap:18px}
+.depot{display:block;border-top:1px solid var(--line)}
+.depot summary{cursor:pointer;padding:13px 2px;color:var(--ink-soft)}
+.depot[open]{padding-bottom:12px}
+.depot small{display:block;margin-top:8px;font-size:.87rem;color:var(--ink-soft)}
 .porte h2{font:700 1.5rem/1.2 var(--serif)}
 .porte .chapo{color:var(--ink-soft);margin-top:-10px}
 .etape{display:grid;gap:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
