@@ -98,10 +98,11 @@ details.hist li .score{font-size:.72rem;padding:1px 7px}
 .links a,.links button{display:inline-flex;gap:6px;align-items:center;color:var(--brand);text-decoration:none;font-weight:600;background:none;border:0;padding:2px 0;cursor:pointer}
 .links a:hover,.links button:hover{text-decoration:underline}
 .links .wait{color:var(--muted);font-weight:500}
-/* Copie corrigee (12/12/2026) : lien juste sous la note du controle ; publiee en clair (choix de Mamoun 12/12). */
-.copie{display:inline-flex;gap:6px;align-items:center;margin:0 0 8px 42px;font-size:.86rem;font-weight:650;color:var(--brand);text-decoration:none}
-.copie svg{width:15px;height:15px}.copie:hover{text-decoration:underline}
-.row .t .copie{margin:2px 0 0;display:inline-flex}
+/* Copie corrigee (12/12/2026) : bouton JUSTE A COTE de la note, partout (Mamoun, 28/12/2026 ; avant : dessous) ; publiee en clair (choix de Mamoun 12/12). */
+.copie{display:inline-flex;gap:4px;align-items:center;font-size:.76rem;font-weight:700;line-height:1.35;color:var(--brand);background:var(--paper);text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:2px 9px;white-space:nowrap;vertical-align:middle}
+.copie svg{width:14px;height:14px;flex:none}.copie:hover{text-decoration:underline}
+.nb.cote{flex-direction:row;align-items:center;gap:8px}
+@media (max-width:640px){.row.avc,.ep.avc{flex-wrap:wrap}.avc .t{flex:1 1 60%}.avc .nb.cote{flex:1 0 100%;box-sizing:border-box;flex-direction:row-reverse;justify-content:flex-end;padding-left:50px;margin-top:-4px}.ep.avc .nb.cote{padding-left:42px}}
 .links svg{width:15px;height:15px}
 .legend{margin-top:22px}
 .legend h2{margin:0 0 8px;font-size:1rem}
@@ -196,8 +197,10 @@ function auj(){ var d = new Date(); return d.getFullYear()+"-"+String(d.getMonth
 function jours(iso){ return Math.round((new Date(iso+"T12:00:00") - new Date(auj()+"T12:00:00"))/864e5); }
 var COPIES = {};
 var ICOPIE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>';
+function blocNote(x, cop){ var brut = '<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span>';
+  return cop ? '<span class="nb cote">'+(x.n==20 ? "" : brut)+cop+chip(x)+'</span>' : '<span class="nb">'+chip(x)+brut+'</span>'; }
 function copieLien(k, d, tag){ var l = k && COPIES[k]; if(!l || !l.length) return ""; var c = l.filter(function(y){ return y.d===d; })[0] || l[0];
-  return '<a class="copie" href="'+esc(c.f)+'">'+ICOPIE+'Voir la copie corrig\u00e9e</a>'; }
+  return '<a class="copie" href="'+esc(c.f)+'">'+ICOPIE+'Copie corrig\u00e9e</a>'; }
 function edKey(href){ var m = /^(.*-e\d+)-[a-z]+\.html$/.exec(String(href||"").split("#")[0]); return m ? m[1] : null; } /* "#autoeval" : auto-evaluation des flashcards (13/12/2026) */
 var lsGet = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 var lsSet = function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
@@ -271,7 +274,8 @@ function render(){
   $("derniersN").textContent = toutes.length>5 ? "5 sur "+toutes.length : "";
   $("derniers").innerHTML = NOTES===undefined ? '<p class="empty">Chargement des notes\u2026</p>' : NOTES===null ? '<p class="empty">Notes indisponibles pour l\u2019instant (pas de connexion ?).</p>' :
     der.length ? der.map(function(x){ var E = EDS[edKey(x.href)], c = E ? (COLORS[E.m.code]||"#5c677d") : "#5c677d";
-      return '<div class="row" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+tagAuto(x)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small>'+((x.p==="papier"||x.p==="chrono")?copieLien(edKey(x.href), x.d):"")+'</span><span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span></div>';
+      var cop = (x.p==="papier"||x.p==="chrono") ? copieLien(edKey(x.href), x.d) : "";
+      return '<div class="row'+(cop?" avc":"")+'" style="--c:'+c+'"><span class="tile">'+(E?(ICONS[E.m.code]||I.quiz):I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[x.p]||x.p)+' \u00b7 '+esc(E?E.l.titre:x.l)+tagAuto(x)+'</strong><small>'+esc(E?E.m.nom:x.m)+' \u00b7 '+esc(dcourt(x.d))+(x.h?" \u00e0 "+esc(x.h.replace(":"," h ")):"")+'</small>'+'</span>'+blocNote(x, cop)+'</div>';
     }).join("") : '<p class="empty">Pas encore de note'+(nm?" pour "+esc(nm):"")+'. Un quiz termin\u00e9 appara\u00eet ici apr\u00e8s la rel\u00e8ve de la nuit (vers 23 h), un contr\u00f4le \u00e9crit d\u00e8s qu\u2019il est corrig\u00e9.</p>';
 
   /* Par matiere */
@@ -294,10 +298,10 @@ function render(){
         var rows = lignes.map(function(g){
           var x = g.ns[0], best = g.ns.length ? g.ns.reduce(function(a,b){ return pct(b)>pct(a)?b:a; }) : null;
           var sub = x ? "Le "+dcourt(x.d)+(g.ns.length>1?" \u00b7 "+g.ns.length+(g.p==="autoeval"?" s\u00e9ances":" essais")+", meilleure "+sur20(best)+"/20":"")+" \u00b7 "+(g.p==="autoeval" ? sfmt(x.s)+" cartes sues sur "+sfmt(x.n)+", d\u00e9clar\u00e9es par l\u2019enfant (non corrig\u00e9)" : niv(x).sens) : (g.p==="papier" ? "Pas encore corrig\u00e9" : "Pas encore fait");
-          var right = x ? '<span class="nb">'+chip(x)+'<span class="raw">'+sfmt(x.s)+'/'+sfmt(x.n)+'</span></span>' : '<span class="score sc-none">\u2014</span>';
-          var hist = g.ns.length>1 ? '<details class="hist"><summary>Voir les '+g.ns.length+' essais</summary><ul>'+g.ns.map(function(y){ return '<li>'+chip(y)+'<span>'+sfmt(y.s)+'/'+sfmt(y.n)+' \u00b7 '+esc(dcourt(y.d))+(y.h?" "+esc(y.h.replace(":"," h ")):"")+'</span></li>'; }).join("")+'</ul></details>' : "";
           var cop = ((g.p==="papier"||g.p==="chrono") && x) ? copieLien(k, x.d) : "";
-          return '<div class="ep"><span class="ai">'+(I[g.t==="autoeval"?"flashcards":g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+(g.p==="autoeval"?TAG_AUTO:"")+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+cop+hist;
+          var right = x ? blocNote(x, cop) : '<span class="score sc-none">\u2014</span>';
+          var hist = g.ns.length>1 ? '<details class="hist"><summary>Voir les '+g.ns.length+' essais</summary><ul>'+g.ns.map(function(y){ return '<li>'+chip(y)+'<span>'+sfmt(y.s)+'/'+sfmt(y.n)+' \u00b7 '+esc(dcourt(y.d))+(y.h?" "+esc(y.h.replace(":"," h ")):"")+'</span></li>'; }).join("")+'</ul></details>' : "";
+          return '<div class="ep'+(cop?" avc":"")+'"><span class="ai">'+(I[g.t==="autoeval"?"flashcards":g.t]||I.quiz)+'</span><span class="t"><strong>'+esc(LABEL[g.p]||g.p)+(g.p==="autoeval"?TAG_AUTO:"")+'</strong><small>'+esc(sub)+'</small></span>'+right+'</div>'+hist;
         }).join("");
         var links = [];
         if(pap && pap.pdf) links.push('<a href="'+esc(pap.pdf)+'">'+I.pdf+'Sujet en PDF</a>');

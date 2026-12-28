@@ -101,8 +101,6 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .card:not(.shut) .sum{display:none}
 .card.shut .crumbs span:nth-child(n+3){display:none}
 .sum .score{font-size:.72rem;padding:1px 8px}
-.sum .scop{display:inline-flex;gap:4px;align-items:center;font-weight:650;color:var(--brand);text-decoration:none;padding:4px 0}
-.sum .scop svg{width:13px;height:13px}
 .card-h .t{min-width:0;flex:1}
 .card-h h3{margin:0;font-size:1.02rem;line-height:1.3}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:.8rem;color:var(--muted)}
@@ -130,23 +128,23 @@ details.arch .card{box-shadow:none}
 .new{font-size:.7rem;font-weight:700;color:#fff;background:#c94835;padding:1px 7px;border-radius:999px}
 .acts{display:grid;gap:8px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}  /* 16/12/2026 : tuiles 2 x 2 sur telephone */
 .acts .act.nts{grid-column:1/-1}
-a.act,.act{display:flex;gap:10px;align-items:center;text-decoration:none;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);transition:border-color .12s,background .12s}
-a.act:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--paper))}
-a.act .ai,.act .ai{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);flex:none}
-a.act .ai svg,.act .ai svg{width:19px;height:19px}
-a.act .at{min-width:0;flex:1}
-a.act strong,.act strong{display:block;font-size:.93rem}
-a.act span.d,.act span.d{display:block;font-size:.8rem;color:var(--muted)}
-a.act .go{color:var(--c);flex:none}
+.act.lk,.act{display:flex;gap:10px;align-items:center;text-decoration:none;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);transition:border-color .12s,background .12s}
+.act.lk:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--paper))}
+.act.lk .ai,.act .ai{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);flex:none}
+.act.lk .ai svg,.act .ai svg{width:19px;height:19px}
+.act.lk .at{min-width:0;flex:1}
+.act.lk strong,.act strong{display:block;font-size:.93rem}
+.act.lk span.d,.act span.d{display:block;font-size:.8rem;color:var(--muted)}
+.act.lk .go{color:var(--c);flex:none}
 /* 16/12/2026 : tuiles */
-a.act{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
-a.act .ai{width:56px;height:56px;border-radius:14px;background:var(--c);color:#fff;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--c) 70%,transparent)}
-a.act .ai svg{width:32px;height:32px;stroke-width:2.2}
-a.act .at{width:100%}
-a.act strong{font-size:1rem;line-height:1.25}
-a.act span.d{margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-a.act span.d .score{font-size:.78rem;padding:2px 9px}
-a.act .go{display:none}
+.act.lk{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
+.act.lk .ai{width:56px;height:56px;border-radius:14px;background:var(--c);color:#fff;box-shadow:0 4px 10px -4px color-mix(in srgb,var(--c) 70%,transparent)}
+.act.lk .ai svg{width:32px;height:32px;stroke-width:2.2}
+.act.lk .at{width:100%}
+.act.lk strong{font-size:1rem;line-height:1.25}
+.act.lk span.d{margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act.lk span.d .score{font-size:.78rem;padding:2px 9px}
+.act.lk .go{display:none}
 .extra{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.84rem}
 .extra a{display:inline-flex;gap:6px;align-items:center;color:var(--brand);text-decoration:none;font-weight:550}
 .extra a:hover{text-decoration:underline}
@@ -219,7 +217,13 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .cal .out{visibility:hidden}.cal .fut{opacity:.45}.pb .gris{color:var(--muted)}
 .ulock button{font:inherit;font-weight:600;padding:7px 14px;border-radius:9px;border:0;background:#7048e8;color:#fff;cursor:pointer}.ulock .uerr{color:#c92a2a;width:100%}
 .nts .nl{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
-/* Copie corrigee (12/12/2026) : lien juste sous la note du controle, publiee en clair (choix de Mamoun 12/12). */
+/* Copie corrigee : bouton JUSTE A COTE de la note du controle, partout (Mamoun, 28/12/2026 ; avant : dessous) ; publiee en clair (choix de Mamoun 12/12). */
+.cpl{display:inline-flex;gap:4px;align-items:center;font-size:.76rem;font-weight:700;line-height:1.35;color:var(--brand);background:var(--paper);text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:2px 9px;white-space:nowrap;vertical-align:middle}
+.cpl svg{width:13px;height:13px;flex:none}.cpl:hover{text-decoration:underline}
+.cote{display:flex;flex-wrap:wrap;gap:5px 7px;align-items:center}.sum .cote:empty{display:none}
+.act.cp{position:relative}.act.cp .full{color:inherit;text-decoration:none}.act.cp .full::after{content:"";position:absolute;inset:0;border-radius:12px}
+.act.cp .cpl{position:relative;z-index:1}.act.cp .cpl::after{content:"";position:absolute;inset:-9px -6px}
+.act.lk.cp span.d{display:flex;flex-wrap:wrap;gap:5px 7px;align-items:center;overflow:visible;white-space:normal}
 .nts .ncop{display:inline-flex;gap:4px;align-items:center;font-size:.78rem;font-weight:650;color:var(--brand);text-decoration:none}
 .nts .ncop svg{width:13px;height:13px}
 .nts .ni{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:.78rem;color:var(--muted)}
@@ -244,11 +248,11 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 @media (min-width:640px){
 .acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}
 .acts .act.nts{grid-column:1/-1}  /* 17/12 : Notes sous les tuiles aussi sur tablette et PC */
-a.act .ai{width:60px;height:60px}a.act .ai svg{width:34px;height:34px}
-a.act strong{font-size:1.1rem}
-a.act,.act{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
-a.act .at,.act .at{width:100%}
-a.act .go{display:none}
+.act.lk .ai{width:60px;height:60px}.act.lk .ai svg{width:34px;height:34px}
+.act.lk strong{font-size:1.1rem}
+.act.lk,.act{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+.act.lk .at,.act .at{width:100%}
+.act.lk .go{display:none}
 .nts .nl{flex-direction:row;flex-wrap:wrap;gap:6px 22px;align-items:flex-start}
 .act.nts{flex-direction:row;align-items:flex-start}
 }
@@ -280,15 +284,15 @@ a.act .go{display:none}
 .apar{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.apar input{margin-top:3px;width:18px;height:18px;flex:none}.apar small{display:block;color:#6c757d;margin-top:2px}
 /* 17/12/2026 (Mamoun) : tuiles compactes, icone a gauche, meme hauteur ; 1 colonne sur telephone, 2 sur tablette etroite, une ligne sur grand ecran */
 .acts{align-items:stretch;grid-template-columns:minmax(0,1fr)}
-a.act,.act{flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
-a.act .ai{width:48px;height:48px;border-radius:12px}
-a.act .ai svg{width:28px;height:28px}
-a.act .at{width:auto}
-a.act strong{font-size:1rem;line-height:1.25}
-a.act span.d{margin-top:2px}
+.act.lk,.act{flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
+.act.lk .ai{width:48px;height:48px;border-radius:12px}
+.act.lk .ai svg{width:28px;height:28px}
+.act.lk .at{width:auto}
+.act.lk strong{font-size:1rem;line-height:1.25}
+.act.lk span.d{margin-top:2px}
 .act.nts{align-items:flex-start}
 @media (min-width:560px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}a.act,.act{gap:10px;padding:10px}a.act .ai{width:44px;height:44px}a.act .ai svg{width:26px;height:26px}a.act strong{font-size:.95rem}}
+@media (min-width:1000px){.acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}.act.lk,.act{gap:10px;padding:10px}.act.lk .ai{width:44px;height:44px}.act.lk .ai svg{width:26px;height:26px}.act.lk strong{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -505,11 +509,13 @@ function resume(x){
   if(estArchive(x)) h += '<span class="passe">'+(x.l.controle_le && x.l.controle_le < aujIso() ? 'Contr\u00f4le pass\u00e9 le '+esc(fmtc(x.l.controle_le)) : 'Archiv\u00e9e')+'</span>';
   else if(isNew(x.last)) h += '<span class="new">Nouveau</span>';
   h += badgeMed(x);
+  h += '<span class="cote">';
   if(ns.length){ var nv = niv(ns[0]); h += '<span class="score '+nv.cls+'" title="Derni\u00e8re note : '+esc(nv.sens)+'">'+sur20(ns[0])+'/20 \u00b7 '+esc(nv.nom)+'</span>'; }
   /* 12/12/2026 (Mamoun) : le lien vers la copie corrigee reste visible quand la seance est repliee. */
   var cps = []; x.l.editions.forEach(function(e){ e.pieces.forEach(function(p){ if(p.type==="papier") cps = cps.concat(COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []); }); });
   cps.sort(function(a,b){ return b.d.localeCompare(a.d); });
-  if(cps.length) h += '<a class="scop" href="'+esc(cps[0].f)+'">'+ICOP+'Copie corrig\u00e9e</a>';
+  if(cps.length) h += '<a class="cpl" href="'+esc(cps[0].f)+'">'+ICOP+(ns.length && (ns[0].p==="papier"||ns[0].p==="chrono") ? 'Copie corrig\u00e9e' : 'Copie du contr\u00f4le')+'</a>';
+  h += '</span>';
   return h;
 }
 function card(x){
@@ -518,7 +524,9 @@ function card(x){
   var edHtml = function(e){
     var acts = e.pieces.map(function(p){
       /* 16/12/2026 (refonte, etape 2) : tuile = icone + nom + UNE ligne d'etat (derniere note, ou cartes sues, ou debut du detail). Detail complet en info-bulle. */
-      return '<a class="act" href="'+esc(p.href)+'" title="'+esc(p.detail||"")+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong>'+esc(p.titre).replace(/ (\/\d+)$/, '\u00a0$1')+'</strong><span class="d">'+etatTuile(p)+'</span></span><span class="go">'+I.go+'</span></a>';
+      var cpt = copieDe(p, (NOTES && (BYHREF[p.href]||[])[0]) || null), nomT = esc(p.titre).replace(/ (\/\d+)$/, '\u00a0$1');
+      if(cpt) return '<div class="act lk cp" title="'+esc(p.detail||"")+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong><a class="full" href="'+esc(p.href)+'">'+nomT+'</a></strong><span class="d">'+etatTuile(p)+lienCopie(cpt)+'</span></span><span class="go">'+I.go+'</span></div>';
+      return '<a class="act lk" href="'+esc(p.href)+'" title="'+esc(p.detail||"")+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong>'+esc(p.titre).replace(/ (\/\d+)$/, '\u00a0$1')+'</strong><span class="d">'+etatTuile(p)+'</span></span><span class="go">'+I.go+'</span></a>';
     }).join("") + notesTile(e);
     var extra = [];
     e.pieces.forEach(function(p){ if(p.pdf) extra.push('<a href="'+esc(p.pdf)+'">'+I.pdf+'Sujet en PDF</a>'); });
@@ -612,6 +620,12 @@ function renderMedals(){
     '<li>'+MED[3].e+' <b>Or</b> : <span class="score sc-vp">Vert +</span> au quiz et <span class="score sc-v">Vert</span> au contr\u00f4le. S\u2019il n\u2019y a pas de contr\u00f4le : <span class="score sc-vp">Vert +</span> au quiz deux jours diff\u00e9rents.</li></ul></details>';
 }
 
+/* 28/12/2026 (Mamoun) : la copie corrigee est toujours juste a cote de la note (tuile, case Notes, seance repliee, page Resultats). */
+function copieDe(p, x){  /* chrono (13/12/2026) : copie de la meme date seulement */
+  var cl = x && (p.type==="papier"||p.type==="chrono") ? (COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []) : [];
+  return cl.filter(function(y){ return y.d===x.d; })[0] || (p.type==="papier" ? cl[0] : null) || null;
+}
+function lienCopie(c, long){ return '<a class="cpl" href="'+esc(c.f)+'" aria-label="Voir la copie corrig\u00e9e">'+ICOP+(long ? 'Copie corrig\u00e9e' : 'Copie')+'</a>'; }
 function etatTuile(p){
   if(p.type==="lecture"){ try{ var cl = (JSON.parse(localStorage.getItem("coach-carnet")||"{}")||{})[p.href]; if(cl && cl.n>0) return Number(cl.n)+"/9 lectures faites"; }catch(e){} }  /* avancement garde sur cet appareil */
   var all = NOTES ? (BYHREF[p.href] || []) : [];
@@ -646,9 +660,9 @@ function notesTile(e){
     }
     var lab = p.type==="papier" ? "Contr\u00f4le" : p.type==="chrono" ? "Contr\u00f4le 15 min" : p.type==="flashcards" ? "Test des flashcards" : "Quiz";
     var nv = niv(x);
-    var cl = (p.type==="papier"||p.type==="chrono") ? (COPIES[(p.href||"").replace(/-[a-z]+\.html$/,"")] || []) : [], cp = cl.filter(function(y){ return y.d===x.d; })[0] || (p.type==="papier" ? cl[0] : null);  /* chrono (13/12/2026) : copie de la meme date seulement */
-    var cop = cp ? '<a class="ncop" href="'+esc(cp.f)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg>Voir la copie corrig\u00e9e</a>' : "";
-    items.push('<span class="ni" title="'+esc(tip)+'">'+esc(lab)+' \u00b7 '+sfmt(x.s)+'/'+sfmt(x.n)+'<span class="score '+nv.cls+'">'+sur20(x)+'/20 \u00b7 '+esc(nv.nom)+'</span><em>'+esc(nv.sens)+'</em>'+cop+'</span>');
+    var cp = copieDe(p, x);
+    var cop = cp ? lienCopie(cp, true) : "";
+    items.push('<span class="ni" title="'+esc(tip)+'">'+esc(lab)+(x.n==20 ? '' : ' \u00b7 '+sfmt(x.s)+'/'+sfmt(x.n))+'<span class="cote"><span class="score '+nv.cls+'">'+sur20(x)+'/20 \u00b7 '+esc(nv.nom)+'</span>'+cop+'</span><em>'+esc(nv.sens)+'</em></span>');
   });
   var body = NOTES===undefined ? '<span class="d">Chargement\u2026</span>' : NOTES===null ? '<span class="d">Notes indisponibles</span>' :
     items.length ? '<span class="nl">'+items.join("")+'</span>' : '<span class="d">Pas encore de note</span>';
