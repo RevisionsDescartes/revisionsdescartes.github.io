@@ -48,9 +48,20 @@ const Stockage = (() => {
     return JSON.parse(chaine(new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv:deB64(b.iv) }, cle, deB64(b.boite)))));
   }
 
+  /* Une autre fenêtre ouverte sur le même appareil peut avoir rangé des changements pas encore envoyés : on les reprend au lieu de les effacer */
+  const connus = new Set(); // changements déjà pris en compte par cette fenêtre
+  async function reprendre() {
+    let file;
+    try { file = await ouvrirBoite(lireLocal(CLE.attente), coffre?.cle); } catch (e) { return; }
+    const autres = cfg && Array.isArray(file?.ops) ? file.ops.filter(o => o.n && !connus.has(o.n)) : [];
+    if (!autres.length) return;
+    autres.forEach(o => connus.add(o.n)); attente.push(...autres); actualiser();
+  }
   /* Range tout sur l'appareil, un rangement à la fois, toujours avec le dernier état */
   let rangement = Promise.resolve();
   const ranger = () => rangement = rangement.catch(() => {}).then(async () => {
+    if (!cfg) return;
+    await reprendre();
     if (!cfg) return;
     const secret = await fermerBoite({ jeton:cfg.jeton }), copie = base && await fermerBoite(base), file = attente.length ? await fermerBoite({ ops:attente }) : null;
     if (!cfg) return; // déconnecté pendant le chiffrement
@@ -165,7 +176,8 @@ const Stockage = (() => {
   function changer(op, chemin, v) {
     const [c, id] = chemin.split('/');
     if (!vue || !COLLECTIONS.includes(c) || !id || (op === 'update' && !vue[c][id])) return Promise.reject({ code:'absent' });
-    attente.push({ op, chemin, ...(v ? { v:JSON.parse(JSON.stringify(v)) } : {}) });
+    const n = nouvelId();
+    connus.add(n); attente.push({ n, op, chemin, ...(v ? { v:JSON.parse(JSON.stringify(v)) } : {}) });
     actualiser();
     const range = ranger(); // enregistré sur l'appareil d'abord, envoyé ensuite
     if (statut.mode === 'bloque') annoncer('bloque', statut.code); else synchroniser();
@@ -188,6 +200,7 @@ const Stockage = (() => {
     try { file = await ouvrirBoite(lireLocal(CLE.attente), nouveau?.cle); } catch (e) { file = null; }
     coffre = nouveau; cfg = { depot:c.depot, jeton:secret.jeton };
     base = copie?.donnees ? copie : null; attente = Array.isArray(file?.ops) ? file.ops : [];
+    attente.forEach(o => o.n && connus.add(o.n));
     return true;
   }
   /* Vérifie l'accès au dépôt, refuse un dépôt public, garde les changements en attente. Rend « pret » ou « vide ». */
