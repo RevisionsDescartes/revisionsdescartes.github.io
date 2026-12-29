@@ -21,7 +21,7 @@ const h = (nom, attrs, ...enfants) => {
 const TRACES = {
   plus:'M12 5v14M5 12h14', chevron:'M6 9l6 6 6-6', crayon:'M4 20l1-4L16.500 4.500l3 3L8 19zM14 7l3 3', dossier:'M3 6h6l2 2.500h10V19H3z',
   cadenas:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', envoi:'M12 4v11M8 11l4 4 4-4M5 20h14', carnet:'M6 3h13v18H6zM4 8h3M4 12h3M4 16h3M10.500 8h5M10.500 12h5', imprimante:'M7 8V3h10v5M7 17H4V8h16v9h-3M7 13h10v8H7z', copie:'M9 9h11v11H9zM5 15H4V4h11v1',
-  loupe:'M11 4.500a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13M16 16l4.500 4.500', retour:'M15 5l-7 7 7 7', coche:'M5 12.500l4.500 4.500L19 7', croix:'M6 6l12 12M18 6L6 18', piece:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  loupe:'M11 4.500a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13M16 16l4.500 4.500', retour:'M15 5l-7 7 7 7', reporter:'M4 6h16v14H4zM4 10.500h16M8.500 3.500v4M15.500 3.500v4M9 15.300h6M12.800 13l2.300 2.300-2.300 2.300', coche:'M5 12.500l4.500 4.500L19 7', croix:'M6 6l12 12M18 6L6 18', piece:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
   telephone:'M6.500 3.500l3 .800 1 4-2 1.700a11.500 11.500 0 0 0 5.500 5.500l1.700-2 4 1 .800 3c0 1.600-1.200 3-3 3C10.600 20.500 3.500 13.400 3.500 6.500c0-1.800 1.400-3 3-3z',
 };
 const icone = nom => {
@@ -73,6 +73,7 @@ const moisEntiers = t => !lire(t.fin) || !lire(t.debut) || (t.debut.endsWith('-0
 const fenetre = t => {
   if (!lire(t.fin)) return lire(t.debut) ? `En continu, à partir du ${dateLongue(t.debut)}` : 'En continu';
   if (!lire(t.debut)) return `D'ici ${auPlusTard(t.fin)}`;
+  if (t.debut === t.fin) return `Le ${dateLongue(t.fin)}`;
   if (moisEntiers(t)) return t.debut.slice(0, 7) === t.fin.slice(0, 7) ? `En ${mois(t.fin)} ${an(t.fin)}`
     : `${maj(de(mois(t.debut)))}${an(t.debut) === an(t.fin) ? '' : ' ' + an(t.debut)} à ${mois(t.fin)} ${an(t.fin)}`;
   const meme = an(t.debut) === an(t.fin);
@@ -210,7 +211,7 @@ function ligneAction(t, contexte, datee) {
     if (contexte === 'dossier' || datee || enRetard(t)) sous.push(presse(t) ? h('span', { class:'urgent' }, fr(echeance(t))) : echeance(t));
     if (t.priorite === 'haute') sous.push(h('b', {}, 'Priorité haute'));
     if (contexte !== 'dossier') sous.push(precision || nomOrganisme(t));
-    if (contexte === 'calendrier' && t.decale) sous.push(fenetre(t));
+    if (contexte === 'calendrier' && !ouverte(t) && (t.decale || !moisEntiers(t))) sous.push(fenetre(t));
   }
   return h('li', { class:`ligne${t.fait ? ' faite' : ''}${t.priorite === 'haute' ? ' haute' : ''}` },
     h('button', { class:'rond', type:'button', 'data-cle':`c-${t.id}`, 'aria-label':`${t.fait ? 'Remettre à faire' : "C'est fait"} : ${t.titre}`, onclick:() => t.fait ? cocher('taches', t.id, false) : repondre(t.id) }, h('span', {}, t.fait && icone('coche'))),
@@ -351,7 +352,7 @@ function pageAction(id) {
     h('header', { class:'tete-dossier' }, h('h1', {}, texte(t.titre)),
       h('p', { class:'sous' }, t.fait ? (t.faitLe ? `Faite le ${dateLongue(t.faitLe)}` : 'Faite') : h('span', { class:presse(t) ? 'urgent' : '' }, fr(echeance(t))), !t.fait && t.priorite === 'haute' && [' · ', h('b', {}, 'Priorité haute')]),
       h('div', { class:'outils' }, t.fait ? outil('Remettre à faire', 'retour', `f-${id}`, () => cocher('taches', id, false)) : outil("C'est fait", 'coche', `f-${id}`, () => repondre(id), 'plein'),
-        !t.fait && tels.map((n, i) => boutonAppel(n, `tel-${i}`, 'Appeler')), outil('Noter', 'carnet', `n-${id}`, () => noter({ organisme:t.organisme || '', tache:id })))),
+        !t.fait && tels.map((n, i) => boutonAppel(n, `tel-${i}`, 'Appeler')), !t.fait && outil('Reporter', 'reporter', `r-${id}`, () => reporter(id)), outil('Noter', 'carnet', `n-${id}`, () => noter({ organisme:t.organisme || '', tache:id })))),
     t.infos && h('section', { class:'groupe' }, h('header', {}, h('h2', {}, 'Comment faire')), h('div', { class:'bloc-texte' }, infos(t.infos))),
     t.pourquoi && h('section', { class:'groupe' }, h('header', {}, h('h2', {}, 'Pourquoi')), h('div', { class:'bloc-texte' }, h('p', {}, texte(t.pourquoi)))),
     t.notes && h('section', { class:'groupe' }, h('header', {}, h('h2', {}, 'Notes de suivi')), h('div', { class:'bloc-texte' }, h('p', { class:'suivi' }, texte(t.notes)))),
@@ -466,7 +467,7 @@ const PAGES = {
         h('section', { class:`premiere${calme ? ' calme' : ''}` }, h('p', { class:'repere' }, calme ? (lire(t.fin) ? `Prochaine échéance : ${echeance(t).toLowerCase()}` : 'À suivre en continu') : enRetard(t) || t.fin !== tete.fin ? `À faire en premier · ${echeance(t).toLowerCase()}` : 'À faire en premier'),
           h('h2', {}, texte(titre)), h('p', { class:precision ? 'precision' : 'precision organisme' }, texte(precision || nomOrganisme(t))), somme && h('p', { class:'enjeu' }, texte(somme)),
           h('div', { class:'gestes' }, h('button', { class:'bouton clair', type:'button', 'data-cle':`c-${t.id}`, onclick:() => repondre(t.id) }, "C'est fait"),
-            tel && boutonAppel(tel, `a-${t.id}`, 'Appeler'), h('a', { class:'bouton trait', href:`#action/${enc(t.id)}`, 'data-cle':`l-${t.id}` }, 'Comment faire'))),
+            tel && boutonAppel(tel, `a-${t.id}`, 'Appeler'), h('button', { class:'bouton trait tablette', type:'button', 'data-cle':`r-${t.id}`, onclick:() => reporter(t.id) }, 'Reporter'), h('a', { class:'bouton trait', href:`#action/${enc(t.id)}`, 'data-cle':`l-${t.id}` }, 'Comment faire'))),
         h('div', {}, autres.length > 0 && groupe(calme ? tete.titre : tete.retard ? 'Ensuite' : `Ensuite, ${dIci(tete.fin)}`, lignes(autres, tete.fin)),
           apres.map(g => groupe(maj(dIci(g.fin)), lignes(g.taches, g.fin))),
           reste && h('a', { class:'suite', href:`#calendrier/${reste.k}`, 'data-cle':'suite' }, h('span', {}, fr(reste.titre)), h('span', { class:'sous' }, compte(reste.taches.length, 'action')), icone('chevron'))))];
@@ -575,24 +576,55 @@ function dessiner() {
   if (reprise) { const r = reprise; reprise = null; r.reponse ? repondre(r.reponse.id, r.reponse) : editer(r.c, r.id, { valeurs:r.valeurs, defauts:r.defauts }); }
 }
 
+/* ---------- Reporter ---------- */
+/* Dans n jours, ou le lundi qui suit : les guichets sont fermés le samedi et le dimanche */
+const dansJours = n => { const d = new Date(); d.setDate(d.getDate() + n); while (d.getDay() % 6 === 0) d.setDate(d.getDate() + 1); return iso(d); };
+const nomJour = d => `${SEMAINE[lire(d).getDay()]} ${jour(d)} ${mois(d)}`;
+/* L'action reportée se fait ce jour-là : elle quitte l'accueil d'ici là. Une échéance plus lointaine reste écrite dans ses notes. */
+const reportee = (t, date) => ({ debut:date, fin:date,
+  ...(lire(t.fin) && t.fin > date && !(t.notes || '').includes("Échéance d'origine") ? { notes:[t.notes, `Échéance d'origine${NB}: ${dateLongue(t.fin)}.`].filter(Boolean).join('\n') } : {}) });
+const valeursAvant = (t, change) => Object.fromEntries(Object.keys(change).map(k => [k, t[k] ?? (k === 'fait' ? false : '')]));
+async function deplacer(id, date) {
+  const t = etat.taches.get(id);
+  try {
+    const change = reportee(t || {}, date), avant = valeursAvant(t || {}, change), poser = v => ecrire(`taches/${id}`, d => d.update({ ...v, majLe:new Date().toISOString() }));
+    await poser(change);
+    dire(`Reportée au ${nomJour(date)}`, () => poser(avant).then(() => dire('Annulé'), e => dire(expliquer(e))));
+  } catch (e) { dire(expliquer(e)); }
+}
+function reporter(id) {
+  const t = etat.taches.get(id);
+  if (!db || !charge || !t) return;
+  const d = new Date(), lundi = dansJours((8 - d.getDay()) % 7 || 7), demain = dansJours(1), choisir = date => { menu.close(); deplacer(id, date); };
+  const jours4 = [[jours(aujourdhui(), demain) === 1 ? 'Demain' : 'Lundi', demain], ['Lundi', lundi], ['Dans une semaine', dansJours(7)], ['Dans un mois', dansJours(30)]].filter(([, x], i, tous) => tous.findIndex(y => y[1] === x) === i);
+  const autre = h('input', { type:'date', id:'autre-date', min:iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)), max:'2099-12-31', onchange:() => peindre() });
+  const valider = h('button', { class:'bouton plein', type:'button', onclick:() => choisir(autre.value) }), bonne = () => lire(autre.value) && autre.value > aujourdhui() && autre.value < '2100';
+  const peindre = () => { valider.disabled = !bonne(); valider.textContent = bonne() ? `Reporter au ${jour(autre.value)} ${mois(autre.value)}` : 'Reporter'; };
+  peindre(); menu.setAttribute('aria-label', 'Reporter');
+  menu.replaceChildren(h('div', { class:'feuille-menu' }, h('h2', { tabindex:'-1' }, fr('Reporter à quand ?')), h('p', { class:'sous' }, texte(t.titre)),
+    jours4.map(([nom, date]) => h('button', { class:'jour', type:'button', onclick:() => choisir(date) }, nom, h('span', {}, fr(nom === 'Lundi' ? `${jour(date)} ${mois(date)}` : nomJour(date))))),
+    h('div', { class:'champ autre-date' }, h('label', { for:'autre-date' }, 'Une autre date'), h('div', { class:'ligne-date' }, autre, valider)), h('button', { class:'annuler', type:'button', onclick:() => menu.close() }, 'Annuler')));
+  menu.showModal(); menu.querySelector('h2').focus({ preventScroll:true });
+}
+
 /* ---------- Cocher et noter la réponse ---------- */
 const SORTS = [['regle', "C'est réglé"], ['relance', 'À relancer'], ['piece', 'Pièce demandée'], ['refus', 'Refus']];
 const volante = $('#reponse');
 let rep = null; // réponse en cours : { id, sort, occupe }
-const semaineProchaine = () => { const d = new Date(); d.setDate(d.getDate() + 7); while (d.getDay() % 6 === 0) d.setDate(d.getDate() + 1); return iso(d); };
 const saisieReponse = () => ({ id:rep.id, sort:rep.sort, note:$('#rep-note').value, date:$('#rep-date').value, piece:$('#rep-piece').value });
 const fermerReponse = () => { rep = null; if (volante.open) volante.close(); volante.replaceChildren(); };
 volante.addEventListener('close', () => { if (rep && !volante.open) { rep = null; volante.replaceChildren(); } });
 /* Geste « retour » ou Échap : une note déjà écrite n'est pas jetée sans prévenir */
-volante.addEventListener('cancel', e => { if (rep && (rep.occupe || $('#rep-note').value.trim())) { e.preventDefault(); volante.querySelector('.erreur').textContent = "Ta note n'est pas enregistrée. La croix ferme sans la garder."; } });
-volante.addEventListener('click', e => { if (e.target === volante && rep && !rep.occupe && !$('#rep-note').value.trim()) fermerReponse(); });
+const entamee = () => !!rep && !!$('#rep-note') && (rep.sort !== 'regle' || !!$('#rep-note').value.trim());
+volante.addEventListener('cancel', e => { if (rep?.occupe || entamee()) { e.preventDefault(); volante.querySelector('.erreur').textContent = "Rien n'est encore enregistré. La croix ferme sans garder."; } });
+volante.addEventListener('click', e => { if (e.target === volante && rep && !rep.occupe && !entamee()) fermerReponse(); });
 function repondre(id, depuis = {}) {
   const t = etat.taches.get(id);
   if (!db || !charge || !t) return;
   rep = { id, sort:depuis.sort || 'regle', occupe:false };
   const relancer = estAppel(t) ? 'Rappeler' : 'Relancer';
   const question = /^(?:r?appeler|téléphoner|demander|poser|interroger|vérifier|voir|contrôler)/i.test(t.titre), valider = h('button', { class:'bouton plein large', type:'submit' });
-  const champDate = h('div', { class:'champ' }, h('label', { for:'rep-date' }, `${relancer} le`), h('input', { type:'date', id:'rep-date', min:aujourdhui(), max:'2099-12-31', value:depuis.date || semaineProchaine(), onchange:() => peindre() }));
+  const champDate = h('div', { class:'champ' }, h('label', { for:'rep-date' }, `${relancer} le`), h('input', { type:'date', id:'rep-date', min:aujourdhui(), max:'2099-12-31', value:depuis.date || dansJours(7), onchange:() => peindre() }), h('small', {}, "D'ici là, l'action quitte l'accueil."));
   const champPiece = h('div', { class:'champ' }, h('label', { for:'rep-piece' }, 'Quelle pièce ?'), h('input', { type:'text', id:'rep-piece', autocomplete:'off', value:depuis.piece || '' }), h('small', {}, "Elle s'ajoute aux pièces à apporter. L'action reste à faire."));
   const choix = h('div', { class:'sorts', role:'group', 'aria-label':'Résultat' }, SORTS.map(([v, nom]) => h('button', { type:'button', 'data-sort':v, onclick:() => { rep.sort = v; peindre(); if (v === 'piece') $('#rep-piece').focus(); } }, v === 'relance' ? `À ${relancer.toLowerCase()}` : nom)));
   const peindre = () => {
@@ -602,7 +634,7 @@ function repondre(id, depuis = {}) {
     valider.textContent = rep.sort === 'relance' ? (lire(d) ? `${relancer} le ${jour(d)} ${mois(d)}` : relancer) : rep.sort === 'piece' ? 'Ajouter la pièce' : 'Enregistrer et cocher';
   };
   volante.replaceChildren(h('form', { class:'feuille-reponse', novalidate:true, onsubmit:e => { e.preventDefault(); enregistrerReponse(); } },
-    h('div', { class:'haut-reponse' }, h('h2', { id:'titre-reponse', tabindex:'-1' }, fr(question ? 'Quelle est la réponse ?' : "Comment ça s'est passé ?")), h('button', { class:'croix', type:'button', 'aria-label':'Fermer sans cocher', onclick:fermerReponse }, icone('croix'))),
+    h('div', { class:'haut-reponse' }, h('h2', { id:'titre-reponse', tabindex:'-1' }, fr(question ? 'Quelle est la réponse ?' : "Comment ça s'est passé ?")), h('button', { class:'croix', type:'button', 'aria-label':'Fermer sans enregistrer', onclick:() => { const perdue = entamee(); fermerReponse(); if (perdue) dire("Fermé, rien n'a été enregistré"); } }, icone('croix'))),
     h('p', { class:'sous' }, texte(t.titre)), choix, champDate, champPiece,
     h('div', { class:'champ' }, h('label', { for:'rep-note' }, 'Ta note'), h('textarea', { id:'rep-note', rows:3, dir:'auto', placeholder:'Écris ou dicte la réponse', value:depuis.note || '' }), h('small', {}, "La date et le dossier s'ajoutent tout seuls.")),
     h('p', { class:'erreur', role:'alert' }), valider,
@@ -632,7 +664,7 @@ async function enregistrerReponse() {
       await ecrire(`pieces/${p}`, d => d.set({ nom:nomPiece, ar:'', nombre:'1', organisme:'', pour:t.organisme || '', quand:'', detail:`Demandée le ${dateLongue(aujourdhui())}.`, fait:false, faitLe:'', ordre:suivant('pieces'), majLe }));
       defaire.push(() => ecrire(`pieces/${p}`, d => d.delete()));
     } else {
-      const change = sort === 'relance' ? { fin:date, ...(lire(t.debut) && t.debut > date ? { debut:date } : {}) } : { fait:true, faitLe:aujourdhui() }, avant = Object.fromEntries(Object.keys(change).map(k => [k, t[k] ?? (k === 'fait' ? false : '')]));
+      const change = sort === 'relance' ? reportee(t, date) : { fait:true, faitLe:aujourdhui() }, avant = valeursAvant(t, change);
       await ecrire(`taches/${id}`, d => d.update({ ...change, majLe }));
       defaire.push(() => ecrire(`taches/${id}`, d => d.update({ ...avant, majLe:new Date().toISOString() })));
     }
@@ -648,6 +680,7 @@ menu.addEventListener('click', e => { if (e.target === menu) menu.close(); });
 $('#ajouter').onclick = () => {
   const org = page.nom === 'dossier' ? page.id : page.nom === 'action' ? etat.taches.get(page.id)?.organisme || '' : '', defauts = org ? { organisme:org } : undefined;
   const choix = [['Une action', 'coche', () => editer('taches', null, { defauts })], ['Une note au journal', 'carnet', () => noter(defauts)], ['Une pièce', 'piece', () => editer('pieces', null, { defauts })], ['Un dossier', 'dossier', () => editer('organismes')], ['Une lettre', 'crayon', () => editer('lettres', null, { defauts })]];
+  menu.setAttribute('aria-label', 'Ajouter');
   menu.replaceChildren(h('div', { class:'feuille-menu' }, h('h2', { tabindex:'-1' }, 'Ajouter'), choix.map(([nom, dessin, action]) => h('button', { type:'button', onclick:() => { menu.close(); action(); } }, icone(dessin), nom)), h('button', { class:'annuler', type:'button', onclick:() => menu.close() }, 'Annuler')));
   menu.showModal(); menu.querySelector('h2').focus({ preventScroll:true });
 };
@@ -740,7 +773,7 @@ function editer(c, id, { viser, valeurs, defauts } = {}) {
   const champs = [];
   for (let i = 0; i < f.champs.length; i++) {
     const un = f.champs[i], val = k => String(origine[k] ?? '');
-    if (un.n === 'debut') { champs.push(h('div', { class:'champ' }, h('div', { class:'duo' }, champ(un, val('debut')), champ(f.champs[++i], val('fin'))), h('small', {}, 'Laisse la date de fin vide pour une action en continu.'))); }
+    if (un.n === 'debut') { champs.push(h('div', { class:'champ' }, h('div', { class:'duo' }, champ(un, val('debut')), champ(f.champs[++i], val('fin'))), h('small', {}, fr('« Maintenant » la montre dans les 14 jours avant la fin, jamais avant le début. Sans fin, elle est en continu.')))); }
     else if (un.t !== 'liste' || un.choix().length) champs.push(champ(un, val(un.n)));
   }
   boite.replaceChildren(h('form', { class:'feuille', novalidate:true, onsubmit:e => { e.preventDefault(); enregistrer(); } },
@@ -755,6 +788,13 @@ function editer(c, id, { viser, valeurs, defauts } = {}) {
     if (e.dataset.genre) e.querySelectorAll('input').forEach(i => { i.checked = String(v).split(',').includes(i.value); });
     else { e.value = v; if (k === 'nouvelOrganisme') e.hidden = !v; }
   }
+  /* Les deux dates restent dans l'ordre : celle qu'on change entraîne l'autre, qui reprend sa valeur dès qu'elle redevient possible */
+  const dates = ['debut', 'fin'].map(n => boite.querySelector(`#f-${n}`)), voulu = dates.map(e => e?.value);
+  dates.forEach((e, i) => e && e.addEventListener('change', () => {
+    const autre = 1 - i;
+    voulu[i] = e.value;
+    if (voulu[autre] && (!e.value || e.value >= '2000')) dates[autre].value = e.value && (i ? e.value < voulu[autre] : e.value > voulu[autre]) ? e.value : voulu[autre];
+  }));
   pied();
   if (!boite.open) boite.showModal();
   $('#titre-editeur').focus({ preventScroll:true });

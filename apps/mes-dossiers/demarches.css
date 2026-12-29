@@ -71,7 +71,7 @@ b{font-weight:600}
   /* Au téléphone, « Maintenant » se resserre : les actions pressantes d'abord, le détail en touchant la ligne */
   .tete-page{padding-top:16px}
   .accueil .premiere{margin-top:12px;padding:1rem 1.1rem;gap:5px}
-  .premiere .organisme{display:none}
+  .premiere .organisme,.tablette{display:none}
   .gestes .bouton{flex-basis:7rem;padding-inline:.4rem}
   .accueil .groupe{margin-top:14px}
   .accueil .groupe>header{margin-bottom:7px}
@@ -118,7 +118,7 @@ b{font-weight:600}
 .premiere .precision{font-size:1rem;line-height:1.35;color:#e4f1f1}
 .premiere .enjeu{color:#ffe3ad}
 .gestes{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.gestes .bouton{flex:1 1 8.4rem}
+.gestes .bouton{flex:1 1 8.4rem;padding-inline:.6rem}
 .premiere .clair{background:#fff;border-color:#fff;color:#0f5a66;font-weight:700}
 .premiere .appel{background:#d8eaea;border-color:#d8eaea;color:#0a434c}
 .premiere .trait{background:none;border-color:#86b6bc;color:#fff}
@@ -296,6 +296,14 @@ dialog::backdrop{background:rgb(8 22 26/.6)}
 .feuille-menu h2{padding:0 8px 8px;font-size:1.375rem;font-weight:700}
 .feuille-menu button{min-height:3.7rem;padding:0 12px;border:0;border-radius:16px;background:none;display:flex;align-items:center;gap:14px;font-size:1.125rem;font-weight:600;text-align:left}
 .feuille-menu .ic{color:var(--teal)}
+.feuille-menu>.sous{padding:0 8px 8px}
+.feuille-menu .jour{justify-content:space-between}
+.feuille-menu .jour span{font-size:1rem;font-weight:400;color:var(--doux);text-align:right}
+.feuille-menu .autre-date{margin-top:6px;padding:14px 12px 6px;border-top:1px solid var(--trait)}
+.ligne-date{display:flex;flex-wrap:wrap;gap:10px}
+.ligne-date>*{flex:1 1 11rem}
+.feuille-menu .ligne-date .bouton{justify-content:center;border:2px solid var(--plein);background:var(--plein);font-size:1.0625rem;font-weight:700;text-align:center}
+.feuille-menu .ligne-date .bouton:disabled{border-color:var(--trait);background:none;color:var(--doux);opacity:1}
 .feuille-menu .annuler{justify-content:center;color:var(--teal)}
 
 .champ{display:grid;gap:6px;border:0;margin:0;padding:0}

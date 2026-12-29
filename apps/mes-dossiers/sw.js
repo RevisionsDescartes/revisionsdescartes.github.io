@@ -1,9 +1,9 @@
 /* Coquille de l'appli « Démarches », disponible hors connexion. Seuls les fichiers de ce dossier passent ici :
    les échanges avec GitHub (données, jeton) ne sont jamais mis en cache.
    La page et le manifeste viennent du réseau d'abord (3 secondes au plus), sinon de la copie. Le reste vient de la copie.
-   Chaque version forme un tout : la page demande ses fichiers avec leur numéro (« ?v=3 »), et la copie n'est remplacée qu'en entier, à l'installation.
+   Chaque version forme un tout : la page demande ses fichiers avec leur numéro (« ?v=4 »), et la copie n'est remplacée qu'en entier, à l'installation.
    À chaque modification : changer le numéro ici et dans index.html. */
-const VERSION = 3, CACHE = `mes-dossiers-v${VERSION}`;
+const VERSION = 4, CACHE = `mes-dossiers-v${VERSION}`;
 const FICHIERS = ['./', `demarches.css?v=${VERSION}`, `stockage.js?v=${VERSION}`, `demarches.js?v=${VERSION}`, 'manifest.webmanifest', 'demarches-192.png', 'demarches-512.png',
   'polices/plex-sans-400.woff2', 'polices/plex-sans-600.woff2', 'polices/plex-sans-700.woff2', 'polices/plex-arabe-500.woff2'];
 const BASE = new URL('./', self.location).pathname;
