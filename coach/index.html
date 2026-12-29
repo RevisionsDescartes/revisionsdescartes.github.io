@@ -293,6 +293,25 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .act.nts{align-items:flex-start}
 @media (min-width:560px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.acts{grid-template-columns:repeat(var(--k,4),minmax(0,1fr))}.act.lk,.act{gap:10px;padding:10px}.act.lk .ai{width:44px;height:44px}.act.lk .ai svg{width:26px;height:26px}.act.lk strong{font-size:.95rem}}
+/* 29/12/2026 (Mamoun) : presentation simplifiee */
+.pnb{margin-left:auto;display:block;width:86px;background:#fff;border-radius:12px;padding:4px 8px;box-shadow:0 4px 12px -6px rgba(10,20,60,.5)}
+.pnb img{display:block;width:100%;height:auto}
+.medals{padding:10px 14px}
+.medals .mc{gap:16px}
+.medleg{margin-left:auto;flex-basis:auto}
+.medleg[open]{flex-basis:100%;margin-left:0}
+.medleg summary{list-style:none;font-size:.85rem}
+.medleg summary::-webkit-details-marker{display:none}
+.subj{grid-template-rows:auto}
+.subj .nm{align-self:center}
+.card-h .crumbs{margin-top:2px}
+.bas{display:grid;gap:8px;margin-top:18px}
+.bas .sendcopy{margin:0;padding:10px 14px}
+.parents{margin-top:12px;border-style:dashed}
+.parents > summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.parents[open] > summary{margin-bottom:10px}
+.parents .legend,.parents .how{margin-top:12px;box-shadow:none}
+.parents .sendcopy{margin-top:12px}
 </style>
 </head>
 <body>
@@ -300,7 +319,7 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
   <div class="in">
     <div class="brand">
       <button class="rf logo" id="refresh" type="button" aria-label="Actualiser" title="Actualiser"><span class="lg-svg" aria-hidden="true"><svg viewBox="0 0 64 64"> <defs> <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3048d8"/><stop offset="1" stop-color="#8a4ff2"/></linearGradient> </defs> <rect width="64" height="64" rx="15" fill="url(#lg)"/> <path d="M12 21c6-2.6 13-2.6 20 1.4v28c-7-4-14-4-20-1.4z" fill="#fff"/> <path d="M52 21c-6-2.6-13-2.6-20 1.4v28c7-4 14-4 20-1.4z" fill="#e6e9ff"/> <path d="M32 22.4v28" stroke="#3048d8" stroke-width="2" stroke-linecap="round"/> <path d="M18 29.5c3-.8 6-.6 9 .7M18 35.5c3-.8 6-.6 9 .7M37 30.2c3-1.3 6-1.5 9-.7M37 36.2c3-1.3 6-1.5 9-.7" stroke="#9aa6e8" stroke-width="2" stroke-linecap="round" fill="none"/> <path d="M48 6.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#ffcf3f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/> </svg></span><span class="rf-b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span></button>
-      <div><h1>Coach</h1><p>Je comprends, je retiens, je m&#x2019;entra&#xEE;ne, je me teste</p></div>
+      <div><h1>Coach</h1></div><a class="pnb" id="pnLink" href="pronote.html" aria-label="Pronote : contr&ocirc;les, devoirs, emploi du temps et documents des profs"><img src="pronote-logo.png" alt="Pronote" width="546" height="366"></a>
     </div>
     <div class="search" id="searchBox">
       <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -317,34 +336,34 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
     <div class="seg" role="group" aria-label="Niveau" id="levels"></div>
   </div>
   <section class="panel medals" id="medals" hidden aria-live="polite"></section>
-  <section class="pn" id="pronote"><a class="pn-logo" id="pnLink" href="pronote.html" aria-label="Pronote : contr&ocirc;les, devoirs, emploi du temps et documents des profs"><img src="pronote-logo.png" alt="Pronote" width="546" height="366"></a></section>
+
 
   <div class="sec-h"><h2>Mati&#xE8;res</h2><button class="linkbtn" id="allSubj" type="button" hidden>Toutes les mati&#xE8;res</button></div>
   <div class="subjects" id="subjects"></div>
 
-  <div class="sec-h"><h2 id="listTitle">S&#xE9;ances</h2><span class="aside" id="listCount"></span></div>
+  <div class="sec-h"><h2 id="listTitle">S&#xE9;ances</h2><span class="aside" id="listCount" hidden></span></div>
   <div class="list" id="list" aria-live="polite"></div>
 
-  <div class="sec-h"><h2>Bilans et r&#xE9;sultats</h2></div>
+  <div class="bas">
+  <a class="sendcopy res" id="resLink" href="resultats.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>R&#xE9;sultats et contr&#xF4;les &#xE0; venir</b></span></a>
+  <a class="sendcopy" href="copie.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Scanner une copie</b></span></a>
+  </div>
+  <!-- 29/12/2026 (Mamoun) : tout ce qui sert aux parents est replie ici -->
+  <details class="parents panel" id="parents"><summary>Espace parents</summary>
   <div id="profil"></div>
-  <a class="sendcopy res" id="resLink" href="resultats.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>R&#xE9;sultats et contr&#xF4;les &#xE0; venir</b><small>Toutes les notes, mati&#xE8;re par mati&#xE8;re, sujets et corrig&#xE9;s</small></span></a>
-
-  <a class="sendcopy" href="copie.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Scanner une copie ou une le&ccedil;on</b><small>Photos &rarr; PDF l&eacute;ger et lisible, pr&ecirc;t &agrave; envoyer</small></span></a>
-  <a class="sendcopy depot" href="depot.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 17v-5M9.5 14.5 12 12l2.5 2.5"/></svg></span><span><b>D&eacute;poser une le&ccedil;on (parent)</b><small>Un document du prof &rarr; rang&eacute; dans Drive au bon endroit</small></span></a>
-
-  <section class="legend panel" aria-labelledby="lgT"><h2 id="lgT">&#xC9;chelle des notes</h2><div class="lg" id="legend"></div><p>Chaque note est ramen&#xE9;e sur 20 ; la couleur d&#xE9;pend de la part de bonnes r&#xE9;ponses.</p></section>
-
+  <a class="sendcopy depot" href="depot.html"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 17v-5M9.5 14.5 12 12l2.5 2.5"/></svg></span><span><b>D&eacute;poser une le&ccedil;on</b></span></a>
+  <section class="legend panel" aria-labelledby="lgT"><h2 id="lgT">&#xC9;chelle des notes</h2><div class="lg" id="legend"></div></section>
   <details class="how panel">
     <summary>Comment &#xE7;a marche</summary>
     <ol class="steps">
-      <li><b>Ouvre la s&#xE9;ance</b> depuis le lien re&#xE7;u sur WhatsApp ou depuis cette page. Chaque s&#xE9;ance suit le m&#xEA;me ordre : <b>infographie</b> (comprendre), <b>flashcards</b> (retenir), <b>quiz</b> (v&#xE9;rifier), <b>contr&#xF4;le &#xE9;crit</b> (s&#x2019;entra&#xEE;ner comme en classe).</li>
+      <li><b>Ouvre la s&#xE9;ance</b> depuis le lien re&#xE7;u sur WhatsApp ou depuis cette page. Chaque s&#xE9;ance suit le m&#xEA;me ordre : je comprends la le&#xE7;on, je retiens (flashcards), je m&#x2019;entra&#xEE;ne (quiz), je me teste (contr&#xF4;le).</li>
       <li><b>Travaille seul</b>, sans cahier. Pour un contr&#xF4;le &#xE9;crit, imprime le sujet et chronom&#xE8;tre-toi.</li>
       <li><b>Transmets le r&#xE9;sultat</b> : &#xE0; la fin d&#x2019;un quiz, attends &#xAB; Bilan envoy&#xE9; &#xBB;. Pour un contr&#xF4;le &#xE9;crit, photographie ta copie et envoie les photos &#xE0; tes parents.</li>
-      <li><b>Retrouve tes notes</b> dans la case &#xAB; Notes &#xBB; de chaque s&#xE9;ance : les quiz y apparaissent le lendemain matin, les contr&#xF4;les &#xE9;crits d&#xE8;s qu&#x2019;ils sont corrig&#xE9;s.</li>
+      <li><b>Retrouve tes notes</b> sur les tuiles de chaque s&#xE9;ance et dans &#xAB; R&#xE9;sultats &#xBB; : les quiz le lendemain matin, les contr&#xF4;les d&#xE8;s qu&#x2019;ils sont corrig&#xE9;s.</li>
     </ol>
   </details>
+  </details>
   <noscript><p class="panel">Active JavaScript pour afficher les s&#xE9;ances.</p></noscript>
-  <footer>Notes mises &#xE0; jour chaque soir depuis le registre. Les supports de cours restent dans un espace priv&#xE9;.</footer>
 </main>
 
 <script>
@@ -449,7 +468,7 @@ function subjectsFor(){
     if(!map[m.code]){ map[m.code] = {code:m.code, nom:m.nom, n:0}; order.push(m.code); }
     (m.lecons||[]).forEach(function(l){ map[m.code].n += l.editions.length; });
   });});
-  return order.map(function(c){return map[c];}).sort(function(a,b){ return (b.n>0)-(a.n>0); });
+  return order.map(function(c){return map[c];}).filter(function(m){ return m.n>0; });  /* 29/12 : matieres sans seance masquees */
 }
 
 function renderSubjects(){
@@ -457,7 +476,7 @@ function renderSubjects(){
   if(st.m && !list.some(function(s){return s.code===st.m;})) st.m = "";
   $("subjects").innerHTML = list.map(function(s){
     return '<button type="button" class="subj'+(s.n?"":" empty")+'" data-m="'+esc(s.code)+'" aria-pressed="'+(st.m===s.code)+'" style="--c:'+(COLORS[s.code]||"#5c677d")+'">'+
-      '<span class="tile">'+(ICONS[s.code]||I.quiz)+'</span><span class="nm">'+esc(s.nom)+'</span><span class="ct">'+(s.n?count(s.n):"Bient\u00f4t")+'</span></button>';
+      '<span class="tile">'+(ICONS[s.code]||I.quiz)+'</span><span class="nm">'+esc(s.nom)+'</span></button>';
   }).join("");
   $("allSubj").hidden = !st.m;
 }
@@ -473,7 +492,7 @@ function renderList(){
   var title = "S\u00e9ances r\u00e9centes";
   if(st.m){ var mm = subjectsFor().filter(function(s){return s.code===st.m;})[0]; title = mm ? mm.nom : title; }
   if(st.q) title = "R\u00e9sultats pour \u00ab "+st.q+" \u00bb";
-  $("listTitle").textContent = title + (!st.q ? " \u00b7 "+st.n : "");
+  $("listTitle").textContent = title === "S\u00e9ances r\u00e9centes" ? "S\u00e9ances" : title;  /* 29/12 : plus de \u00ab \u00b7 6e \u00bb */
   var nEd = rows.reduce(function(a,x){return a+x.l.editions.length;},0);
   $("listCount").textContent = rows.length ? count(nEd) : "";
   if(!rows.length){
@@ -518,29 +537,36 @@ function resume(x){
   h += '</span>';
   return h;
 }
+/* 29/12/2026 (Mamoun) : en-tete de seance = titre + date courte du controle (plus de niveau, matiere ni description) */
+function dateCtrl(x){
+  var d = x.l.controle_le; if(!d || estArchive(x)) return "";
+  try{ var t = new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short", day:"numeric", month:"numeric"}); }catch(e){ return ""; }
+  return '<div class="crumbs"><span>Contr\u00f4le '+esc(t.replace(/\.$/,""))+'</span></div>';
+}
 function card(x){
   var c = COLORS[x.m.code]||"#5c677d";
   var tri = x.l.editions.slice().sort(function(a,b){return b.n-a.n;});
-  var edHtml = function(e){
+  var edHtml = function(e, prev){
     var acts = e.pieces.map(function(p){
       /* 16/12/2026 (refonte, etape 2) : tuile = icone + nom + UNE ligne d'etat (derniere note, ou cartes sues, ou debut du detail). Detail complet en info-bulle. */
       var cpt = copieDe(p, (NOTES && (BYHREF[p.href]||[])[0]) || null), nomT = esc(p.titre).replace(/ (\/\d+)$/, '\u00a0$1');
       if(cpt) return '<div class="act lk cp" title="'+esc(p.detail||"")+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong><a class="full" href="'+esc(p.href)+'">'+nomT+'</a></strong><span class="d">'+etatTuile(p)+lienCopie(cpt)+'</span></span><span class="go">'+I.go+'</span></div>';
       return '<a class="act lk" href="'+esc(p.href)+'" title="'+esc(p.detail||"")+'"><span class="ai">'+(I[p.type]||I.quiz)+'</span><span class="at"><strong>'+esc(p.titre).replace(/ (\/\d+)$/, '\u00a0$1')+'</strong><span class="d">'+etatTuile(p)+'</span></span><span class="go">'+I.go+'</span></a>';
-    }).join("") + notesTile(e);
+    }).join("");  /* 29/12/2026 (Mamoun) : plus de case Notes, la note et la copie sont sur la tuile */
     var extra = [];
     e.pieces.forEach(function(p){ if(p.pdf) extra.push('<a href="'+esc(p.pdf)+'">'+I.pdf+'Sujet en PDF</a>'); });
     var sup = (e.supports||[]).map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+I.lock+esc(s.titre)+'</a>'; });
-    var priv = sup.length ? '<details class="docs"><summary>Documents du cours ('+sup.length+')</summary><div class="extra">'+sup.join("")+'</div><div class="priv">Documents priv\u00e9s : connexion au compte Google de la famille demand\u00e9e.</div></details>' : "";
-    return '<div class="ed"><div class="ed-h"><b>\u00c9dition '+e.n+'</b><span>'+fmt(e.iso)+'</span>'+(isNew(e.iso)?'<span class="new">Nouveau</span>':"")+'</div>'+
-      '<div class="acts" style="--k:'+e.pieces.length+'">'+acts+'</div>'+usagePanel(e)+(extra.length?'<div class="extra">'+extra.join("")+'</div>':"")+priv+'</div>';
+    var docs = extra.concat(sup);  /* 29/12 : sujet PDF + documents du cours dans un seul repli */
+    var priv = docs.length ? '<details class="docs"><summary>Documents ('+docs.length+')</summary><div class="extra">'+docs.join("")+'</div></details>' : "";
+    return '<div class="ed">'+(prev ? '<div class="ed-h"><b>\u00c9dition '+e.n+'</b><span>'+fmt(e.iso)+'</span></div>' : '')+
+      '<div class="acts" style="--k:'+e.pieces.length+'">'+acts+'</div>'+usagePanel(e)+priv+'</div>';
   };
   /* Editions (12/12/2026) : seule la derniere edition s'affiche ; les precedentes sont repliees, avec leurs notes. */
   var eds = edHtml(tri[0]);
-  if(tri.length > 1) eds += '<details class="prev"><summary>\u00c9ditions pr\u00e9c\u00e9dentes ('+(tri.length-1)+')</summary>'+tri.slice(1).map(edHtml).join("")+'</details>';
+  if(tri.length > 1) eds += '<details class="prev"><summary>\u00c9ditions pr\u00e9c\u00e9dentes ('+(tri.length-1)+')</summary>'+tri.slice(1).map(function(e){ return edHtml(e, true); }).join("")+'</details>';
   var op = estOuvert(x), id = "c"+(++CID);
   return '<article class="card'+(op?"":" shut")+'" data-id="'+esc(lid(x))+'" style="--c:'+c+';--lc:'+levelColor(x.n.code)+'"><div class="card-h" role="button" tabindex="0" aria-expanded="'+op+'" aria-controls="'+id+'"><span class="tile sm">'+(ICONS[x.m.code]||I.quiz)+'</span><div class="t">'+
-    '<h3>'+esc(x.l.titre)+'</h3><div class="crumbs"><span class="pill">'+esc(x.n.code)+'</span><span>'+esc(x.m.nom)+'</span>'+(x.l.meta?'<span>\u00b7 '+esc(x.l.meta)+'</span>':"")+'</div><div class="sum">'+resume(x)+'</div></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="cbody" id="'+id+'"'+(op?"":" hidden")+'>'+ligneMed(x)+eds+'</div></article>';
+    '<h3>'+esc(x.l.titre)+'</h3>'+dateCtrl(x)+'<div class="sum">'+resume(x)+'</div></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="cbody" id="'+id+'"'+(op?"":" hidden")+'>'+ligneMed(x)+eds+'</div></article>';
 }
 var CID = 0;
 function basculer(h){
@@ -599,9 +625,7 @@ function medaille(x){
 function badgeMed(x){ var md = medaille(x); return md && md.m ? '<span class="med" title="M\u00e9daille '+MED[md.m].n.toLowerCase()+'">'+MED[md.m].e+' '+MED[md.m].n+'</span>' : ""; }
 function ligneMed(x){
   var md = medaille(x); if(!md) return "";
-  var h = md.m ? MED[md.m].e+' <b>M\u00e9daille '+(md.m===3?"d\u2019or":md.m===2?"d\u2019argent":"de bronze")+'.</b> ' : '';
-  if(md.next) h += 'Pour '+(md.m===2?"l\u2019or":md.m===1?"l\u2019argent":"le bronze")+' '+md.next.med.e+' : '+md.next.txt+'.';
-  else h += 'Bravo, c\u2019est le maximum !';
+  var h = md.next ? md.next.med.e+' Pour '+(md.m===2?"l\u2019or":md.m===1?"l\u2019argent":"le bronze")+' : '+md.next.txt+'.' : MED[3].e+' Bravo, c\u2019est le maximum !';
   return '<div class="medx">'+h+'</div>';
 }
 function renderMedals(){
@@ -613,8 +637,8 @@ function renderMedals(){
   LESSONS.forEach(function(x){ if(x.n.code!==st.n) return; var md = medaille(x); if(md) cpt[md.m]++; });
   if(!(cpt[1]+cpt[2]+cpt[3])){ box.hidden = true; return; }
   box.hidden = false;
-  box.innerHTML = '<h2>'+(prenom ? 'Les m\u00e9dailles de '+esc(prenom) : 'Mes m\u00e9dailles')+'</h2><div class="mc"><span title="Or">'+MED[3].e+' '+cpt[3]+'</span><span title="Argent">'+MED[2].e+' '+cpt[2]+'</span><span title="Bronze">'+MED[1].e+' '+cpt[1]+'</span></div><small>Une m\u00e9daille par s\u00e9ance, gard\u00e9e pour toujours. Bats ton record pour monter !</small>'+
-    '<details class="medleg"><summary>Comment gagner une m\u00e9daille ?</summary><ul>'+
+  box.innerHTML = '<div class="mc" aria-label="'+(prenom ? 'M\u00e9dailles de '+esc(prenom) : 'M\u00e9dailles')+'"><span title="Or">'+MED[3].e+' '+cpt[3]+'</span><span title="Argent">'+MED[2].e+' '+cpt[2]+'</span><span title="Bronze">'+MED[1].e+' '+cpt[1]+'</span></div>'+
+    '<details class="medleg"><summary>Comment gagner ?</summary><ul>'+
     '<li>'+MED[1].e+' <b>Bronze</b> : finir le quiz et voir toutes les flashcards de la le\u00e7on.</li>'+
     '<li>'+MED[2].e+' <b>Argent</b> : <span class="score sc-v">Vert</span> au quiz.</li>'+
     '<li>'+MED[3].e+' <b>Or</b> : <span class="score sc-vp">Vert +</span> au quiz et <span class="score sc-v">Vert</span> au contr\u00f4le. S\u2019il n\u2019y a pas de contr\u00f4le : <span class="score sc-vp">Vert +</span> au quiz deux jours diff\u00e9rents.</li></ul></details>';
@@ -635,8 +659,9 @@ function etatTuile(p){
     var rec = a.length > 1 && pct(best) > pct(a[0]) + 1e-9 ? '<span class="rec">record '+sfmt(best.s)+'/'+sfmt(best.n)+'</span>' : (a.length > 1 ? '<span class="rec">\ud83c\udfc6 record</span>' : '');
     return '<span class="score '+nv.cls+'" title="'+esc(nv.sens)+'">'+sfmt(a[0].s)+'/'+sfmt(a[0].n)+'</span>'+rec;
   }
-  if(b.length) return esc(sfmt(b[0].s)+'/'+sfmt(b[0].n)+' cartes sues');
-  return esc(String(p.detail||"").split(" \u00b7 ")[0]);
+  if(b.length) return esc(sfmt(b[0].s)+'/'+sfmt(b[0].n)+' sues');
+  var cv = p.type==="flashcards" && CARTES[p.href]; if(cv && cv.ok && cv.t) return esc(cv.v+'/'+cv.t+' vues');
+  return "";  /* 29/12/2026 (Mamoun) : plus de sous-texte descriptif sur les tuiles */
 }
 function notesTile(e){
   var items = [];
@@ -738,6 +763,7 @@ function actPub(e){ var k=edKey(e); return ACT && k && ACT.pub && ACT.pub[k] || 
 var UOPEN = {};
 function usagePanel(e){
   var k = edKey(e), u = actPub(e); if(!u) return "";
+  if(!DET) return "";  /* 29/12/2026 : activite detaillee visible seulement apres le code parent (Espace parents) */
   var x = DET && DET[k], h = '';
   if(!x){
     h = '<div class="ulock"><span>D\u00e9tail r\u00e9serv\u00e9 aux parents.</span><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="Code parent" aria-label="Code parent" data-ucode><button type="button" data-uopen>Ouvrir</button><span class="uerr" hidden></span></div>';

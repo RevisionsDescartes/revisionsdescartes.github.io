@@ -116,6 +116,7 @@ details.share .links{margin-left:0;margin-top:6px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));background:#1d2433;color:#fff;border-radius:12px;padding:10px 16px;font-size:.9rem;z-index:60}
 .toast[hidden]{display:none}
 .maj{margin:18px 2px 0;font-size:.78rem;color:var(--muted)}
+.stats[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -123,14 +124,14 @@ details.share .links{margin-left:0;margin-top:6px}
   <div class="in">
     <div class="brand">
       <a class="back" href="index.html" aria-label="Retour &#xE0; l&#x2019;accueil" title="Retour &#xE0; l&#x2019;accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-      <div><h1>R&#xE9;sultats</h1><p>Notes des quiz et des contr&#xF4;les, mati&#xE8;re par mati&#xE8;re</p></div>
+      <div><h1>R&#xE9;sultats</h1></div>
     </div>
   </div>
 </header>
 <main class="in">
   <div class="panel">
     <div class="seg" id="kids" role="group" aria-label="Choisir l&#x2019;enfant"></div>
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats" hidden></div>
   </div>
   <div class="sec-h"><h2>Contr&#xF4;les &#xE0; venir</h2><span class="aside" id="venirN"></span></div>
   <div class="rows" id="venir"></div>
@@ -138,7 +139,7 @@ details.share .links{margin-left:0;margin-top:6px}
   <div class="rows" id="derniers"></div>
   <div class="sec-h"><h2>Par mati&#xE8;re</h2></div>
   <div id="matieres"></div>
-  <section class="legend panel" aria-labelledby="lgT"><h2 id="lgT">&#xC9;chelle des notes</h2><div class="lg" id="legend"></div><p>Chaque note est ramen&#xE9;e sur 20 ; la couleur d&#xE9;pend de la part de bonnes r&#xE9;ponses. Moyenne : derni&#xE8;re note de chaque &#xE9;preuve not&#xE9;e (quiz, QCM, contr&#xF4;le &#xE9;crit).</p></section>
+  <section class="legend panel" aria-labelledby="lgT"><h2 id="lgT">&#xC9;chelle des notes</h2><div class="lg" id="legend"></div></section>
   <p class="maj" id="maj"></p>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -307,7 +308,7 @@ function render(){
         if(pap && pap.pdf) links.push('<a href="'+esc(pap.pdf)+'">'+I.pdf+'Sujet en PDF</a>');
         var fait = gs.some(function(g){ return g.p==="papier" && g.ns.length; });
         if(pap && pap.corrige && fait) links.push('<a href="'+esc(pap.corrige)+'">'+I.pdf+'Corrig\u00e9 et bar\u00e8me</a>');
-        else if(pap) links.push('<span class="wait">Corrig\u00e9 disponible apr\u00e8s le contr\u00f4le</span>');
+        /* 29/12 : plus de \u00ab Corrig\u00e9 disponible apr\u00e8s le contr\u00f4le \u00bb */
         var share = "";
         if(quiz){
           var url = SITE+quiz.href;
@@ -316,7 +317,7 @@ function render(){
             '<button type="button" data-copie="'+esc(url)+'">Copier le lien</button>'+
             '<a target="_blank" rel="noopener" href="'+esc(quiz.href)+'?test=1">Essai non compt\u00e9</a></div></details>';
         }
-        return '<div class="lec"><div class="lec-h"><b>'+esc(l.titre)+'</b><span>\u00c9dition '+e.n+' \u00b7 s\u00e9ance du '+esc(dcourt(e.iso))+(l.controle_le?' \u00b7 contr\u00f4le en classe le '+esc(dcourt(l.controle_le)):"")+'</span></div>'+rows+(links.length?'<div class="links">'+links.join("")+'</div>':"")+share+'</div>';
+        return '<div class="lec"><div class="lec-h"><b>'+esc(l.titre)+'</b>'+(l.controle_le?'<span>contr\u00f4le le '+esc(dcourt(l.controle_le))+'</span>':"")+'</div>'+rows+(links.length?'<div class="links">'+links.join("")+'</div>':"")+share+'</div>';
       }).join("");
     }).join("");
     var mo = moyenne(derM);

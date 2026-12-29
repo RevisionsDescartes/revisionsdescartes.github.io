@@ -73,20 +73,20 @@ header p{margin:0;opacity:.85;font-size:.9rem}
 .vw-h button.x{color:var(--ink)}
 .vw iframe{flex:1;width:100%;border:0;background:#fff}
 .btn-doc{display:inline-block;margin-top:6px;margin-right:14px;font-size:.9rem;color:var(--brand);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.aide summary{cursor:pointer;font-weight:600;color:var(--muted)}.aide p{margin:8px 0 0}
 </style>
 </head>
 <body>
 <header><div class="in">
   <a class="back" id="back" href="index.html">&larr; Retour aux s&#xE9;ances</a>
   <h1 id="titre">Pronote</h1>
-  <p>Contr&#xF4;les, devoirs, emploi du temps et documents des profs</p>
 </div></header>
 <main class="in">
   <div class="seg" id="niv" role="group" aria-label="Enfant"></div>
   <div class="tabs" id="tabs" role="group" aria-label="Rubrique"></div>
   <p class="maj" id="maj"></p>
   <div id="vue" aria-live="polite"></div>
-  <p class="note">Recopi&#xE9; chaque jour depuis Pronote. Un contr&#xF4;le &#xAB; probable &#xBB; est d&#xE9;duit d'un mot du cahier de textes : &#xE0; v&#xE9;rifier. Un contr&#xF4;le que le prof n'a pas saisi dans Pronote n'appara&#xEE;t pas. Les documents des profs s'ouvrent en lecture seule dans Google Drive.</p>
+  <details class="note aide"><summary>? Comment lire cette page</summary><p><span class="tag t-sur">Confirm&#xE9;</span> signal&#xE9; par Pronote &#xB7; <span class="tag t-prob">Probable</span> d&#xE9;duit d'un mot du cahier de textes, &#xE0; v&#xE9;rifier.</p><p>Recopi&#xE9; chaque jour depuis Pronote. Un contr&#xF4;le &#xAB; probable &#xBB; est d&#xE9;duit d'un mot du cahier de textes : &#xE0; v&#xE9;rifier. Un contr&#xF4;le que le prof n'a pas saisi dans Pronote n'appara&#xEE;t pas. Les documents des profs s'ouvrent ici, sans compte.</p></details>
 </main>
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-labelledby="vwT">
   <div class="vw-h"><button type="button" class="x" id="vwX">&larr; Fermer</button><b id="vwT"></b></div>
@@ -115,8 +115,7 @@ function badge(c){ return c.fiable ? '<span class="tag t-sur">Confirm\u00e9</spa
 function vControles(E){
   var a = auj(), l = E.controles.filter(function(c){ return c.date >= a; });
   if(!l.length) return '<p class="vide">Aucun contr\u00f4le annonc\u00e9 dans Pronote.</p>';
-  return '<p class="leg"><span class="tag t-sur">Confirm\u00e9</span> signal\u00e9 par Pronote <span class="tag t-prob">Probable</span> d\u00e9duit d\'un mot-cl\u00e9</p>' +
-  l.map(function(c){
+  return l.map(function(c){
     var s = (c.seances||[]).map(function(x){ return '<a class="lien" href="index.html#'+esc(x.hash)+'">S\u00e9ance Coach : '+esc(x.titre)+' &rsaquo;</a>'; }).join("<br>");
     return '<div class="it" style="--c:'+(COLORS[c.code]||"#5c677d")+'"><div class="h"><span class="m big">'+esc(c.matiere)+'</span>'+badge(c)+'</div>'+
       '<div class="w">'+esc(Jour(c.date))+(c.heure?' \u00e0 '+esc(c.heure.replace(":"," h ")):"")+' \u00b7 '+esc(dans(c.date))+'</div>'+
@@ -150,7 +149,7 @@ function vEdt(E){
 function vDocs(E){
   var l = E.documents;
   if(!l.length) return '<p class="vide">Aucun document des profs r\u00e9cup\u00e9r\u00e9.</p>';
-  return '<p class="leg">Documents donn\u00e9s par les profs dans Pronote. \u00ab Ouvrir \u00bb les affiche ici, sans compte.</p>' + l.map(function(d){
+  return l.map(function(d){
     return '<div class="it" style="--c:'+(COLORS[d.code]||"#adb5bd")+'"><div class="h"><span class="m">'+esc(d.titre)+'</span>'+
       (d.utilise?'<span class="tag t-fait">Utilis\u00e9 dans Coach</span>':(d.code?'<span class="tag t-new">Pas encore dans une s\u00e9ance</span>':""))+'</div>'+
       '<div class="w">'+esc(d.matiere)+(d.date?' \u00b7 '+esc(jour(d.date,true)):"")+(d.utilise?' \u00b7 s\u00e9ance \u00ab '+esc(d.utilise)+' \u00bb':"")+'</div>'+
