@@ -503,7 +503,7 @@ function renderList(){
   FIRST = {}; actifs.forEach(function(x){ if(!FIRST["m:"+x.m.code]){ FIRST["m:"+x.m.code] = 1; FIRST[lid(x)] = 1; } });
   var h = actifs.length ? actifs.map(card).join("") : '<div class="card none"><strong>Aucune s\u00e9ance en cours ici.</strong>Les s\u00e9ances dont le contr\u00f4le est pass\u00e9 sont dans les archives, juste en dessous.</div>';
   if(arch.length){
-    var ouvreA = ARCH_OUVERT || !!st.q || !actifs.length;
+    var ouvreA = ARCH_OUVERT || !!st.q;  /* 29/12 (Mamoun) : archives repliees par defaut, meme si la matiere n'a plus de seance en cours */
     h += '<details class="arch" id="arch"'+(ouvreA?" open":"")+'><summary>Archives</summary><div class="list">'+arch.map(card).join("")+'</div></details>';
   }
   $("list").innerHTML = h;
