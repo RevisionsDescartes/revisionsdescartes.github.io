@@ -8,7 +8,8 @@
 (function () {
   "use strict";
   /* 04/12/2026 : appareil parent (reglage de l'accueil, choix de Mamoun : son telephone) = rien n'est note ni envoye. */
-  if (/[?&]test=1\b/.test(location.search) || (function () { try { return localStorage.getItem("coach-parent") === "1"; } catch (e) { return false; } })()) { window.CoachUsage = { add: function () {}, mode: function () {} }; return; }
+  /* 29/12/2026 : page fermee pendant un controle (examen.js) = pas une consultation, rien n'est note. */
+  if (window.COACH_FERME || /[?&]test=1\b/.test(location.search) || (function () { try { return localStorage.getItem("coach-parent") === "1"; } catch (e) { return false; } })()) { window.CoachUsage = { add: function () {}, mode: function () {} }; return; }
   var KEY = "coach-usage", WEB3 = "259de897-beba-4c71-95c8-dcde527b79c1", IDLE = 300000, PAUSE = 2 * 3600000;
   var m = location.pathname.match(/\/coach\/((?:[3456]e)\/[a-z0-9-]+\/[a-z0-9-]+\.html)$/);
   if (!m) { window.CoachUsage = { add: function () {}, mode: function () {} }; return; }
@@ -19,7 +20,7 @@
   var lastAct = Date.now(), lastTick = Date.now();
   function tick() {
     var now = Date.now(), dt = now - lastTick; lastTick = now;
-    if (document.visibilityState === "visible" && now - lastAct < IDLE) cur.s = Math.min(7200, cur.s + Math.round(Math.min(dt, 60000) / 1000));
+    if (!window.COACH_FERME && document.visibilityState === "visible" && now - lastAct < IDLE) cur.s = Math.min(7200, cur.s + Math.round(Math.min(dt, 60000) / 1000));
   }
   function store() {
     tick();
