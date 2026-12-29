@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-28T17:52",
- "construit": "2026-12-28T17:54",
+ "maj": "2026-12-29T17:52",
+ "construit": "2026-12-29T17:54",
  "jours_devoirs": 21,
  "jours_edt": 7,
  "enfants": {
@@ -81,7 +81,104 @@
      "controle": false
     }
    ],
-   "edt": [],
+   "edt": [
+    {
+     "debut": "2027-01-04T08:00",
+     "fin": "2027-01-04T08:55",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "MARCIL M.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T09:00",
+     "fin": "2027-01-04T09:55",
+     "matiere": "DNL Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "OUMOUMAD E.",
+     "salle": "A012 INFO COLLEGE (13)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T10:10",
+     "fin": "2027-01-04T11:05",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "METZ G.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T11:10",
+     "fin": "2027-01-04T12:05",
+     "matiere": "Musique",
+     "code": "",
+     "prof": "MESKINE M.",
+     "salle": "-A  AUDITORIUM Salle Rouicha",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T13:05",
+     "fin": "2027-01-04T13:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A008 (1)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T14:00",
+     "fin": "2027-01-04T14:55",
+     "matiere": "Anglais",
+     "code": "anglais",
+     "prof": "RABOULI M.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T15:00",
+     "fin": "2027-01-04T15:55",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "METZ G.",
+     "salle": "A010 (3)",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T16:10",
+     "fin": "2027-01-04T17:05",
+     "matiere": "Maths",
+     "code": "mathematiques",
+     "prof": "KRUCZEK A.",
+     "salle": "A012 INFO COLLEGE (13)",
+     "annule": false,
+     "statut": "Changement de salle",
+     "controle": false,
+     "sortie": false
+    }
+   ],
    "documents": [
     {
      "date": "2027-01-04",
@@ -393,7 +490,80 @@
      "controle": true
     }
    ],
-   "edt": [],
+   "edt": [
+    {
+     "debut": "2027-01-04T09:00",
+     "fin": "2027-01-04T09:55",
+     "matiere": "Histoire-g\u00e9o",
+     "code": "histoire-geo",
+     "prof": "BOSSY J.",
+     "salle": "A 016-modulaire",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T10:10",
+     "fin": "2027-01-04T11:05",
+     "matiere": "Fran\u00e7ais",
+     "code": "francais",
+     "prof": "BENOMAR A.",
+     "salle": "A117",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T11:10",
+     "fin": "2027-01-04T12:05",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T12:10",
+     "fin": "2027-01-04T13:00",
+     "matiere": "SVT",
+     "code": "svt",
+     "prof": "DIOMANDE V.",
+     "salle": "-A SVT",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T14:00",
+     "fin": "2027-01-04T14:55",
+     "matiere": "Musique",
+     "code": "",
+     "prof": "MESKINE M.",
+     "salle": "-A  AUDITORIUM Salle Rouicha",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    },
+    {
+     "debut": "2027-01-04T15:00",
+     "fin": "2027-01-04T15:55",
+     "matiere": "Arabe",
+     "code": "arabe",
+     "prof": "CHAOUKI M.",
+     "salle": "A116",
+     "annule": false,
+     "statut": "",
+     "controle": false,
+     "sortie": false
+    }
+   ],
    "documents": [
     {
      "date": "2027-01-04",
