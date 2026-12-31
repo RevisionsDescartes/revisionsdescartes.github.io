@@ -19,7 +19,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)); const R={YouTube:0,Facebook:1,
   for(const ul of await p.locator('ul.rows').all()){
    const labs=await ul.locator(':scope > li > a.row').evaluateAll(as=>as.map(a=>{const s=a.querySelector('.src');return s?s.title:''}));
    rows+=labs.length; labs.forEach(l=>{ if(!l) noBadge++; else cnt[l]++; });
-   for(let i=1;i<labs.length;i++) if(R[labs[i]]<R[labs[i-1]]) { bad.push(t); break; }
+   const manual=real.recipes.some(r=>r.pos!==undefined&&(r.type===t||['dejeuner','diner','a-completer'].includes(t))); if(!manual) for(let i=1;i<labs.length;i++) if(R[labs[i]]<R[labs[i-1]]) { bad.push(t); break; }
   }}
  chk(rows>100&&noBadge===0,'toutes les lignes ont une pastille ('+rows+' lignes vues : YT '+cnt.YouTube+', FB '+cnt.Facebook+', maison '+cnt.Maison+')');
  chk(bad.length===0,'ordre YouTube → Facebook → maison dans chaque liste '+bad.join(','));

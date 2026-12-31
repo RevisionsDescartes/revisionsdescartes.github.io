@@ -1,0 +1,83 @@
+const {chromium}=require('playwright'); const fs=require('fs');
+const real=JSON.parse(fs.readFileSync('/home/claude/carnet-recettes/recettes.json','utf8'));
+let ok=true; const chk=(c,m)=>{console.log((c?'OK  ':'FAIL')+' '+m); if(!c) ok=false};
+const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'authorization,content-type,accept','access-control-allow-methods':'GET,PUT,OPTIONS'};
+const gh={file:JSON.parse(JSON.stringify(real)),sha:1,puts:0};
+const ytid=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);return m?m[1]:null};
+const todo=real.recipes.filter(r=>!r.ing.length&&r.type!=='brico'&&ytid(r.url));
+const D1="Délicieux gâteau !\n\nIngrédients :\n- 3 œufs\n- 150 g de sucre\n- 200 g de farine\n▶️ 1 sachet de levure\n\nPréparation :\n1. Battre les œufs avec le sucre.\n2. Ajouter la farine et la levure.\n3. Cuire 30 min à 180 °C.\n\nAbonnez-vous ! https://youtube.com/@chef\n#gateau #facile";
+const D2="Recipe below 👇\n2 cups rice\n1 onion, chopped\n3 tbsp olive oil\n1 tsp salt\nEnjoy!\nhttps://instagram.com/x";
+const D3="Merci d'avoir regardé ! Abonnez-vous.";
+const descFor=(i)=>[D1,D2,D3][i%3];
+let ytCalls=0, ytMode='ok';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await chromium.launch();
+ const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+ await ctx.route(/fonts\.|ytimg|oembed|noembed/,r=>r.abort());
+ await ctx.route('https://www.googleapis.com/**',route=>{ytCalls++; const u=new URL(route.request().url());
+  if(ytMode==='bad') return route.fulfill({status:400,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify({error:{errors:[{reason:'keyInvalid'}]}})});
+  const ids=u.searchParams.get('id').split(','); chk(ids.length<=50,'lot de '+ids.length+' ≤ 50');
+  const items=ids.filter((x,k)=>x!==ytid(todo[todo.length-1].url)).map(id=>{const k=todo.findIndex(r=>ytid(r.url)===id);return {id,snippet:{title:'Titre API '+id,description:k>=0?descFor(k):D1}}});
+  return route.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify({items})});});
+ await ctx.route('https://api.github.com/**',async route=>{const req=route.request();const u=new URL(req.url());
+  const json=(s,o)=>route.fulfill({status:s,headers:{...CORS,'content-type':'application/json'},body:JSON.stringify(o)});
+  if(req.method()==='OPTIONS')return route.fulfill({status:204,headers:CORS});
+  if(u.pathname.endsWith('/contents/recettes.json')){
+   if(req.method()==='GET')return json(200,{sha:'s'+gh.sha,content:Buffer.from(JSON.stringify(gh.file)).toString('base64')});
+   const bd=JSON.parse(req.postData());gh.file=JSON.parse(Buffer.from(bd.content,'base64').toString('utf8'));gh.sha++;gh.puts++;return json(200,{content:{sha:'s'+gh.sha}});}
+  return json(200,{permissions:{pull:true,push:true}});});
+ await ctx.addInitScript(()=>{ if(!localStorage.getItem('carnet:cfg')) localStorage.setItem('carnet:cfg',JSON.stringify({repo:'RevisionsDescartes/carnet-recettes',token:'good'}));});
+ const p=await ctx.newPage(); p.errs=[]; p.on('pageerror',e=>p.errs.push(String(e)));
+ await p.goto('http://localhost:8765/#accueil'); await sleep(1200);
+ await p.goto('http://localhost:8765/#reglages'); await sleep(400);
+ chk(/clé YouTube/.test(await p.locator('section.fill').textContent()),'sans clé : invitation à ajouter une clé');
+ // clé invalide
+ ytMode='bad'; await p.fill('#c-yt','AIzaFAUSSECLE1234567890abcdefghijkl'); await p.locator('button:has-text("Enregistrer et tester")').click(); await sleep(700);
+ chk(/refusée/.test(await p.locator('.ytmsg').textContent()),'clé refusée : message clair');
+ ytMode='ok'; await p.fill('#c-yt','AIzaBONNECLE1234567890abcdefghijklm'); await p.locator('button:has-text("Enregistrer et tester")').click(); await sleep(700);
+ chk(/valide/.test(await p.locator('.ytmsg').textContent()),'clé valide');
+ chk(JSON.parse(await p.evaluate(()=>localStorage.getItem('carnet:cfg'))).yt==='AIzaBONNECLE1234567890abcdefghijklm','clé gardée sur l’appareil');
+ chk(!JSON.stringify(gh.file).includes('AIza'),'clé jamais écrite dans le dépôt');
+ await p.goto('http://localhost:8765/#accueil'); await sleep(200); await p.goto('http://localhost:8765/#reglages'); await sleep(400);
+ const go=p.locator('button:has-text("Lire les descriptions YouTube")'); chk(await go.count()===1,'bouton « Lire les descriptions YouTube ('+todo.length+') »');
+ chk(await p.locator('details.nlm').count()===1,'NotebookLM rangé en méthode secondaire');
+ const c0=ytCalls; await go.click(); await sleep(1200);
+ chk(ytCalls-c0===Math.ceil(todo.length/50),'un appel par lot de 50 ('+(ytCalls-c0)+')');
+ const note=await p.locator('.ytbatch .fillprev > p.note').textContent(); console.log('   ',note);
+ const nRows=await p.locator('.ytbatch .fillrows li').count();
+ const lastId=ytid(todo[todo.length-1].url); const expRows=todo.filter((r,k)=>ytid(r.url)!==lastId&&k%3!==2).length;
+ chk(nRows===expRows&&/introuvable/.test(note),'fiches trouvées : '+nRows+' (attendu '+expRows+'), vidéo absente signalée');
+ await p.locator('.ytbatch .fillrows li').nth(0).locator('summary').click();
+ const pre=await p.locator('.ytbatch .fillrows li').nth(0).locator('.fillpre').textContent();
+ chk(/^3 œufs\n150 g de sucre\n200 g de farine\n1 sachet de levure\n\n1\. Battre/.test(pre),'lecture d’une description française (puces, emoji, étapes numérotées)');
+ const r1=await p.locator('.ytbatch .fillrows li').nth(1).locator('.fillpre').evaluate(e=>e.textContent);
+ chk(/^2 cups rice\n1 onion, chopped\n3 tbsp olive oil\n1 tsp salt$/.test(r1),'liste sans titre « Ingrédients » repérée aux quantités');
+ await p.locator('.ytbatch .fillrows input').nth(1).uncheck();
+ await p.locator('.ytbatch .fillprev > button').click(); await sleep(1000);
+ chk(gh.puts===1,'un seul enregistrement');
+ const t0=gh.file.recipes.find(r=>r.id===todo[0].id), t1=gh.file.recipes.find(r=>r.id===todo[1].id), t2=gh.file.recipes.find(r=>r.id===todo[2].id);
+ chk(t0.ing.length===4&&t0.steps.length===3&&t0.lvl==='partial'&&/description/.test(t0.ingNote)&&t0.desc===D1,'fiche cochée : ingrédients, étapes, mention « à vérifier », description');
+ chk(!t1.ing.length&&t1.desc===D2,'fiche décochée : description gardée sans ingrédients');
+ chk(!t2.ing.length&&t2.desc===D3,'vidéo sans liste : description gardée pour Claude');
+ const o0=real.recipes.find(r=>r.id===todo[0].id); chk(t0.name===o0.name&&t0.type===o0.type&&t0.url===o0.url&&JSON.stringify(t0.meals)===JSON.stringify(o0.meals),'nom, type, lien, repas inchangés');
+ const untouched=gh.file.recipes.filter(r=>!todo.some(t=>t.id===r.id)); chk(JSON.stringify(untouched)===JSON.stringify(real.recipes.filter(r=>!todo.some(t=>t.id===r.id))),'autres recettes strictement identiques');
+ // fiche : description repliable
+ await p.goto('http://localhost:8765/#'+t2.id); await sleep(300);
+ chk(await p.locator('details.descbox').count()===1,'fiche : « Description de la vidéo » repliable');
+ // nouvelle recette : pré-remplissage
+ await p.goto('http://localhost:8765/#ajouter/gateaux'); await sleep(300);
+ await p.fill('#f-url','https://www.youtube.com/watch?v=ABCDEFGHIJK'); await p.locator('#f-url').dispatchEvent('change'); await sleep(700);
+ chk((await p.inputValue('#f-ing')).split('\n').length===4&&(await p.inputValue('#f-steps')).split('\n').length===3,'nouvelle recette : ingrédients et étapes pré-remplis');
+ chk(/vérifiez/.test(await p.locator('.descmsg').textContent())&&(await p.inputValue('#f-name'))==='Titre API ABCDEFGHIJK','message + titre repris');
+ await p.locator('button[type=submit]').last().click(); await sleep(1000);
+ const nr=gh.file.recipes.find(r=>r.url==='https://www.youtube.com/watch?v=ABCDEFGHIJK');
+ chk(nr&&nr.ing.length===4&&nr.lvl==='partial'&&nr.desc===D1,'enregistrée avec description et mention « à vérifier »');
+ // modification sans toucher : description conservée
+ await p.goto('http://localhost:8765/#modifier/'+nr.id); await sleep(300); await p.fill('#f-cook','40 min'); await p.locator('button[type=submit]').last().click(); await sleep(900);
+ const nr2=gh.file.recipes.find(r=>r.id===nr.id); chk(nr2.desc===D1&&nr2.cook==='40 min','modification : description conservée');
+ // sans clé : rien n'est appelé
+ await p.evaluate(()=>{const c=JSON.parse(localStorage.getItem('carnet:cfg'));delete c.yt;localStorage.setItem('carnet:cfg',JSON.stringify(c));}); await p.reload(); await sleep(900);
+ const c1=ytCalls; await p.goto('http://localhost:8765/#ajouter'); await sleep(200); await p.fill('#f-url','https://youtu.be/ZZZZZZZZZZZ'); await p.locator('#f-url').dispatchEvent('change'); await sleep(500);
+ chk(ytCalls===c1,'sans clé : aucun appel à YouTube');
+ chk(p.errs.length===0,'aucune erreur JS '+p.errs.join('|'));
+ await b.close(); console.log(ok?'TOUT OK':'ECHEC'); process.exit(ok?0:1);})();

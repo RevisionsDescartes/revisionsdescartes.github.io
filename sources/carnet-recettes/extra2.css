@@ -180,3 +180,9 @@ body.hasbar { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
 .rows.reord.isdrag { -webkit-user-select: none; user-select: none; }
 .rows.reord .rrow.dragging { background: var(--accent-soft); box-shadow: 0 6px 18px rgba(0,0,0,0.18); position: relative; z-index: 2; border-radius: 0.6rem; }
 .rows.reord .rrow.dragging .rhandle { color: var(--accent); cursor: grabbing; }
+/* Description YouTube */
+.descbox > summary { cursor: pointer; font-weight: 600; }
+.desctext { white-space: pre-wrap; margin: 0.6rem 0 0; color: var(--muted); font-size: 0.92rem; max-height: 28rem; overflow: auto; overflow-wrap: anywhere; }
+.descmsg:empty { display: none; }
+.ytbatch { margin: 0.6rem 0 1rem; }
+.fillsee.nlm { margin-top: 0.8rem; }

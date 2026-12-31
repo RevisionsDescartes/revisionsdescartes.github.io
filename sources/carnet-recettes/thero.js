@@ -16,8 +16,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await p.goto('http://localhost:8765/#'+t); await sleep(150);
   const rows=await p.locator('ul.rows > li > a.row').evaluateAll(as=>as.map(a=>[a.getAttribute('href'),(a.querySelector('.th')||{getAttribute:()=>null}).getAttribute('data-vg'),!!a.querySelector('.th.ph')]));
   for(const [href,vg,ph] of rows.slice(0,6)){ await p.goto('http://localhost:8765/'+href); await sleep(150);
-   const hv=await p.locator('.hero').getAttribute('data-vg'); const hph=await p.locator('.hero .ic-box').count();
-   n++; if((vg&&hv===vg)||(!vg&&hph&&!hv)) same++; else bad.push(href+' '+vg+' / '+hv);
+   const hv=await p.locator('.hero').getAttribute('data-vg'); const hph=await p.locator('.hero .ic-box').count(); const own=await p.locator('.hero.own').count();
+   n++; if((vg&&hv===vg)||(!vg&&hph&&!hv)||(!vg&&!ph&&own)) same++; else bad.push(href+' '+vg+' / '+hv);
   }}
  chk(same===n,'fiche = même image que la liste ('+same+'/'+n+') '+bad.slice(0,4).join(' | '));
  await p.goto('http://localhost:8765/#plats'); await sleep(150);

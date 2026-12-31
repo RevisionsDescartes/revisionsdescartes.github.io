@@ -47,7 +47,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const n2=await p.locator('ul.rows > li > a.row .rn').allTextContents();
  chk(JSON.stringify(n2)===JSON.stringify(exp),'liste normale dans le nouvel ordre');
  const pl=gh.file.recipes.filter(r=>r.type==='plats'); chk(pl.every(r=>typeof r.pos==='number'),'rangs enregistrés pour toutes les fiches du type');
- chk(gh.file.recipes.filter(r=>r.type!=='plats').every(r=>r.pos===undefined),'autres types intacts');
+ chk(gh.file.recipes.filter(r=>r.type!=='plats').every(r=>{const o=real.recipes.find(x=>x.id===r.id);return o&&o.pos===r.pos;}),'autres types intacts');
  // annuler
  await p.locator('button:has-text("Réorganiser")').click(); await sleep(150);
  await drag(5,1); await p.locator('.rcancel').first().click(); await sleep(200);

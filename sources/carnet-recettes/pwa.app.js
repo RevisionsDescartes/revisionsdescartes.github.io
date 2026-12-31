@@ -165,6 +165,7 @@
     var c0 = JSON.parse(lsGet('carnet:cfg') || '{}');
     if (typeof c0.repo === 'string' && REPO_RE.test(c0.repo)) cfg.repo = c0.repo;
     if (typeof c0.token === 'string') cfg.token = c0.token.trim();
+    if (typeof c0.yt === 'string' && /^[A-Za-z0-9_-]{20,60}$/.test(c0.yt.trim())) cfg.yt = c0.yt.trim();   // clé API YouTube, gardée sur cet appareil
   } catch (e) {}
   function saveCfg() { lsSet('carnet:cfg', JSON.stringify(cfg)); }
   function canEdit() { return !!cfg.token; }
@@ -237,6 +238,7 @@
       meals: cleanMeals(o.meals), status: cleanStatus(o.status), pairs: cleanPairs(o.pairs, id)
     };
     var ph = cleanPhoto(o.photo); if (ph) out.photo = ph;
+    var ds = str(o.desc, 5000); if (ds) out.desc = ds;   // description de la vidéo (lue par Claude pour compléter la fiche)
     if (typeof o.pos === 'number' && o.pos >= 0 && o.pos < 10000 && Math.floor(o.pos) === o.pos) out.pos = o.pos;   // rang choisi à la main dans son type   // champ absent quand il n'y a pas de photo (fichier inchangé pour les autres fiches)
     return out;
   }
@@ -317,6 +319,8 @@
     rec.pairs = i >= 0 ? out[i].pairs.slice() : [];
     var ph = op.photo !== undefined ? cleanPhoto(op.photo) : (i >= 0 ? (out[i].photo || '') : '');   // la photo ne change que si l'opération le dit
     if (ph) rec.photo = ph; else delete rec.photo;
+    var dsc = op.desc !== undefined ? str(op.desc, 5000) : (i >= 0 ? (out[i].desc || '') : '');
+    if (dsc) rec.desc = dsc; else delete rec.desc;
     if (i >= 0 && out[i].type === rec.type && out[i].pos !== undefined) rec.pos = out[i].pos; else delete rec.pos;   // le rang ne vaut que dans le même type
     if (i >= 0) out[i] = rec; else out.unshift(rec);
     return out;
@@ -343,10 +347,18 @@
       c.ing = it.ing; c.steps = it.steps; c.tips = it.tips && it.tips.length ? it.tips : o.tips;
       if (it.cook) c.cook = it.cook; if (it.servings) c.servings = it.servings;
       c.lvl = it.lvl === 'complete' ? 'complete' : 'partial'; c.probable = [];
-      c.ingNote = 'Fiche tirée de la transcription de la vidéo (NotebookLM) : à vérifier.'; c.stepsNote = ''; c.sum = '';
+      c.ingNote = typeof it.note === 'string' && it.note ? it.note.slice(0, 200) : 'Fiche tirée de la transcription de la vidéo (NotebookLM) : à vérifier.'; c.stepsNote = ''; c.sum = '';
       var n = normalize(c); if (n) out[at[it.id]] = n;
     });
     return out;
+  }
+  function applyDescs(list, map) {   // descriptions récupérées en lot
+    if (!map || typeof map !== 'object') return list;
+    return list.map(function (r) {
+      if (!Object.prototype.hasOwnProperty.call(map, r.id)) return r;
+      var d = str(map[r.id], 5000); if (!d || d === r.desc) return r;
+      var c = {}; Object.keys(r).forEach(function (k) { c[k] = r[k]; }); c.desc = d; return c;
+    });
   }
   /* Écrit une modification : relit toujours la dernière version avant d'appliquer, et réessaie si un autre appareil a écrit entre-temps. */
   function commit(op, message) {
@@ -360,6 +372,7 @@
         if (op.pairs) list = applyPairs(list, op.pairs);
         if (op.fill) list = applyFill(list, op.fill);
         if (op.reorder) list = applyReorder(list, op.reorder);
+        if (op.descs) list = applyDescs(list, op.descs);
         var ord = op.order ? parseOrder(op.order) : rm.order;
         var dis = op.dismiss ? cleanDismissed(rm.dismissed.concat([op.dismiss])) : rm.dismissed;
         var body = { message: message.slice(0, 120), content: b64enc(JSON.stringify({ recipes: list, typeOrder: ord, dismissed: dis }, null, 1) + '\n'), branch: BRANCH };
@@ -1057,6 +1070,10 @@
     }
     if (r.url && !bare) s2.appendChild(ext(r.url, 'btn', r.btn || 'Ouvrir ↗'));
     (more || view).appendChild(s2);
+    if (r.desc) {
+      var dd = el('details', 'sheet descbox'); dd.appendChild(el('summary', null, 'Description de la vidéo'));
+      dd.appendChild(el('p', 'desctext', r.desc)); (more || view).appendChild(dd);
+    }
     if (!tip) pairSection(r);
     if (canEdit()) {
       var rb = el('div', 'rowbtns');
@@ -1409,6 +1426,73 @@
       } catch (e) { end(null); }
     });
   }
+  /* API YouTube (clé de l'utilisateur, limitée au site de l'appli) : titre et description des vidéos */
+  function ytApi(ids) {
+    ids = ids.filter(function (x) { return /^[\w-]{11}$/.test(x); });
+    var out = {}, chunks = [];
+    for (var k = 0; k < ids.length; k += 50) chunks.push(ids.slice(k, k + 50));
+    return chunks.reduce(function (pr, ch) {
+      return pr.then(function () {
+        var u = 'https://www.googleapis.com/youtube/v3/videos?part=snippet&maxResults=50&id=' + ch.join(',') + '&key=' + encodeURIComponent(cfg.yt);
+        return fetch(u, { credentials: 'omit' }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok) { var e = new Error('yt'); e.status = r.status; e.reason = (((j.error || {}).errors || [])[0] || {}).reason || ''; throw e; }
+            (j.items || []).forEach(function (it) {
+              var sn = it.snippet || {};
+              if (typeof it.id === 'string') out[it.id] = { title: cleanTitle(sn.title), desc: String(sn.description || '').slice(0, 5000) };
+            });
+          });
+        }, function () { var e = new Error('yt'); e.status = 0; throw e; });
+      });
+    }, Promise.resolve()).then(function () { return out; });
+  }
+  function ytError(e) {
+    var why = e && e.reason;
+    if (e && e.status === 0) return 'Pas de connexion. Réessayez.';
+    if (why === 'keyInvalid' || why === 'badRequest' || (e && e.status === 400)) return 'La clé YouTube est refusée : vérifiez-la dans Réglages.';
+    if (why === 'quotaExceeded' || why === 'dailyLimitExceeded') return 'Quota YouTube du jour dépassé : réessayez demain.';
+    if (why === 'accessNotConfigured') return 'L’API « YouTube Data API v3 » n’est pas activée sur votre projet Google Cloud.';
+    if (e && e.status === 403) return 'Clé YouTube refusée pour ce site : vérifiez la restriction « Sites web » de la clé (revisionsdescartes.github.io/*).';
+    return 'La lecture de YouTube a échoué' + (e && e.status ? ' (' + e.status + ')' : '') + '.';
+  }
+  // Repère dans une description la liste d'ingrédients et les étapes (règles simples ; Claude fait mieux ensuite)
+  function parseDesc(text) {
+    var L = String(text || '').replace(/\r/g, '').split('\n').map(function (x) { return x.trim(); });
+    var ING = /^[^a-z0-9\u0600-\u06ff]*(ingr[ée]dients?|ingredientes|zutaten|ingrediënten|المكونات|المقادير|مقادير)\b[^a-z0-9]*?(\(.*\))?\s*[:：]?\s*$/i;
+    var STP = /^[^a-z0-9\u0600-\u06ff]*(pr[ée]paration|instructions?|[ée]tapes?|steps?|method[e]?|m[ée]thode|directions|recette|zubereitung|طريقة التحضير|الطريقة)\b.*$/i;
+    var STOP = /https?:\/\/|www\.|#\w|abonne|subscribe|follow|suivez|instagram|tiktok|facebook|music|musique|♪|©|merci d|thanks for|n'oubliez|don't forget|like/i;
+    function clean(x) { return x.replace(/^([-–•*·▪►✔✅☑️🔸🔹▶️➡️]|\d{1,2}\s*[.)-]|\p{Extended_Pictographic}|\uFE0F)+\s*/u, '').trim(); }
+    function block(from, isStep) {
+      var out = [], blank = 0;
+      for (var i = from; i < L.length && out.length < 60; i++) {
+        var x = L[i];
+        if (!x) { if (++blank >= 2 && out.length) break; continue; }
+        if (STOP.test(x)) { if (out.length) break; continue; }
+        if (!isStep && STP.test(x) && x.length < 50) break;
+        if (isStep && ING.test(x)) break;
+        blank = 0; var c = clean(x); if (c && c.length <= (isStep ? 600 : 200)) out.push(c);
+      }
+      return out;
+    }
+    var res = { ing: [], steps: [] }, iI = -1, iS = -1;
+    for (var i = 0; i < L.length; i++) {
+      if (iI < 0 && ING.test(L[i]) && L[i].length < 60) iI = i;
+      else if (iS < 0 && iI >= 0 && STP.test(L[i]) && L[i].length < 50) iS = i;
+    }
+    if (iI >= 0) res.ing = block(iI + 1, false);
+    else {   // pas de titre « Ingrédients » : suite d'au moins 3 lignes qui commencent par une quantité
+      var run = [];
+      for (var j = 0; j < L.length; j++) {
+        if (/^([-•*·]\s*)?(\d+([.,/]\d+)?|½|¼|¾|une?|deux|trois|quelques|\d)\s*\S/i.test(L[j]) && L[j].length < 120 && !STOP.test(L[j])) run.push(clean(L[j]));
+        else { if (run.length >= 3) break; run = []; }
+      }
+      if (run.length >= 3) res.ing = run;
+    }
+    if (iS >= 0) res.steps = block(iS + 1, true);
+    if (res.ing.length < 2) res.ing = [];
+    return res;
+  }
+  var DESC_NOTE = 'Repris de la description de la vidéo : à vérifier.';
   function cleanTitle(t) {
     t = (typeof t === 'string' ? t : '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
     if (t.length < 3 || /^https?:\/\//i.test(t)) return '';
@@ -1517,8 +1601,30 @@
       });
     }
     inUrl.addEventListener('change', proposeTitle);
-    inUrl.addEventListener('paste', function () { setTimeout(function () { inUrl.value = pickUrl(inUrl.value); proposeTitle(); }, 0); });
+    inUrl.addEventListener('paste', function () { setTimeout(function () { inUrl.value = pickUrl(inUrl.value); proposeTitle(); proposeDesc(); }, 0); });
     setTimeout(proposeTitle, 0);
+    // Description YouTube : récupérée avec la clé de l'appareil, ingrédients et étapes proposés s'ils sont vides
+    var fetchedDesc = '', descIng = '', descSteps = '', descSeq = 0;
+    var descMsg = el('p', 'help descmsg'); descMsg.setAttribute('aria-live', 'polite');
+    function proposeDesc() {
+      var u = pickUrl(inUrl.value), yid = ytId(u), seq = ++descSeq;
+      if (!cfg.yt || !yid || (rec && rec.desc && rec.url === u)) return;
+      descMsg.textContent = 'Lecture de la description de la vidéo…';
+      ytApi([yid]).then(function (m) {
+        if (seq !== descSeq || !document.body.contains(inUrl)) return;
+        var v = m[yid]; descMsg.textContent = '';
+        if (!v) { descMsg.textContent = 'Vidéo introuvable sur YouTube (privée ou supprimée ?).'; return; }
+        fetchedDesc = v.desc;
+        if (v.title && !nameTouched && (!inName.value.trim() || inName.value === autoFilled)) { inName.value = v.title; autoFilled = v.title; }
+        var pd = parseDesc(v.desc), did = [];
+        if (pd.ing.length && !taIng.value.trim()) { taIng.value = pd.ing.join('\n'); descIng = taIng.value; did.push(plural(pd.ing.length, 'ingrédient', 'ingrédients')); }
+        if (pd.steps.length && !taSteps.value.trim()) { taSteps.value = pd.steps.join('\n'); descSteps = taSteps.value; did.push(plural(pd.steps.length, 'étape', 'étapes')); }
+        descMsg.textContent = did.length ? did.join(' et ') + ' repris de la description de la vidéo : vérifiez-les.'
+          : (v.desc ? 'La description ne contient pas de liste d’ingrédients reconnaissable ; elle sera gardée pour que Claude la lise.' : 'Cette vidéo n’a pas de description.');
+      }, function (e) { if (seq === descSeq) descMsg.textContent = ytError(e); });
+    }
+    inUrl.addEventListener('change', proposeDesc);
+    setTimeout(proposeDesc, 0);
 
     var ft = el('fieldset', 'field');
     ft.appendChild(el('legend', 'lbl', (editing || pre) ? 'Type de plat' : 'Type de plat (facultatif si vous collez un lien)'));
@@ -1571,7 +1677,7 @@
     var inServ = textInput('f-serv', rec && rec.servings, 60, 'Ex. : 4 personnes');
     var fServ = field('f-serv', 'Nombre de personnes (facultatif)', inServ); f.appendChild(fServ);
     var taIng = textArea('f-ing', rec && rec.ing.join('\n'), '2 œufs\n150 g de farine\n1 pincée de sel');
-    var fIng = field('f-ing', 'Ingrédients', taIng, 'Un ingrédient par ligne.'); f.appendChild(fIng);
+    var fIng = field('f-ing', 'Ingrédients', taIng, 'Un ingrédient par ligne.'); f.appendChild(fIng); fIng.appendChild(descMsg);
     var taSteps = textArea('f-steps', rec && rec.steps.join('\n'), 'Mélanger les ingrédients secs.\nAjouter les œufs.\nCuire 20 minutes à 180 °C.');
     var fSteps = field('f-steps', 'Étapes de la recette', taSteps, 'Une étape par ligne. Les numéros sont ajoutés automatiquement.'); f.appendChild(fSteps);
     // Une astuce n'est pas un plat : ni repas, ni cuisson, ni nombre de personnes ; le matériel remplace les ingrédients.
@@ -1667,13 +1773,15 @@
         sum: rec && !ingChanged ? rec.sum : ing.slice(0, 4).join(', '),
         ts: rec ? rec.ts : Date.now(),
         status: cleanStatus((f.querySelector('input[name="status"]:checked') || {}).value),
+        desc: fetchedDesc || undefined,
         meals: TIPTYPES[type] ? [] : cleanMeals(Array.prototype.map.call(f.querySelectorAll('input[name="meal"]:checked:not(:disabled)'), function (x) { return x.value; }))
       };
+      if (descIng && taIng.value === descIng && ing.length && (!rec || !rec.ing.length)) { out.lvl = 'partial'; out.ingNote = DESC_NOTE; }   // liste reprise telle quelle de la description
       save.disabled = true; topSave.disabled = true; status.textContent = newShot ? 'Envoi de la photo…' : 'Enregistrement…';
       var oldPhoto = rec ? rec.photo : '';
       (newShot ? uploadPhoto(id, newShot) : Promise.resolve(dropPhoto ? '' : undefined)).then(function (ph) {
         status.textContent = 'Enregistrement…';
-        return commit({ id: id, rec: out, dismiss: pre ? pre.key : undefined, photo: ph }, (rec ? 'Modifie : ' : 'Ajoute : ') + name).then(function () { return ph; });
+        return commit({ id: id, rec: out, dismiss: pre ? pre.key : undefined, photo: ph, desc: fetchedDesc || undefined }, (rec ? 'Modifie : ' : 'Ajoute : ') + name).then(function () { return ph; });
       }).then(function (ph) {
         if (ph !== undefined && oldPhoto && oldPhoto !== ph) dropPhotoFile(oldPhoto);
         if (pre) { flash = '« ' + name + ' » enregistrée.'; location.hash = '#a-identifier'; } else location.hash = '#' + id;
@@ -1709,9 +1817,24 @@
     ].forEach(function (x) { ol.appendChild(el('li', null, x)); });
     how.appendChild(ol); f.appendChild(how);
 
+    var inYt = el('input'); inYt.type = 'password'; inYt.id = 'c-yt'; inYt.autocomplete = 'off'; inYt.autocapitalize = 'off'; inYt.spellcheck = false;
+    inYt.placeholder = cfg.yt ? 'Clé enregistrée : laissez vide pour la garder' : 'AIza…';
+    f.appendChild(field('c-yt', 'Clé YouTube (facultatif)', inYt, 'Pour reprendre les ingrédients des descriptions de vidéos. Elle reste sur cet appareil.'));
+    var howY = el('details', 'qgroup');
+    var hsY = el('summary'); hsY.appendChild(el('span', null, 'Comment créer la clé YouTube')); howY.appendChild(hsY);
+    var olY = el('ol', 'tips howto');
+    ['Sur console.cloud.google.com, connecté à votre compte Google : créez un projet (par exemple « Carnet de recettes »).',
+     'Menu « API et services » > « Bibliothèque » : cherchez « YouTube Data API v3 » et activez-la. C’est gratuit, aucune carte bancaire n’est demandée.',
+     '« API et services » > « Identifiants » > « Créer des identifiants » > « Clé API ».',
+     'Modifiez la clé : « Restrictions relatives aux applications » → « Sites web », ajoutez https://revisionsdescartes.github.io/* ; « Restrictions relatives aux API » → « YouTube Data API v3 » seulement.',
+     'Copiez la clé (elle commence par AIza) et collez-la ci-dessus, puis « Enregistrer et tester ».'
+    ].forEach(function (x) { olY.appendChild(el('li', null, x)); });
+    howY.appendChild(olY); f.appendChild(howY);
+
     var msg = el('p', 'status'); msg.setAttribute('aria-live', 'polite');
     var err = el('p', 'err'); err.setAttribute('role', 'alert');
-    f.appendChild(err); f.appendChild(msg);
+    var msgY = el('p', 'status ytmsg'); msgY.setAttribute('aria-live', 'polite');
+    f.appendChild(err); f.appendChild(msg); f.appendChild(msgY);
     var actions = el('div', 'actions');
     var save = el('button', 'btn', 'Enregistrer et tester'); save.type = 'submit';
     actions.appendChild(save);
@@ -1720,13 +1843,23 @@
       forget.onclick = function () { cfg.token = ''; saveCfg(); lastSync = 0; route(true); };
       actions.appendChild(forget);
     }
+    if (cfg.yt) {
+      var forgetY = el('button', 'btn danger', 'Oublier la clé YouTube'); forgetY.type = 'button';
+      forgetY.onclick = function () { delete cfg.yt; saveCfg(); route(true); };
+      actions.appendChild(forgetY);
+    }
     f.appendChild(actions);
     f.addEventListener('submit', function (ev) {
       ev.preventDefault(); err.textContent = ''; msg.textContent = '';
       var repo = inRepo.value.trim();
       if (!REPO_RE.test(repo)) { err.textContent = 'Le dépôt doit s’écrire propriétaire/nom.'; inRepo.focus(); return; }
-      var tok = inTok.value.trim();
-      cfg.repo = repo; if (tok) cfg.token = tok; saveCfg();
+      var tok = inTok.value.trim(), yk = inYt.value.trim();
+      if (yk && !/^[A-Za-z0-9_-]{20,60}$/.test(yk)) { err.textContent = 'Cette clé YouTube n’a pas le bon format (elle commence en général par AIza).'; inYt.focus(); return; }
+      cfg.repo = repo; if (tok) cfg.token = tok; if (yk) cfg.yt = yk; saveCfg();
+      if (yk) {   // test de la clé sur une vidéo du carnet
+        var anyYt = R.map(function (r) { return ytId(r.url); }).filter(Boolean)[0] || 'dQw4w9WgXcQ';
+        ytApi([anyYt]).then(function () { msgY.textContent = 'Clé YouTube valide.'; }, function (e) { msgY.textContent = ytError(e); });
+      }
       save.disabled = true; msg.textContent = 'Test de la connexion…';
       api('/repos/' + cfg.repo).then(function (j) {
         save.disabled = false; msg.textContent = '';
@@ -1827,7 +1960,10 @@
       var todo = fillTodo(), lot = todo.slice(0, FILL_LOT);
       if (msg) { var ok = el('p', 'status', msg); ok.setAttribute('role', 'status'); body.appendChild(ok); }
       if (!todo.length) { body.appendChild(el('p', 'note', 'Toutes les recettes YouTube ont déjà leurs ingrédients.')); return; }
-      body.appendChild(el('p', 'note', plural(todo.length, 'recette YouTube n’a', 'recettes YouTube n’ont') + ' pas encore d’ingrédients. NotebookLM (notebooklm.google.com) peut les lire à votre place, par lots de ' + FILL_LOT + '.'));
+      body.appendChild(el('p', 'note', plural(todo.length, 'recette YouTube n’a', 'recettes YouTube n’ont') + ' pas encore d’ingrédients.'));
+      body.appendChild(ytBatch(todo));
+      var nlm = el('details', 'fillsee nlm'); nlm.appendChild(el('summary', null, 'Autre méthode : NotebookLM, par lots de ' + FILL_LOT));
+      body.appendChild(nlm);
       var ol = el('ol', 'fillsteps');
       var l1 = el('li'); l1.appendChild(el('p', null, 'Dans NotebookLM, créez un carnet et ajoutez ces ' + lot.length + ' liens comme sources (« YouTube » ou « Site web »).'));
       l1.appendChild(el('p', 'help', 'Sur tablette ou téléphone, NotebookLM n’accepte qu’un lien à la fois : copiez-les un par un. Le bouton passe à « Copié ✓ » pour vous repérer.'));
@@ -1855,7 +1991,7 @@
       var err = el('p', 'err'); err.setAttribute('role', 'alert');
       var prev = el('div', 'fillprev');
       l3.appendChild(ta); l3.appendChild(an); l3.appendChild(err); l3.appendChild(prev);
-      ol.appendChild(l1); ol.appendChild(l2); ol.appendChild(l3); body.appendChild(ol);
+      ol.appendChild(l1); ol.appendChild(l2); ol.appendChild(l3); nlm.appendChild(ol);
       an.onclick = function () {
         err.textContent = ''; prev.textContent = '';
         var found = parseFill(ta.value), seen = Object.create(null), rows = [], unknown = 0;
@@ -1887,6 +2023,60 @@
         };
         prev.appendChild(go);
       };
+    }
+    // Toutes les recettes YouTube sans ingrédients en une fois, avec la clé de l'appareil
+    function ytBatch(todo) {
+      var box = el('div', 'ytbatch');
+      if (!cfg.yt) { box.appendChild(el('p', 'help', 'Avec une clé YouTube (plus haut dans Réglages), l’appli reprend les ingrédients des descriptions de vidéos en une fois.')); return box; }
+      var go = el('button', 'btn', 'Lire les descriptions YouTube (' + todo.length + ')'); go.type = 'button';
+      var st = el('p', 'status'); st.setAttribute('aria-live', 'polite');
+      var er = el('p', 'err'); er.setAttribute('role', 'alert');
+      var pv = el('div', 'fillprev');
+      box.appendChild(go); box.appendChild(st); box.appendChild(er); box.appendChild(pv);
+      go.onclick = function () {
+        go.disabled = true; er.textContent = ''; pv.textContent = ''; st.textContent = 'Lecture de ' + plural(todo.length, 'description', 'descriptions') + '…';
+        ytApi(todo.map(function (r) { return ytId(r.url); })).then(function (m) {
+          go.disabled = false; st.textContent = '';
+          var descs = {}, rows = [], none = 0, gone = 0;
+          todo.forEach(function (r) {
+            var v = m[ytId(r.url)];
+            if (!v) { gone++; return; }
+            if (v.desc) descs[r.id] = v.desc;
+            var pd = parseDesc(v.desc);
+            if (pd.ing.length) rows.push({ r: r, c: { id: r.id, ing: pd.ing, steps: pd.steps, tips: [], lvl: 'partial', note: DESC_NOTE } });
+            else none++;
+          });
+          var nd = Object.keys(descs).length;
+          pv.appendChild(el('p', 'note', plural(rows.length, 'fiche trouvée', 'fiches trouvées') + ' dans les descriptions'
+            + (none ? ' · ' + plural(none, 'vidéo sans liste reconnaissable', 'vidéos sans liste reconnaissable') : '')
+            + (gone ? ' · ' + plural(gone, 'vidéo introuvable', 'vidéos introuvables') : '') + '.'));
+          var ul = el('ul', 'fillrows'), boxes = [];
+          rows.forEach(function (x) {
+            var li = el('li'), lab = el('label', 'fillrow'), cb = el('input'); cb.type = 'checkbox'; cb.checked = true;
+            var tx = el('span', 'dtx'); tx.appendChild(el('span', 'tn2', x.r.name));
+            tx.appendChild(el('span', 'td2', plural(x.c.ing.length, 'ingrédient', 'ingrédients') + ' · ' + plural(x.c.steps.length, 'étape', 'étapes')));
+            lab.appendChild(cb); lab.appendChild(tx); li.appendChild(lab);
+            var dt = el('details', 'fillsee'); dt.appendChild(el('summary', null, 'Voir'));
+            dt.appendChild(el('p', 'fillpre', x.c.ing.join('\n') + (x.c.steps.length ? '\n\n' + x.c.steps.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n') : '')));
+            li.appendChild(dt); ul.appendChild(li); boxes.push({ cb: cb, x: x });
+          });
+          if (rows.length) pv.appendChild(ul);
+          if (nd) pv.appendChild(el('p', 'help', 'Les ' + plural(nd, 'description est gardée', 'descriptions sont gardées') + ' avec les recettes : Claude pourra les relire pour compléter les autres fiches.'));
+          if (!nd && !rows.length) return;
+          var sv = el('button', 'btn primary', ''); sv.type = 'button';
+          var sync = function () { var n = boxes.filter(function (b) { return b.cb.checked; }).length; sv.textContent = n ? 'Enregistrer ' + plural(n, 'fiche', 'fiches') : 'Enregistrer les descriptions'; };
+          boxes.forEach(function (b) { b.cb.onchange = sync; }); sync();
+          sv.onclick = function () {
+            var items = boxes.filter(function (b) { return b.cb.checked; }).map(function (b) { return b.x.c; });
+            sv.disabled = true; er.textContent = ''; sv.textContent = 'Enregistrement…';
+            commit({ fill: items, descs: descs }, 'Descriptions YouTube' + (items.length ? ' et ' + plural(items.length, 'fiche', 'fiches') : '')).then(function () {
+              draw(items.length ? plural(items.length, 'fiche enregistrée', 'fiches enregistrées') + '.' : 'Descriptions enregistrées.'); try { sec.scrollIntoView({ block: 'start' }); } catch (e) {}
+            }, function (e) { sv.disabled = false; sync(); er.textContent = writeError(e); });
+          };
+          pv.appendChild(sv);
+        }, function (e) { go.disabled = false; st.textContent = ''; er.textContent = ytError(e); });
+      };
+      return box;
     }
     draw('');
     return sec;
