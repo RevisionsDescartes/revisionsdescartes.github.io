@@ -312,32 +312,33 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
 .parents[open] > summary{margin-bottom:10px}
 .parents .legend,.parents .how{margin-top:12px;box-shadow:none}
 .parents .sendcopy{margin-top:12px}
-/* 01/01/2027 (Mamoun) : plan d'action &#xAB; A faire &#xBB; en une ligne repliee, et copies corrigees des devoirs dans la seance */
-.todo{margin-top:12px;padding:0}
-.todo[hidden]{display:none}
-.todo>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700}
-.todo summary::-webkit-details-marker{display:none}
-.todo>summary .n{margin-left:auto;font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
-.todo>summary .n.ok{background:#1e7b3a;color:#fff}
-.todo>summary svg{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .18s}
-.todo[open]>summary svg{transform:rotate(180deg)}
-.td-b{padding:0 14px 12px}
-.td-b h3{margin:10px 0 2px;font-size:.88rem;color:var(--muted);font-weight:650}
+/* 01/01/2027 (Mamoun) : plan de travail DANS la seance (plus en haut de page), alerte rouge s'il reste une etape aujourd'hui ou en retard, et copies corrigees des devoirs dans la seance */
+.urg{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:3px 11px 3px 3px;border-radius:999px;background:#c8102e;color:#fff;font-size:.84rem;font-weight:750;line-height:1.2}
+.urg i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#c8102e;flex:none;animation:urgp 1.6s ease-out infinite}
+.urg svg{width:19px;height:19px;transform-origin:50% 60%;animation:urgs 1.6s ease-in-out infinite}
+@keyframes urgp{0%{box-shadow:0 0 0 0 rgba(200,16,46,.55)}70%,100%{box-shadow:0 0 0 9px rgba(200,16,46,0)}}
+@keyframes urgs{0%,40%,100%{transform:none}8%,24%{transform:rotate(-14deg)}16%,32%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.urg i,.urg svg{animation:none}}
+.card.urgent{border-color:#c8102e}
+.plan{margin:6px 16px 10px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--line2)}
+.plan.go{border-color:#c8102e;background:color-mix(in srgb,#c8102e 7%,var(--paper))}
+.plan .pt{display:flex;align-items:center;gap:8px;font-weight:750}
+.plan .pt .ok{margin-left:auto;white-space:nowrap;font-size:.8rem;padding:2px 10px;border-radius:999px;background:#1e7b3a;color:#fff}
+.td-b h3{margin:8px 0 0;font-size:.86rem;color:var(--muted);font-weight:650}
 .td-b ul{list-style:none;margin:0;padding:0}
-.td-b li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line2)}
+.td-b li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .td-b li:last-child{border:0}
-.td-b label,.td-b .ev{display:flex;gap:10px;align-items:flex-start;flex:1 1 220px;cursor:pointer}
+.td-b label,.td-b .ev{display:flex;gap:10px;align-items:flex-start;flex:1 1 200px;cursor:pointer}
 .td-b .ev{cursor:default;font-weight:750}
 .td-b input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--brand)}
 .td-b .ev i{width:22px;text-align:center;flex:none;font-style:normal}
-.td-b em{font-style:normal;font-weight:700;color:var(--c)}
 .td-b li.fait label span{text-decoration:line-through;color:var(--muted)}
 .td-b li>.cpl{margin-left:32px;padding:5px 12px;font-size:.82rem}
 .td-s>summary{cursor:pointer;list-style:none;color:var(--brand);font-weight:650;font-size:.9rem;padding:8px 0 2px}
+.td-s>summary::-webkit-details-marker{display:none}
 .dev{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:.84rem;color:var(--muted);font-weight:600}
 .dev .cpl{padding:5px 12px;font-size:.82rem;white-space:normal}
 @media (min-width:640px){.td-b li>.cpl{margin-left:0}}
-@media (prefers-color-scheme:dark){.td-b em{color:color-mix(in srgb,var(--c) 60%,#fff)}}
 </style>
 </head>
 <body>
@@ -361,7 +362,6 @@ details.usage .ud{color:var(--muted);font-weight:400;font-size:.8rem}
   <div class="panel">
     <div class="seg" role="group" aria-label="Niveau" id="levels"></div>
   </div>
-  <details class="panel todo" id="todo" hidden></details>
   <section class="panel medals" id="medals" hidden aria-live="polite"></section>
 
 
@@ -509,13 +509,13 @@ function renderSubjects(){
 }
 
 function renderList(){
-  renderProfil(); renderMedals(); renderTodo();
+  renderProfil(); renderMedals();
   var q = norm(st.q).trim(), words = q ? q.split(" ") : [];
   var rows = LESSONS.filter(function(x){
     if(st.n && x.n.code!==st.n) return false;
     if(st.m && x.m.code!==st.m) return false;
     return words.every(function(w){ return x.key.indexOf(w) >= 0; });
-  }).sort(function(a,b){ return b.last.localeCompare(a.last); });
+  }).sort(function(a,b){ var ua = !!alertePlan(a), ub = !!alertePlan(b); return ub-ua || (ua ? String(a.l.controle_le||"9").localeCompare(String(b.l.controle_le||"9")) : 0) || b.last.localeCompare(a.last); });  /* 01/01/2027 : seance avec etape a faire en premier */
   var title = "S\u00e9ances r\u00e9centes";
   if(st.m){ var mm = subjectsFor().filter(function(s){return s.code===st.m;})[0]; title = mm ? mm.nom : title; }
   if(st.q) title = "R\u00e9sultats pour \u00ab "+st.q+" \u00bb";
@@ -597,8 +597,9 @@ function card(x){
   var eds = edHtml(tri[0]);
   if(tri.length > 1) eds += '<details class="prev"><summary>\u00c9ditions pr\u00e9c\u00e9dentes ('+(tri.length-1)+')</summary>'+tri.slice(1).map(function(e){ return edHtml(e, true); }).join("")+'</details>';
   var op = estOuvert(x), id = "c"+(++CID);
-  return '<article class="card'+(op?"":" shut")+'" data-id="'+esc(lid(x))+'" style="--c:'+c+';--lc:'+levelColor(x.n.code)+'"><div class="card-h" role="button" tabindex="0" aria-expanded="'+op+'" aria-controls="'+id+'"><span class="tile sm">'+(ICONS[x.m.code]||I.quiz)+'</span><div class="t">'+
-    '<h3>'+esc(x.l.titre)+'</h3>'+dateCtrl(x)+'<div class="sum">'+resume(x)+'</div></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="cbody" id="'+id+'"'+(op?"":" hidden")+'>'+ligneMed(x)+eds+'</div></article>';
+  var al = alertePlan(x);
+  return '<article class="card'+(op?"":" shut")+(al?" urgent":"")+'" data-id="'+esc(lid(x))+'" style="--c:'+c+';--lc:'+levelColor(x.n.code)+'"><div class="card-h" role="button" tabindex="0" aria-expanded="'+op+'" aria-controls="'+id+'"><span class="tile sm">'+(ICONS[x.m.code]||I.quiz)+'</span><div class="t">'+
+    '<h3>'+esc(x.l.titre)+'</h3>'+dateCtrl(x)+'<div class="zurg">'+al+'</div><div class="sum">'+resume(x)+'</div></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="cbody" id="'+id+'"'+(op?"":" hidden")+'><div class="zplan">'+blocPlan(x)+'</div>'+ligneMed(x)+eds+'</div></article>';
 }
 var CID = 0;
 function basculer(h){
@@ -688,37 +689,37 @@ function copiesDevoirs(e){
   e.pieces.forEach(function(p){ var k = (p.href||"").replace(/-[a-z]+\.html$/,""); if(vu[k]) return; vu[k] = 1; l = l.concat(DEVOIRS[k] || []); });
   return l.length ? '<div class="dev"><span>Copie'+(l.length>1?'s':'')+' corrig\u00e9e'+(l.length>1?'s':'')+'</span>'+l.map(function(c){ return '<a class="cpl" href="'+esc(c.f)+'">'+ICOP+esc(c.t)+'</a>'; }).join("")+'</div>' : "";
 }
-/* Plan d'action \u00ab A faire \u00bb (plans.json, ecrit par publier_plans.py) : une ligne repliee, aujourd'hui d'abord ; disparait seul apres la date de fin.
-   Cases gardees sur l'appareil (localStorage coach-plan). Une etape passee et non cochee reste affichee. */
-var FAITS = {}, TODO_OUV = false, TODO_SUITE = false;
+/* Plan de travail (plans.json, ecrit par publier_plans.py) : DANS la seance concernee (Mamoun, 01/01/2027), aujourd'hui et retards d'abord, suite repliee.
+   Logo d'urgence (reveil rouge) sur l'en-tete, meme seance repliee, SEULEMENT s'il reste une etape aujourd'hui ou en retard. Disparait apres la date de fin.
+   Cases gardees sur l'appareil (localStorage coach-plan). */
+var FAITS = {}, SUITE_OUV = {};
 try{ FAITS = JSON.parse(localStorage.getItem("coach-plan") || "{}") || {}; }catch(e){ FAITS = {}; }
+var REVEIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="6.8"/><path d="M12 10v3.8l2.3 1.5M3 7.2 6.6 4M21 7.2 17.4 4M7.2 18.6 5.6 20.6M16.8 18.6l1.6 2"/></svg>';
 function jourPlan(d, auj){
   var x = new Date(d+"T12:00:00"), t = x.toLocaleDateString("fr-FR",{weekday:"long"})+" "+(x.getDate()===1 ? "1er" : x.getDate());
-  return t.charAt(0).toUpperCase()+t.slice(1)+(d===auj ? " \u00b7 aujourd\u2019hui" : "");
+  return t.charAt(0).toUpperCase()+t.slice(1)+(d===auj ? " \u00b7 aujourd\u2019hui" : d<auj ? " \u00b7 en retard" : "");
 }
-function renderTodo(){
-  var box = $("todo"), auj = aujIso(), pl = (PLANS||{})[st.n];
-  if(!pl || pl.fin < auj){ box.hidden = true; box.innerHTML = ""; return; }
-  var noms = {}; LEVELS.forEach(function(n){ n.matieres.forEach(function(m){ noms[m.code] = m.nom; }); });
-  var et = pl.etapes.filter(function(x){ return x.d >= auj || (!x.ev && !FAITS[x.id]); });
-  var now = et.filter(function(x){ return x.d <= auj; }), suite = et.filter(function(x){ return x.d > auj; });
-  if(!et.length){ box.hidden = true; box.innerHTML = ""; return; }
-  var bloc = function(l){
+function planDe(x){
+  var auj = aujIso(), pl = (PLANS||{})[x.n.code]; if(!pl || pl.fin < auj || estArchive(x)) return null;
+  var et = pl.etapes.filter(function(e){ return (e.d >= auj || (!e.ev && !FAITS[e.id])) && x.l.editions.some(function(d){ return d.pieces.some(function(p){ return p.href.indexOf(e.l+"-e") === 0; }); }); });
+  if(!et.length) return null;
+  var now = et.filter(function(e){ return e.d <= auj; });
+  return {auj:auj, now:now, suite:et.filter(function(e){ return e.d > auj; }), r:now.filter(function(e){ return !e.ev && !FAITS[e.id]; }).length, a:now.some(function(e){ return !e.ev; })};
+}
+function alertePlan(x){ var p = planDe(x); return p && p.r ? '<span class="urg"><i>'+REVEIL+'</i>'+p.r+' \u00e0 faire</span>' : ""; }
+function blocPlan(x){
+  var p = planDe(x); if(!p) return "";
+  var liste = function(l){
     var h = "", j = "";
-    l.forEach(function(x){
-      if(x.d!==j){ h += (j ? '</ul>' : '')+'<h3>'+esc(jourPlan(x.d, auj))+'</h3><ul>'; j = x.d; }
-      var tx = '<span><em>'+esc(noms[x.m]||x.m)+'</em> \u00b7 '+esc(x.t)+'</span>';
-      h += '<li'+(FAITS[x.id] ? ' class="fait"' : '')+' style="--c:'+(COLORS[x.m]||"#5c677d")+'">'+(x.ev ? '<div class="ev"><i aria-hidden="true">\u2691</i>'+tx+'</div>' : '<label><input type="checkbox" data-etape="'+esc(x.id)+'"'+(FAITS[x.id] ? " checked" : "")+'>'+tx+'</label>')+
-        (x.lien ? '<a class="cpl" href="'+esc(x.lien)+'">'+esc(x.lt)+'</a>' : '')+'</li>';
+    l.forEach(function(e){
+      if(e.d!==j){ h += (j ? '</ul>' : '')+'<h3>'+esc(jourPlan(e.d, p.auj))+'</h3><ul>'; j = e.d; }
+      h += '<li'+(FAITS[e.id] ? ' class="fait"' : '')+'>'+(e.ev ? '<div class="ev"><i aria-hidden="true">\u2691</i><span>'+esc(e.t)+'</span></div>' : '<label><input type="checkbox" data-etape="'+esc(e.id)+'"'+(FAITS[e.id] ? " checked" : "")+'><span>'+esc(e.t)+'</span></label>')+
+        (e.lien ? '<a class="cpl" href="'+esc(e.lien)+'">'+esc(e.lt)+'</a>' : '')+'</li>';
     });
     return h + (j ? '</ul>' : '');
   };
-  var r = now.filter(function(x){ return !x.ev && !FAITS[x.id]; }).length, a = now.some(function(x){ return !x.ev; });
-  box.hidden = false; box.open = TODO_OUV;
-  box.innerHTML = '<summary><span>\u00c0 faire</span>'+(r ? '<span class="n">'+r+(now.some(function(x){ return !x.ev && !FAITS[x.id] && x.d < auj; }) ? ' \u00e0 finir' : ' aujourd\u2019hui')+'</span>' : a ? '<span class="n ok">Fait pour aujourd\u2019hui</span>' : '<span class="n">Rien aujourd\u2019hui</span>')+
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="td-b">'+bloc(now)+
-    (suite.length ? '<details class="td-s"'+(TODO_SUITE ? " open" : "")+'><summary>Les jours suivants</summary>'+bloc(suite)+'</details>' : '')+'</div>';
-  box.querySelectorAll(".td-s").forEach(function(d){ d.addEventListener("toggle", function(){ TODO_SUITE = d.open; }); });
+  return '<div class="plan'+(p.r ? ' go' : '')+'"><div class="pt"><span>Mon plan de travail</span>'+(!p.r && p.a ? '<span class="ok">C\u2019est fait !</span>' : '')+'</div><div class="td-b">'+liste(p.now)+
+    (p.suite.length ? '<details class="td-s" data-suite="'+esc(lid(x))+'"'+(SUITE_OUV[lid(x)] ? " open" : "")+'><summary>Les jours suivants</summary>'+liste(p.suite)+'</details>' : '')+'</div></div>';
 }
 function etatTuile(p){
   if(p.type==="lecture"){ try{ var cl = (JSON.parse(localStorage.getItem("coach-carnet")||"{}")||{})[p.href]; if(cl && cl.n>0) return Number(cl.n)+"/9 lectures faites"; }catch(e){} }  /* avancement garde sur cet appareil */
@@ -781,12 +782,15 @@ function renderPronote(){ $("pnLink").href = "pronote.html#" + st.n; }
 $("levels").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; st.n=b.getAttribute("data-n"); try{ localStorage.setItem("coach-niveau", st.n); }catch(e){} render(); });
 $("subjects").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; var m=b.getAttribute("data-m"); st.m = st.m===m ? "" : m; render();
   if(st.m) $("listTitle").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
-$("todo").addEventListener("toggle", function(){ TODO_OUV = $("todo").open; });
-$("todo").addEventListener("change", function(e){
+$("list").addEventListener("toggle", function(e){ var k = e.target.getAttribute && e.target.getAttribute("data-suite"); if(k) SUITE_OUV[k] = e.target.open; }, true);
+$("list").addEventListener("change", function(e){
   var id = e.target.getAttribute && e.target.getAttribute("data-etape"); if(!id) return;
   if(e.target.checked) FAITS[id] = 1; else delete FAITS[id];
   try{ localStorage.setItem("coach-plan", JSON.stringify(FAITS)); }catch(x){}
-  renderTodo(); var c = $("todo").querySelector('[data-etape="'+id+'"]'); if(c) c.focus();
+  /* mise a jour sur place : la seance ne bouge pas dans la liste */
+  var art = e.target.closest(".card"), x = LESSONS.filter(function(y){ return lid(y)===art.getAttribute("data-id"); })[0];
+  art.querySelector(".zplan").innerHTML = blocPlan(x); var al = alertePlan(x); art.querySelector(".zurg").innerHTML = al; art.classList.toggle("urgent", !!al);
+  var c = art.querySelector('[data-etape="'+id+'"]'); if(c) c.focus({preventScroll:true});
 });
 $("allSubj").addEventListener("click", function(){ st.m=""; render(); });
 $("list").addEventListener("click", function(e){ if(e.target.closest("a")) return; var h = e.target.closest(".card-h"); if(h) basculer(h); });
@@ -824,7 +828,7 @@ $("updX").addEventListener("click", function(){ $("upd").hidden = true; dismisse
 verifier();
 setInterval(function(){ if(document.visibilityState==="visible") verifier(); }, 3e5);
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") verifier(); });
-fetch("plans.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ PLANS = (d && d.format==="coach-plans" && d.plans) || {}; renderTodo(); }).catch(function(){});
+fetch("plans.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ PLANS = (d && d.format==="coach-plans" && d.plans) || {}; renderList(); }).catch(function(){});
 fetch("copies.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
   DEVOIRS = {}; ((d && d.devoirs) || []).forEach(function(c){ (DEVOIRS[c.k] = DEVOIRS[c.k] || []).push(c); });
   COPIES = {}; ((d && d.format==="coach-copies" && d.copies) || []).forEach(function(c){ (COPIES[c.k] = COPIES[c.k] || []).push(c); });
