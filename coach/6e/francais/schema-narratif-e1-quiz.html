@@ -62,6 +62,8 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--l
 .seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.8em;min-height:40px}
 .seg button.on.p{background:#f76707;border-color:#f76707;color:#fff}
 .seg button.on.n{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.seg button.on.t{background:#1c7ed6;border-color:#1c7ed6;color:#fff}
+.cls .it{flex-wrap:wrap}.seg{flex:0 1 auto;flex-wrap:wrap}.seg button{padding:6px 8px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tag{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:46px;text-align:left}
 .tag.used{opacity:.35}
@@ -111,8 +113,8 @@ summary{cursor:pointer;color:var(--accent);font-weight:bold}
 // (aucun)
 
 // ---------- Donn\u00e9es ----------
-const STEPS = ["Les 5 \u00e9tapes", "Le d\u00e9but", "L'action et la fin", "Je reconnais les \u00e9tapes", "Les 3 histoires"];
-const ZOE = "Zo\u00e9 habitait pr\u00e8s d'un bois. Elle s'ennuyait souvent. Un soir, un hibou frappa \u00e0 sa fen\u00eatre : il avait perdu sa voix ! Zo\u00e9 le suivit dans le bois. Elle traversa un ruisseau. Puis elle grimpa dans un vieux ch\u00eane. L\u00e0, elle trouva la voix dans une noix, et le hibou chanta de nouveau. Depuis, il vient chanter chaque soir. Zo\u00e9 ne s'ennuie plus.";
+// 02/01/2027 : quiz recentre sur les 3 histoires (Mamoun). Les scenes a ranger sont des details : jamais le schema narratif (devoir du 04/01).
+const STEPS = ["Les 5 \u00e9tapes", "Le canard et la panth\u00e8re", "L'\u00e2ne et le cheval", "Les cygnes", "Je compare les 3 histoires"];
 const Q = [
   {type:"intro", step:0},
 
@@ -121,77 +123,81 @@ const Q = [
    hints:["\u00ab Initiale \u00bb veut dire : au d\u00e9but."],
    expl:"SI \u2192 EP \u2192 P \u2192 R \u2192 SF."},
 
-  {type:"match", step:0, q:"Associe chaque \u00e9tape \u00e0 son r\u00f4le.",
-   pairs:[["Situation initiale","tout est calme"],["\u00c9l\u00e9ment perturbateur","un \u00e9v\u00e9nement change tout"],["R\u00e9solution","l'action se termine"],["Situation finale","un nouvel ordre s'installe"]],
-   options:["l'action se termine","tout est calme","un nouvel ordre s'installe","un \u00e9v\u00e9nement change tout"], tries:2,
+  {type:"match", step:0, q:"Associe chaque \u00e9tape \u00e0 sa question.",
+   pairs:[["Situation initiale","Qui ? O\u00f9 ? Quand ?"],["\u00c9l\u00e9ment perturbateur","Quel \u00e9v\u00e9nement change tout ?"],["R\u00e9solution","Qu'est-ce qui met fin \u00e0 l'action ?"],["Situation finale","Comment vit-on apr\u00e8s ?"]],
+   options:["Qu'est-ce qui met fin \u00e0 l'action ?","Qui ? O\u00f9 ? Quand ?","Comment vit-on apr\u00e8s ?","Quel \u00e9v\u00e9nement change tout ?"], tries:2,
    hints:["\u00ab Perturber \u00bb veut dire : d\u00e9ranger, changer."],
-   expl:"SI : calme. EP : un \u00e9v\u00e9nement change tout. R : l'action se termine. SF : un nouvel ordre s'installe."},
+   expl:"Pose-toi ces questions pour chaque histoire. Entre EP et R, il y a les p\u00e9rip\u00e9ties."},
 
-  {type:"text", step:0, q:"Quelle \u00e9tape vient juste apr\u00e8s la situation initiale ?",
-   ans:["\u00e9l\u00e9ment perturbateur","EP"], hints:["Son code est EP.","\u00c9\u2026 p\u2026"],
-   expl:"L'\u00e9l\u00e9ment perturbateur (EP) : il d\u00e9clenche l'action."},
+  {type:"text", step:1, q:"Quelle mati\u00e8re le canard apprend-il avant de partir en voyage ?",
+   ans:["g\u00e9ographie","la g\u00e9ographie"], hints:["On y apprend les fleuves, les villes, les pays.","La g\u2026"],
+   expl:"La g\u00e9ographie. Elle va lui sauver la vie ! Relis p. 88 et 90."},
 
-  {type:"multi", step:1, q:"Coche les informations donn\u00e9es par la situation initiale.",
-   choices:["les personnages","la fin de l'histoire","le lieu","l'\u00e9poque","les circonstances","le nom de l'auteur"], good:[0,2,3,4], tries:2,
-   hints:["Il y a 4 bonnes r\u00e9ponses. Pense \u00e0 : qui, o\u00f9, quand\u2026"],
-   expl:"Les personnages (qui), le lieu (o\u00f9), l'\u00e9poque (quand), les circonstances (que se passe-t-il d'habitude)."},
+  {type:"order", step:1, q:"Remets ces sc\u00e8nes dans l'ordre.",
+   items:["Le canard r\u00e9vise les fleuves et les villes.","Le cheval regarde les parties de barres.","Le veau parle de la rivi\u00e8re.","La panth\u00e8re attend la neige \u00e0 la fen\u00eatre."], tries:2,
+   hints:["La neige arrive en hiver. Le canard r\u00e9vise avant son voyage."],
+   expl:"Relis p. 88, puis 97, puis 100, puis 103."},
 
-  {type:"text", step:1, q:"\u00ab L\u00e9o p\u00eachait au bord de l'eau. \u00bb \u00c0 quel temps est le verbe ?",
-   ans:["imparfait"], hints:["C'est le temps qui domine dans la situation initiale."],
-   expl:"L'imparfait : il d\u00e9crit la situation du d\u00e9but."},
+  {type:"mcq", step:1, q:"Pourquoi les parents soup\u00e7onnent-ils la panth\u00e8re, pour le cochon ?",
+   choices:["Elle a un gros ventre et s'\u00e9tait disput\u00e9e avec lui","Le canard l'a vue manger le cochon","Elle avoue tout de suite"], answer:0,
+   expl:"Ce sont des indices, pas une preuve. Relis p. 98 \u00e0 101."},
 
-  {type:"classify", step:1, labels:["SI","EP"],
-   q:"Situation initiale (SI) ou \u00e9l\u00e9ment perturbateur (EP) ?",
-   items:[["Chaque matin, Nino balayait le phare.",0],["Soudain, la lampe s'\u00e9teignit.",1],["Zo\u00e9 habitait pr\u00e8s d'un bois.",0],["Tout \u00e0 coup, un renard parla.",1],["Un jour, une lettre arriva.",1],["Il \u00e9tait une fois un roi qui s'ennuyait.",0]],
-   hints:["Imparfait et habitude : SI. Mot de surprise et pass\u00e9 simple : EP."],
-   expl:"SI : balayait, habitait, il \u00e9tait une fois. EP : soudain, tout \u00e0 coup, un jour + pass\u00e9 simple."},
+  {type:"classify", step:1, labels:["Vrai","Faux"], q:"Vrai ou faux ?",
+   items:[["Le vieux cheval ne voit que d'un \u0153il.",0],["Le canard sait lire.",1],["Les parents finissent par adorer jouer.",0],["La panth\u00e8re conna\u00eet d\u00e9j\u00e0 la neige.",1],["On est s\u00fbr que la panth\u00e8re a mang\u00e9 le cochon.",1]],
+   hints:["Ce sont les petites qui lisent le livre de g\u00e9ographie au canard."],
+   expl:"Le canard ne sait pas lire (p. 83). La panth\u00e8re n'a jamais vu la neige (p. 103). Pour le cochon, personne ne saura jamais (p. 101)."},
 
-  {type:"text", step:2, q:"Comment appelle-t-on les actions qui s'encha\u00eenent au milieu du r\u00e9cit ?",
-   ans:["p\u00e9rip\u00e9ties","les p\u00e9rip\u00e9ties"], hints:["Leur code est P : P1, P2, P3\u2026"],
-   expl:"Les p\u00e9rip\u00e9ties. Il y en a souvent plusieurs."},
+  {type:"match", step:2, q:"Qui fait quoi ?",
+   pairs:[["Marinette","devient un cheval"],["Delphine","devient un \u00e2ne"],["L'oncle Alfred","caresse les deux b\u00eates"],["Le chat","conseille de boiter"]],
+   options:["caresse les deux b\u00eates","devient un \u00e2ne","conseille de boiter","devient un cheval"], tries:2,
+   hints:["Marinette voulait courir plus vite que tout le monde."],
+   expl:"Marinette : le cheval blanc. Delphine : l'\u00e2ne gris. Relis p. 129, 137 et 146."},
 
-  {type:"mcq", step:2, q:"\u00ab Depuis ce jour, Nino et le vieux gardien sont amis. \u00bb Quelle est cette \u00e9tape ?",
-   choices:["Une p\u00e9rip\u00e9tie","La r\u00e9solution","La situation finale"], answer:2,
-   expl:"\u00ab Depuis ce jour \u00bb montre comment on vit apr\u00e8s : c'est la situation finale."},
+  {type:"text", step:2, q:"Chez qui sont les petites, d'apr\u00e8s les parents ? (\u00e9cris le pr\u00e9nom)",
+   kw:[["Jeanne","tante Jeanne","Jeane","Jane"]], hints:["C'est leur tante.","Tante J\u2026"],
+   expl:"Chez leur tante Jeanne. C'est un mensonge ! Relis p. 137."},
 
-  {type:"mcq", step:2, q:"Une histoire se termine mal. A-t-elle une situation finale ?",
-   choices:["Non, il faut une fin heureuse","Oui, le nouvel ordre peut \u00eatre mauvais"], answer:1,
-   expl:"La situation finale \u00e9tablit un nouvel ordre, bon ou mauvais."},
+  {type:"order", step:2, q:"Remets ces sc\u00e8nes dans l'ordre.",
+   items:["La m\u00e8re noue un ruban dans la crini\u00e8re.","L'oncle Alfred vient en visite.","Le p\u00e8re demande pardon au cheval.","Le cheval fait semblant de boiter."], tries:2,
+   hints:["Au d\u00e9but, la m\u00e8re est encore tr\u00e8s douce."],
+   expl:"Relis p. 136, puis 137, puis 141, puis 146."},
 
-  {type:"order", step:3, q:"Remets cette histoire dans l'ordre.",
-   items:["Nino vivait dans un phare avec son oncle.","Une nuit, la lampe s'\u00e9teignit.","Nino monta l'escalier et chercha une bougie.","La lampe se ralluma et le bateau fut sauv\u00e9.","D\u00e9sormais, c'est Nino qui garde le phare."], tries:2,
-   hints:["\u00ab Une nuit \u00bb annonce l'\u00e9l\u00e9ment perturbateur. \u00ab D\u00e9sormais \u00bb annonce la fin."],
-   expl:"SI : Nino vivait\u2026 EP : la lampe s'\u00e9teignit. P : il monta\u2026 R : la lampe se ralluma. SF : d\u00e9sormais\u2026"},
+  {type:"classify", step:2, labels:["Vrai","Faux"], q:"Vrai ou faux ?",
+   items:[["La m\u00e8re croit tout de suite les deux b\u00eates.",1],["L'\u00e2ne et le cheval ont gard\u00e9 leur poup\u00e9e.",0],["L'oncle Alfred reconna\u00eet ses ni\u00e8ces.",1],["L'acheteur repart sans le cheval.",0],["Au retour \u00e0 l'\u00e9cole, tout se passe bien le premier jour.",1]],
+   hints:["Pense \u00e0 ce que r\u00e9pond la m\u00e8re : \u00ab Je vois bien que vous n'\u00eates pas mes filles ! \u00bb"],
+   expl:"La m\u00e8re ne les croit pas d'abord (p. 134). L'oncle ne sait rien (p. 137-139). Le premier jour d'\u00e9cole se passe mal (p. 151)."},
 
-  {type:"mcq", step:3, q:"Lis ce r\u00e9cit. Quel est l'\u00e9l\u00e9ment perturbateur ?", doc:ZOE,
-   choices:["Zo\u00e9 s'ennuyait souvent","Un hibou frappa \u00e0 sa fen\u00eatre","Zo\u00e9 traversa un ruisseau","Le hibou chanta de nouveau"], answer:1,
-   expl:"Avant, tout est calme. Le hibou arrive un soir : l'aventure commence."},
+  {type:"match", step:3, q:"Qui fait quoi ?",
+   pairs:[["La pie","montre le chemin"],["Le petit chien","s'amuse \u00e0 chaque pas"],["Le renard","veut adopter des canetons"],["La tortue","veut adopter les petites"]],
+   options:["veut adopter les petites","montre le chemin","veut adopter des canetons","s'amuse \u00e0 chaque pas"], tries:2,
+   hints:["La pie vole devant les petites."],
+   expl:"Relis p. 186-187 (la pie, le chien), p. 192-193 (le renard), p. 194 (la tortue)."},
 
-  {type:"mcq", step:3, q:"M\u00eame r\u00e9cit. Quelle est la r\u00e9solution ?", doc:ZOE,
-   choices:["Zo\u00e9 suivit le hibou dans le bois","Il vient chanter chaque soir","Elle trouva la voix, et le hibou chanta de nouveau","Elle grimpa dans un ch\u00eane"], answer:2,
-   expl:"Le probl\u00e8me \u00e9tait la voix perdue. Zo\u00e9 la trouve : l'action se termine."},
+  {type:"mcq", step:3, q:"Pourquoi le renard n'a-t-il pas le droit d'adopter les canetons ?",
+   choices:["Il est trop vieux","Les cygnes ont peur qu'il les mange","Il habite trop loin"], answer:1,
+   expl:"\u00ab Une bien grande tentation \u00bb : les cygnes se m\u00e9fient. Relis p. 193."},
 
-  {type:"mcq", step:3, q:"M\u00eame r\u00e9cit. Qu'est-ce qui a chang\u00e9 entre le d\u00e9but et la fin ?", doc:ZOE,
-   choices:["Zo\u00e9 a d\u00e9m\u00e9nag\u00e9","Zo\u00e9 ne s'ennuie plus","Le hibou est parti"], answer:1,
-   expl:"SI : elle s'ennuyait. SF : elle ne s'ennuie plus. Compare toujours le d\u00e9but et la fin."},
+  {type:"order", step:3, q:"Remets ces sc\u00e8nes dans l'ordre.",
+   items:["Les petites parlent \u00e0 deux canetons fatigu\u00e9s.","La pie se pose sur l'\u00e9paule de Marinette.","Le renard demande les deux canetons.","Le vieux cygne offre un poisson vivant."], tries:2,
+   hints:["La pie quitte les petites au bord de l'\u00e9tang."],
+   expl:"Relis p. 184, puis 187, puis 192, puis 196."},
 
-  {type:"text", step:4, q:"Comment s'appellent les deux s\u0153urs des Contes du chat perch\u00e9 ? (\u00e9cris les deux pr\u00e9noms)",
-   kw:[["Delphine"],["Marinette"]], hints:["Leurs pr\u00e9noms commencent par D et par M."],
-   expl:"Delphine et Marinette."},
+  {type:"text", step:3, q:"Le vieux cygne r\u00e9pond souvent \u00e0 c\u00f4t\u00e9. Pourquoi ?",
+   kw:[["sourd","entend mal","entend pas","dur d'oreille","n'entend","malentendant","entends"]], hints:["Delphine doit crier tout pr\u00e8s de lui.","Pense \u00e0 ses oreilles."],
+   expl:"Il entend mal : il est \u00ab un peu dur d'oreille \u00bb. Relis p. 191."},
 
-  {type:"match", step:4, q:"Dans quelle histoire trouve-t-on ce d\u00e9tail ?",
-   pairs:[["Une le\u00e7on de g\u00e9ographie sauve une vie","Le canard et la panth\u00e8re"],["Une poup\u00e9e est couch\u00e9e dans une mangeoire","L'\u00e2ne et le cheval"],["Une danse au clair de lune","Les cygnes"]],
-   options:["L'\u00e2ne et le cheval","Le canard et la panth\u00e8re","Les cygnes"], tries:2,
-   hints:["Qui sait la g\u00e9ographie ? Qui danse sur la route ?"],
-   expl:"G\u00e9ographie : le canard. Poup\u00e9e : l'\u00e2ne et le cheval. Danse : les cygnes."},
+  {type:"multi", step:4, q:"Coche les points communs aux 3 histoires.",
+   choices:["Delphine et Marinette","des animaux qui parlent","un loup","une ferme","une f\u00eate d'anniversaire","des parents s\u00e9v\u00e8res"], good:[0,1,3,5], tries:2,
+   hints:["Il y a 4 bonnes r\u00e9ponses."],
+   expl:"Les deux s\u0153urs, la ferme, les parents s\u00e9v\u00e8res et les animaux qui parlent reviennent \u00e0 chaque fois."},
 
-  {type:"mcq", step:4, q:"\u00ab L'\u00e2ne et le cheval \u00bb : qui conseille au cheval de boiter ?",
-   choices:["Le chien","L'oncle Alfred","Le chat","L'\u00e2ne"], answer:2,
-   expl:"Le chat a entendu l'acheteur. Il pr\u00e9vient le cheval pour qu'il ne soit pas vendu."},
+  {type:"text", step:4, q:"Comment s'appelle l'auteur de ces 3 histoires ? (le nom de famille suffit)",
+   kw:[["Aym\u00e9","Ayme","Aim\u00e9","Em\u00e9"]], hints:["Son pr\u00e9nom est Marcel.","A\u2026\u00e9"],
+   expl:"Marcel Aym\u00e9, dans Les Contes bleus du chat perch\u00e9."},
 
-  {type:"selfcheck", step:4, q:"\u00c0 l'oral : choisis une des 3 histoires. Raconte-la en 5 phrases, une par \u00e9tape. Puis coche.",
-   criteria:["J'ai dit comment c'\u00e9tait au d\u00e9but (SI)","J'ai dit l'\u00e9v\u00e9nement qui change tout (EP)","J'ai dit 2 ou 3 p\u00e9rip\u00e9ties, pas tous les d\u00e9tails","J'ai dit comment l'action se termine (R)","J'ai dit ce qui a chang\u00e9 \u00e0 la fin (SF)"],
-   expl:"Compare avec ta feuille de classeur : as-tu dit la m\u00eame chose ?"}
+  {type:"selfcheck", step:4, q:"\u00c0 l'oral, sans regarder ta feuille : raconte une des 3 histoires en 5 \u00e9tapes. Puis coche.",
+   criteria:["J'ai dit qui, o\u00f9 et quand (SI)","J'ai dit l'\u00e9v\u00e9nement qui change tout (EP)","J'ai dit 3 p\u00e9rip\u00e9ties importantes, dans l'ordre","J'ai dit comment l'action se termine (R)","J'ai dit ce qui a chang\u00e9 \u00e0 la fin (SF)"],
+   expl:"Compare avec ton sch\u00e9ma. Recommence ensuite avec les deux autres histoires."}
 ];
 
 // ---------- Comparaison tol\u00e9rante (l'orthographe n'est pas not\u00e9e) ----------
@@ -262,8 +268,8 @@ function render(){
   let h=`<div class="card">`;
   if(q.type==="intro"){
     h+=`<div class="intro">
-      <p><b>Ta mission :</b> retrouver les 5 \u00e9tapes d'une histoire.</p>
-      <p>Fais ce quiz quand tu as lu les 3 histoires.</p>
+      <p><b>Ta mission :</b> bien conna\u00eetre les 3 histoires du livre.</p>
+      <p>\u00c9cris d'abord tes 3 sch\u00e9mas. Fais ce quiz ensuite, sans le livre.</p>
       <p class="small">\u23f1 15 min. 3 essais pour \u00e9crire, 1 pour choisir. \ud83d\udd0a pour \u00e9couter.</p>
     </div><div class="nav"><span></span><button class="primary" onclick="go(1)">Commencer</button></div>`;
     app.innerHTML=h+`</div>`; return;
@@ -294,7 +300,7 @@ function render(){
   if(q.type==="classify"){
     const v=s.sel||[];
     h+=`<div class="cls">`+q.items.map((it,k)=>`<div class="it${s.bad&&s.bad.includes(k)&&!s.done?" bad":""}"><span>${esc(it[0])}</span><span class="seg">
-      <button class="p${v[k]===0?" on":""}" ${dis} onclick="setCls(${k},0)">${esc(q.labels[0])}</button><button class="n${v[k]===1?" on":""}" ${dis} onclick="setCls(${k},1)">${esc(q.labels[1])}</button></span></div>`).join("")+
+      ${q.labels.map((l,j)=>`<button class="${["p","n","t"][j]}${v[k]===j?" on":""}" ${dis} onclick="setCls(${k},${j})">${esc(l)}</button>`).join("")}</span></div>`).join("")+
       `</div><button class="primary" ${dis} onclick="checkCls()">Valider</button>`;
   }
   if(q.type==="order"){
@@ -456,7 +462,7 @@ render();
 </style>
 <script>
 (function(){
-  var IG="schema-narratif-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 3, 6, 0], "titres": {"1": "Les 5 \u00e9tapes d\u2019une histoire", "2": "Le d\u00e9but : SI et EP", "3": "L\u2019action et la fin : P, R, SF", "6": "Ma m\u00e9thode pour trouver les \u00e9tapes"}};
+  var IG="schema-narratif-e1-infographie.html", CFG={"moteur": "etapes", "stepmap": [1, 2, 3, 4, 5], "titres": {"1": "Les 5 \u00e9tapes d\u2019une histoire", "2": "Le canard et la panth\u00e8re", "3": "L\u2019\u00e2ne et le cheval", "4": "Les cygnes", "5": "Je compare les 3 histoires"}};
   function ecran(q){
     if(CFG.stepmap){return q.step!=null?(CFG.stepmap[q.step]||0):0;}
     if(CFG.step){return (q.step!=null&&q.step+1<=CFG.step)?q.step+1:0;}

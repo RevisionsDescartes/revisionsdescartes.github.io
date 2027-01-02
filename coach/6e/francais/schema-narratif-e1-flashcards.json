@@ -1,13 +1,16 @@
 {
 "id": "6e-francais-schema-narratif-e1",
-"titre": "Le sch\u00e9ma narratif",
+"titre": "Le sch\u00e9ma narratif des 3 histoires",
 "controle": "omar-fr-schema-e1",
 "couleur": "#e2513b",
 "lang": "fr-FR",
 "test_total": 10,
 "tags": {
 "etapes": "Les 5 \u00e9tapes",
-"indices": "Les indices"
+"communs": "Les 3 histoires",
+"canard": "Le canard et la panth\u00e8re",
+"ane": "L'\u00e2ne et le cheval",
+"cygnes": "Les cygnes"
 },
 "cartes": [
 {
@@ -20,38 +23,11 @@
 "ex": "SI \u2192 EP \u2192 P \u2192 R \u2192 SF"
 },
 {
-"id": "si",
-"r": "Quelle \u00e9tape pr\u00e9sente le d\u00e9but, quand tout est calme ?",
-"v": "La situation initiale (SI).",
+"id": "si-infos",
+"r": "Que doit dire la situation initiale ?",
+"v": "Qui, o\u00f9, quand, et comment est la vie au d\u00e9but.",
 "tags": [
 "etapes"
-],
-"court": "situation initiale",
-"alt": [
-"la situation initiale",
-"SI"
-]
-},
-{
-"id": "si-infos",
-"r": "Quelles sont les 4 informations de la situation initiale ?",
-"v": "Les personnages, le lieu, l'\u00e9poque, les circonstances.",
-"tags": [
-"indices"
-],
-"ex": "Qui ? O\u00f9 ? Quand ? Que se passe-t-il ?"
-},
-{
-"id": "si-temps",
-"r": "Quel temps domine dans la situation initiale ?",
-"v": "L'imparfait.",
-"tags": [
-"indices"
-],
-"ex": "L\u00e9o p\u00eachait au bord de l'eau.",
-"court": "imparfait",
-"alt": [
-"l'imparfait"
 ]
 },
 {
@@ -68,15 +44,6 @@
 ]
 },
 {
-"id": "ep-mots",
-"r": "Quels mots annoncent souvent l'\u00e9l\u00e9ment perturbateur ?",
-"v": "Quand, soudain, tout \u00e0 coup\u2026",
-"tags": [
-"indices"
-],
-"ex": "Soudain, le pont s'\u00e9croula."
-},
-{
 "id": "p",
 "r": "Comment appelle-t-on les actions qui s'encha\u00eenent ?",
 "v": "Les p\u00e9rip\u00e9ties (P1, P2, P3\u2026).",
@@ -87,32 +54,6 @@
 "alt": [
 "les p\u00e9rip\u00e9ties",
 "peripeties"
-]
-},
-{
-"id": "p-temps",
-"r": "Quel temps trouve-t-on souvent dans les p\u00e9rip\u00e9ties ?",
-"v": "Le pass\u00e9 simple.",
-"tags": [
-"indices"
-],
-"ex": "Il courut, il tomba, il se releva.",
-"court": "pass\u00e9 simple",
-"alt": [
-"le pass\u00e9 simple"
-]
-},
-{
-"id": "r",
-"r": "Quelle \u00e9tape correspond \u00e0 la fin de l'action ?",
-"v": "La r\u00e9solution (R).",
-"tags": [
-"etapes"
-],
-"ex": "Elle conclut les p\u00e9rip\u00e9ties.",
-"court": "r\u00e9solution",
-"alt": [
-"la r\u00e9solution"
 ]
 },
 {
@@ -131,19 +72,150 @@
 {
 "id": "r-sf",
 "r": "Quelle diff\u00e9rence entre r\u00e9solution et situation finale ?",
-"v": "R\u00e9solution : le probl\u00e8me s'arr\u00eate. Situation finale : comment on vit apr\u00e8s.",
+"v": "R\u00e9solution : l'action s'arr\u00eate. Situation finale : comment on vit apr\u00e8s.",
 "tags": [
-"indices"
+"etapes"
+]
+},
+{
+"id": "auteur",
+"r": "Qui a \u00e9crit Les Contes bleus du chat perch\u00e9 ?",
+"v": "Marcel Aym\u00e9.",
+"tags": [
+"communs"
+],
+"court": "Marcel Aym\u00e9",
+"alt": [
+"Aym\u00e9",
+"Ayme"
 ]
 },
 {
 "id": "conte",
-"r": "Pourquoi \u00ab L'\u00e9l\u00e9phant \u00bb est-il un conte ?",
+"r": "Pourquoi ces 3 histoires sont-elles des contes ?",
 "v": "Il y a des choses extraordinaires, qui n'existent pas dans la vraie vie.",
 "tags": [
-"indices"
+"communs"
 ],
-"ex": "Une poule devient un \u00e9l\u00e9phant."
+"ex": "Des animaux parlent. Des petites filles deviennent des animaux."
+},
+{
+"id": "c-cheval",
+"r": "Pourquoi les parents ne veulent-ils plus du vieux cheval ?",
+"v": "Il est trop vieux et trop faible pour travailler.",
+"tags": [
+"canard"
+],
+"ex": "Relis p. 84 \u00e0 87."
+},
+{
+"id": "c-geo",
+"r": "Comment le canard \u00e9vite-t-il d'\u00eatre mang\u00e9 par la panth\u00e8re ?",
+"v": "Il lui parle de g\u00e9ographie. Elle veut tout savoir.",
+"tags": [
+"canard"
+],
+"ex": "Relis p. 90-91."
+},
+{
+"id": "c-veau",
+"r": "Qui dit avoir vu la panth\u00e8re pr\u00e8s de la rivi\u00e8re ?",
+"v": "Un jeune veau de trois semaines.",
+"tags": [
+"canard"
+],
+"ex": "Relis p. 100.",
+"court": "le veau",
+"alt": [
+"un veau",
+"veau",
+"le jeune veau"
+]
+},
+{
+"id": "c-pluie",
+"r": "Pourquoi la panth\u00e8re n'aime-t-elle pas l'automne ?",
+"v": "La pluie est froide. Tout lui semble triste et sale.",
+"tags": [
+"canard"
+],
+"ex": "Relis p. 103."
+},
+{
+"id": "a-qui",
+"r": "Qui est le cheval ? Qui est l'\u00e2ne ?",
+"v": "Marinette est le cheval. Delphine est l'\u00e2ne.",
+"tags": [
+"ane"
+],
+"ex": "Relis p. 129."
+},
+{
+"id": "a-jeanne",
+"r": "Que r\u00e9pondent les parents quand on cherche les petites ?",
+"v": "Qu'elles sont chez leur tante Jeanne.",
+"tags": [
+"ane"
+],
+"ex": "Relis p. 137 et 149."
+},
+{
+"id": "a-dur",
+"r": "Qu'est-ce qui est le plus dur pour les deux s\u0153urs ?",
+"v": "\u00catre s\u00e9par\u00e9es toute la journ\u00e9e.",
+"tags": [
+"ane"
+],
+"ex": "Relis p. 142-143."
+},
+{
+"id": "a-chat",
+"r": "Qui conseille au cheval de boiter ?",
+"v": "Le chat.",
+"tags": [
+"ane"
+],
+"ex": "Relis p. 146.",
+"court": "le chat",
+"alt": [
+"chat"
+]
+},
+{
+"id": "y-rdv",
+"r": "\u00c0 quoi sert le rendez-vous des enfants perdus ?",
+"v": "Les orphelins y cherchent une famille.",
+"tags": [
+"cygnes"
+],
+"ex": "Relis p. 185-186."
+},
+{
+"id": "y-parler",
+"r": "Pourquoi les petites n'arrivent-elles pas \u00e0 s'expliquer ?",
+"v": "Les cygnes leur coupent la parole. Le vieux cygne entend mal.",
+"tags": [
+"cygnes"
+],
+"ex": "Relis p. 188 \u00e0 191."
+},
+{
+"id": "y-tortue",
+"r": "Pourquoi la tortue ne peut-elle pas adopter les petites ?",
+"v": "Elle est trop petite et trop lente.",
+"tags": [
+"cygnes"
+],
+"ex": "Relis p. 194."
+},
+{
+"id": "y-eau",
+"r": "O\u00f9 le vieux cygne entend-il tout ce qu'on lui dit ?",
+"v": "Sur l'eau, avec son bec enfonc\u00e9 dans l'eau.",
+"tags": [
+"cygnes"
+],
+"ex": "Relis p. 197."
 }
 ]
 }
