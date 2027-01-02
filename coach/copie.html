@@ -66,6 +66,13 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
 .edBar{display:flex;gap:8px;padding-top:10px}
 .edB{flex:1;font:inherit;font-size:.95rem;padding:12px 8px;border-radius:12px;border:1px solid #283049;background:#151b2e;color:#eef2fa;cursor:pointer}
 .edB.ok{background:#3048d8;border-color:#3048d8;font-weight:600}
+.att{border-color:#e8a33d;border-width:2px}
+.att h2{margin-bottom:4px}
+.att .d{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+.att .d b{display:block;overflow-wrap:anywhere}
+.att .d small{color:var(--muted);display:block}
+.att .big{padding:11px}
+.att .big.suppr{color:var(--warn)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -76,6 +83,8 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   <h1 id="titre">Envoyer ma copie</h1>
   <p id="sousTitre">Prends ta copie en photo, page par page : le t&#xE9;l&#xE9;phone en fait un PDF l&#xE9;ger et lisible, pr&#xEA;t &#xE0; envoyer.</p>
 </header>
+
+<section class="card att" id="attente" hidden aria-live="polite"></section>
 
 <section class="card">
   <h2><span class="num">1</span>Qu&#x2019;est-ce que tu scannes ?</h2>
@@ -116,6 +125,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   </div>
   <p class="hint" id="modeHint"></p></div>
   <ul class="pages" id="pages"></ul>
+  <p class="hint" id="garde" role="status" hidden></p>
 </section>
 
 <section class="card">
@@ -134,6 +144,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
       <a class="big alt" id="dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>T&#xE9;l&#xE9;charger</a>
     </div>
     <p class="hint"><a id="voir" href="#" target="_blank" rel="noopener">V&#xE9;rifier le PDF avant de l'envoyer</a></p>
+    <button class="big alt" id="fini" type="button" hidden>C&#x2019;est bien envoy&#xE9; : effacer de ce t&#xE9;l&#xE9;phone</button>
   </div>
   <p class="err" id="err" hidden></p>
 </section>
@@ -168,6 +179,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   var genre = params0.get("t") === "lecon" ? "lecon" : (params0.get("s") ? "copie" : (lsGet0("coach-scan-genre") === "lecon" ? "lecon" : "copie"));
   function lsGet0(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var pages = [], mode = genre === "lecon" ? "coul" : "nb", pdfUrl = null, pdfFile = null, seq = 0;
+  var pdfLot = null, bid = null, range = null, dernier = "", pret = false; /* scan garde sur le telephone, voir partie 4 */
   var $ = function (id) { return document.getElementById(id); };
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -290,17 +302,20 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   }
   function envoyerDrive() {
     if (!reglage || !pdfFile) return;
-    var f = pdfFile, t = genre;
+    var f = pdfFile, t = genre, lot = pdfLot;
+    marquerEnvoi(lot);
     $("retry").hidden = true; $("driveTxt").hidden = false; $("driveTxt").textContent = "Envoi dans Drive\u2026";
     enBase64(f).then(function (b64) {
       return fetch(reglage.u, { method: "POST", body: JSON.stringify({ code: reglage.c, type: t, nom: f.name, pdf: b64 }) });
     }).then(function (r) { return r.json(); }).then(function (r) {
+      if (r && r.ok) scanRange(lot);   /* confirme par Drive, meme si l'ecran a change entre-temps */
       if (f !== pdfFile) return;
       if (!r || !r.ok) throw new Error(r && r.erreur === "code" ? "code refus\u00e9" : (r && r.erreur) || "r\u00e9ponse inattendue");
-      $("driveTxt").innerHTML = "<b>\u2713 Rang\u00e9 dans Drive</b>, dossier " + esc(r.dossier || (t === "lecon" ? "des le\u00e7ons" : "des copies")) + ". C'est fini !";
+      $("driveTxt").innerHTML = "<b>\u2713 Rang\u00e9 dans Drive</b>, dossier " + esc(r.dossier || (t === "lecon" ? "des le\u00e7ons" : "des copies")) + ". C'est fini !" + (lot.complet ? "" : "<br>Attention : une page illisible n'est pas dans le PDF. Reprends-la en photo.");
+      $("fini").hidden = true;
     }).catch(function (e) {
       if (f !== pdfFile) return;
-      $("driveTxt").textContent = "L'envoi dans Drive n'a pas march\u00e9 (" + (e && e.message || "pas de r\u00e9seau ?") + "). R\u00e9essaie, ou utilise \u00ab Envoyer \u00bb ci-dessous.";
+      $("driveTxt").textContent = "L'envoi dans Drive n'a pas march\u00e9 (" + (e && e.message || "pas de r\u00e9seau ?") + "). R\u00e9essaie, ou utilise \u00ab Envoyer \u00bb ci-dessous. Ton scan reste gard\u00e9 sur ce t\u00e9l\u00e9phone.";
       $("retry").hidden = false;
     });
   }
@@ -308,7 +323,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   fetch("index.html").then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var CATALOGUE = (\{[\s\S]*?\});\n/);
     construire(m ? JSON.parse(m[1]) : {});
-  }).catch(function () { construire({}); });
+  }).catch(function () { construire({}); }).then(function () { pret = true; afficherAttente(); });
 
   /* ---------- 2. Photos -> pages allegees ---------- */
   function majMode() {
@@ -329,7 +344,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
       var p = { id: ++seq, file: f, rot: 0, blob: null, url: null, w: 0, h: 0, ver: 0, src: null, quad: null, auto: false };
       pages.push(p); traiter(p, verifier && liste.length === 1);
     });
-    rendre();
+    rendre(); sauver();
   }
   $("cam").addEventListener("change", function () { ajouter(this.files, true); this.value = ""; });
   $("gal").addEventListener("change", function () { ajouter(this.files, false); this.value = ""; });
@@ -499,9 +514,9 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
   function traiter(p, ouvrirApres) {
     var ver = ++p.ver, m = mode, rg = REGL[genre];
     p.blob = null; p.err = null; effacerPdf(); rendre();
-    chargerSource(p).then(function (src) {
+    return chargerSource(p).then(function (src) {
       if (ver !== p.ver) return;
-      if (!p.quad) { var det = detecter(src); p.quad = det.quad; p.auto = det.sur; }
+      if (!p.quad) { var det = detecter(src); p.quad = det.quad; p.auto = det.sur; sauverBientot(); }
       if (ouvrirApres) { ouvrirEditeur(p); return; }
       var dr = redresser(src, p.quad, rg.long[m]), r = p.rot % 360, quart = r === 90 || r === 270;
       var cv = document.createElement("canvas"); cv.width = quart ? dr.height : dr.width; cv.height = quart ? dr.width : dr.height;
@@ -624,7 +639,7 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
     var k = pages.findIndex(function (p) { return p.id === +li.dataset.id; }), p = pages[k];
     if (b.dataset.a === "del") { if (p.url) URL.revokeObjectURL(p.url); pages.splice(k, 1); p.ver++; effacerPdf(); rendre(); }
     else if (b.dataset.a === "up" && k > 0) { pages.splice(k, 1); pages.splice(k - 1, 0, p); effacerPdf(); rendre(); }
-    else if (b.dataset.a === "crop") { if (p.src) { p.ver++; ouvrirEditeur(p); } }
+    else if (b.dataset.a === "crop") { if (p.quad) { p.ver++; chargerSource(p).then(function () { if (pages.indexOf(p) >= 0) ouvrirEditeur(p); }).catch(function () {}); } }
     else if (b.dataset.a === "rot") { p.rot = (p.rot + 90) % 360; traiter(p); }
   });
 
@@ -665,16 +680,18 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
     pdfUrl = null; pdfFile = null; $("out").hidden = true; $("err").hidden = true;
   }
   $("make").addEventListener("click", function () {
+    sauver();
     var ok = pages.filter(function (p) { return p.blob; });
     if (!ok.length) return;
     $("make").disabled = true;
+    var lot = { id: bid, pages: etatPages(), complet: ok.length === pages.length };
     Promise.all(ok.map(function (p) {
       return p.blob.arrayBuffer().then(function (a) { return { w: p.w, h: p.h, bytes: new Uint8Array(a) }; });
     })).then(function (imgs) {
       var blob = construirePdf(imgs), nom = nomFichier();
       effacerPdf();
       pdfFile = new File([blob], nom, { type: "application/pdf" });
-      pdfUrl = URL.createObjectURL(pdfFile);
+      pdfUrl = URL.createObjectURL(pdfFile); pdfLot = lot;
       $("dl").href = pdfUrl; $("dl").download = nom; $("voir").href = pdfUrl;
       var avant = ok.reduce(function (s, p) { return s + p.file.size; }, 0);
       $("resTxt").innerHTML = "<b>PDF pr\u00eat</b> : " + ok.length + " page" + (ok.length > 1 ? "s" : "") + ", " + ko(blob.size) +
@@ -682,17 +699,162 @@ select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:
       var peut = navigator.canShare && navigator.canShare({ files: [pdfFile] });
       $("share").hidden = !peut;
       $("out").hidden = false; $("make").disabled = false; $("driveTxt").hidden = true; $("retry").hidden = true;
+      $("fini").hidden = true;
       if (reglage) envoyerDrive();
       $("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }).catch(function (e) { $("err").textContent = "Le PDF n'a pas pu \u00eatre cr\u00e9\u00e9 (" + e.message + ")."; $("err").hidden = false; $("make").disabled = false; });
   });
   $("share").addEventListener("click", function () {
     if (!pdfFile) return;
-    navigator.share({ files: [pdfFile], title: pdfFile.name }).catch(function (e) {
+    navigator.share({ files: [pdfFile], title: pdfFile.name }).then(proposerFini).catch(function (e) {
       if (e && e.name === "AbortError") return;
       $("err").textContent = "Le partage n'a pas march\u00e9 : utilise \u00ab T\u00e9l\u00e9charger \u00bb puis envoie le fichier."; $("err").hidden = false;
     });
   });
+  $("dl").addEventListener("click", proposerFini);
+  /* Partage ou telechargement : rien ne confirme l'arrivee, c'est l'utilisateur qui le dit. */
+  function proposerFini() { if (pdfLot && pdfLot.id && pdfLot.id === bid) $("fini").hidden = false; }
+  $("fini").addEventListener("click", function () { if (pdfLot) scanRange(pdfLot); this.hidden = true; });
+
+  /* ---------- 4. Scan garde sur le telephone jusqu'a la confirmation de Drive (02/01/2027) ----------
+     IndexedDB "coach-scan" : scans = {id, maj, envoi, pages:[{id,rot,quad,auto}], champs...},
+     photos = photo d'origine, cle [id du scan, id de la page]. Tout est efface des que Drive repond "ok".
+     localStorage coach-scan-attente = nombre de scans en attente, lu par l'accueil. */
+  function base() {
+    if (!base.p) base.p = new Promise(function (ok, ko) {
+      var q = indexedDB.open("coach-scan", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("scans", { keyPath: "id" }); q.result.createObjectStore("photos"); };
+      q.onsuccess = function () { ok(q.result); }; q.onerror = function () { ko(q.error); };
+    });
+    return base.p;
+  }
+  /* une transaction ; faire(scans, photos, rendu) ; resolue seulement quand tout est ecrit */
+  function tx(ecrire, faire) {
+    return base().then(function (db) {
+      return new Promise(function (ok, ko) {
+        var t = db.transaction(["scans", "photos"], ecrire ? "readwrite" : "readonly"), res;
+        t.oncomplete = function () { ok(res); }; t.onabort = t.onerror = function () { ko(t.error); };
+        faire(t.objectStore("scans"), t.objectStore("photos"), function (x) { res = x; });
+      });
+    });
+  }
+  function plage(id) { return IDBKeyRange.bound([id], [id, []]); }
+  function etatPages() { return JSON.stringify(pages.map(function (p) { return { id: p.id, rot: p.rot, quad: p.quad, auto: p.auto }; })); }
+  function champs() {
+    return { genre: genre, niv: niv, seance: $("seance").value, matiere: $("matiere").value, lecon: $("lecon").value, nom: $("nom").value, nomTouche: nomTouche };
+  }
+  function direGarde(txt, souci) { $("garde").textContent = txt; $("garde").style.color = souci ? "var(--warn)" : ""; $("garde").hidden = !txt; }
+  var file = Promise.resolve(), minuteur = 0;
+  function sauverBientot() { clearTimeout(minuteur); minuteur = setTimeout(sauver, 200); }
+  function sauver() {
+    clearTimeout(minuteur);
+    var ep = etatPages();
+    if (!pages.length || ep === range) {            /* plus rien a garder, ou deja range dans Drive */
+      if (bid) { effacer(bid); bid = null; dernier = ""; direGarde(""); }
+      return;
+    }
+    var ec = JSON.stringify(champs());
+    if (bid && ep + ec === dernier) return;
+    if (!bid) { bid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); }
+    dernier = ep + ec;
+    var id = bid, sc = JSON.parse(ec), photos = pages.map(function (p) { return [p.id, p.file]; });
+    sc.id = id; sc.maj = Date.now(); sc.pages = JSON.parse(ep); sc.envoi = 0;
+    file = file.then(function () {
+      return tx(true, function (S, P) {
+        S.put(sc);
+        P.getAllKeys(plage(id)).onsuccess = function (ev) {
+          var la = {}; ev.target.result.forEach(function (k) { la[k[1]] = 1; });
+          photos.forEach(function (x) { if (la[x[0]]) delete la[x[0]]; else P.put(x[1], [id, x[0]]); });
+          Object.keys(la).forEach(function (k) { P.delete([id, +k]); });
+        };
+      });
+    }).then(function () {
+      if (id === bid) direGarde("\u2713 Pages gard\u00e9es sur ce t\u00e9l\u00e9phone : si tu quittes Coach, tu pourras reprendre ici.");
+      return afficherAttente();
+    }).catch(function () {
+      if (id !== bid) return;
+      dernier = "";
+      direGarde("Attention : ce t\u00e9l\u00e9phone n'a pas pu garder les pages (m\u00e9moire pleine ?). Ne quitte pas Coach avant la fin de l'envoi.", true);
+    });
+  }
+  function effacer(id) {
+    file = file.then(function () { return tx(true, function (S, P) { S.delete(id); P.delete(plage(id)); }); }).then(afficherAttente).catch(function () {});
+  }
+  function marquerEnvoi(lot) {
+    if (!lot || !lot.id) return;
+    file = file.then(function () {
+      return tx(true, function (S) { S.get(lot.id).onsuccess = function (ev) { var s = ev.target.result; if (s) { s.envoi = Date.now(); S.put(s); } }; });
+    }).catch(function () {});
+  }
+  function scanRange(lot) {
+    if (!lot || !lot.id || !lot.complet) return;
+    if (lot.id === bid) {
+      if (etatPages() !== lot.pages) return;        /* pages modifiees depuis : on garde la suite */
+      range = lot.pages; bid = null; dernier = ""; direGarde("");
+    }
+    effacer(lot.id);
+  }
+  /* Scans en attente : bandeau en haut de page */
+  function afficherAttente() {
+    if (!pret) return Promise.resolve();
+    return tx(false, function (S, P, rendu) { S.getAll().onsuccess = function (ev) { rendu(ev.target.result); }; }).then(function (l) {
+      if (l.length) lsSet("coach-scan-attente", String(l.length)); else { try { localStorage.removeItem("coach-scan-attente"); } catch (e) {} }
+      l = l.filter(function (s) { return s.id !== bid; }).sort(function (a, b) { return b.maj - a.maj; });
+      $("attente").hidden = !l.length;
+      $("attente").innerHTML = l.length ? "<h2>" + (l.length > 1 ? l.length + " scans ne sont pas finis" : "Un scan n'est pas fini") + "</h2>" + l.map(function (s) {
+        var d = new Date(s.maj), n = s.pages.length;
+        return '<div class="d" data-id="' + esc(s.id) + '"><b>' + esc(s.nom || "Scan") + "</b><small>" + n + " page" + (n > 1 ? "s" : "") + ", le " +
+          d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + " \u00e0 " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + "." +
+          (s.envoi ? " L'envoi avait commenc\u00e9, sans confirmation de Drive." : " Pas encore envoy\u00e9.") + "</small>" +
+          '<div class="row2"><button class="big" type="button" data-r="1">Reprendre</button><button class="big alt suppr" type="button" data-x="1">Supprimer</button></div></div>';
+      }).join("") : "";
+    }).catch(function () {});
+  }
+  $("attente").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"), id = b && b.closest(".d").dataset.id; if (!b) return;
+    if (b.dataset.x) { if (confirm("Supprimer ce scan de ce t\u00e9l\u00e9phone ? Les photos seront perdues.")) effacer(id); return; }
+    b.disabled = true; reprendre(id);
+  });
+  function reprendre(id) {
+    sauver();                                       /* le scan en cours a l'ecran est garde lui aussi */
+    file = file.then(function () {
+      return tx(false, function (S, P, rendu) {
+        var r = { ph: {} };
+        S.get(id).onsuccess = function (ev) { r.s = ev.target.result; rendu(r); };
+        P.openCursor(plage(id)).onsuccess = function (ev) { var c = ev.target.result; if (c) { r.ph[c.key[1]] = c.value; c.continue(); } };
+      });
+    }).then(function (r) {
+      var s = r.s; if (!s) return afficherAttente();
+      pages.forEach(function (p) { p.ver++; if (p.url) URL.revokeObjectURL(p.url); });
+      genre = s.genre === "lecon" ? "lecon" : "copie"; mode = genre === "lecon" ? "coul" : "nb"; majGenre(); majMode();
+      if (niveaux.some(function (x) { return x.code === s.niv; })) niv = s.niv;
+      params.delete("s"); remplirSeances();
+      [["seance", s.seance], ["matiere", s.matiere]].forEach(function (c) {
+        if (Array.prototype.some.call($(c[0]).options, function (o) { return o.value === c[1]; })) $(c[0]).value = c[1];
+      });
+      $("lecon").value = s.lecon || ""; $("nom").value = s.nom || nomAuto(); nomTouche = !!s.nomTouche;
+      pages = s.pages.filter(function (p) { return r.ph[p.id]; }).map(function (p) {
+        seq = Math.max(seq, p.id);
+        return { id: p.id, file: r.ph[p.id], rot: p.rot, quad: p.quad, auto: p.auto, blob: null, url: null, w: 0, h: 0, ver: 0, src: null };
+      });
+      bid = id; range = null; dernier = etatPages() + JSON.stringify(champs());
+      effacerPdf(); rendre(); afficherAttente();
+      direGarde("\u2713 Scan repris. Ajoute les pages qui manquent, puis envoie.");
+      $("pages").scrollIntoView({ behavior: "smooth", block: "center" });
+      /* une page a la fois, sans garder les grandes images : un chapitre entier tient en memoire */
+      pages.slice().reduce(function (suite, p) {
+        return suite.then(function () {
+          if (pages.indexOf(p) < 0 || p.ver) return;
+          return traiter(p).then(function () { if (!ed || ed.p !== p) p.src = null; });
+        });
+      }, Promise.resolve());
+    }).catch(function () {
+      $("err").textContent = "Le scan gard\u00e9 n'a pas pu \u00eatre ouvert. Ferme Coach, rouvre-le et r\u00e9essaie."; $("err").hidden = false; afficherAttente();
+    });
+  }
+  /* toute action (recadrer, tourner, retirer, titre, matiere...) : on met a jour le scan garde */
+  ["click", "change", "input"].forEach(function (t) { document.addEventListener(t, function () { if (bid || pages.length) sauverBientot(); }); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && pages.length) sauver(); });
 })();
 </script>
 </body>
